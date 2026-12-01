@@ -6,6 +6,7 @@ import react from '@vitejs/plugin-react';
 const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   test: {
+    isolate: false,
     environment: "jsdom",
     globals: true,
     coverage: {
