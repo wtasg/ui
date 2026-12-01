@@ -77,42 +77,6 @@ function MarkdownRenderer({ content }: { content: string }) {
 export default function App() {
   const [activeComponent, setActiveComponent] = React.useState<string>("Tabs");
 
-  // Contact Form state
-  const [formData, setFormData] = React.useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-    agree: false,
-  });
-  const [formStatus, setFormStatus] = React.useState<"idle" | "success" | "error">("idle");
-
-  const handleFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value, type } = e.target;
-    if (type === "checkbox") {
-      const checked = (e.target as HTMLInputElement).checked;
-      setFormData(prev => ({ ...prev, [name]: checked }));
-    } else {
-      setFormData(prev => ({ ...prev, [name]: value }));
-    }
-  };
-
-  const handleFormSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (formData.subject === "Please fail once") {
-      setFormStatus("error");
-    } else {
-      setFormStatus("success");
-    }
-  };
-
-  const handleRetry = () => {
-    if (formData.subject === "Please fail once") {
-      setFormStatus("error");
-    } else {
-      setFormStatus("success");
-    }
-  };
 
   const handleExplore = () => {
     document.getElementById("components")?.scrollIntoView({ behavior: "smooth" });
@@ -139,9 +103,7 @@ export default function App() {
             <a href="#components" className="text-sm font-medium text-neutral-600 hover:text-primary-600 transition">
               Components
             </a>
-            <a href="#contact" className="text-sm font-medium text-neutral-600 hover:text-primary-600 transition">
-              Contact
-            </a>
+
           </nav>
         </div>
       </header>
@@ -444,123 +406,7 @@ export default function App() {
         </section>
       </section>
 
-      {/* Contact Form Section */}
-      <section id="contact" className="max-w-3xl w-full mx-auto px-6 py-20">
-        <Card variant="default" padding="lg" className="border-primary-100 shadow-heavy">
-          <CardHeader className="text-center space-y-2 mb-6">
-            <CardTitle className="text-3xl font-extrabold text-neutral-900">
-              Get In Touch
-            </CardTitle>
-            <CardDescription>
-              Submit this contact form to verify validation and API error states.
-            </CardDescription>
-          </CardHeader>
 
-          <CardContent>
-            {formStatus === "success" ? (
-              <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg p-6 text-center space-y-3">
-                <div className="h-12 w-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-xl font-bold">
-                  ✓
-                </div>
-                <h3 className="font-bold text-lg">Submission Successful</h3>
-                <p className="text-sm">Your message has been sent successfully.</p>
-                <Button priority="secondary" onClick={() => setFormStatus("idle")}>
-                  Send Another Message
-                </Button>
-              </div>
-            ) : (
-              <form onSubmit={handleFormSubmit} className="space-y-5">
-                {formStatus === "error" && (
-                  <div className="bg-red-50 border border-red-200 text-red-800 rounded-lg p-4 text-center text-sm font-medium">
-                    Failed to send message. Please try again.
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <label htmlFor="form-name" className="text-sm font-medium text-neutral-900 block">
-                      Name
-                    </label>
-                    <Input
-                      id="form-name"
-                      name="name"
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={handleFormChange}
-                      placeholder="Your name"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <label htmlFor="form-email" className="text-sm font-medium text-neutral-900 block">
-                      Email
-                    </label>
-                    <Input
-                      id="form-email"
-                      name="email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={handleFormChange}
-                      placeholder="you@example.com"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1">
-                  <label htmlFor="form-subject" className="text-sm font-medium text-neutral-900 block">
-                    Subject
-                  </label>
-                  <Input
-                    id="form-subject"
-                    name="subject"
-                    type="text"
-                    required
-                    value={formData.subject}
-                    onChange={handleFormChange}
-                    placeholder="Subject of inquiry"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label htmlFor="form-message" className="text-sm font-medium text-neutral-900 block">
-                    Message
-                  </label>
-                  <textarea
-                    id="form-message"
-                    name="message"
-                    required
-                    rows={4}
-                    value={formData.message}
-                    onChange={handleFormChange}
-                    placeholder="Type your message here..."
-                    className="flex w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm transition placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                  />
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <input
-                    id="form-agree"
-                    name="agree"
-                    type="checkbox"
-                    required
-                    checked={formData.agree}
-                    onChange={handleFormChange}
-                    className="mt-1 h-4 w-4 rounded border-neutral-300 text-primary-600 focus:ring-primary-500"
-                  />
-                  <label htmlFor="form-agree" className="text-sm text-neutral-600">
-                    I agree to be contacted regarding my inquiry.
-                  </label>
-                </div>
-
-                <Button priority="primary" type="submit" fullWidth>
-                  {formStatus === "error" ? "Retry" : "Send Message"}
-                </Button>
-              </form>
-            )}
-          </CardContent>
-        </Card>
-      </section>
       </main>
 
       {/* Footer */}
