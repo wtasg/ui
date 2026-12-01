@@ -5,6 +5,8 @@ A reusable React component library built with TypeScript, Tailwind CSS v4, and R
 + [repo:gh wtasg/ui](https://github.com/wtasg/ui)
 + [pkg:npm @wtasnorg/ui](https://www.npmjs.com/package/@wtasnorg/ui)
 
+![sample image](./imgs/sample.png)
+
 ## Install
 
 ```bash
