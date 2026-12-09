@@ -9,7 +9,7 @@ import type {
 } from "./button.types";
 
 const baseButtonClasses =
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 hover:brightness-110 active:scale-95 active:brightness-90 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed cursor-pointer";
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 hover:brightness-110 active:scale-95 active:brightness-90 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed cursor-pointer";
 
 const shapeClasses: Record<ButtonShape, string> = {
     rectangle: "rounded-md",

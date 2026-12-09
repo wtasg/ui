@@ -27,6 +27,19 @@ describe("Button system", () => {
         expect(button.className).toContain("cursor-pointer");
     });
 
+    it("applies disabled styling via aria-disabled for anchor mode", () => {
+        render(<Button href="/docs" disabled>Docs</Button>);
+
+        // A disabled anchor has no href, so it no longer has the "link" role.
+        const anchor = document.querySelector("a");
+
+        expect(anchor).not.toBeNull();
+        expect(anchor!.getAttribute("aria-disabled")).toBe("true");
+        expect(anchor.className).toContain("aria-disabled:opacity-50");
+        expect(anchor.className).toContain("aria-disabled:pointer-events-none");
+        expect(anchor.className).toContain("aria-disabled:cursor-not-allowed");
+    });
+
     it("renders anchor when href is provided", () => {
         render(
             <Button href="/docs" target="_blank" rel="noreferrer">
