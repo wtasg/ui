@@ -8,8 +8,12 @@ import type {
     LegacyButtonVariant,
 } from "./button.types";
 
+// Note: no aria-disabled:pointer-events-none on purpose. Anchor-mode disabled
+// buttons render a plain <a> whose click/keydown guards are always ours (no
+// asChild path), so pointer-events would only suppress the not-allowed cursor
+// and title tooltips without adding protection.
 const baseButtonClasses =
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 hover:brightness-110 active:scale-95 active:brightness-90 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed cursor-pointer";
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 hover:brightness-110 active:scale-95 active:brightness-90 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:cursor-not-allowed cursor-pointer";
 
 const shapeClasses: Record<ButtonShape, string> = {
     rectangle: "rounded-md",

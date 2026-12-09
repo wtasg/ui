@@ -34,8 +34,27 @@ describe("Button system", () => {
 
         expect(anchor.getAttribute("aria-disabled")).toBe("true");
         expect(anchor.className).toContain("aria-disabled:opacity-50");
-        expect(anchor.className).toContain("aria-disabled:pointer-events-none");
         expect(anchor.className).toContain("aria-disabled:cursor-not-allowed");
+        // pointer-events must stay enabled so the not-allowed cursor renders
+        // and title tooltips still show; activation is blocked by handlers.
+        expect(anchor.className).not.toContain("aria-disabled:pointer-events-none");
+    });
+
+    it("blocks consumer-supplied onClick when anchor is disabled", () => {
+        const onClick = vi.fn();
+
+        render(
+            <Button href="/account" disabled onClick={onClick}>
+                Account
+            </Button>
+        );
+
+        const anchor = screen.getByRole("link", { name: "Account" });
+
+        // Destructured handlers are re-applied after the props spread, so a
+        // consumer onClick can never bypass the disabled guard.
+        fireEvent.click(anchor);
+        expect(onClick).toHaveBeenCalledTimes(0);
     });
 
     it("renders anchor when href is provided", () => {
