@@ -19,6 +19,14 @@ describe("Button system", () => {
         expect(button.getAttribute("disabled")).not.toBeNull();
     });
 
+    it("applies a pointer cursor to buttons", () => {
+        render(<Button>Save</Button>);
+
+        const button = screen.getByRole("button", { name: "Save" });
+
+        expect(button.className).toContain("cursor-pointer");
+    });
+
     it("renders anchor when href is provided", () => {
         render(
             <Button href="/docs" target="_blank" rel="noreferrer">
