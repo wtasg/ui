@@ -19,6 +19,25 @@ describe("Button system", () => {
         expect(button.getAttribute("disabled")).not.toBeNull();
     });
 
+    it("applies a pointer cursor to buttons", () => {
+        render(<Button>Save</Button>);
+
+        const button = screen.getByRole("button", { name: "Save" });
+
+        expect(button.className).toContain("cursor-pointer");
+    });
+
+    it("applies disabled styling via aria-disabled for anchor mode", () => {
+        render(<Button href="/docs" disabled>Docs</Button>);
+
+        const anchor = screen.getByRole("link", { name: "Docs" });
+
+        expect(anchor.getAttribute("aria-disabled")).toBe("true");
+        expect(anchor.className).toContain("aria-disabled:opacity-50");
+        expect(anchor.className).toContain("aria-disabled:pointer-events-none");
+        expect(anchor.className).toContain("aria-disabled:cursor-not-allowed");
+    });
+
     it("renders anchor when href is provided", () => {
         render(
             <Button href="/docs" target="_blank" rel="noreferrer">
@@ -46,7 +65,8 @@ describe("Button system", () => {
 
         expect(anchor).toBeTruthy();
         expect(anchor?.getAttribute("aria-disabled")).toBe("true");
-        expect(anchor?.getAttribute("href")).toBeNull();
+        // href is kept so the element retains its "link" role and semantics.
+        expect(anchor?.getAttribute("href")).toBe("/account");
 
         if (anchor) {
             fireEvent.click(anchor);
