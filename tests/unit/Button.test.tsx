@@ -30,11 +30,9 @@ describe("Button system", () => {
     it("applies disabled styling via aria-disabled for anchor mode", () => {
         render(<Button href="/docs" disabled>Docs</Button>);
 
-        // A disabled anchor has no href, so it no longer has the "link" role.
-        const anchor = document.querySelector("a");
+        const anchor = screen.getByRole("link", { name: "Docs" });
 
-        expect(anchor).not.toBeNull();
-        expect(anchor!.getAttribute("aria-disabled")).toBe("true");
+        expect(anchor.getAttribute("aria-disabled")).toBe("true");
         expect(anchor.className).toContain("aria-disabled:opacity-50");
         expect(anchor.className).toContain("aria-disabled:pointer-events-none");
         expect(anchor.className).toContain("aria-disabled:cursor-not-allowed");
@@ -67,7 +65,8 @@ describe("Button system", () => {
 
         expect(anchor).toBeTruthy();
         expect(anchor?.getAttribute("aria-disabled")).toBe("true");
-        expect(anchor?.getAttribute("href")).toBeNull();
+        // href is kept so the element retains its "link" role and semantics.
+        expect(anchor?.getAttribute("href")).toBe("/account");
 
         if (anchor) {
             fireEvent.click(anchor);

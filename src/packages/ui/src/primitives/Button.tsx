@@ -73,13 +73,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             return (
                 <a
                     className={buttonClasses}
-                    href={isDisabled ? undefined : href}
+                    href={href}
                     target={target}
                     rel={rel}
                     aria-disabled={isDisabled || undefined}
                     aria-busy={loading || undefined}
                     aria-label={ariaLabel}
-                    tabIndex={isDisabled ? -1 : props.tabIndex}
                     onClick={(event) => {
                         if (isDisabled) {
                             event.preventDefault();
