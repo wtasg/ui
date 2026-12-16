@@ -141,4 +141,178 @@ describe("layout sections", () => {
         expect(screen.getByText("Collapsed brand")).toBeTruthy();
         expect(screen.getByText("Compact nav")).toBeTruthy();
     });
+
+    it("renders section headings and subtitles independently", () => {
+        render(
+            <>
+                <BlogGridSection heading="Heading only" />
+                <BlogGridSection subtitle="Subtitle only" />
+                <CardGridSection heading="Card heading only" />
+                <CardGridSection subtitle="Card subtitle only" />
+                <FeatureSection heading="Feature heading only" />
+                <FeatureSection subtitle="Feature subtitle only" />
+                <TestimonialSection heading="Testimonial heading only" />
+                <TestimonialSection subtitle="Testimonial subtitle only" />
+            </>
+        );
+
+        expect(screen.getByText("Heading only")).toBeTruthy();
+        expect(screen.getByText("Subtitle only")).toBeTruthy();
+        expect(screen.getByText("Card heading only")).toBeTruthy();
+        expect(screen.getByText("Card subtitle only")).toBeTruthy();
+        expect(screen.getByText("Feature heading only")).toBeTruthy();
+        expect(screen.getByText("Feature subtitle only")).toBeTruthy();
+        expect(screen.getByText("Testimonial heading only")).toBeTruthy();
+        expect(screen.getByText("Testimonial subtitle only")).toBeTruthy();
+    });
+
+    it("renders blog images, custom post renderers, and empty collections", () => {
+        const renderPost = vi.fn((post: { title: string }, index: number) => (
+            <article key={index}>Custom: {post.title}</article>
+        ));
+
+        render(
+            <>
+                <BlogGridSection
+                    posts={[
+                        { title: "With image", image: <img src="/cover.png" alt="Cover" /> },
+                    ]}
+                />
+                <BlogGridSection
+                    posts={[
+                        { title: "With image", image: <img src="/cover.png" alt="Cover" /> },
+                        { title: "Custom post" },
+                    ]}
+                    renderPost={renderPost}
+                />
+                <BlogGridSection posts={[]} />
+            </>
+        );
+
+        expect(screen.getAllByRole("img", { name: "Cover" })).toHaveLength(1);
+        expect(screen.getByText("Custom: With image")).toBeTruthy();
+        expect(renderPost).toHaveBeenCalledTimes(2);
+        expect(renderPost).toHaveBeenCalledWith(expect.objectContaining({ title: "Custom post" }), 1);
+    });
+
+    it("renders all grid and spacing variants", () => {
+        render(
+            <>
+                <CardGridSection columns={2} spacing="sm">
+                    <div>Two columns</div>
+                </CardGridSection>
+                <CardGridSection columns={4} spacing="lg">
+                    <div>Four columns</div>
+                </CardGridSection>
+                <CardGridSection>
+                    <div>Default columns</div>
+                </CardGridSection>
+            </>
+        );
+
+        expect(screen.getByText("Two columns").parentElement?.className).toContain("sm:grid-cols-2");
+        expect(screen.getByText("Four columns").parentElement?.className).toContain("lg:grid-cols-4");
+        expect(screen.getByText("Default columns").parentElement?.className).toContain("lg:grid-cols-3");
+    });
+
+    it("renders feature icons and all feature grid variants", () => {
+        render(
+            <>
+                <FeatureSection
+                    columns={2}
+                    spacing="sm"
+                    features={[
+                        { icon: <span data-testid="feature-icon" />, title: "Two", description: "Two columns" },
+                    ]}
+                />
+                <FeatureSection
+                    columns={4}
+                    features={[
+                        { title: "Four", description: "Four columns" },
+                    ]}
+                />
+                <FeatureSection
+                    features={[
+                        { title: "Three", description: "Default columns" },
+                    ]}
+                />
+                <FeatureSection features={[]} />
+            </>
+        );
+
+        expect(screen.getByTestId("feature-icon")).toBeTruthy();
+        expect(screen.getByText("Two columns").closest(".grid")?.className).toContain("sm:grid-cols-2");
+        expect(screen.getByText("Four columns").closest(".grid")?.className).toContain("lg:grid-cols-4");
+        expect(screen.getByText("Default columns").closest(".grid")?.className).toContain("lg:grid-cols-3");
+    });
+
+    it("renders footer social links and optional children", () => {
+        render(
+            <Footer socialLinks={<a href="/social">Social</a>}>
+                <div>Footer child</div>
+            </Footer>
+        );
+
+        expect(screen.getByRole("link", { name: "Social" })).toBeTruthy();
+        expect(screen.getByText("Footer child")).toBeTruthy();
+    });
+
+    it("supports every hero alignment", () => {
+        const { rerender } = render(<HeroSection heading="Right" align="right" height="full" />);
+
+        expect(screen.getByRole("heading", { name: "Right" }).parentElement?.className).toContain("items-end");
+        expect(screen.getByRole("heading", { name: "Right" }).closest("section")?.className).toContain("min-h-screen");
+
+        rerender(<HeroSection heading="Center" align="center" height="sm" />);
+
+        expect(screen.getByRole("heading", { name: "Center" }).parentElement?.className).toContain("items-center");
+        expect(screen.getByRole("heading", { name: "Center" }).closest("section")?.className).toContain("min-h-[40vh]");
+    });
+
+    it("renders testimonial avatars and empty collections", () => {
+        render(
+            <>
+                <TestimonialSection
+                    testimonials={[
+                        {
+                            quote: "Great work",
+                            author: "Grace",
+                            avatar: <img src="/grace.png" alt="Grace avatar" />,
+                        },
+                    ]}
+                />
+                <TestimonialSection testimonials={[]} />
+            </>
+        );
+
+        expect(screen.getByRole("img", { name: "Grace avatar" })).toBeTruthy();
+        expect(screen.getByText(/Great work/)).toBeTruthy();
+        expect(screen.queryByText("Undefined role")).toBeNull();
+    });
+
+    it("renders sticky header fallbacks and custom collapsed actions", () => {
+        const { rerender } = render(<StickyHeader />);
+
+        expect(screen.getByText("BRAND")).toBeTruthy();
+        expect(screen.getByText("Primary Navigation")).toBeTruthy();
+        expect(screen.getByText("/ Bread / Crumbs /")).toBeTruthy();
+        expect(screen.getByText("Dropdown account and settings")).toBeTruthy();
+
+        rerender(<StickyHeader collapsed sticky={false} />);
+
+        expect(screen.getByText("Brand / Bread / Crumbs")).toBeTruthy();
+        expect(screen.getByText("Navigation")).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Open quick action" })).toBeTruthy();
+
+        rerender(
+            <StickyHeader
+                collapsed
+                collapsedAction={<button type="button">Custom action</button>}
+                brand={<span>Collapsed brand</span>}
+                navigation={<span>Collapsed navigation</span>}
+            />
+        );
+
+        expect(screen.getByRole("button", { name: "Custom action" })).toBeTruthy();
+    });
 });

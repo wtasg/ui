@@ -113,4 +113,29 @@ describe("feature compositions", () => {
         expect(screen.getByText("Get in touch")).toBeTruthy();
         expect(screen.getByRole("button", { name: "Send Message" })).toBeTruthy();
     });
+
+    it("renders product images with explicit and fallback alt text", () => {
+        render(
+            <ProductSideScrollFeature
+                categories={[]}
+                items={[
+                    { id: "1", name: "Espresso", price: "$3", imageSrc: "/espresso.png", imageAlt: "A shot of espresso" },
+                    { id: "2", name: "Latte", price: "$4", imageSrc: "/latte.png" },
+                ]}
+            />
+        );
+
+        expect(screen.getByRole("img", { name: "A shot of espresso" }).getAttribute("src")).toBe("/espresso.png");
+        expect(screen.getByRole("img", { name: "Latte" }).getAttribute("src")).toBe("/latte.png");
+        expect(screen.queryByRole("button", { name: "Coffee" })).toBeNull();
+    });
+
+    it("renders beverage hero backgrounds without optional description", () => {
+        render(<BeverageHeroFeature heading="Seasonal drinks" background="primary" />);
+
+        const hero = screen.getByRole("heading", { name: "Seasonal drinks" }).closest("section");
+
+        expect(hero?.className).toContain("bg-primary-50");
+        expect(screen.getByText("Refresh Your World")).toBeTruthy();
+    });
 });

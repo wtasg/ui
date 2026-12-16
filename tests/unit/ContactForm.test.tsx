@@ -106,4 +106,79 @@ describe("ContactForm", () => {
         fireEvent.submit(screen.getByRole("button", { name: "Send Message" }).closest("form") as HTMLFormElement);
         expect(onSubmitEvent).toHaveBeenCalledTimes(1);
     });
+
+    it("validates fields on blur and revalidates while the user corrects them", async () => {
+        render(<ContactForm />);
+
+        const name = screen.getByLabelText("Name");
+        const email = screen.getByLabelText("Email");
+
+        fireEvent.blur(name);
+        expect(await screen.findByText("Name is required.")).toBeTruthy();
+
+        fireEvent.change(name, { target: { value: "A" } });
+        expect(await screen.findByText("Name must be at least 2 characters.")).toBeTruthy();
+
+        fireEvent.change(name, { target: { value: "Ada" } });
+        await waitFor(() => expect(screen.queryByText("Name must be at least 2 characters.")).toBeNull());
+
+        fireEvent.blur(email);
+        expect(await screen.findByText("Email is required.")).toBeTruthy();
+
+        fireEvent.change(email, { target: { value: "not-an-email" } });
+        expect(await screen.findByText("Please enter a valid email address.")).toBeTruthy();
+    });
+
+    it("reports long subject errors with hint and error descriptions", async () => {
+        render(<ContactForm />);
+
+        fireEvent.change(screen.getByLabelText("Subject"), { target: { value: "a".repeat(121) } });
+        fireEvent.click(screen.getByRole("button", { name: "Send Message" }));
+
+        expect(await screen.findByText("Subject must be 120 characters or fewer.")).toBeTruthy();
+
+        const subject = screen.getByLabelText("Subject");
+        expect(subject.getAttribute("aria-describedby")).toBe("contact-subject-hint contact-subject-error");
+    });
+
+    it("keeps values after success when resetOnSuccess is disabled", async () => {
+        const onSubmit = vi.fn().mockResolvedValue(undefined);
+
+        render(
+            <ContactForm
+                onSubmit={onSubmit}
+                resetOnSuccess={false}
+                defaultValues={{ name: "Grace", email: "grace@example.com" }}
+            />
+        );
+
+        fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Ada" } });
+        fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ada@example.com" } });
+        fireEvent.change(screen.getByLabelText("Message"), {
+            target: { value: "This message is long enough for validation." },
+        });
+        fireEvent.click(screen.getByLabelText("I agree to be contacted regarding my inquiry."));
+        fireEvent.click(screen.getByRole("button", { name: "Send Message" }));
+
+        expect(await screen.findByText("Your message has been sent successfully.")).toBeTruthy();
+        expect((screen.getByLabelText("Name") as HTMLInputElement).value).toBe("Ada");
+        expect((screen.getByLabelText("Email") as HTMLInputElement).value).toBe("ada@example.com");
+    });
+
+    it("falls back to the default error when a non-string failure message is provided", async () => {
+        const onSubmit = vi.fn().mockRejectedValue(new Error("network"));
+
+        render(<ContactForm onSubmit={onSubmit} failureMessage={<strong>Custom failure</strong>} />);
+
+        fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Ada" } });
+        fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ada@example.com" } });
+        fireEvent.change(screen.getByLabelText("Message"), {
+            target: { value: "This message is long enough for validation." },
+        });
+        fireEvent.click(screen.getByLabelText("I agree to be contacted regarding my inquiry."));
+        fireEvent.click(screen.getByRole("button", { name: "Send Message" }));
+
+        expect(await screen.findByText("Failed to send message. Please try again.")).toBeTruthy();
+        expect(screen.queryByText("Custom failure")).toBeNull();
+    });
 });

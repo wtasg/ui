@@ -14,7 +14,13 @@ export default defineConfig({
       provider: "v8",
       reporter: ["text", "html"],
       reportsDirectory: "coverage",
-      include: ["src/packages/ui/src/**/*.{ts,tsx}"]
+      include: ["src/packages/ui/src/**/*.{ts,tsx}"],
+      thresholds: {
+        statements: 95,
+        branches: 95,
+        functions: 95,
+        lines: 95
+      }
     }
   },
   resolve: {

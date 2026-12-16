@@ -5,6 +5,13 @@ import {
     AccordionContent,
     AccordionItem,
     AccordionTrigger,
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSub,
+    DropdownMenuSubContent,
+    DropdownMenuSubTrigger,
     NavigationMenu,
     NavigationMenuContent,
     NavigationMenuItem,
@@ -16,6 +23,7 @@ import {
     TabsList,
     TabsTrigger,
     Toast,
+    ToastAction,
     ToastClose,
     ToastDescription,
     ToastProvider,
@@ -114,4 +122,41 @@ describe("Radix component wrappers", () => {
         expect(screen.getByText("Your changes were saved.")).toBeTruthy();
         expect(screen.getByRole("button", { name: "Close" })).toBeTruthy();
     });
+
+    it("renders toast actions", () => {
+        render(
+            <ToastProvider>
+                <Toast open>
+                    <ToastAction altText="Undo the change">Undo</ToastAction>
+                </Toast>
+                <ToastViewport />
+            </ToastProvider>
+        );
+
+        const action = screen.getByRole("button", { name: "Undo" });
+
+        expect(action.getAttribute("data-radix-toast-announce-alt")).toBe("Undo the change");
+    });
+
+    it("renders dropdown submenus with inset styling", async () => {
+        render(
+            <DropdownMenu open>
+                <DropdownMenuContent>
+                    <DropdownMenuLabel inset>Workspace</DropdownMenuLabel>
+                    <DropdownMenuSub open>
+                        <DropdownMenuSubTrigger inset>More options</DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent>
+                            <DropdownMenuItem inset>Nested item</DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                    </DropdownMenuSub>
+                </DropdownMenuContent>
+            </DropdownMenu>
+        );
+
+        expect(screen.getByText("Workspace").className).toContain("pl-8");
+        expect(screen.getByText("More options").className).toContain("pl-8");
+        expect(await screen.findByText("Nested item")).toBeTruthy();
+        expect(screen.getByText("Nested item").className).toContain("pl-8");
+    });
+
 });

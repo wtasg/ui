@@ -216,11 +216,10 @@ Available scripts:
 - `npm run test` - run the full Vitest suite
 - `npm run test:unit` - run unit tests
 - `npm run test:unit:watch` - run unit tests in watch mode
+- `npm run test:coverage` - run unit tests with a V8 coverage report and thresholds
 - `npm run deploy` - build and publish the showcase to GitHub Pages
 
 The documentation generator currently covers `Button`, `Input`, `Tabs`, `Dialog`, and `Accordion`, writing Markdown docs into `docs/` that the showcase imports and renders alongside live component examples.
-
-GitHub Actions runs `npm run typecheck` and `npm test` on pushes to `main` and on pull requests.
 
 ## License
 

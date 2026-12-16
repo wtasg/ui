@@ -139,4 +139,50 @@ describe("primitives", () => {
 
         expect(screen.getByRole("separator").getAttribute("aria-orientation")).toBe("vertical");
     });
+
+    it("falls back through avatar label options", () => {
+        render(
+            <>
+                <Avatar alt="grace hopper" data-testid="initial-avatar" />
+                <Avatar data-testid="unknown-avatar" />
+                <Avatar src="/avatar.png" data-testid="empty-alt-avatar" />
+            </>
+        );
+
+        expect(screen.getByText("G")).toBeTruthy();
+        expect(screen.getByText("?")).toBeTruthy();
+        expect(screen.getByTestId("empty-alt-avatar").querySelector("img")?.getAttribute("alt")).toBe("");
+        expect(screen.getByTestId("initial-avatar").className).toContain("h-10");
+    });
+
+    it("supports heading and text asChild composition", () => {
+        render(
+            <>
+                <Heading asChild>
+                    <a href="/heading">Linked heading</a>
+                </Heading>
+                <Text asChild>
+                    <a href="/text">Linked text</a>
+                </Text>
+            </>
+        );
+
+        expect(screen.getByRole("link", { name: "Linked heading" }).tagName).toBe("A");
+        expect(screen.getByRole("link", { name: "Linked text" }).className).toContain("text-base");
+    });
+
+    it("renders semantic section and divider defaults", () => {
+        render(
+            <>
+                <Section as="aside" data-testid="aside">
+                    Aside
+                </Section>
+                <Divider decorative={false} data-testid="horizontal-divider" />
+            </>
+        );
+
+        expect(screen.getByTestId("aside").tagName).toBe("ASIDE");
+        expect(screen.getByTestId("aside").className).toContain("bg-white");
+        expect(screen.getByTestId("horizontal-divider").getAttribute("aria-orientation")).toBe("horizontal");
+    });
 });

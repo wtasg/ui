@@ -128,7 +128,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                 onAuxClick={onAuxClick as React.MouseEventHandler<HTMLButtonElement>}
                 {...props}
             >
-                {content}
+                {asChild ? children : content}
             </Comp>
         );
     }
