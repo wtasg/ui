@@ -17,6 +17,7 @@ A React component library for building accessible, responsive product interfaces
 - **Feature compositions** - prebuilt product, beverage hero, contact, chip, and horizontal scroller patterns.
 - **Hooks and utilities** - disclosure state, media queries, and a Tailwind-aware `cn` class merge helper.
 - **Documentation and showcase app** - generated component docs and an interactive Vite showcase deployed to GitHub Pages.
+- **Storybook workbench** - isolated stories with autodocs, controls, and accessibility checks for every component category.
 
 ## Installation
 
@@ -193,8 +194,9 @@ src/packages/ui/src/
   styles/       Tailwind v4 theme tokens and animations
 src/apps/showcase/  Interactive Vite showcase application
 docs/               Markdown component docs consumed by the showcase
-scripts/            Documentation generation script
+scripts/            Documentation generation and Storybook preview scripts
 tests/unit/         Vitest unit tests
+.storybook/         Storybook configuration (main.ts, preview.ts)
 ```
 
 ## Development
@@ -209,10 +211,16 @@ npm run build
 Available scripts:
 
 - `npm run dev` - start the Vite showcase app
+- `npm run storybook` - start Storybook on port 6006
+- `npm run build-storybook` - build a static Storybook into `storybook-static/`
+- `npm run storybook:build` - alias for `npm run build-storybook`
+- `npm run storybook:preview` - serve the built `storybook-static/` output on port 6006
 - `npm run build` - build the package, generate docs, and build the showcase into `io/`
 - `npm run build:docs` - regenerate `docs/*.md` from component JSDoc
 - `npm run build:showcase` - build the showcase app only
-- `npm run typecheck` - run TypeScript type checking
+- `npm run typecheck` - run TypeScript type checking for the library and Storybook stories
+- `npm run typecheck:lib` - type-check the library source only
+- `npm run typecheck:storybook` - type-check Storybook configuration and stories
 - `npm run test` - run the full Vitest suite
 - `npm run test:unit` - run unit tests
 - `npm run test:unit:watch` - run unit tests in watch mode
@@ -220,6 +228,138 @@ Available scripts:
 - `npm run deploy` - build and publish the showcase to GitHub Pages
 
 The documentation generator currently covers `Button`, `Input`, `Tabs`, `Dialog`, and `Accordion`, writing Markdown docs into `docs/` that the showcase imports and renders alongside live component examples.
+
+## Storybook
+
+Storybook is the local component workbench for developing and reviewing components in isolation. It uses the same Vite, React, and Tailwind v4 setup as the showcase and loads the shared `globals.css` tokens.
+
+### Run Storybook
+
+```bash
+npm install
+npm run storybook
+```
+
+Open http://localhost:6006. Storybook watches stories, components, and styles, so changes appear immediately.
+
+To use a different port:
+
+```bash
+npx storybook dev -p 6007
+```
+
+### Use Storybook
+
+- Browse component categories in the sidebar: `Primitives`, `Forms`, `Components`, `Layouts`, and `Features`.
+- Use **Controls** to change props without editing code.
+- Open the **Docs** tab for generated prop tables and usage examples. Autodocs is enabled globally in `.storybook/preview.ts`.
+- Use the **Accessibility** panel from `@storybook/addon-a11y` to catch contrast, labeling, and ARIA issues.
+- Use the viewport toolbar to inspect responsive layouts. `ResponsiveWrapper` also has an interactive preview story.
+- Stories with `play` functions, such as the submitting state of `ContactForm`, run interactions inside Storybook.
+- Story URLs can be shared directly, for example `http://localhost:6006/?path=/story/primitives-button--primary`.
+
+### Add or update stories
+
+Stories live next to their components as `*.stories.tsx`. `.storybook/main.ts` discovers:
+
+```text
+src/packages/ui/src/**/*.stories.@(js|jsx|mjs|ts|tsx)
+src/packages/ui/src/**/*.mdx
+```
+
+When adding a component:
+
+1. Create `Component.stories.tsx` next to the component.
+2. Use a `Category/Component` title so it appears in the right sidebar group.
+3. Use `args` and `argTypes` for interactive controls.
+4. Use `render` for showcases with several variants.
+5. Keep stories focused on documented public behavior; use unit tests for edge cases.
+
+Example:
+
+```tsx
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Badge } from "@repo/ui";
+
+const meta = {
+    title: "Primitives/Badge",
+    component: Badge,
+    args: {
+        children: "Badge",
+    },
+    argTypes: {
+        variant: {
+            control: "select",
+            options: ["default", "secondary", "outline", "destructive", "success", "warning"],
+        },
+    },
+} satisfies Meta<typeof Badge>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const Success: Story = {
+    args: {
+        variant: "success",
+        children: "Success",
+    },
+};
+```
+
+Notes:
+
+- Import components from `@repo/ui`; the alias is configured in `.storybook/main.ts`.
+- Do not import `globals.css` in stories. `.storybook/preview.ts` imports it once.
+- Static assets from `imgs/` are served at the root by `staticDirs`; use `/sample.png` in stories.
+- Run `npm run typecheck:storybook` after changing stories.
+
+### Build and preview
+
+Build the static workbench:
+
+```bash
+npm run build-storybook
+```
+
+`npm run storybook:build` is an alias for the same command. The output is written to `storybook-static/` and is ignored by git.
+
+Preview the production build locally:
+
+```bash
+npm run storybook:preview
+```
+
+Open http://localhost:6006. Use `PORT=7007 npm run storybook:preview` to choose another port. The preview command expects `storybook-static/` to exist; rebuild after changing stories or configuration.
+
+### Update Storybook configuration
+
+- `.storybook/main.ts` controls story discovery, addons, static assets, and the Vite/Tailwind setup.
+- `.storybook/preview.ts` controls global parameters, decorators, and the shared stylesheet.
+- Add an addon by installing it and adding its package name to the `addons` array in `.storybook/main.ts`:
+
+```bash
+npm install --save-dev @storybook/addon-<name>
+```
+
+- Keep the `@repo/ui` alias in `viteFinal` if the import path changes.
+- Run `npm run typecheck` and `npm run build-storybook` after configuration changes.
+
+### Upgrade Storybook
+
+Storybook is pinned to the current major version in `package.json`. Upgrade all Storybook packages together:
+
+```bash
+npx storybook@latest upgrade
+npm install
+npx storybook doctor
+npm run typecheck
+npm run build-storybook
+npm test
+```
+
+Review the generated changes to `.storybook/`, `package.json`, and any story files before committing. This repository does not use GitHub Actions; run the checks locally.
 
 ## License
 
