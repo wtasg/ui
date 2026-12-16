@@ -220,6 +220,8 @@ Available scripts:
 
 The documentation generator currently covers `Button`, `Input`, `Tabs`, `Dialog`, and `Accordion`, writing Markdown docs into `docs/` that the showcase imports and renders alongside live component examples.
 
+GitHub Actions runs `npm run typecheck` and `npm test` on pushes to `main` and on pull requests.
+
 ## License
 
 MIT
