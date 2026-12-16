@@ -46,6 +46,10 @@ export function Example() {
 }
 ```
 
+## Disabled Links
+
+Anchor-mode buttons (`<Button href="..." disabled>`) keep their `href` and `aria-disabled="true"` so they preserve link semantics and focusability. Click, auxiliary-click (`onAuxClick`), and Enter/Space key presses are guarded internally, and consumer-supplied handlers cannot replace those guards because they are destructured out of the props spread. Base button styles intentionally omit `aria-disabled:pointer-events-none` so disabled links retain the not-allowed cursor and `title` tooltips; hover and active visual feedback is neutralized with `aria-disabled` overrides instead.
+
 ## Tailwind Setup
 
 Make sure your app's Tailwind content globs include this package so utility classes are discovered:

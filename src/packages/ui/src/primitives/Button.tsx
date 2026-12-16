@@ -46,6 +46,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             ariaLabel,
             onClick,
             onKeyDown,
+            onAuxClick,
             ...props
         },
         ref
@@ -91,9 +92,20 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                     onKeyDown={(event) => {
                         if (isDisabled && (event.key === "Enter" || event.key === " ")) {
                             event.preventDefault();
+                            event.stopPropagation();
+                            return;
                         }
 
                         onKeyDown?.(event);
+                    }}
+                    onAuxClick={(event) => {
+                        if (isDisabled) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                            return;
+                        }
+
+                        onAuxClick?.(event);
                     }}
                     {...props}
                 >
@@ -113,6 +125,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                 aria-label={ariaLabel}
                 onClick={onClick as React.MouseEventHandler<HTMLButtonElement>}
                 onKeyDown={onKeyDown as React.KeyboardEventHandler<HTMLButtonElement>}
+                onAuxClick={onAuxClick as React.MouseEventHandler<HTMLButtonElement>}
                 {...props}
             >
                 {content}
