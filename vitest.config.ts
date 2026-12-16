@@ -1,6 +1,9 @@
 import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
+
+const rootDirectory = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
@@ -25,7 +28,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@repo/ui": resolve(import.meta.dirname, "src/packages/ui/src"),
+      "@repo/ui": resolve(rootDirectory, "src/packages/ui/src"),
     },
     dedupe: ["react", "react-dom"]
   }

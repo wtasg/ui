@@ -233,6 +233,70 @@ describe("Button system", () => {
         expect(link.className).toContain("inline-flex");
     });
 
+    it("blocks disabled asChild anchors and exposes aria-disabled", () => {
+        const onClick = vi.fn();
+        const onKeyDown = vi.fn();
+        const onAuxClick = vi.fn();
+
+        render(
+            <Button
+                asChild
+                disabled
+                onClick={onClick}
+                onKeyDown={onKeyDown}
+                onAuxClick={onAuxClick}
+            >
+                <a href="/docs">Docs</a>
+            </Button>
+        );
+
+        const link = screen.getByRole("link", { name: "Docs" });
+        const click = new MouseEvent("click", { bubbles: true, cancelable: true });
+        const enter = new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true });
+        const space = new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true });
+        const tab = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+        const auxClick = new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 });
+
+        expect(link.getAttribute("aria-disabled")).toBe("true");
+
+        fireEvent(link, click);
+        fireEvent(link, enter);
+        fireEvent(link, space);
+        fireEvent(link, tab);
+        fireEvent(link, auxClick);
+
+        expect(click.defaultPrevented).toBe(true);
+        expect(enter.defaultPrevented).toBe(true);
+        expect(space.defaultPrevented).toBe(true);
+        expect(tab.defaultPrevented).toBe(false);
+        expect(auxClick.defaultPrevented).toBe(true);
+        expect(onClick).toHaveBeenCalledTimes(0);
+        expect(onKeyDown).toHaveBeenCalledTimes(1);
+        expect(onAuxClick).toHaveBeenCalledTimes(0);
+    });
+
+    it("forwards events through asChild composition", () => {
+        const onClick = vi.fn((event: ReactMouseEvent<HTMLAnchorElement>) => event.preventDefault());
+        const onKeyDown = vi.fn();
+        const onAuxClick = vi.fn((event: ReactMouseEvent<HTMLAnchorElement>) => event.preventDefault());
+
+        render(
+            <Button asChild onClick={onClick} onKeyDown={onKeyDown} onAuxClick={onAuxClick}>
+                <a href="/custom">Custom link</a>
+            </Button>
+        );
+
+        const link = screen.getByRole("link", { name: "Custom link" });
+
+        fireEvent.click(link);
+        fireEvent.keyDown(link, { key: "Tab" });
+        fireEvent(link, new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 }));
+
+        expect(onClick).toHaveBeenCalledTimes(1);
+        expect(onKeyDown).toHaveBeenCalledTimes(1);
+        expect(onAuxClick).toHaveBeenCalledTimes(1);
+    });
+
     it("renders icon-only buttons without a content wrapper", () => {
         render(<Button aria-label="Add item" shape="circle" size="icon" leftIcon={<span aria-hidden="true">+</span>} />);
 
