@@ -127,7 +127,6 @@ Makefile
 *.log
 test_output.txt
 storybook-static/
-.storybook/
 plans/
 states/
 examples/

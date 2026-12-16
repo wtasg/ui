@@ -17,6 +17,7 @@ A React component library for building accessible, responsive product interfaces
 - **Feature compositions** - prebuilt product, beverage hero, contact, chip, and horizontal scroller patterns.
 - **Hooks and utilities** - disclosure state, media queries, and a Tailwind-aware `cn` class merge helper.
 - **Documentation and showcase app** - generated component docs and an interactive Vite showcase deployed to GitHub Pages.
+- **Storybook workbench** - isolated stories with autodocs, controls, and accessibility checks for every component category.
 
 ## Installation
 
@@ -195,6 +196,7 @@ src/apps/showcase/  Interactive Vite showcase application
 docs/               Markdown component docs consumed by the showcase
 scripts/            Documentation generation script
 tests/unit/         Vitest unit tests
+.storybook/         Storybook configuration
 ```
 
 ## Development
@@ -209,10 +211,14 @@ npm run build
 Available scripts:
 
 - `npm run dev` - start the Vite showcase app
+- `npm run storybook` - start Storybook on port 6006
+- `npm run build-storybook` - build a static Storybook into `storybook-static/`
 - `npm run build` - build the package, generate docs, and build the showcase into `io/`
 - `npm run build:docs` - regenerate `docs/*.md` from component JSDoc
 - `npm run build:showcase` - build the showcase app only
-- `npm run typecheck` - run TypeScript type checking
+- `npm run typecheck` - run TypeScript type checking for the library and Storybook stories
+- `npm run typecheck:lib` - type-check the library source only
+- `npm run typecheck:storybook` - type-check Storybook configuration and stories
 - `npm run test` - run the full Vitest suite
 - `npm run test:unit` - run unit tests
 - `npm run test:unit:watch` - run unit tests in watch mode
@@ -220,6 +226,8 @@ Available scripts:
 - `npm run deploy` - build and publish the showcase to GitHub Pages
 
 The documentation generator currently covers `Button`, `Input`, `Tabs`, `Dialog`, and `Accordion`, writing Markdown docs into `docs/` that the showcase imports and renders alongside live component examples.
+
+Storybook provides an isolated component workbench with autodocs, controls, and accessibility checks. Stories live next to their components as `*.stories.tsx` and cover primitives, form controls, Radix wrappers, layouts, and feature compositions. Run `npm run storybook` and open http://localhost:6006.
 
 ## License
 
