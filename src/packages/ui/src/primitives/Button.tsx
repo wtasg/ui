@@ -121,14 +121,39 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                 className={buttonClasses}
                 ref={ref}
                 disabled={isDisabled}
+                aria-disabled={isDisabled || undefined}
                 aria-busy={loading || undefined}
                 aria-label={ariaLabel}
-                onClick={onClick as React.MouseEventHandler<HTMLButtonElement>}
-                onKeyDown={onKeyDown as React.KeyboardEventHandler<HTMLButtonElement>}
-                onAuxClick={onAuxClick as React.MouseEventHandler<HTMLButtonElement>}
+                onClick={(event) => {
+                    if (isDisabled) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        return;
+                    }
+
+                    onClick?.(event as React.MouseEvent<HTMLButtonElement>);
+                }}
+                onKeyDown={(event) => {
+                    if (isDisabled && (event.key === "Enter" || event.key === " ")) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        return;
+                    }
+
+                    onKeyDown?.(event as React.KeyboardEvent<HTMLButtonElement>);
+                }}
+                onAuxClick={(event) => {
+                    if (isDisabled) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        return;
+                    }
+
+                    onAuxClick?.(event as React.MouseEvent<HTMLButtonElement>);
+                }}
                 {...props}
             >
-                {content}
+                {asChild ? children : content}
             </Comp>
         );
     }

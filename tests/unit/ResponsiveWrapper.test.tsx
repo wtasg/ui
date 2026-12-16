@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ResponsiveWrapper } from "@repo/ui/layouts/ResponsiveWrapper";
 
 describe("ResponsiveWrapper", () => {
@@ -84,5 +84,77 @@ describe("ResponsiveWrapper", () => {
 
         expect(wrapper?.className).toContain("custom-wrapper");
         expect(container.className).toContain("custom-container");
+    });
+
+    it("supports controlled layout modes without changing internally", () => {
+        const onLayoutModeChange = vi.fn();
+
+        render(
+            <ResponsiveWrapper preview layoutMode="tablet" onLayoutModeChange={onLayoutModeChange}>
+                <div>Controlled preview</div>
+            </ResponsiveWrapper>
+        );
+
+        const tabletButton = screen.getByRole("button", { name: "Preview Tablet layout" });
+        const mobileButton = screen.getByRole("button", { name: "Preview Mobile layout" });
+        const container = screen.getByTestId("responsive-wrapper-container");
+
+        expect(tabletButton.getAttribute("aria-pressed")).toBe("true");
+        expect(container.className).toContain("max-w-[768px]");
+
+        fireEvent.click(mobileButton);
+
+        expect(onLayoutModeChange).toHaveBeenCalledWith("mobile");
+        expect(tabletButton.getAttribute("aria-pressed")).toBe("true");
+        expect(container.className).toContain("max-w-[768px]");
+    });
+
+    it("applies preview width and padding overrides", () => {
+        render(
+            <ResponsiveWrapper
+                preview
+                maxWidthOverrides={{ tablet: "max-w-[700px]" }}
+                paddingOverrides={{ tablet: "px-10" }}
+            >
+                <div>Override preview</div>
+            </ResponsiveWrapper>
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Preview Tablet layout" }));
+
+        const container = screen.getByTestId("responsive-wrapper-container");
+
+        expect(container.className).toContain("max-w-[700px]");
+        expect(container.className).toContain("px-10");
+    });
+
+    it("applies responsive overrides outside preview mode", () => {
+        render(
+            <ResponsiveWrapper
+                maxWidthOverrides={{ mobile: "max-w-[90%]", tablet: "max-w-[50%]" }}
+                paddingOverrides={{ mobile: "px-2", tablet: "px-5" }}
+            >
+                <div>Responsive overrides</div>
+            </ResponsiveWrapper>
+        );
+
+        const container = screen.getByTestId("responsive-wrapper-container");
+
+        expect(container.className).toContain("max-w-[90%]");
+        expect(container.className).toContain("md:max-w-[50%]");
+        expect(container.className).toContain("lg:max-w-6xl");
+        expect(container.className).toContain("px-2");
+        expect(container.className).toContain("md:px-5");
+        expect(container.className).toContain("lg:px-8");
+    });
+
+    it("supports a custom preview toolbar label", () => {
+        render(
+            <ResponsiveWrapper preview previewLabel="Viewport controls">
+                <div>Label preview</div>
+            </ResponsiveWrapper>
+        );
+
+        expect(screen.getByRole("toolbar", { name: "Viewport controls" })).toBeTruthy();
     });
 });

@@ -1,40 +1,35 @@
-import path from "node:path";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
-import { fileURLToPath } from 'node:url';
-import react from '@vitejs/plugin-react';
+import react from "@vitejs/plugin-react";
 
-const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
+const rootDirectory = fileURLToPath(new URL(".", import.meta.url));
+
 export default defineConfig({
+  plugins: [react()],
   test: {
     isolate: false,
     environment: "jsdom",
     globals: true,
+    setupFiles: ["./tests/setup.ts"],
+    include: ["tests/unit/**/*.test.ts", "tests/unit/**/*.test.tsx"],
     coverage: {
       provider: "v8",
       reporter: ["text", "html"],
       reportsDirectory: "coverage",
-      include: ["src/packages/ui/src/**/*.{ts,tsx}"]
-    },
-    projects: [
-      {
-        extends: true,
-        test: {
-          name: 'unit',
-          include: ["tests/unit/**/*.test.ts", "tests/unit/**/*.test.tsx"],
-        }
-      },
-      {
-        extends: true,
-        plugins: [
-          react(),
-        ],
+      include: ["src/packages/ui/src/**/*.{ts,tsx}"],
+      thresholds: {
+        statements: 95,
+        branches: 95,
+        functions: 95,
+        lines: 95
       }
-    ]
+    }
   },
   resolve: {
     alias: {
-      "@repo/ui": path.resolve(__dirname, "src/packages/ui/src"),
+      "@repo/ui": resolve(rootDirectory, "src/packages/ui/src"),
     },
-    dedupe: ['react', 'react-dom']
+    dedupe: ["react", "react-dom"]
   }
 });
