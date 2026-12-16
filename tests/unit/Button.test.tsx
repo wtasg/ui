@@ -35,8 +35,6 @@ describe("Button system", () => {
         expect(anchor.getAttribute("aria-disabled")).toBe("true");
         expect(anchor.className).toContain("aria-disabled:opacity-50");
         expect(anchor.className).toContain("aria-disabled:cursor-not-allowed");
-        // pointer-events must stay enabled so the not-allowed cursor renders
-        // and title tooltips still show; activation is blocked by handlers.
         expect(anchor.className).not.toContain("aria-disabled:pointer-events-none");
     });
 
@@ -51,10 +49,44 @@ describe("Button system", () => {
 
         const anchor = screen.getByRole("link", { name: "Account" });
 
-        // Destructured handlers are re-applied after the props spread, so a
-        // consumer onClick can never bypass the disabled guard.
         fireEvent.click(anchor);
         expect(onClick).toHaveBeenCalledTimes(0);
+    });
+
+    it("blocks auxclick activation when anchor is disabled", () => {
+        const onAuxClick = vi.fn();
+
+        render(
+            <Button href="/account" disabled onAuxClick={onAuxClick}>
+                Account
+            </Button>
+        );
+
+        const anchor = screen.getByRole("link", { name: "Account" });
+        const event = new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 });
+
+        fireEvent(anchor, event);
+
+        expect(event.defaultPrevented).toBe(true);
+        expect(onAuxClick).toHaveBeenCalledTimes(0);
+    });
+
+    it("forwards auxclick when anchor is enabled", () => {
+        const onAuxClick = vi.fn();
+
+        render(
+            <Button href="/account" onAuxClick={onAuxClick}>
+                Account
+            </Button>
+        );
+
+        const anchor = screen.getByRole("link", { name: "Account" });
+        const event = new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 });
+
+        fireEvent(anchor, event);
+
+        expect(event.defaultPrevented).toBe(false);
+        expect(onAuxClick).toHaveBeenCalledTimes(1);
     });
 
     it("renders anchor when href is provided", () => {
