@@ -196,6 +196,7 @@ src/apps/showcase/  Interactive Vite showcase application
 docs/               Markdown component docs consumed by the showcase
 scripts/            Documentation generation and Storybook preview scripts
 tests/unit/         Vitest unit tests
+tests/e2e/          Playwright browser tests, page objects, and fixtures
 .storybook/         Storybook configuration (main.ts, preview.ts)
 ```
 
@@ -225,9 +226,49 @@ Available scripts:
 - `npm run test:unit` - run unit tests
 - `npm run test:unit:watch` - run unit tests in watch mode
 - `npm run test:coverage` - run unit tests with a V8 coverage report and thresholds
+- `npm run test:e2e` - build Storybook and run Playwright browser tests
+- `npm run test:e2e:ui` - open the Playwright UI mode for browser tests
 - `npm run deploy` - build and publish the showcase to GitHub Pages
 
 The documentation generator currently covers `Button`, `Input`, `Tabs`, `Dialog`, and `Accordion`, writing Markdown docs into `docs/` that the showcase imports and renders alongside live component examples.
+
+## Browser tests (Playwright)
+
+Playwright tests exercise real browser behavior for interactive components (Radix dialogs, menus, tabs, tooltips, toasts, accordions, and forms) against the built Storybook.
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+npm run test:e2e:ui
+```
+
+`npm run test:e2e` builds `storybook-static/` and serves it on port 6106 (override with `PLAYWRIGHT_PORT`) for the test run. Artifacts go to `test-results/` and `playwright-report/`, which are gitignored.
+
+Tests stay short by using a small page-object hierarchy:
+
+- `tests/e2e/pages/StoryPage.ts` centralizes Storybook story navigation.
+- Each component page object owns its story IDs, accessible-role selectors, actions, and assertions.
+- `tests/e2e/fixtures.ts` exposes ready-to-use component fixtures and per-component story options.
+- Specs in `tests/e2e/*.spec.ts` describe behavior only.
+
+To test a non-default story, override its option in a `describe` block:
+
+```ts
+test.describe("Contact form / Submit failure", () => {
+  test.use({ contactFormStory: "SubmitFailure" });
+
+  test("shows the failure message", async ({ contactForm }) => {
+    await contactForm.fill({
+      name: "Ada Lovelace",
+      email: "ada@example.com",
+      message: "I would like to learn more about the component library.",
+      consent: true,
+    });
+    await contactForm.submitForm();
+    await contactForm.expectFailure("We could not send your message.");
+  });
+});
+```
 
 ## Storybook
 
