@@ -48,47 +48,84 @@ Error generating stack: `+e.message+`
   .allow-interactivity-${e} {pointer-events: all;}
 `},fa=0,pa=[];function ma(e){var t=v.useRef([]),n=v.useRef([0,0]),r=v.useRef(),i=v.useState(fa++)[0],a=v.useState(Ri)[0],o=v.useRef(e);v.useEffect(function(){o.current=e},[e]),v.useEffect(function(){if(e.inert){document.body.classList.add(`block-interactivity-${i}`);var t=mi([e.lockRef.current],(e.shards||[]).map(la),!0).filter(Boolean);return t.forEach(function(e){return e.classList.add(`allow-interactivity-${i}`)}),function(){document.body.classList.remove(`block-interactivity-${i}`),t.forEach(function(e){return e.classList.remove(`allow-interactivity-${i}`)})}}},[e.inert,e.lockRef.current,e.shards]);var s=v.useCallback(function(e,t){if(`touches`in e&&e.touches.length===2||e.type===`wheel`&&e.ctrlKey)return!o.current.allowPinchZoom;var i=L(e),a=n.current,s=`deltaX`in e?e.deltaX:a[0]-i[0],c=`deltaY`in e?e.deltaY:a[1]-i[1],l,u=e.target,d=Math.abs(s)>Math.abs(c)?`h`:`v`;if(`touches`in e&&d===`h`&&u.type===`range`)return!1;var f=window.getSelection(),p=f&&f.anchorNode;if(p&&(p===u||p.contains(u)))return!1;var m=na(d,u);if(!m)return!0;if(m?l=d:(l=d===`v`?`h`:`v`,m=na(d,u)),!m)return!1;if(!r.current&&`changedTouches`in e&&(s||c)&&(r.current=l),!l)return!0;var h=r.current||l;return I(h,t,e,h===`h`?s:c,!0)},[]),c=v.useCallback(function(e){var n=e;if(pa.length&&pa[pa.length-1]===a){var r=`deltaY`in n?ca(n):L(n),i=t.current.filter(function(e){return e.name===n.type&&(e.target===n.target||n.target===e.shadowParent)&&ua(e.delta,r)})[0];if(i&&i.should)n.cancelable&&n.preventDefault();else if(!i){var c=(o.current.shards||[]).map(la).filter(Boolean).filter(function(e){return e.contains(n.target)});(c.length>0?s(n,c[0]):!o.current.noIsolation)&&n.cancelable&&n.preventDefault()}}},[]),l=v.useCallback(function(e,n,r,i){var a={name:e,delta:n,target:r,should:i,shadowParent:ha(r)};t.current.push(a),setTimeout(function(){t.current=t.current.filter(function(e){return e!==a})},1)},[]),u=v.useCallback(function(e){n.current=L(e),r.current=void 0},[]),d=v.useCallback(function(t){l(t.type,ca(t),t.target,s(t,e.lockRef.current))},[]),f=v.useCallback(function(t){l(t.type,L(t),t.target,s(t,e.lockRef.current))},[]);v.useEffect(function(){return pa.push(a),e.setCallbacks({onScrollCapture:d,onWheelCapture:d,onTouchMoveCapture:f}),document.addEventListener(`wheel`,c,Zi),document.addEventListener(`touchmove`,c,Zi),document.addEventListener(`touchstart`,u,Zi),function(){pa=pa.filter(function(e){return e!==a}),document.removeEventListener(`wheel`,c,Zi),document.removeEventListener(`touchmove`,c,Zi),document.removeEventListener(`touchstart`,u,Zi)}},[]);var p=e.removeScrollBar,m=e.inert;return v.createElement(v.Fragment,null,m?v.createElement(a,{styles:da(i)}):null,p?v.createElement(Ji,{noRelative:e.noRelative,gapMode:e.gapMode}):null)}function ha(e){for(var t=null;e!==null;)e instanceof ShadowRoot&&(t=e.host,e=e.host),e=e.parentNode;return t}var ga=Oi(ki,ma),_a=v.forwardRef(function(e,t){return v.createElement(ji,fi({},e,{ref:t,sideCar:ga}))});_a.classNames=ji.classNames;var va=Object.defineProperty,ya=(e,t)=>va(e,`name`,{value:t,configurable:!0}),ba=new WeakMap,xa=new WeakMap,Sa=0,Ca=new Map,wa=new Set([`link`,`meta`,`noscript`,`script`,`style`,`template`]),Ta=`[aria-live], [data-radix-aria-hidden-exclude]`,Ea=`radix-aria-hidden-exclude-mount`,Da=`radix-aria-hidden-exclude-unmount`;function Oa(e){e.dispatchEvent(new Event(Ea,{bubbles:!0,composed:!0}))}ya(Oa,`notifyExcludedElementMounted`);function ka(e){e.dispatchEvent(new Event(Da,{bubbles:!0,composed:!0}))}ya(ka,`notifyExcludedElementUnmounting`);function Aa(e){return e&&(e.host||Aa(e.parentNode))}ya(Aa,`unwrapHost`);function ja(e,t){let n=new Set;for(let r of t)if(e.contains(r))n.add(r);else{let t=Aa(r);t&&e.contains(t)&&n.add(t)}return n}ya(ja,`correctTargets`);function Ma(e,t,n,r){let i=ja(t,e),a=Ca.get(n)??new WeakMap;Ca.set(n,a);let o=new Set,s=new WeakSet,c=new Set(i);for(let e of t.querySelectorAll(Ta))c.add(e);let l=new Set,u=new Set,d=!1;return f(t,c),Sa++,t.addEventListener(Ea,_),t.addEventListener(Da,v),()=>{d=!0,t.removeEventListener(Ea,_),t.removeEventListener(Da,v);for(let e of o)m(e);Sa--,Sa||(ba=new WeakMap,xa=new WeakMap,Ca.clear())};function f(e,t){l=new Set,u=new Set(c);for(let e of t)y(e);b(e),l.clear(),u.clear()}function p(e){let t=e.getAttribute(r),i=r===`inert`?t!==null:t!==null&&t!==`false`,s=(ba.get(e)||0)+1,c=(a.get(e)||0)+1;ba.set(e,s),a.set(e,c),o.add(e),s===1&&i&&xa.set(e,!0),c===1&&e.setAttribute(n,`true`),i||e.setAttribute(r,`true`)}function m(e){let t=ba.get(e)-1,i=a.get(e)-1;ba.set(e,t),a.set(e,i),o.delete(e),t||(xa.has(e)||e.removeAttribute(r),xa.delete(e)),i||e.removeAttribute(n)}function h(e){for(let t of c)if(e.contains(t))return!0;return!1}function g(e){for(let t of c)if(t.contains(e))return!0;return!1}function _(e){let n=e.target,r=null,i=!1,a=n;for(;a&&a!==t;){if(o.has(a)){r=a;break}s.has(a)&&(i=!0),a=a.parentElement}r?(c.add(n),m(r),f(r,[n])):i&&c.add(n)}function v(e){let n=e.target;if(!c.has(n))return;let r=[],i=n.parentElement;for(;i&&i!==t;)r.push(i),i=i.parentElement;queueMicrotask(()=>{if(d||n.isConnected)return;c.delete(n);let e=null;for(let t of r)if(t.isConnected){if(h(t)||g(t))break;s.has(t)&&(e=t)}if(e){for(let t of o)e.contains(t)&&m(t);p(e)}})}function y(e){e&&!l.has(e)&&(l.add(e),y(e.parentNode))}function b(e){if(e&&!u.has(e)){s.add(e);for(let t of e.children)if(!wa.has(t.localName)){if(l.has(t))b(t);else try{p(t)}catch{}}}}}ya(Ma,`applyAttributeToOthers`);function Na(e,t,n=`data-aria-hidden`){return Ma(e,t,n,`aria-hidden`)}ya(Na,`hideOthers`);function Pa(e,t,n=`data-inert-ed`){return Ma(e,t,n,`inert`)}ya(Pa,`inertOthers`);function Fa(){return typeof HTMLElement<`u`&&HTMLElement.prototype.hasOwnProperty(`inert`)}ya(Fa,`supportsInert`);function Ia(e,t,n=`data-suppressed`){return(Fa()?Pa:Na)(e,t,n)}ya(Ia,`suppressOthers`);var La=Object.defineProperty,Ra=(e,t)=>La(e,`name`,{value:t,configurable:!0}),za=`Dialog`,[Ba,Va]=In(za),[Ha,Ua]=Ba(za),Wa=Ra(e=>{let{__scopeDialog:t,children:n,open:r,defaultOpen:i,onOpenChange:a,modal:o=!0}=e,s=_.useRef(null),c=_.useRef(null),{nodes:l,registry:u}=Fr(),[d,f]=Qn({prop:r,defaultProp:i??!1,onChange:a,caller:za}),p=Un(),m=Un(),[h,g]=_.useState(p),[v,y]=_.useState(m),[b,ee]=_.useState(()=>new Set),[x,S]=_.useState(0);return(0,F.jsx)(Ha,{scope:t,triggerRef:s,contentRef:c,contentId:v||m,setContentId:y,titleId:h||p,setTitleId:g,descriptionIds:b,setDescriptionIds:ee,titlePresent:x>0,descriptionPresent:b.size>0,setTitleCount:S,open:d,onOpenChange:f,onOpenToggle:_.useCallback(()=>f(e=>!e),[f]),modal:o,branchNodes:l,branchRegistry:u,children:n})},`Dialog`),Ga=`DialogTrigger`,Ka=_.forwardRef(Ra(function(e,t){let{__scopeDialog:n,...r}=e,i=Ua(Ga,n),a=S(t,i.triggerRef);return(0,F.jsx)(or.button,{type:`button`,"aria-haspopup":`dialog`,"aria-expanded":i.open,"aria-controls":i.open?i.contentId:void 0,"data-state":fo(i.open),...r,ref:a,onClick:On(e.onClick,i.onOpenToggle)})},`DialogTrigger`)),qa=`DialogPortal`,[Ja,Ya]=Ba(qa,{forceMount:void 0}),Xa=Ra(e=>{let{__scopeDialog:t,forceMount:n,children:r,container:i}=e,a=Ua(qa,t);return(0,F.jsx)(Ja,{scope:t,forceMount:n,children:_.Children.map(r,e=>(0,F.jsx)($r,{present:n||a.open,children:(0,F.jsx)(Yr,{asChild:!0,container:i,children:e})}))})},`DialogPortal`),Za=`DialogOverlay`,Qa=_.forwardRef(Ra(function(e,t){let n=Ya(Za,e.__scopeDialog),{forceMount:r=n.forceMount,...i}=e,a=Ua(Za,e.__scopeDialog);return a.modal?(0,F.jsx)($r,{present:r||a.open,children:(0,F.jsx)(eo,{...i,ref:t})}):null},`DialogOverlay`)),$a=le(`DialogOverlay.RemoveScroll`),eo=_.forwardRef(Ra(function(e,t){let{__scopeDialog:n,...r}=e,i=Ua(Za,n),a=S(t,xr());return(0,F.jsx)(_a,{as:$a,allowPinchZoom:!0,shards:_.useMemo(()=>[i.contentRef,...i.branchNodes.map(e=>({current:e}))],[i.contentRef,i.branchNodes]),children:(0,F.jsx)(or.div,{"data-state":fo(i.open),...r,ref:a,style:{pointerEvents:`auto`,...r.style}})})},`DialogOverlayImpl`)),to=`DialogContent`,no=_.forwardRef(Ra(function(e,t){let n=Ya(to,e.__scopeDialog),{forceMount:r=n.forceMount,...i}=e,a=Ua(to,e.__scopeDialog);return(0,F.jsx)($r,{present:r||a.open,children:a.modal?(0,F.jsx)(ro,{...i,ref:t}):(0,F.jsx)(io,{...i,ref:t})})},`DialogContent`)),ro=_.forwardRef(Ra(function(e,t){let n=Ua(to,e.__scopeDialog),r=_.useRef(null),i=S(t,n.contentRef,r);return _.useEffect(()=>{let e=r.current;if(e){let t=e.ownerDocument;return Na(new Set([e]),t.body)}},[]),(0,F.jsx)(ao,{...e,ref:i,trapFocus:n.open,disableOutsidePointerEvents:n.open,onCloseAutoFocus:On(e.onCloseAutoFocus,e=>{e.preventDefault(),n.triggerRef.current?.focus()}),onPointerDownOutside:On(e.onPointerDownOutside,e=>{let t=e.detail.originalEvent,n=t.button===0&&t.ctrlKey===!0;(t.button===2||n)&&e.preventDefault()}),onFocusOutside:On(e.onFocusOutside,e=>e.preventDefault())})},`DialogContentModal`)),io=_.forwardRef(Ra(function(e,t){let n=Ua(to,e.__scopeDialog),r=_.useRef(!1),i=_.useRef(!1);return(0,F.jsx)(ao,{...e,ref:t,trapFocus:!1,disableOutsidePointerEvents:!1,onCloseAutoFocus:t=>{e.onCloseAutoFocus?.(t),t.defaultPrevented||(r.current||n.triggerRef.current?.focus(),t.preventDefault()),r.current=!1,i.current=!1},onInteractOutside:t=>{e.onInteractOutside?.(t),t.defaultPrevented||(r.current=!0,t.detail.originalEvent.type===`pointerdown`&&(i.current=!0));let a=t.target;n.triggerRef.current?.contains(a)&&t.preventDefault(),t.detail.originalEvent.type===`focusin`&&i.current&&t.preventDefault()}})},`DialogContentNonModal`)),ao=_.forwardRef(Ra(function(e,t){let{__scopeDialog:n,trapFocus:r,onOpenAutoFocus:i,onCloseAutoFocus:a,"aria-describedby":o,children:s,id:c,...l}=e,u=Ua(to,n);ui();let{setContentId:d}=u;return Rn(()=>(d(po(c)||void 0),()=>d(void 0)),[c,d]),(0,F.jsx)(Pr,{registry:u.branchRegistry,children:(0,F.jsx)(Mr,{asChild:!0,loop:!0,trapped:r,branches:u.branchNodes,onMountAutoFocus:i,onUnmountAutoFocus:a,children:(0,F.jsx)(yr,{role:`dialog`,id:u.contentId,"aria-labelledby":u.titlePresent?u.titleId:void 0,"aria-describedby":u.descriptionPresent?uo(o,...u.descriptionIds):o,"data-state":fo(u.open),...l,ref:t,deferPointerDownOutside:!0,onDismiss:()=>u.onOpenChange(!1),children:s})})})},`DialogContentImpl`)),oo=_.forwardRef(Ra(function(e,t){let{__scopeDialog:n,id:r,...i}=e,a=Ua(`DialogTitle`,n),{setTitleCount:o,setTitleId:s}=a;return Rn(()=>(o(e=>e+1),()=>o(e=>e-1)),[o]),Rn(()=>(s(po(r)||void 0),()=>s(void 0)),[r,s]),(0,F.jsx)(or.h2,{id:a.titleId,...i,ref:t})},`DialogTitle`)),so=_.forwardRef(Ra(function(e,t){let{__scopeDialog:n,id:r,...i}=e,{setDescriptionIds:a}=Ua(`DialogDescription`,n),o=Un(),s=po(r)||o;return Rn(()=>(a(e=>{if(e.has(s))return e;let t=new Set(e);return t.add(s),t}),()=>{a(e=>{let t=new Set(e);return t.delete(s),t.size===e.size?e:t})}),[a,s]),(0,F.jsx)(or.p,{id:s,...i,ref:t})},`DialogDescription`)),co=`DialogClose`,lo=_.forwardRef(Ra(function(e,t){let{__scopeDialog:n,...r}=e,i=Ua(co,n);return(0,F.jsx)(or.button,{type:`button`,...r,ref:t,onClick:On(e.onClick,()=>i.onOpenChange(!1))})},`DialogClose`));function uo(...e){let t=new Set;for(let n of e)if(typeof n==`string`)for(let e of n.trim().split(/\s+/))e&&t.add(e);return t.size>0?Array.from(t).join(` `):void 0}Ra(uo,`concatAriaDescribedby`);function fo(e){return e?`open`:`closed`}Ra(fo,`getState`);function po(e){return typeof e==`number`?String(e):e}Ra(po,`toValidId`);var mo=Wa,ho=Ka,go=lo,_o=Xa,vo=_.forwardRef(({className:e,...t},n)=>(0,F.jsx)(Qa,{ref:n,className:Xt(`fixed inset-0 z-50 bg-black/50 data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out`,e),...t}));vo.displayName=Qa.displayName;var yo=_.forwardRef((({className:e,children:t,...n},r)=>(0,F.jsxs)(_o,{children:[(0,F.jsx)(vo,{}),(0,F.jsxs)(no,{ref:r,className:Xt(`fixed left-1/2 top-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg border border-neutral-200 bg-white p-6 shadow-heavy duration-200 data-[state=open]:animate-scale-in`,e),...n,children:[t,(0,F.jsxs)(lo,{className:`absolute right-4 top-4 rounded-sm opacity-70 ring-offset-white transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:pointer-events-none`,"aria-label":`Close`,children:[(0,F.jsxs)(`svg`,{xmlns:`http://www.w3.org/2000/svg`,width:`16`,height:`16`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`2`,strokeLinecap:`round`,strokeLinejoin:`round`,children:[(0,F.jsx)(`path`,{d:`M18 6 6 18`}),(0,F.jsx)(`path`,{d:`m6 6 12 12`})]}),(0,F.jsx)(`span`,{className:`sr-only`,children:`Close`})]})]})]})));yo.displayName=no.displayName;var bo=({className:e,...t})=>(0,F.jsx)(`div`,{className:Xt(`flex flex-col space-y-1.5 text-center sm:text-left`,e),...t});bo.displayName=`DialogHeader`;var xo=({className:e,...t})=>(0,F.jsx)(`div`,{className:Xt(`flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2`,e),...t});xo.displayName=`DialogFooter`;var So=_.forwardRef(({className:e,...t},n)=>(0,F.jsx)(oo,{ref:n,className:Xt(`text-lg font-semibold leading-none tracking-tight`,e),...t}));So.displayName=oo.displayName;var Co=_.forwardRef(({className:e,...t},n)=>(0,F.jsx)(so,{ref:n,className:Xt(`text-sm text-neutral-500`,e),...t}));Co.displayName=so.displayName;var wo=Object.defineProperty,R=(e,t)=>wo(e,`name`,{value:t,configurable:!0});function To(e){let t=e+`CollectionProvider`,[n,r]=In(t),[i,a]=n(t,{collectionRef:{current:null},itemMap:new Map}),o=R(e=>{let{scope:t,children:n}=e,r=_.useRef(null),a=_.useRef(new Map).current;return(0,F.jsx)(i,{scope:t,itemMap:a,collectionRef:r,children:n})},`CollectionProvider`);o.displayName=t;let s=e+`CollectionSlot`,c=le(s),l=_.forwardRef((e,t)=>{let{scope:n,children:r}=e,i=S(t,a(s,n).collectionRef);return(0,F.jsx)(c,{ref:i,children:r})});l.displayName=s;let u=e+`CollectionItemSlot`,d=`data-radix-collection-item`,f=le(u),p=_.forwardRef((e,t)=>{let{scope:n,children:r,...i}=e,o=_.useRef(null),s=S(t,o),c=a(u,n);return _.useEffect(()=>(c.itemMap.set(o,{ref:o,...i}),()=>void c.itemMap.delete(o))),(0,F.jsx)(f,{[d]:``,ref:s,children:r})});p.displayName=u;function m(t){let n=a(e+`CollectionConsumer`,t);return _.useCallback(()=>{let e=n.collectionRef.current;if(!e)return[];let t=Array.from(e.querySelectorAll(`[${d}]`));return Array.from(n.itemMap.values()).sort((e,n)=>t.indexOf(e.ref.current)-t.indexOf(n.ref.current))},[n.collectionRef,n.itemMap])}return R(m,`useCollection`),[{Provider:o,Slot:l,ItemSlot:p},m,r]}R(To,`createCollection`);var Eo=new WeakMap,Do=class e extends Map{static{R(this,`OrderedDict`)}#e;constructor(e){super(e),this.#e=[...super.keys()],Eo.set(this,!0)}set(e,t){return Eo.get(this)&&!this.has(e)&&this.#e.push(e),super.set(e,t),this}insert(e,t,n){let r=this.has(t),i=r?this.size:this.size+1,a=Ao(e),o=a>=0?Math.min(a,i-1):Math.max(i+a,0);if(r?this.#e.indexOf(t)===o:o===this.size)return this.set(t,n),this;let s=this.#e.filter(e=>e!==t);s.splice(o,0,t);let c=s.map(e=>[e,e===t?n:this.get(e)]);this.clear();for(let[e,t]of c)this.set(e,t);return this}with(t,n,r){let i=new e(this);return i.insert(t,n,r),i}before(e){let t=this.#e.indexOf(e)-1;if(!(t<0))return this.entryAt(t)}setBefore(e,t,n){let r=this.#e.indexOf(e);if(r===-1)return this;let i=this.#e.indexOf(t),a=i!==-1&&i<r?r-1:r;return this.insert(a,t,n)}after(e){let t=this.#e.indexOf(e);if(t=t===-1||t===this.size-1?-1:t+1,t!==-1)return this.entryAt(t)}setAfter(e,t,n){let r=this.#e.indexOf(e);if(r===-1)return this;let i=this.#e.indexOf(t),a=i!==-1&&i<=r?r:r+1;return this.insert(a,t,n)}first(){return this.entryAt(0)}last(){return this.entryAt(-1)}clear(){return this.#e=[],super.clear()}delete(e){let t=super.delete(e);return t&&this.#e.splice(this.#e.indexOf(e),1),t}deleteAt(e){let t=this.keyAt(e);return t!==void 0&&this.delete(t)}at(e){let t=Oo(this.#e,e);if(t!==void 0)return this.get(t)}entryAt(e){let t=Oo(this.#e,e);if(t!==void 0)return[t,this.get(t)]}indexOf(e){return this.#e.indexOf(e)}keyAt(e){return Oo(this.#e,e)}from(e,t){let n=this.indexOf(e);if(n===-1)return;let r=n+t;return r<0&&(r=0),r>=this.size&&(r=this.size-1),this.at(r)}keyFrom(e,t){let n=this.indexOf(e);if(n===-1)return;let r=n+t;return r<0&&(r=0),r>=this.size&&(r=this.size-1),this.keyAt(r)}find(e,t){let n=0;for(let r of this){if(Reflect.apply(e,t,[r,n,this]))return r;n++}}findIndex(e,t){let n=0;for(let r of this){if(Reflect.apply(e,t,[r,n,this]))return n;n++}return-1}filter(t,n){let r=[],i=0;for(let e of this)Reflect.apply(t,n,[e,i,this])&&r.push(e),i++;return new e(r)}map(t,n){let r=[],i=0;for(let e of this)r.push([e[0],Reflect.apply(t,n,[e,i,this])]),i++;return new e(r)}reduce(...e){let[t,n]=e,r=e.length>1;if(!r&&this.size===0)throw TypeError(`Reduce of empty OrderedDict with no initial value`);let i=0,a=n;for(let e of this)a=i===0&&!r?e:Reflect.apply(t,this,[a,e,i,this]),i++;return a}reduceRight(...e){let[t,n]=e,r=e.length>1;if(!r&&this.size===0)throw TypeError(`Reduce of empty OrderedDict with no initial value`);let i=n;for(let e=this.size-1;e>=0;e--){let n=this.entryAt(e);i=e===this.size-1&&!r?n:Reflect.apply(t,this,[i,n,e,this])}return i}sort(e){if(typeof e!=`function`)throw TypeError(`OrderedDict.sort requires a compare function`);let t=[...this.entries()].sort(e);this.clear();for(let[e,n]of t)this.set(e,n);return this}toSorted(t){if(typeof t!=`function`)throw TypeError(`OrderedDict.toSorted requires a compare function`);let n=[...this.entries()].sort(t);return new e(n)}toReversed(){let t=new e;for(let e=this.size-1;e>=0;e--){let n=this.keyAt(e),r=this.get(n);t.set(n,r)}return t}toSpliced(...t){let n=[...this.entries()];return n.splice(...t),new e(n)}slice(t,n){let r=new e;for(let e of this.#e.slice(t,n))r.set(e,this.get(e));return r}every(e,t){let n=0;for(let r of this){if(!Reflect.apply(e,t,[r,n,this]))return!1;n++}return!0}some(e,t){let n=0;for(let r of this){if(Reflect.apply(e,t,[r,n,this]))return!0;n++}return!1}};function Oo(e,t){if(`at`in Array.prototype)return Array.prototype.at.call(e,t);let n=ko(e,t);return n===-1?void 0:e[n]}R(Oo,`at`);function ko(e,t){let n=e.length,r=Ao(t),i=r>=0?r:n+r;return i<0||i>=n?-1:i}R(ko,`toSafeIndex`);function Ao(e){return e!==e||e===0?0:Math.trunc(e)}R(Ao,`toSafeInteger`);function jo(e){let t=e+`CollectionProvider`,[n,r]=In(t),[i,a]=n(t);i.displayName=e+`CollectionStableContextProvider`;let[o,s]=n(t);o.displayName=e+`CollectionStatefulContextProvider`;let c=R(({state:e,...t})=>e?(0,F.jsx)(u,{...t,state:e}):(0,F.jsx)(l,{...t}),`CollectionProvider`);c.displayName=t;let l=R(e=>{let t=v();return(0,F.jsx)(u,{...e,state:t})},`CollectionInit`);l.displayName=e+`CollectionInit`;let u=R(e=>{let{scope:t,children:n,state:r}=e,a=_.useRef(null),[s,c]=_.useState(null),l=S(a,c),[u,d]=r,f=_.useRef(new Do),p=_.useCallback(()=>{let e=f.current;return Po(e)||e.sort(Fo),e},[]);return _.useEffect(()=>{if(!s)return;let e=Io(()=>{d(e=>{let t=e.toSorted(Fo);return t.some(([t],n)=>e.keyAt(n)!==t)?t:e})});return e.observe(s,{childList:!0,subtree:!0}),()=>{e.disconnect()}},[s,d]),(0,F.jsx)(i,{scope:t,collectionElementRef:l,collectionElementRefObject:a,getCollection:p,setCollection:d,registryRef:f,children:(0,F.jsx)(o,{scope:t,collectionElement:s,collection:u,children:n})})},`CollectionProviderImpl`);u.displayName=e+`CollectionProviderImpl`;let d=e+`CollectionSlot`,f=le(d),p=_.forwardRef((e,t)=>{let{scope:n,children:r}=e,i=S(t,a(d,n).collectionElementRef);return(0,F.jsx)(f,{ref:i,children:r})});p.displayName=d;let m=e+`CollectionItemSlot`,h=le(m),g=_.forwardRef((e,t)=>{let{scope:n,children:r,...i}=e,o=_.useRef(null),{setCollection:s,registryRef:c}=a(m,n),l=_.useRef(i);Mo(l.current,i)||(l.current=i);let u=l.current,d=S(t,_.useCallback(e=>{let t=c.current;e?t.set(e,{...l.current,element:e}):o.current&&t.delete(o.current)},[c]),o);Rn(()=>{let e=o.current,t=c.current;e&&t.has(e)&&t.set(e,{...u,element:e})},[u,c]);let f=_.useRef(null);return _.useEffect(()=>{let e=o.current,t=f.current;((t?.element??null)!==e||e&&t?.itemData!==u)&&(f.current=e?{element:e,itemData:u}:null,s(n=>{let r=new Do(n);return t&&t.element!==e&&r.delete(t.element),e&&r.set(e,{...u,element:e}),r.sort(Fo)}))}),_.useEffect(()=>()=>{let e=f.current;f.current=null,e&&s(t=>{if(!t.has(e.element))return t;let n=new Do(t);return n.delete(e.element),n})},[s]),(0,F.jsx)(h,{"data-radix-collection-item":``,ref:d,children:r})});g.displayName=m;function v(){return _.useState(new Do)}R(v,`useInitCollection`);function y(t){let{collection:n}=s(e+`CollectionConsumer`,t);return n}R(y,`useCollection`);function b(t){let{getCollection:n}=a(e+`CollectionConsumer`,t);return n}return R(b,`useGetCollection`),[{Provider:c,Slot:p,ItemSlot:g},{createCollectionScope:r,useCollection:y,useGetCollection:b,useInitCollection:v}]}R(jo,`createCollection`);function Mo(e,t){if(e===t)return!0;if(typeof e!=`object`||typeof t!=`object`||e==null||t==null)return!1;let n=Object.keys(e),r=Object.keys(t);if(n.length!==r.length)return!1;for(let r of n)if(!Object.prototype.hasOwnProperty.call(t,r)||e[r]!==t[r])return!1;return!0}R(Mo,`shallowEqual`);function No(e,t){return!!(t.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_PRECEDING)}R(No,`isElementPreceding`);function Po(e){let t;for(let n of e.keys()){if(t){let e=t.compareDocumentPosition(n);if(!(e&Node.DOCUMENT_POSITION_DISCONNECTED)&&e&Node.DOCUMENT_POSITION_PRECEDING)return!1}t=n}return!0}R(Po,`isInDocumentOrder`);function Fo(e,t){return!e[1].element||!t[1].element?0:No(e[1].element,t[1].element)?-1:1}R(Fo,`sortByDocumentPosition`);function Io(e){return new MutationObserver(t=>{for(let n of t)if(n.type===`childList`){e();return}})}R(Io,`getChildListObserver`);var Lo=Object.defineProperty,Ro=(e,t)=>Lo(e,`name`,{value:t,configurable:!0}),zo={LTR:`ltr`,RTL:`rtl`},Bo=_.createContext(void 0);function Vo(e){let t=_.useContext(Bo);return e||t||zo.LTR}Ro(Vo,`useDirection`);var Ho=Object.defineProperty,Uo=(e,t)=>Ho(e,`name`,{value:t,configurable:!0}),Wo=!1;function z(){let[e,t]=_.useState(Wo);return _.useEffect(()=>{Wo||(Wo=!0,t(!0))},[]),e}Uo(z,`useIsHydrated`);var B=_.useSyncExternalStore;function Go(){return()=>{}}Uo(Go,`subscribe`);function Ko(){return B(Go,()=>!0,()=>!1)}Uo(Ko,`useIsHydratedModern`);var qo=typeof B==`function`?Ko:z,Jo=Object.defineProperty,Yo=(e,t)=>Jo(e,`name`,{value:t,configurable:!0}),Xo=`rovingFocusGroup.onEntryFocus`,Zo={bubbles:!1,cancelable:!0},Qo=`RovingFocusGroup`,[V,$o,es]=To(Qo),[ts,ns]=In(Qo,[es]),rs={Vertical:`vertical`,Horizontal:`horizontal`},is={LTR:`ltr`,RTL:`rtl`},[as,os]=ts(Qo),ss=_.forwardRef(Yo(function(e,t){return(0,F.jsx)(V.Provider,{scope:e.__scopeRovingFocusGroup,children:(0,F.jsx)(V.Slot,{scope:e.__scopeRovingFocusGroup,children:(0,F.jsx)(cs,{...e,ref:t})})})},`RovingFocusGroup`)),cs=_.forwardRef(Yo(function(e,t){let{__scopeRovingFocusGroup:n,orientation:r,loop:i=!1,dir:a,currentTabStopId:o,defaultCurrentTabStopId:s,onCurrentTabStopIdChange:c,onEntryFocus:l,preventScrollOnEntryFocus:u=!1,...d}=e,f=_.useRef(null),p=S(t,f),m=Vo(a),[h,g]=Qn({prop:o,defaultProp:s??null,onChange:c,caller:Qo}),[v,y]=_.useState(!1),b=dr(l),ee=$o(n),x=_.useRef(!1),[C,w]=_.useState(0);return _.useEffect(()=>{let e=f.current;if(e)return e.addEventListener(Xo,b),()=>e.removeEventListener(Xo,b)},[b]),(0,F.jsx)(as,{scope:n,orientation:r,dir:m,loop:i,currentTabStopId:h,onItemFocus:_.useCallback(e=>g(e),[g]),onItemShiftTab:_.useCallback(()=>y(!0),[]),onFocusableItemAdd:_.useCallback(()=>w(e=>e+1),[]),onFocusableItemRemove:_.useCallback(()=>w(e=>e-1),[]),children:(0,F.jsx)(or.div,{tabIndex:v||C===0?-1:0,"data-orientation":r,...d,ref:p,style:{outline:`none`,...e.style},onMouseDown:On(e.onMouseDown,()=>{x.current=!0}),onFocus:On(e.onFocus,e=>{let t=!x.current;if(e.target===e.currentTarget&&t&&!v){let t=new CustomEvent(Xo,Zo);if(e.currentTarget.dispatchEvent(t),!t.defaultPrevented){let e=ee().filter(e=>e.focusable);ms([e.find(e=>e.active),e.find(e=>e.id===h),...e].filter(Boolean).map(e=>e.ref.current),u)}}x.current=!1}),onBlur:On(e.onBlur,()=>y(!1))})})},`RovingFocusGroupImpl`)),ls=`RovingFocusGroupItem`,us=_.forwardRef(Yo(function(e,t){let{__scopeRovingFocusGroup:n,focusable:r=!0,active:i=!1,tabStopId:a,children:o,...s}=e,c=Un(),l=a||c,u=os(ls,n),d=u.currentTabStopId===l,f=$o(n),{onFocusableItemAdd:p,onFocusableItemRemove:m,currentTabStopId:h}=u,g=qo();return Rn(()=>{if(g&&r)return p(),()=>m()},[g,r,p,m]),_.useEffect(()=>{if(!g&&r)return p(),()=>m()},[g,r,p,m]),(0,F.jsx)(V.ItemSlot,{scope:n,id:l,focusable:r,active:i,children:(0,F.jsx)(or.span,{tabIndex:d?0:-1,"data-orientation":u.orientation,...s,ref:t,onMouseDown:On(e.onMouseDown,e=>{r?u.onItemFocus(l):e.preventDefault()}),onFocus:On(e.onFocus,()=>u.onItemFocus(l)),onKeyDown:On(e.onKeyDown,e=>{if(e.key===`Tab`&&e.shiftKey){u.onItemShiftTab();return}if(e.target!==e.currentTarget)return;let t=ps(e,u.orientation,u.dir);if(t!==void 0){if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault();let n=f().filter(e=>e.focusable).map(e=>e.ref.current);if(t===`last`)n.reverse();else if(t===`prev`||t===`next`){t===`prev`&&n.reverse();let r=n.indexOf(e.currentTarget);n=u.loop?hs(n,r+1):n.slice(r+1)}setTimeout(()=>ms(n))}}),children:typeof o==`function`?o({isCurrentTabStop:d,hasTabStop:h!=null}):o})})},`RovingFocusGroupItem`)),ds={ArrowLeft:`prev`,ArrowUp:`prev`,ArrowRight:`next`,ArrowDown:`next`,PageUp:`first`,Home:`first`,PageDown:`last`,End:`last`};function fs(e,t){return t===is.RTL?e===`ArrowLeft`?`ArrowRight`:e===`ArrowRight`?`ArrowLeft`:e:e}Yo(fs,`getDirectionAwareKey`);function ps(e,t,n){let r=fs(e.key,n);if(!(t===rs.Vertical&&[`ArrowLeft`,`ArrowRight`].includes(r))&&!(t===rs.Horizontal&&[`ArrowUp`,`ArrowDown`].includes(r)))return ds[r]}Yo(ps,`getFocusIntent`);function ms(e,t=!1){let n=document.activeElement;for(let r of e)if(r===n||(r.focus({preventScroll:t}),document.activeElement!==n))return}Yo(ms,`focusFirst`);function hs(e,t){return e.map((n,r)=>e[(t+r)%e.length])}Yo(hs,`wrapArray`);var gs=Object.defineProperty,_s=(e,t)=>gs(e,`name`,{value:t,configurable:!0}),vs={Automatic:`automatic`,Manual:`manual`},ys=`Tabs`,[bs,xs]=In(ys,[ns]),Ss=ns(),[Cs,ws]=bs(ys),Ts=_.forwardRef(_s(function(e,t){let{__scopeTabs:n,value:r,onValueChange:i,defaultValue:a,orientation:o=`horizontal`,dir:s,activationMode:c=vs.Automatic,...l}=e,u=Vo(s),[d,f]=Qn({prop:r,onChange:i,defaultProp:a??``,caller:ys});return(0,F.jsx)(Cs,{scope:n,baseId:Un(),value:d,onValueChange:f,orientation:o,dir:u,activationMode:c,children:(0,F.jsx)(or.div,{dir:u,"data-orientation":o,...l,ref:t})})},`Tabs`)),Es=`TabsList`,Ds=_.forwardRef(_s(function(e,t){let{__scopeTabs:n,loop:r=!0,...i}=e,a=ws(Es,n),o=Ss(n);return(0,F.jsx)(ss,{asChild:!0,...o,orientation:a.orientation,dir:a.dir,loop:r,children:(0,F.jsx)(or.div,{role:`tablist`,"aria-orientation":a.orientation,...i,ref:t})})},`TabsList`)),Os=`TabsTrigger`,ks=_.forwardRef(_s(function(e,t){let{__scopeTabs:n,value:r,disabled:i=!1,...a}=e,o=ws(Os,n),s=Ss(n),c=Ms(o.baseId,r),l=Ns(o.baseId,r),u=r===o.value;return(0,F.jsx)(us,{asChild:!0,...s,focusable:!i,active:u,children:(0,F.jsx)(or.button,{type:`button`,role:`tab`,"aria-selected":u,"aria-controls":l,"data-state":u?`active`:`inactive`,"data-disabled":i?``:void 0,disabled:i,id:c,...a,ref:t,onMouseDown:On(e.onMouseDown,e=>{!i&&e.button===0&&e.ctrlKey===!1?(e.currentTarget.focus(),o.onValueChange(r)):e.preventDefault()}),onKeyDown:On(e.onKeyDown,e=>{i||e.target!==e.currentTarget||[` `,`Enter`].includes(e.key)&&o.onValueChange(r)}),onFocus:On(e.onFocus,()=>{let e=o.activationMode!==vs.Manual;!u&&!i&&e&&o.onValueChange(r)})})})},`TabsTrigger`)),As=`TabsContent`,js=_.forwardRef(_s(function(e,t){let{__scopeTabs:n,value:r,forceMount:i,children:a,...o}=e,s=ws(As,n),c=Ms(s.baseId,r),l=Ns(s.baseId,r),u=r===s.value,d=_.useRef(u);return _.useEffect(()=>{let e=requestAnimationFrame(()=>d.current=!1);return()=>cancelAnimationFrame(e)},[]),(0,F.jsx)($r,{present:i||u,children:({present:n})=>(0,F.jsx)(or.div,{"data-state":u?`active`:`inactive`,"data-orientation":s.orientation,role:`tabpanel`,"aria-labelledby":c,hidden:!n,id:l,tabIndex:0,...o,ref:t,style:{...e.style,animationDuration:d.current?`0s`:void 0},children:n&&a})})},`TabsContent`));function Ms(e,t){return`${e}-trigger-${t}`}_s(Ms,`makeTriggerId`);function Ns(e,t){return`${e}-content-${t}`}_s(Ns,`makeContentId`);var Ps=Ts,Fs=_.forwardRef(({className:e,...t},n)=>(0,F.jsx)(Ds,{ref:n,className:Xt(`inline-flex h-10 items-center justify-center rounded-md bg-neutral-100 p-1 text-neutral-600`,e),...t}));Fs.displayName=Ds.displayName;var Is=_.forwardRef(({className:e,...t},n)=>(0,F.jsx)(ks,{ref:n,className:Xt(`inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-white data-[state=active]:text-neutral-900 data-[state=active]:shadow-sm`,e),...t}));Is.displayName=ks.displayName;var Ls=_.forwardRef(({className:e,...t},n)=>(0,F.jsx)(js,{ref:n,className:Xt(`mt-2 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2`,e),...t}));Ls.displayName=js.displayName;var Rs=Object.defineProperty,zs=(e,t)=>Rs(e,`name`,{value:t,configurable:!0}),Bs=`Collapsible`,[Vs,Hs]=In(Bs),[Us,Ws]=Vs(Bs),Gs=_.forwardRef(zs(function(e,t){let{__scopeCollapsible:n,open:r,defaultOpen:i,disabled:a,onOpenChange:o,...s}=e,[c,l]=Qn({prop:r,defaultProp:i??!1,onChange:o,caller:Bs});return(0,F.jsx)(Us,{scope:n,disabled:a,contentId:Un(),open:c,onOpenToggle:_.useCallback(()=>l(e=>!e),[l]),children:(0,F.jsx)(or.div,{"data-state":Zs(c),"data-disabled":a?``:void 0,...s,ref:t})})},`Collapsible`)),Ks=`CollapsibleTrigger`,qs=_.forwardRef(zs(function(e,t){let{__scopeCollapsible:n,...r}=e,i=Ws(Ks,n);return(0,F.jsx)(or.button,{type:`button`,"aria-controls":i.open?i.contentId:void 0,"aria-expanded":i.open||!1,"data-state":Zs(i.open),"data-disabled":i.disabled?``:void 0,disabled:i.disabled,...r,ref:t,onClick:On(e.onClick,i.onOpenToggle)})},`CollapsibleTrigger`)),Js=`CollapsibleContent`,Ys=_.forwardRef(zs(function(e,t){let{forceMount:n,...r}=e,i=Ws(Js,e.__scopeCollapsible);return(0,F.jsx)($r,{present:n||i.open,children:({present:e})=>(0,F.jsx)(Xs,{...r,ref:t,present:e})})},`CollapsibleContent`)),Xs=_.forwardRef(zs(function(e,t){let{__scopeCollapsible:n,present:r,children:i,...a}=e,o=Ws(Js,n),[s,c]=_.useState(r),l=_.useRef(null),u=S(t,l),d=_.useRef(0),f=d.current,p=_.useRef(0),m=p.current,h=o.open||s,g=_.useRef(h),v=_.useRef(void 0);return _.useEffect(()=>{let e=requestAnimationFrame(()=>g.current=!1);return()=>cancelAnimationFrame(e)},[]),Rn(()=>{let e=l.current;if(e){v.current=v.current||{transitionDuration:e.style.transitionDuration,animationName:e.style.animationName},e.style.transitionDuration=`0s`,e.style.animationName=`none`;let t=e.getBoundingClientRect();d.current=t.height,p.current=t.width,g.current||(e.style.transitionDuration=v.current.transitionDuration,e.style.animationName=v.current.animationName),c(r)}},[o.open,r]),(0,F.jsx)(or.div,{"data-state":Zs(o.open),"data-disabled":o.disabled?``:void 0,id:o.contentId,hidden:!h,...a,ref:u,style:{"--radix-collapsible-content-height":f?`${f}px`:void 0,"--radix-collapsible-content-width":m?`${m}px`:void 0,...e.style},children:h&&i})},`CollapsibleContentImpl`));function Zs(e){return e?`open`:`closed`}zs(Zs,`getState`);var Qs=Object.defineProperty,$s=(e,t)=>Qs(e,`name`,{value:t,configurable:!0}),ec={Single:`single`,Multiple:`multiple`},tc={Vertical:`vertical`,Horizontal:`horizontal`},nc={LTR:`ltr`,RTL:`rtl`},rc=`Accordion`,ic=[`Home`,`End`,`ArrowDown`,`ArrowUp`,`ArrowLeft`,`ArrowRight`],[ac,{useGetCollection:oc,createCollectionScope:sc}]=jo(rc),[cc,lc]=In(rc,[sc,Hs]),uc=Hs(),dc=_.forwardRef($s(function(e,t){let{type:n,...r}=e,i=r,a=r;return(0,F.jsx)(ac.Provider,{scope:e.__scopeAccordion,children:n===ec.Multiple?(0,F.jsx)(_c,{...a,ref:t}):(0,F.jsx)(gc,{...i,ref:t})})},`Accordion`)),[fc,pc]=cc(rc),[mc,hc]=cc(rc,{collapsible:!1}),gc=_.forwardRef($s(function(e,t){let{value:n,defaultValue:r,onValueChange:i=$s(()=>{},`onValueChange`),collapsible:a=!1,...o}=e,[s,c]=Qn({prop:n,defaultProp:r??``,onChange:i,caller:rc});return(0,F.jsx)(fc,{scope:e.__scopeAccordion,value:_.useMemo(()=>s?[s]:[],[s]),onItemOpen:c,onItemClose:_.useCallback(()=>a&&c(``),[a,c]),children:(0,F.jsx)(mc,{scope:e.__scopeAccordion,collapsible:a,children:(0,F.jsx)(bc,{...o,ref:t})})})},`AccordionImplSingle`)),_c=_.forwardRef($s(function(e,t){let{value:n,defaultValue:r,onValueChange:i=$s(()=>{},`onValueChange`),...a}=e,[o,s]=Qn({prop:n,defaultProp:r??[],onChange:i,caller:rc}),c=_.useCallback(e=>s((t=[])=>[...t,e]),[s]),l=_.useCallback(e=>s((t=[])=>t.filter(t=>t!==e)),[s]);return(0,F.jsx)(fc,{scope:e.__scopeAccordion,value:o,onItemOpen:c,onItemClose:l,children:(0,F.jsx)(mc,{scope:e.__scopeAccordion,collapsible:!0,children:(0,F.jsx)(bc,{...a,ref:t})})})},`AccordionImplMultiple`)),[vc,yc]=cc(rc),bc=_.forwardRef($s(function(e,t){let{__scopeAccordion:n,disabled:r,dir:i,orientation:a=tc.Vertical,...o}=e,s=S(_.useRef(null),t),c=oc(n),l=Vo(i)===nc.LTR,u=On(e.onKeyDown,e=>{if(!ic.includes(e.key))return;let t=c(),n=e.target,r=t.filter(([,e])=>!e.element.disabled),i=r.findIndex(([,e])=>e.element===n),o=r.size;if(i===-1)return;e.preventDefault();let s=i,u=o-1,d=$s(()=>{s=i+1,s>u&&(s=0)},`moveNext`),f=$s(()=>{s=i-1,s<0&&(s=u)},`movePrev`);switch(e.key){case`Home`:s=0;break;case`End`:s=u;break;case`ArrowRight`:a===tc.Horizontal&&(l?d():f());break;case`ArrowDown`:a===tc.Vertical&&d();break;case`ArrowLeft`:a===tc.Horizontal&&(l?f():d());break;case`ArrowUp`:a===tc.Vertical&&f()}let p=s%o;r.at(p)?.element.focus()});return(0,F.jsx)(vc,{scope:n,disabled:r,direction:i,orientation:a,children:(0,F.jsx)(ac.Slot,{scope:n,children:(0,F.jsx)(or.div,{...o,"data-orientation":a,ref:s,onKeyDown:r?void 0:u})})})},`AccordionImpl`)),xc=`AccordionItem`,[Sc,Cc]=cc(xc),wc=_.forwardRef($s(function(e,t){let{__scopeAccordion:n,value:r,...i}=e,a=yc(xc,n),o=pc(xc,n),s=uc(n),c=Un(),l=r&&o.value.includes(r)||!1,u=a.disabled||e.disabled;return(0,F.jsx)(Sc,{scope:n,open:l,disabled:u,triggerId:c,children:(0,F.jsx)(Gs,{"data-orientation":a.orientation,"data-state":jc(l),...s,...i,ref:t,disabled:u,open:l,onOpenChange:e=>{e?o.onItemOpen(r):o.onItemClose(r)}})})},`AccordionItem`)),Tc=`AccordionHeader`,Ec=_.forwardRef($s(function(e,t){let{__scopeAccordion:n,...r}=e,i=yc(rc,n),a=Cc(Tc,n);return(0,F.jsx)(or.h3,{"data-orientation":i.orientation,"data-state":jc(a.open),"data-disabled":a.disabled?``:void 0,...r,ref:t})},`AccordionHeader`)),Dc=`AccordionTrigger`,Oc=_.forwardRef($s(function(e,t){let{__scopeAccordion:n,...r}=e,i=yc(rc,n),a=Cc(Dc,n),o=hc(Dc,n),s=uc(n);return(0,F.jsx)(ac.ItemSlot,{scope:n,children:(0,F.jsx)(qs,{"aria-disabled":a.open&&!o.collapsible||void 0,"data-orientation":i.orientation,id:a.triggerId,...s,...r,ref:t})})},`AccordionTrigger`)),kc=`AccordionContent`,Ac=_.forwardRef($s(function(e,t){let{__scopeAccordion:n,...r}=e,i=yc(rc,n),a=Cc(kc,n),o=uc(n);return(0,F.jsx)(Ys,{role:`region`,"aria-labelledby":a.triggerId,"data-orientation":i.orientation,...o,...r,ref:t,style:{"--radix-accordion-content-height":`var(--radix-collapsible-content-height)`,"--radix-accordion-content-width":`var(--radix-collapsible-content-width)`,...e.style}})},`AccordionContent`));function jc(e){return e?`open`:`closed`}$s(jc,`getState`);var Mc=dc,Nc=_.forwardRef(({className:e,...t},n)=>(0,F.jsx)(wc,{ref:n,className:Xt(`border-b border-neutral-200`,e),...t}));Nc.displayName=`AccordionItem`;var Pc=_.forwardRef(({className:e,children:t,...n},r)=>(0,F.jsx)(Ec,{className:`flex`,children:(0,F.jsxs)(Oc,{ref:r,className:Xt(`flex flex-1 items-center justify-between py-4 font-medium transition-all hover:underline [&[data-state=open]>svg]:rotate-180`,e),...n,children:[t,(0,F.jsx)(`svg`,{xmlns:`http://www.w3.org/2000/svg`,width:`16`,height:`16`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`2`,strokeLinecap:`round`,strokeLinejoin:`round`,className:`shrink-0 transition-transform duration-200`,children:(0,F.jsx)(`path`,{d:`m6 9 6 6 6-6`})})]})}));Pc.displayName=Oc.displayName;var H=_.forwardRef(({className:e,children:t,...n},r)=>(0,F.jsx)(Ac,{ref:r,className:`overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down`,...n,children:(0,F.jsx)(`div`,{className:Xt(`pb-4 pt-0`,e),children:t})}));H.displayName=Ac.displayName;var Fc=g(),Ic={Button:`# Button Component
 
-Button component for triggering actions or navigating to links.
-Supports different shapes, priorities, sizes, icons, and loading states.
+**Status:** Stable
+
+Button component for triggering actions or navigating to links, with priorities, shapes, sizes, icons, and loading states.
 
 ## Subcomponents & Utilities
 
+### \`ButtonGroup\`
+
+_Component_
+
+ButtonGroup groups multiple buttons together in a contiguous flex container.
+
+
 ### \`ButtonLink\`
+
+_Component_
 
 ButtonLink component that acts as a wrapper around Button specifically optimized for links.
 
+
 ### \`IconButton\`
+
+_Component_
 
 IconButton renders a button enclosing a single icon with a defaults circular shape.
 
-### \`ButtonGroup\`
 
-ButtonGroup groups multiple buttons together in a contiguous flex container.
+### \`buttonVariants\`
+
+_Utility_
+
+Utility exported from \`src/packages/ui/src/primitives/Button.tsx\`.
+
+
+## Types
+
+- \`ButtonGroupProps\`
+- \`ButtonLinkProps\`
+- \`ButtonPriority\`
+- \`ButtonProps\`
+- \`ButtonShape\`
+- \`ButtonSize\`
+- \`IconButtonProps\`
 
 ## Usage Example
 
 \`\`\`tsx
-import { Button, ButtonGroup } from "@wtasnorg/ui";
+import { Button, ButtonGroup, ButtonLink, IconButton } from "@wtasnorg/ui";
 
 function Example() {
   return (
     <ButtonGroup>
       <Button priority="primary" size="default">Save</Button>
       <Button priority="secondary" size="default">Cancel</Button>
+      <ButtonLink href="/docs" priority="tertiary">Docs</ButtonLink>
+      <IconButton ariaLabel="Add item" icon={<span aria-hidden="true">+</span>} />
     </ButtonGroup>
   );
 }
 \`\`\`
 `,Input:`# Input Component
 
-Input component for text field inputs.
-Supports sizes (\`sm\`, \`default\`, \`lg\`) and variants (\`default\`, \`error\`).
+**Status:** Stable
+
+Text input component with sizes and default/error variants.
 
 ## Subcomponents & Utilities
 
-### \`InputProps\`
+### \`inputVariants\`
 
-Props for the Input component.
+_Utility_
+
+Utility exported from \`src/packages/ui/src/primitives/Input.tsx\`.
+
+
+## Types
+
+- \`InputProps\` — Props for the Input component.
 
 ## Usage Example
 
@@ -101,22 +138,32 @@ function Example() {
 \`\`\`
 `,Tabs:`# Tabs Component
 
-Tabs root component that manages the active state of tab contents.
-Built on top of Radix UI Tabs Root.
+**Status:** Stable
+
+Accessible tabs with keyboard navigation, disabled triggers, and animated content panels.
 
 ## Subcomponents & Utilities
 
 ### \`TabsList\`
 
+_Component_
+
 TabsList acts as the container for trigger buttons.
+
 
 ### \`TabsTrigger\`
 
+_Component_
+
 TabsTrigger is the button that activates a specific tab panel.
+
 
 ### \`TabsContent\`
 
+_Component_
+
 TabsContent is the container for the content associated with a tab key.
+
 
 ## Usage Example
 
@@ -129,78 +176,105 @@ function Example() {
       <TabsList>
         <TabsTrigger value="preview">Preview</TabsTrigger>
         <TabsTrigger value="code">Code</TabsTrigger>
-        <TabsTrigger value="docs">Docs</TabsTrigger>
       </TabsList>
       <TabsContent value="preview">Preview content</TabsContent>
-      <TabsContent value="code">&lt;Tabs defaultValue="preview"&gt;</TabsContent>
-      <TabsContent value="docs">Tabs documentation goes here.</TabsContent>
+      <TabsContent value="code">Code content</TabsContent>
     </Tabs>
   );
 }
 \`\`\`
 `,Dialog:`# Dialog Component
 
-Dialog root component that controls the overlay visibility state.
+**Status:** Stable
+
+Accessible modal dialog with overlay, portal, header/footer helpers, title, description, and close controls.
 
 ## Subcomponents & Utilities
 
-### \`DialogTrigger\`
-
-DialogTrigger is the button that opens the dialog.
-
-### \`DialogClose\`
-
-DialogClose is the button that closes the dialog.
-
 ### \`DialogPortal\`
+
+_Component_
 
 DialogPortal renders the dialog content into a React portal.
 
+
 ### \`DialogOverlay\`
+
+_Component_
 
 DialogOverlay provides a semi-transparent backdrop behind the active dialog content.
 
+
+### \`DialogClose\`
+
+_Component_
+
+DialogClose is the button that closes the dialog.
+
+
+### \`DialogTrigger\`
+
+_Component_
+
+DialogTrigger is the button that opens the dialog.
+
+
 ### \`DialogContent\`
+
+_Component_
 
 DialogContent represents the main modal container holding title, body, and action buttons.
 
+
 ### \`DialogHeader\`
+
+_Component_
 
 DialogHeader represents the top header section of the modal container.
 
+
 ### \`DialogFooter\`
+
+_Component_
 
 DialogFooter represents the bottom footer section containing action buttons.
 
+
 ### \`DialogTitle\`
+
+_Component_
 
 DialogTitle provides an accessible label and title for the modal screen.
 
+
 ### \`DialogDescription\`
 
+_Component_
+
 DialogDescription provides an accessible helper description for the modal screen content.
+
 
 ## Usage Example
 
 \`\`\`tsx
-import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from "@wtasnorg/ui";
+import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@wtasnorg/ui";
 
 function Example() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <button>Open Dialog</button>
+        <Button>Open dialog</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Example Dialog</DialogTitle>
+          <DialogTitle>Example dialog</DialogTitle>
           <DialogDescription>This is a modal dialog example.</DialogDescription>
         </DialogHeader>
-        <div>Modal Body Content</div>
         <DialogFooter>
           <DialogClose asChild>
-            <button>Cancel</button>
+            <Button priority="tertiary">Cancel</Button>
           </DialogClose>
+          <Button>Confirm</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -209,36 +283,44 @@ function Example() {
 \`\`\`
 `,Accordion:`# Accordion Component
 
-Accordion component for displaying collapsible content panels.
-Built on top of Radix UI Accordion Root.
+**Status:** Stable
+
+Collapsible content panels with single or multiple expansion modes and a rotating chevron indicator.
 
 ## Subcomponents & Utilities
 
 ### \`AccordionItem\`
 
+_Component_
+
 AccordionItem represents a single collapsible section item in the accordion.
+
 
 ### \`AccordionTrigger\`
 
+_Component_
+
 AccordionTrigger is the header button that toggles the expansion of its associated content panel.
+
 
 ### \`AccordionContent\`
 
+_Component_
+
 AccordionContent contains the expandable/collapsible body text or widgets.
+
 
 ## Usage Example
 
 \`\`\`tsx
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@wtasnorg/ui";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@wtasnorg/ui";
 
 function Example() {
   return (
     <Accordion type="single" collapsible>
       <AccordionItem value="item-1">
         <AccordionTrigger>Is it accessible?</AccordionTrigger>
-        <AccordionContent>
-          Yes. It adheres to the WAI-ARIA design pattern.
-        </AccordionContent>
+        <AccordionContent>Yes. It adheres to the WAI-ARIA design pattern.</AccordionContent>
       </AccordionItem>
     </Accordion>
   );
