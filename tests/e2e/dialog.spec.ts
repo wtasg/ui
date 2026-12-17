@@ -8,7 +8,7 @@ test.describe("Dialog", () => {
     await dialog.expectDescription(
       "Share this workspace with people who need access to the project.",
     );
-    await expect(dialog.dialog.getByRole("button", { name: "Send invite" })).toBeVisible();
+    await dialog.expectButton("Send invite");
   });
 
   test("closes with Escape and restores focus to the trigger", async ({ dialog }) => {
@@ -31,12 +31,12 @@ test.describe("Dialog / Open", () => {
   test.use({ dialogStory: "Open" });
 
   test("renders in the open state with destructive actions", async ({ dialog }) => {
-    await expect(dialog.dialog).toBeVisible();
+    await dialog.expectOpen();
     await dialog.expectTitle("Delete project");
     await dialog.expectDescription(
       "This action cannot be undone. All project data will be permanently removed.",
     );
-    await expect(dialog.dialog.getByRole("button", { name: "Delete project" })).toBeVisible();
-    await expect(dialog.dialog.getByRole("button", { name: "Cancel" })).toBeVisible();
+    await dialog.expectButton("Delete project");
+    await dialog.expectButton("Cancel");
   });
 });

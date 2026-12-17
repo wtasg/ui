@@ -56,7 +56,9 @@ export class ContactFormPage extends StoryPage<ContactFormStory> {
   }
 
   get submit() {
-    return this.page.locator('button[type="submit"]');
+    // The failure alert also renders a type="submit" Retry control before the
+    // form actions, so target the last submit button in the form.
+    return this.page.locator('form button[type="submit"]').last();
   }
 
   async fill(values: ContactFormValues): Promise<void> {

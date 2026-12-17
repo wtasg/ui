@@ -3,7 +3,7 @@ import { AccordionPage, type AccordionStory } from "./pages/AccordionPage";
 import { ContactFormPage, type ContactFormStory } from "./pages/ContactFormPage";
 import { DialogPage, type DialogStory } from "./pages/DialogPage";
 import { DropdownMenuPage, type DropdownMenuStory } from "./pages/DropdownMenuPage";
-import { NavigationMenuPage } from "./pages/NavigationMenuPage";
+import { NavigationMenuPage, type NavigationMenuStory } from "./pages/NavigationMenuPage";
 import { TabsPage, type TabsStory } from "./pages/TabsPage";
 import { ToastPage, type ToastStory } from "./pages/ToastPage";
 import { TooltipPage, type TooltipStory } from "./pages/TooltipPage";
@@ -24,6 +24,7 @@ interface StoryOptions {
   contactFormStory: ContactFormStory;
   dialogStory: DialogStory;
   dropdownMenuStory: DropdownMenuStory;
+  navigationMenuStory: NavigationMenuStory;
   tabsStory: TabsStory;
   toastStory: ToastStory;
   tooltipStory: TooltipStory;
@@ -38,6 +39,7 @@ export const test = base.extend<ComponentFixtures & StoryOptions>({
   contactFormStory: ["Default", { option: true }],
   dialogStory: ["Default", { option: true }],
   dropdownMenuStory: ["Default", { option: true }],
+  navigationMenuStory: ["Default", { option: true }],
   tabsStory: ["Default", { option: true }],
   toastStory: ["Default", { option: true }],
   tooltipStory: ["Default", { option: true }],
@@ -54,8 +56,8 @@ export const test = base.extend<ComponentFixtures & StoryOptions>({
   dropdownMenu: async ({ page, dropdownMenuStory }, use) => {
     await use(await new DropdownMenuPage(page).open(dropdownMenuStory));
   },
-  navigationMenu: async ({ page }, use) => {
-    await use(await new NavigationMenuPage(page).open());
+  navigationMenu: async ({ page, navigationMenuStory }, use) => {
+    await use(await new NavigationMenuPage(page).open(navigationMenuStory));
   },
   tabs: async ({ page, tabsStory }, use) => {
     await use(await new TabsPage(page).open(tabsStory));

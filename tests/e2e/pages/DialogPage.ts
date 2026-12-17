@@ -24,6 +24,14 @@ export class DialogPage extends StoryPage<DialogStory> {
     await expect(this.dialog).toBeVisible();
   }
 
+  async expectOpen(): Promise<void> {
+    await expect(this.dialog).toBeVisible();
+  }
+
+  async expectButton(name: string): Promise<void> {
+    await expect(this.dialog.getByRole("button", { name, exact: true })).toBeVisible();
+  }
+
   async expectTitle(title: string): Promise<void> {
     await expect(this.dialog.getByRole("heading", { name: title, exact: true })).toBeVisible();
   }
