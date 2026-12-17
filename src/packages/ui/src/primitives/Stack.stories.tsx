@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import type { ReactNode } from "react";
 import { Stack } from "@repo/ui";
 
@@ -6,6 +7,7 @@ const meta = {
     title: "Primitives/Stack",
     component: Stack,
     parameters: {
+        status: componentMeta.status.Stack,
         layout: "padded",
     },
     argTypes: {

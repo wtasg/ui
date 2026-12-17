@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import { Input } from "@repo/ui";
 
 const meta = {
     title: "Primitives/Input",
     component: Input,
     parameters: {
+        status: componentMeta.status.Input,
         layout: "centered",
     },
     args: {

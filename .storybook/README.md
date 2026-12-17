@@ -10,6 +10,7 @@ npm run build-storybook    # build the static site into storybook-static/
 npm run storybook:build    # alias for build-storybook
 npm run storybook:preview  # serve the built storybook-static/ output
 npm run typecheck:storybook
+npm run check:stories      # verify exported components, hooks, and utilities have stories
 ```
 
 Use a different dev port with `npx storybook dev -p 6007`.
@@ -17,26 +18,37 @@ Use a different preview port with `PORT=7007 npm run storybook:preview`.
 
 ## Configuration
 
-- `main.ts` discovers stories, registers addons, serves `imgs/` at the root, and adds the Tailwind Vite plugin plus the `@repo/ui` alias.
+- `main.ts` discovers stories, guides (`*.mdx`), registers addons, serves `imgs/` at the root, and adds the Tailwind Vite plugin plus the `@repo/ui` alias.
 - `preview.ts` imports `src/packages/ui/src/styles/globals.css` and enables autodocs globally.
 - `tsconfig.storybook.json` type-checks this directory and the co-located `*.stories.tsx` files.
+- `src/packages/ui/src/component-meta.json` is the metadata source for module status (`stable`, `experimental`, `deprecated`), descriptions, and usage examples. Story metas expose the status as `parameters.status`.
+
+## Guides
+
+Long-form guides live in `src/packages/ui/src/guides/*.mdx` and appear under the `Guides` sidebar group. Each file declares its title with `<Meta title="Guides/..." />` from `@storybook/addon-docs/blocks`.
 
 ## Adding stories
 
 1. Create `Component.stories.tsx` next to the component under `src/packages/ui/src/`.
 2. Use `satisfies Meta<typeof Component>` and a `Category/Component` title.
-3. Add `args` and `argTypes` for controls.
-4. Add `render` functions for multi-variant showcases.
-5. Import components from `@repo/ui`; do not import the global stylesheet in a story.
-6. Run `npm run typecheck:storybook` and `npm run build-storybook`.
+3. Add `parameters.status` from `component-meta.json`.
+4. Add `subcomponents` for compound component exports.
+5. Add `args` and `argTypes` for controls.
+6. Add `render` functions for multi-variant showcases and `play` functions for interactions.
+7. Import components from `@repo/ui`; do not import the global stylesheet in a story.
+8. Run `npm run typecheck:storybook`, `npm run check:stories`, and `npm run build-storybook`.
 
 ```tsx
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import { Badge } from "@repo/ui";
 
 const meta = {
     title: "Primitives/Badge",
     component: Badge,
+    parameters: {
+        status: componentMeta.status.Badge,
+    },
     args: { children: "Badge" },
 } satisfies Meta<typeof Badge>;
 

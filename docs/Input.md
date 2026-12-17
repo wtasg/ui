@@ -1,13 +1,21 @@
 # Input Component
 
-Input component for text field inputs.
-Supports sizes (`sm`, `default`, `lg`) and variants (`default`, `error`).
+**Status:** Stable
+
+Text input component with sizes and default/error variants.
 
 ## Subcomponents & Utilities
 
-### `InputProps`
+### `inputVariants`
 
-Props for the Input component.
+_Utility_
+
+Utility exported from `src/packages/ui/src/primitives/Input.tsx`.
+
+
+## Types
+
+- `InputProps` — Props for the Input component.
 
 ## Usage Example
 

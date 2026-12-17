@@ -1,10 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, screen, userEvent, within } from "storybook/test";
+import componentMeta from "../component-meta.json";
 import { ContactForm } from "@repo/ui";
 
 const meta = {
     title: "Forms/Contact form",
     component: ContactForm,
     parameters: {
+        status: componentMeta.status.ContactForm,
         layout: "centered",
     },
     args: {
@@ -36,8 +39,38 @@ export const Submitting: Story = {
         onSubmit: () => new Promise(() => undefined),
     },
     play: async ({ canvasElement }) => {
-        const button = canvasElement.querySelector('button[type="submit"]');
-        button?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        const canvas = within(canvasElement);
+
+        await userEvent.type(canvas.getByLabelText("Name"), "Ada Lovelace");
+        await userEvent.type(canvas.getByLabelText("Email"), "ada@example.com");
+        await userEvent.type(canvas.getByLabelText("Message"), "I would like to learn more about the library.");
+        await userEvent.click(
+            canvas.getByRole("checkbox", { name: "I agree to be contacted regarding my inquiry." }),
+        );
+        await userEvent.click(canvas.getByRole("button", { name: "Send Message" }));
+
+        await expect(canvas.getByRole("button", { name: "Sending..." })).toBeDisabled();
+    },
+};
+
+export const Interactive: Story = {
+    args: {
+        onSubmit: async () => undefined,
+    },
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+
+        await userEvent.type(canvas.getByLabelText("Name"), "Ada Lovelace");
+        await userEvent.type(canvas.getByLabelText("Email"), "ada@example.com");
+        await userEvent.type(canvas.getByLabelText("Subject"), "Partnership inquiry");
+        await userEvent.type(canvas.getByLabelText("Message"), "I would like to learn more about the library.");
+        await userEvent.click(
+            canvas.getByRole("checkbox", { name: "I agree to be contacted regarding my inquiry." }),
+        );
+        await userEvent.click(canvas.getByRole("button", { name: "Send Message" }));
+
+        await expect(await screen.findByText("Your message has been sent successfully.")).toBeVisible();
+        await expect(canvas.getByLabelText("Name")).toHaveValue("");
     },
 };
 

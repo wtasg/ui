@@ -17,7 +17,7 @@ A React component library for building accessible, responsive product interfaces
 - **Feature compositions** - prebuilt product, beverage hero, contact, chip, and horizontal scroller patterns.
 - **Hooks and utilities** - disclosure state, media queries, and a Tailwind-aware `cn` class merge helper.
 - **Documentation and showcase app** - generated component docs and an interactive Vite showcase deployed to GitHub Pages.
-- **Storybook workbench** - isolated stories with autodocs, controls, and accessibility checks for every component category.
+- **Storybook workbench** - the source of truth for component stories, guides, status metadata, and story coverage, with autodocs, controls, and accessibility checks for every component category.
 
 ## Installation
 
@@ -191,10 +191,12 @@ src/packages/ui/src/
   features/     Composed feature sections and scroller helpers
   hooks/        Reusable React hooks
   utils/        Class name helpers
+  guides/       Storybook MDX guides (getting started, Tailwind, theming, accessibility, SSR/RSC, migration)
   styles/       Tailwind v4 theme tokens and animations
+  component-meta.json  Status, descriptions, and usage examples for public modules
 src/apps/showcase/  Interactive Vite showcase application
-docs/               Markdown component docs consumed by the showcase
-scripts/            Documentation generation and Storybook preview scripts
+docs/               Generated Markdown component docs consumed by the showcase
+scripts/            TypeScript-AST docs generation, story coverage, and Storybook preview scripts
 tests/unit/         Vitest unit tests
 tests/e2e/          Playwright browser tests, page objects, and fixtures
 .storybook/         Storybook configuration (main.ts, preview.ts)
@@ -217,7 +219,8 @@ Available scripts:
 - `npm run storybook:build` - alias for `npm run build-storybook`
 - `npm run storybook:preview` - serve the built `storybook-static/` output on port 6006
 - `npm run build` - build the package, generate docs, and build the showcase into `io/`
-- `npm run build:docs` - regenerate `docs/*.md` from component JSDoc
+- `npm run build:docs` - regenerate `docs/*.md` from the TypeScript public API and component metadata
+- `npm run check:stories` - verify story and status metadata coverage for every exported component, hook, and utility
 - `npm run build:showcase` - build the showcase app only
 - `npm run typecheck` - run TypeScript type checking for the library and Storybook stories
 - `npm run typecheck:lib` - type-check the library source only
@@ -230,7 +233,7 @@ Available scripts:
 - `npm run test:e2e:ui` - open the Playwright UI mode for browser tests
 - `npm run deploy` - build and publish the showcase to GitHub Pages
 
-The documentation generator currently covers `Button`, `Input`, `Tabs`, `Dialog`, and `Accordion`, writing Markdown docs into `docs/` that the showcase imports and renders alongside live component examples.
+The documentation generator uses the TypeScript compiler API to enumerate every public export, reads status, descriptions, and examples from `src/packages/ui/src/component-meta.json`, and writes one Markdown file per public module into `docs/`. The showcase continues to import the existing `Button`, `Input`, `Tabs`, `Dialog`, and `Accordion` docs, while all public components, hooks, and utilities now have generated docs. Storybook stories and MDX guides under `src/packages/ui/src/guides/` provide the interactive source of truth for component examples and long-form documentation.
 
 ## Browser tests (Playwright)
 
@@ -291,12 +294,13 @@ npx storybook dev -p 6007
 
 ### Use Storybook
 
-- Browse component categories in the sidebar: `Primitives`, `Forms`, `Components`, `Layouts`, and `Features`.
+- Browse component categories in the sidebar: `Primitives`, `Forms`, `Components`, `Layouts`, `Features`, `Hooks`, `Utilities`, and `Guides`.
 - Use **Controls** to change props without editing code.
 - Open the **Docs** tab for generated prop tables and usage examples. Autodocs is enabled globally in `.storybook/preview.ts`.
+- Read the six MDX guides under `Guides`: getting started, Tailwind setup, theming and tokens, accessibility, SSR and RSC, and migration.
 - Use the **Accessibility** panel from `@storybook/addon-a11y` to catch contrast, labeling, and ARIA issues.
 - Use the viewport toolbar to inspect responsive layouts. `ResponsiveWrapper` also has an interactive preview story.
-- Stories with `play` functions, such as the submitting state of `ContactForm`, run interactions inside Storybook.
+- Stories with `play` functions exercise real interactions such as opening dialogs, switching tabs, expanding accordions, submitting forms, and hovering tooltips.
 - Story URLs can be shared directly, for example `http://localhost:6006/?path=/story/primitives-button--primary`.
 
 ### Add or update stories
@@ -312,19 +316,25 @@ When adding a component:
 
 1. Create `Component.stories.tsx` next to the component.
 2. Use a `Category/Component` title so it appears in the right sidebar group.
-3. Use `args` and `argTypes` for interactive controls.
-4. Use `render` for showcases with several variants.
-5. Keep stories focused on documented public behavior; use unit tests for edge cases.
+3. Add `parameters.status: componentMeta.status.<Module>` using the status in `component-meta.json`.
+4. Attach subcomponents with `subcomponents` so autodocs and coverage include them.
+5. Use `args` and `argTypes` for interactive controls.
+6. Use `render` for showcases with several variants and `play` functions for meaningful interactions.
+7. Keep stories focused on documented public behavior; use unit tests for edge cases.
 
 Example:
 
 ```tsx
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import { Badge } from "@repo/ui";
 
 const meta = {
     title: "Primitives/Badge",
     component: Badge,
+    parameters: {
+        status: componentMeta.status.Badge,
+    },
     args: {
         children: "Badge",
     },
@@ -354,7 +364,8 @@ Notes:
 - Import components from `@repo/ui`; the alias is configured in `.storybook/main.ts`.
 - Do not import `globals.css` in stories. `.storybook/preview.ts` imports it once.
 - Static assets from `imgs/` are served at the root by `staticDirs`; use `/sample.png` in stories.
-- Run `npm run typecheck:storybook` after changing stories.
+- Run `npm run typecheck:storybook`, `npm run check:stories`, and `npm run build-storybook` after changing stories.
+- Dark-mode and RTL stories are intentionally deferred until Phase 4 adds theming and direction support.
 
 ### Build and preview
 

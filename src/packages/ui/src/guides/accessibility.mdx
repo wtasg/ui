@@ -1,0 +1,35 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Accessibility" />
+
+# Accessibility
+
+Accessible behavior is part of the public contract for `@wtasnorg/ui`. Interactive components wrap Radix UI primitives and add labeled controls, focus-visible styles, semantic roles, and ARIA state where needed.
+
+## What the library provides
+
+- **Radix UI primitives** power `Dialog`, `DropdownMenu`, `NavigationMenu`, `Tabs`, `Accordion`, `Tooltip`, and `Toast`, providing keyboard navigation, focus management, and ARIA relationships.
+- **Dialog** manages focus trapping and scroll locking, gives the close control an accessible name, and composes `DialogTitle` and `DialogDescription` into the dialog's accessible description.
+- **Form controls** support labels, hints, and errors with `aria-invalid` and `aria-describedby`. `ContactForm` links each field to its error message and announces success and failure status through live regions.
+- **Buttons** expose `aria-busy` while loading. Disabled anchor buttons keep their `href` and use `aria-disabled="true"` while blocking click and keyboard activation.
+- **Utility components** such as `Divider` expose separator semantics unless marked decorative, and `IconButton` requires an `ariaLabel` for icon-only controls.
+
+## Authoring checklist
+
+1. **Label every control** — pass a visible label or an `aria-label` for icon-only buttons and unlabeled selects.
+2. **Use semantic composition** — keep `DialogTitle` inside `DialogContent` and `ToastTitle` inside `Toast` so the accessible name is present.
+3. **Keep visible focus** — components already provide `focus-visible` rings; avoid removing outlines without a replacement.
+4. **Describe errors** — use `FormError` with matching ids and set `aria-invalid` on the field, as `ContactForm` does.
+5. **Respect motion and contrast** — when overriding tokens, verify color contrast for text, borders, and focus rings.
+
+## Verify with Storybook
+
+- Open a story's **Accessibility** panel from `@storybook/addon-a11y` to check contrast, labeling, and ARIA issues.
+- Stories with `play` functions exercise keyboard and pointer interactions; failures appear in the Interactions panel.
+- Run the browser test suite locally before merging behavior changes:
+
+```bash
+npm run test:e2e
+```
+
+Accessibility regressions should be covered by a unit test, a `play` function, or a Storybook interaction test depending on whether the behavior lives in component logic or in the browser.

@@ -1,21 +1,31 @@
 # Tabs Component
 
-Tabs root component that manages the active state of tab contents.
-Built on top of Radix UI Tabs Root.
+**Status:** Stable
+
+Accessible tabs with keyboard navigation, disabled triggers, and animated content panels.
 
 ## Subcomponents & Utilities
 
 ### `TabsList`
 
+_Component_
+
 TabsList acts as the container for trigger buttons.
+
 
 ### `TabsTrigger`
 
+_Component_
+
 TabsTrigger is the button that activates a specific tab panel.
+
 
 ### `TabsContent`
 
+_Component_
+
 TabsContent is the container for the content associated with a tab key.
+
 
 ## Usage Example
 
@@ -28,11 +38,9 @@ function Example() {
       <TabsList>
         <TabsTrigger value="preview">Preview</TabsTrigger>
         <TabsTrigger value="code">Code</TabsTrigger>
-        <TabsTrigger value="docs">Docs</TabsTrigger>
       </TabsList>
       <TabsContent value="preview">Preview content</TabsContent>
-      <TabsContent value="code">&lt;Tabs defaultValue="preview"&gt;</TabsContent>
-      <TabsContent value="docs">Tabs documentation goes here.</TabsContent>
+      <TabsContent value="code">Code content</TabsContent>
     </Tabs>
   );
 }

@@ -1,0 +1,69 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/SSR and RSC" />
+
+# SSR and RSC
+
+`@wtasnorg/ui` can be rendered during server-side rendering, but interactive components and browser hooks must be placed inside a client boundary when used with React Server Components.
+
+## Server-side rendering
+
+- Import the stylesheet in the framework's global stylesheet entry:
+
+```ts
+import "@wtasnorg/ui/styles.css";
+```
+
+- Pure presentational primitives such as `Card`, `Heading`, `Text`, `Badge`, and `Button` render without accessing browser globals at module load time.
+- `cn` and the variant helpers are framework-agnostic and safe to use during rendering.
+- Components use Radix UI and React hooks. Their interactive behavior runs after hydration in the browser.
+
+## React Server Components
+
+Under frameworks such as the Next.js App Router, components that use hooks, context, or Radix primitives must be rendered in a client component. Add a `"use client"` boundary in your own module and import the library components there:
+
+```tsx
+"use client";
+
+import { Button, Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@wtasnorg/ui";
+
+export function ClientDialog() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Open dialog</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Client boundary example</DialogTitle>
+        </DialogHeader>
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+Keep server components responsible for data fetching and layout, then pass serializable props into client wrappers that render interactive components.
+
+## Hooks in server-rendered apps
+
+- `useDisclosure` uses React state and callbacks and must run in a client component.
+- `useMediaQuery` subscribes to `window.matchMedia` in `useEffect`. During SSR it returns `false`, so expect the first server render to use the non-matching branch and update after hydration.
+- Avoid branching on viewport values during the initial render when hydration mismatch would be visible. Prefer CSS responsive utilities or render a stable placeholder until the media query resolves.
+
+```tsx
+"use client";
+
+import { useMediaQuery } from "@wtasnorg/ui";
+
+export function ViewportLabel() {
+  const isDesktop = useMediaQuery("(min-width: 768px)");
+  return <span>{isDesktop ? "Desktop" : "Compact"}</span>;
+}
+```
+
+## Styles and hydration
+
+- Import `@wtasnorg/ui/styles.css` once; do not re-import per component.
+- Apply theme tokens in the application stylesheet rather than mutating `document` during render.
+- Verify hydration in your framework's development build, especially when mixing `useMediaQuery` with server-rendered markup.

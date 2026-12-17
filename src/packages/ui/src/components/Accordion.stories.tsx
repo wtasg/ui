@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, within } from "storybook/test";
+import componentMeta from "../component-meta.json";
 import {
     Accordion,
     AccordionContent,
@@ -9,7 +11,9 @@ import {
 const meta = {
     title: "Components/Accordion",
     component: Accordion,
+    subcomponents: { AccordionItem, AccordionTrigger, AccordionContent },
     parameters: {
+        status: componentMeta.status.Accordion,
         layout: "centered",
     },
     args: {
@@ -43,6 +47,29 @@ export const Single: Story = {
             </AccordionItem>
         </Accordion>
     ),
+};
+
+export const Interactive: Story = {
+    render: () => (
+        <Accordion type="single" collapsible className="w-96">
+            <AccordionItem value="shipping">
+                <AccordionTrigger>How long does shipping take?</AccordionTrigger>
+                <AccordionContent>
+                    Standard orders arrive within two to four business days.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    ),
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        const trigger = canvas.getByRole("button", { name: "How long does shipping take?" });
+
+        await userEvent.click(trigger);
+        await expect(canvas.getByText("Standard orders arrive within two to four business days.")).toBeVisible();
+
+        await userEvent.click(trigger);
+        await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    },
 };
 
 export const Multiple: Story = {

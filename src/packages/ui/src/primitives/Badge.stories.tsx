@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import { Badge } from "@repo/ui";
 
 const meta = {
     title: "Primitives/Badge",
     component: Badge,
     parameters: {
+        status: componentMeta.status.Badge,
         layout: "centered",
     },
     args: {

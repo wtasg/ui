@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import {
     Badge,
     Button,
@@ -13,7 +14,9 @@ import {
 const meta = {
     title: "Primitives/Card",
     component: Card,
+    subcomponents: { CardHeader, CardFooter, CardTitle, CardDescription, CardContent },
     parameters: {
+        status: componentMeta.status.Card,
         layout: "centered",
     },
     args: {

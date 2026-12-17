@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
+import componentMeta from "../component-meta.json";
 import {
     Button,
     Dialog,
@@ -7,6 +9,8 @@ import {
     DialogDescription,
     DialogFooter,
     DialogHeader,
+    DialogOverlay,
+    DialogPortal,
     DialogTitle,
     DialogTrigger,
 } from "@repo/ui";
@@ -14,7 +18,19 @@ import {
 const meta = {
     title: "Components/Dialog",
     component: Dialog,
+    subcomponents: {
+        DialogPortal,
+        DialogOverlay,
+        DialogClose,
+        DialogTrigger,
+        DialogContent,
+        DialogHeader,
+        DialogFooter,
+        DialogTitle,
+        DialogDescription,
+    },
     parameters: {
+        status: componentMeta.status.Dialog,
         layout: "centered",
     },
 } satisfies Meta<typeof Dialog>;
@@ -47,6 +63,42 @@ export const Default: Story = {
             </DialogContent>
         </Dialog>
     ),
+};
+
+export const Interactive: Story = {
+    render: () => (
+        <Dialog>
+            <DialogTrigger asChild>
+                <Button>Open dialog</Button>
+            </DialogTrigger>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Invite teammates</DialogTitle>
+                    <DialogDescription>
+                        Share this workspace with people who need access to the project.
+                    </DialogDescription>
+                </DialogHeader>
+                <DialogFooter>
+                    <DialogClose asChild>
+                        <Button priority="tertiary">Cancel</Button>
+                    </DialogClose>
+                    <Button>Send invite</Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
+    ),
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+
+        await userEvent.click(canvas.getByRole("button", { name: "Open dialog" }));
+        await waitFor(() => expect(screen.getByRole("dialog")).toBeVisible());
+        await waitFor(() =>
+            expect(screen.getByRole("heading", { name: "Invite teammates" })).toBeVisible(),
+        );
+
+        await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+        await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    },
 };
 
 export const Open: Story = {

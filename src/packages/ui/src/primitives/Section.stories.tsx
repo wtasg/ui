@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import { Section } from "@repo/ui";
 
 const meta = {
     title: "Primitives/Section",
     component: Section,
     parameters: {
+        status: componentMeta.status.Section,
         layout: "fullscreen",
     },
     argTypes: {

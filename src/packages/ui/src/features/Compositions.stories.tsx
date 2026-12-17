@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import {
     BeverageHeroFeature,
     Button,
@@ -14,7 +15,17 @@ import {
 const meta = {
     title: "Features/Compositions",
     component: FeatureSectionHeader,
+    subcomponents: {
+        FeatureChip,
+        HorizontalScroller,
+        HorizontalScrollerTrack,
+        HorizontalScrollerItem,
+        BeverageHeroFeature,
+        ProductSideScrollFeature,
+        ContactUsFeature,
+    },
     parameters: {
+        status: componentMeta.status.FeatureSectionHeader,
         layout: "fullscreen",
     },
     args: {

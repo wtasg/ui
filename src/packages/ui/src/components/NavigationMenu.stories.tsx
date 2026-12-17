@@ -1,17 +1,31 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, screen, userEvent, waitFor } from "storybook/test";
+import componentMeta from "../component-meta.json";
 import {
     NavigationMenu,
     NavigationMenuContent,
+    NavigationMenuIndicator,
     NavigationMenuItem,
     NavigationMenuLink,
     NavigationMenuList,
     NavigationMenuTrigger,
+    NavigationMenuViewport,
 } from "@repo/ui";
 
 const meta = {
     title: "Components/Navigation menu",
     component: NavigationMenu,
+    subcomponents: {
+        NavigationMenuList,
+        NavigationMenuItem,
+        NavigationMenuContent,
+        NavigationMenuTrigger,
+        NavigationMenuLink,
+        NavigationMenuIndicator,
+        NavigationMenuViewport,
+    },
     parameters: {
+        status: componentMeta.status.NavigationMenu,
         layout: "centered",
     },
 } satisfies Meta<typeof NavigationMenu>;
@@ -66,7 +80,53 @@ export const Default: Story = {
                         Pricing
                     </NavigationMenuLink>
                 </NavigationMenuItem>
+                <NavigationMenuIndicator />
             </NavigationMenuList>
         </NavigationMenu>
     ),
+};
+
+export const Interactive: Story = {
+    render: () => (
+        <NavigationMenu>
+            <NavigationMenuList>
+                <NavigationMenuItem>
+                    <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+                    <NavigationMenuContent>
+                        <ul className="grid w-72 gap-1 p-2">
+                            <li>
+                                <NavigationMenuLink className={linkClass} href="/analytics">
+                                    <div className="text-sm font-medium">Analytics</div>
+                                    <p className="text-sm text-neutral-500">Understand product usage.</p>
+                                </NavigationMenuLink>
+                            </li>
+                        </ul>
+                    </NavigationMenuContent>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                    <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
+                    <NavigationMenuContent>
+                        <ul className="grid w-64 gap-1 p-2">
+                            <li>
+                                <NavigationMenuLink className={linkClass} href="/docs">
+                                    Documentation
+                                </NavigationMenuLink>
+                            </li>
+                        </ul>
+                    </NavigationMenuContent>
+                </NavigationMenuItem>
+            </NavigationMenuList>
+        </NavigationMenu>
+    ),
+    play: async () => {
+        await userEvent.click(screen.getByRole("button", { name: "Products" }));
+        await waitFor(() =>
+            expect(screen.getByRole("link", { name: /Analytics/ })).toBeVisible(),
+        );
+
+        await userEvent.hover(screen.getByRole("button", { name: "Resources" }));
+        await waitFor(() =>
+            expect(screen.getByRole("link", { name: /Documentation/ })).toBeVisible(),
+        );
+    },
 };

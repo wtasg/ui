@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import { Grid } from "@repo/ui";
 
 const meta = {
     title: "Primitives/Grid",
     component: Grid,
     parameters: {
+        status: componentMeta.status.Grid,
         layout: "padded",
     },
     argTypes: {
