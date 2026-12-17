@@ -33,6 +33,24 @@ export function getEnvironment() {
     };
 }
 
+function configurationCheck(section) {
+    return {
+        metric: "configuration",
+        actual: null,
+        budget: null,
+        passed: false,
+        reason: `No ${section} budget configured`,
+    };
+}
+
+function ensureChecks(evaluation, section) {
+    const checks = evaluation.checks.length > 0 ? evaluation.checks : [configurationCheck(section)];
+    return {
+        checks,
+        passed: checks.every((check) => check.passed),
+    };
+}
+
 function collectChecks(violations, section, id, label, checks) {
     for (const check of checks) {
         if (!check.passed) {
@@ -41,8 +59,10 @@ function collectChecks(violations, section, id, label, checks) {
                 id,
                 metric: check.metric,
                 actual: check.actual ?? null,
-                budget: check.budget,
-                message: `${label} ${check.metric} (${check.actual ?? "missing"}) exceeds budget ${check.budget}`,
+                budget: check.budget ?? null,
+                message:
+                    check.reason ??
+                    `${label} ${check.metric} (${check.actual ?? "missing"}) exceeds budget ${check.budget}`,
             });
         }
     }
@@ -160,14 +180,14 @@ export function createReport({
 
     const bundleResults = bundles.map((bundle) => {
         const spec = budgets.bundles?.[bundle.id] ?? {};
-        const { checks, passed } = evaluateBundleBudget(bundle, spec);
+        const { checks, passed } = ensureChecks(evaluateBundleBudget(bundle, spec), "bundle");
         collectChecks(violations, "bundles", bundle.id, bundle.label, checks);
         return { ...bundle, checks, passed };
     });
 
     const microbenchmarkResults = microbenchmarks.map((benchmark) => {
         const spec = budgets.microbenchmarks?.[benchmark.id] ?? {};
-        const { checks, passed } = evaluateMicrobenchmarkBudget(benchmark, spec);
+        const { checks, passed } = ensureChecks(evaluateMicrobenchmarkBudget(benchmark, spec), "microbenchmark");
         collectChecks(violations, "microbenchmarks", benchmark.id, benchmark.label, checks);
         return {
             ...benchmark,
@@ -181,7 +201,7 @@ export function createReport({
     if (browser) {
         const scenes = (browser.scenes ?? []).map((scene) => {
             const spec = budgets.browser?.scenes?.[scene.id] ?? {};
-            const { checks, passed } = evaluateBrowserBudget(scene, spec);
+            const { checks, passed } = ensureChecks(evaluateBrowserBudget(scene, spec), "browser");
             collectChecks(violations, "browser", scene.id, scene.label, checks);
             return { ...scene, checks, passed };
         });
@@ -250,12 +270,17 @@ function statusLabel(passed) {
 
 function formatBundleBudgets(checks) {
     if (!checks || checks.length === 0) {
-        return "—";
+        return "no budget configured";
     }
 
     const labels = { rawBytes: "raw", gzipBytes: "gzip", brotliBytes: "brotli" };
     return checks
-        .map((check) => `${labels[check.metric] ?? check.metric} ≤ ${formatBytes(check.budget)}`)
+        .map((check) => {
+            if (check.metric === "configuration") {
+                return "no budget configured";
+            }
+            return `${labels[check.metric] ?? check.metric} ≤ ${formatBytes(check.budget)}`;
+        })
         .join("; ");
 }
 
@@ -287,6 +312,31 @@ function formatMetricValue(id, value) {
     return String(round(value, 3));
 }
 
+function formatBrowserBudgets(checks) {
+    if (!checks || checks.length === 0) {
+        return "no budget configured";
+    }
+
+    const labels = {
+        storyMountMs: "mount",
+        domContentLoadedMs: "DCL",
+        firstContentfulPaintMs: "FCP",
+        firstPaintMs: "first paint",
+        loadMs: "load",
+        domNodes: "DOM nodes",
+        interactionMs: "interaction",
+    };
+
+    return checks
+        .map((check) => {
+            if (check.metric === "configuration") {
+                return "no budget configured";
+            }
+            return `${labels[check.metric] ?? check.metric} ≤ ${formatMetricValue(check.metric, check.budget)}`;
+        })
+        .join("; ");
+}
+
 export function renderMarkdownReport(report) {
     const lines = [];
     const { summary } = report;
@@ -309,11 +359,11 @@ export function renderMarkdownReport(report) {
     if (summary.violations.length > 0) {
         lines.push("## Budget Violations");
         lines.push("");
-        lines.push("| Section | Metric | Actual | Budget |");
-        lines.push("| --- | --- | --- | --- |");
+        lines.push("| Section | Measurement | Metric | Actual | Budget | Message |");
+        lines.push("| --- | --- | --- | --- | --- | --- |");
         for (const violation of summary.violations) {
             lines.push(
-                `| ${violation.id} | ${violation.metric} | ${violation.actual ?? "missing"} | ${violation.budget} |`,
+                `| ${violation.section} | ${violation.id} | ${violation.metric} | ${violation.actual ?? "missing"} | ${violation.budget ?? "none"} | ${violation.message} |`,
             );
         }
         lines.push("");
@@ -332,12 +382,14 @@ export function renderMarkdownReport(report) {
 
     lines.push("## Microbenchmarks");
     lines.push("");
-    lines.push("| Benchmark | Median | µs/op | ops/sec | Iterations | Budget | Status |");
-    lines.push("| --- | ---: | ---: | ---: | ---: | ---: | --- |");
+    lines.push(
+        "| Benchmark | Iterations | Samples | Median | Mean | Min | Max | µs/op | ops/sec | Budget | Status |",
+    );
+    lines.push("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |");
     for (const benchmark of report.microbenchmarks ?? []) {
-        const budget = benchmark.budgetMs === null ? "—" : `${benchmark.budgetMs} ms`;
+        const budget = benchmark.budgetMs === null ? "no budget configured" : `median ≤ ${benchmark.budgetMs} ms`;
         lines.push(
-            `| ${benchmark.label} | ${formatMilliseconds(benchmark.medianMs)} | ${(benchmark.msPerOp * 1000).toFixed(2)} | ${Math.round(benchmark.opsPerSec)} | ${benchmark.iterations} | ${budget} | ${statusLabel(benchmark.passed)} |`,
+            `| ${benchmark.label} | ${benchmark.iterations} | ${benchmark.samples} | ${formatMilliseconds(benchmark.medianMs)} | ${formatMilliseconds(benchmark.meanMs)} | ${formatMilliseconds(benchmark.minMs)} | ${formatMilliseconds(benchmark.maxMs)} | ${(benchmark.msPerOp * 1000).toFixed(2)} | ${Math.round(benchmark.opsPerSec)} | ${budget} | ${statusLabel(benchmark.passed)} |`,
         );
     }
     lines.push("");
@@ -347,11 +399,13 @@ export function renderMarkdownReport(report) {
         lines.push("");
         lines.push(`Median of ${report.browser.samples} sample${report.browser.samples === 1 ? "" : "s"} per scene.`);
         lines.push("");
-        lines.push("| Scene | Story | Story mount | DCL | Load | FCP | DOM nodes | Interaction | Status |");
-        lines.push("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |");
+        lines.push(
+            "| Scene | Story | Story mount | DCL | FCP | First paint | Load | DOM nodes | Resources | Transfer | Interaction | Budgets | Status |",
+        );
+        lines.push("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |");
         for (const scene of report.browser.scenes) {
             lines.push(
-                `| ${scene.label} | \`${scene.storyId}\` | ${formatMilliseconds(scene.metrics.storyMountMs)} | ${formatMilliseconds(scene.metrics.domContentLoadedMs)} | ${formatMilliseconds(scene.metrics.loadMs)} | ${formatMilliseconds(scene.metrics.firstContentfulPaintMs)} | ${scene.metrics.domNodes ?? "—"} | ${formatMilliseconds(scene.metrics.interactionMs)} | ${statusLabel(scene.passed)} |`,
+                `| ${scene.label} | \`${scene.storyId}\` | ${formatMilliseconds(scene.metrics.storyMountMs)} | ${formatMilliseconds(scene.metrics.domContentLoadedMs)} | ${formatMilliseconds(scene.metrics.firstContentfulPaintMs)} | ${formatMilliseconds(scene.metrics.firstPaintMs)} | ${formatMilliseconds(scene.metrics.loadMs)} | ${scene.metrics.domNodes ?? "—"} | ${scene.metrics.resourceCount ?? "—"} | ${formatMetricValue("transferBytes", scene.metrics.transferBytes)} | ${formatMilliseconds(scene.metrics.interactionMs)} | ${formatBrowserBudgets(scene.checks)} | ${statusLabel(scene.passed)} |`,
             );
         }
         lines.push("");

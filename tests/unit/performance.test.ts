@@ -10,6 +10,7 @@ import {
     evaluateBundleBudget,
     evaluateMicrobenchmarkBudget,
     loadBudgets,
+    validateBudgetCoverage,
 } from "../../scripts/perf/lib/budgets.js";
 // @ts-expect-error - performance tooling is plain ESM JavaScript
 import {
@@ -149,6 +150,52 @@ describe("performance tooling", () => {
         expect(evaluateBrowserBudget({ metrics: {} }, { maxStoryMountMs: 100 }).passed).toBe(false);
     });
 
+    it("rejects empty budget specs and missing measurement coverage", () => {
+        expect(evaluateBundleBudget(makeBundle(), {}).passed).toBe(false);
+        expect(evaluateMicrobenchmarkBudget(makeMicrobenchmark(), {}).passed).toBe(false);
+        expect(evaluateBrowserBudget({ metrics: { storyMountMs: 100 } }, {}).passed).toBe(false);
+        expect(() =>
+            validateBudgetCoverage(makeBudgets(), {
+                microbenchmarkIds: ["missing-benchmark"],
+                browserSceneIds: ["missing-scene"],
+            }),
+        ).toThrow(/microbenchmarks\.missing-benchmark.*browser\.scenes\.missing-scene/);
+
+        const directory = mkdtempSync(path.join(tmpdir(), "wtasg-perf-budgets-"));
+        const budgetsPath = path.join(directory, "budgets.json");
+        try {
+            writeFileSync(
+                budgetsPath,
+                JSON.stringify({
+                    bundles: { "package-esm": {} },
+                    microbenchmarks: { "cn-merge": { maxMedianMs: 5 } },
+                }),
+            );
+            expect(() => loadBudgets(budgetsPath)).toThrow(/bundles\.package-esm.*at least one/);
+
+            writeFileSync(
+                budgetsPath,
+                JSON.stringify({
+                    bundles: { "package-esm": { maxRawBytes: 1000 } },
+                    microbenchmarks: { "cn-merge": {} },
+                }),
+            );
+            expect(() => loadBudgets(budgetsPath)).toThrow(/microbenchmarks\.cn-merge.*at least one/);
+
+            writeFileSync(
+                budgetsPath,
+                JSON.stringify({
+                    bundles: { "package-esm": { maxRawBytes: 1000 } },
+                    microbenchmarks: { "cn-merge": { maxMedianMs: 5 } },
+                    browser: { samples: 1, scenes: { "button-primary": {} } },
+                }),
+            );
+            expect(() => loadBudgets(budgetsPath)).toThrow(/browser\.scenes\.button-primary.*at least one/);
+        } finally {
+            rmSync(directory, { recursive: true, force: true });
+        }
+    });
+
     it("creates a failing report, renders markdown, and writes JSON/Markdown artifacts", () => {
         const report = createReport({
             bundles: [makeBundle({ rawBytes: 1200 })],
@@ -180,7 +227,16 @@ describe("performance tooling", () => {
         expect(markdown).toContain("## Budget Violations");
         expect(markdown).toContain("## Bundle Sizes");
         expect(markdown).toContain("## Microbenchmarks");
+        expect(markdown).toContain("Samples");
+        expect(markdown).toContain("Mean");
+        expect(markdown).toContain("Min");
+        expect(markdown).toContain("Max");
         expect(markdown).toContain("## Browser Scenes");
+        expect(markdown).toContain("First paint");
+        expect(markdown).toContain("Resources");
+        expect(markdown).toContain("Transfer");
+        expect(markdown).toContain("Budgets");
+        expect(markdown).toContain("mount ≤ 200.00 ms");
         expect(markdown).toContain("No baseline file was found");
 
         const directory = mkdtempSync(path.join(tmpdir(), "wtasg-perf-report-"));
@@ -194,6 +250,38 @@ describe("performance tooling", () => {
         } finally {
             rmSync(directory, { recursive: true, force: true });
         }
+    });
+
+    it("turns missing budget specs into visible configuration failures", () => {
+        const report = createReport({
+            bundles: [makeBundle()],
+            microbenchmarks: [makeMicrobenchmark()],
+            budgets: {
+                bundles: {},
+                microbenchmarks: {},
+                baseline: { warningThresholdPercent: 10 },
+            },
+            generatedAt: "2026-01-02T03:04:05.000Z",
+            commit: "abc1234",
+            environment,
+        });
+
+        expect(report.summary.status).toBe("fail");
+        expect(report.summary.failedChecks).toBe(2);
+        expect(report.summary.violations).toEqual(
+            expect.arrayContaining([
+                expect.objectContaining({ section: "bundles", metric: "configuration" }),
+                expect.objectContaining({ section: "microbenchmarks", metric: "configuration" }),
+            ]),
+        );
+        expect(report.bundles[0].checks).toEqual([
+            expect.objectContaining({ metric: "configuration", passed: false }),
+        ]);
+
+        const markdown = renderMarkdownReport(report);
+        expect(markdown).toContain("no budget configured");
+        expect(markdown).toContain("No bundle budget configured");
+        expect(markdown).toContain("No microbenchmark budget configured");
     });
 
     it("creates baselines and compares regressions and improvements", () => {

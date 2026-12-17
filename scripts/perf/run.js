@@ -1,6 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
-import { DEFAULT_BASELINE_PATH, loadBudgets } from "./lib/budgets.js";
+import {
+    DEFAULT_BASELINE_PATH,
+    loadBudgets,
+    validateBudgetCoverage,
+} from "./lib/budgets.js";
 import { ROOT_DIR, measureBundles } from "./lib/metrics.js";
 import {
     DEFAULT_OUTPUT_DIR,
@@ -8,7 +12,7 @@ import {
     createReport,
     writeReports,
 } from "./lib/report.js";
-import { runMicrobenchmarks } from "./bench.js";
+import { MICROBENCHMARKS, runMicrobenchmarks } from "./bench.js";
 
 function parseArgs(argv) {
     const options = {
@@ -82,12 +86,19 @@ async function main() {
     }
 
     const budgets = loadBudgets();
+    validateBudgetCoverage(budgets, {
+        microbenchmarkIds: MICROBENCHMARKS.map((benchmark) => benchmark.id),
+    });
+
     const bundles = measureBundles(budgets.bundles);
     const microbenchmarks = await runMicrobenchmarks();
 
     let browser = null;
     if (options.browser) {
-        const { collectBrowserMetrics } = await import("./browser.js");
+        const { BROWSER_SCENES, collectBrowserMetrics } = await import("./browser.js");
+        validateBudgetCoverage(budgets, {
+            browserSceneIds: BROWSER_SCENES.map((scene) => scene.id),
+        });
         browser = await collectBrowserMetrics({ samples: budgets.browser?.samples ?? 3 });
     }
 
