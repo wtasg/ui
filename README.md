@@ -18,6 +18,7 @@ A React component library for building accessible, responsive product interfaces
 - **Hooks and utilities** - disclosure state, media queries, and a Tailwind-aware `cn` class merge helper.
 - **Documentation and showcase app** - generated component docs and an interactive Vite showcase deployed to GitHub Pages.
 - **Storybook workbench** - the source of truth for component stories, guides, status metadata, and story coverage, with autodocs, controls, and accessibility checks for every component category.
+- **Performance tooling** - local bundle-size budgets, microbenchmarks, browser performance scenes, and JSON/Markdown reports with baseline comparisons.
 
 ## Installation
 
@@ -196,7 +197,9 @@ src/packages/ui/src/
   component-meta.json  Status, descriptions, and usage examples for public modules
 src/apps/showcase/  Interactive Vite showcase application
 docs/               Generated Markdown component docs consumed by the showcase
-scripts/            TypeScript-AST docs generation, story coverage, and Storybook preview scripts
+performance/        Performance budgets (budgets.json) and committed baseline (baseline.json)
+performance-report/ Generated performance reports (gitignored: latest.json, report.md)
+scripts/            TypeScript-AST docs generation, story coverage, Storybook preview, and scripts/perf/ performance tooling
 tests/unit/         Vitest unit tests
 tests/e2e/          Playwright browser tests, page objects, and fixtures
 .storybook/         Storybook configuration (main.ts, preview.ts)
@@ -219,6 +222,7 @@ Available scripts:
 - `npm run storybook:build` - alias for `npm run build-storybook`
 - `npm run storybook:preview` - serve the built `storybook-static/` output on port 6006
 - `npm run build` - build the package, generate docs, and build the showcase into `io/`
+- `npm run build:lib` - build the package ESM/CJS/types/styles output with tsup only
 - `npm run build:docs` - regenerate `docs/*.md` from the TypeScript public API and component metadata
 - `npm run check:stories` - verify story and status metadata coverage for every exported component, hook, and utility
 - `npm run build:showcase` - build the showcase app only
@@ -231,9 +235,30 @@ Available scripts:
 - `npm run test:coverage` - run unit tests with a V8 coverage report and thresholds
 - `npm run test:e2e` - build Storybook and run Playwright browser tests
 - `npm run test:e2e:ui` - open the Playwright UI mode for browser tests
+- `npm run perf:test` - build everything and run bundle, microbenchmark, and Playwright browser performance checks
+- `npm run perf:test:node` - build the package/showcase and run the Node-only performance checks without Playwright or Storybook
+- `npm run perf:report` - render `performance-report/report.md` from the latest JSON performance report
+- `npm run perf:baseline` - refresh the committed `performance/baseline.json` baseline
 - `npm run deploy` - build and publish the showcase to GitHub Pages
 
 The documentation generator uses the TypeScript compiler API to enumerate every public export, reads status, descriptions, and examples from `src/packages/ui/src/component-meta.json`, and writes one Markdown file per public module into `docs/`. The showcase continues to import the existing `Button`, `Input`, `Tabs`, `Dialog`, and `Accordion` docs, while all public components, hooks, and utilities now have generated docs. Storybook stories and MDX guides under `src/packages/ui/src/guides/` provide the interactive source of truth for component examples and long-form documentation.
+
+## Performance
+
+Performance budgets, benchmarks, and reporting run locally alongside the existing test suite. The full suite builds the package, showcase, and Storybook, then verifies:
+
+- Raw, gzip, and brotli sizes for `dist/index.js`, `dist/index.cjs`, `dist/index.css`, and the showcase JS/CSS assets against `performance/budgets.json`.
+- Microbenchmarks for `cn`, contact-form validation, button class generation, and SSR rendering of representative components.
+- Playwright browser metrics for representative Storybook stories (Button, ContactForm, marketing hero, and an interactive Dialog), including story mount time, paint/navigation timings, DOM node counts, and interaction latency.
+
+```bash
+npm run perf:test:node   # fast Node-only checks
+npm run perf:test        # full suite including Chromium browser scenes
+npm run perf:report      # regenerate Markdown from the latest JSON report
+npm run perf:baseline    # intentionally refresh performance/baseline.json
+```
+
+Every run writes `performance-report/latest.json` and `performance-report/report.md` (gitignored). Budget failures make the command exit non-zero; baseline deltas are informational and shown in the report. Browser performance tests require the Playwright Chromium install (`npx playwright install chromium`). See [`performance/README.md`](./performance/README.md) for the budget schema, report fields, and baseline workflow.
 
 ## Browser tests (Playwright)
 

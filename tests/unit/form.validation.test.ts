@@ -100,6 +100,28 @@ describe("form.validation", () => {
             expect(result.message).toBe("Message must be at least 10 characters.");
         });
 
+        it("trims surrounding whitespace consistently for full and field validation", () => {
+            const data = {
+                name: "  Anubhav  ",
+                email: "  test@example.com  ",
+                subject: "  Support Request  ",
+                message: "  This is a valid message.  ",
+                consent: true
+            };
+
+            expect(validateContactForm(data)).toEqual({
+                name: undefined,
+                email: undefined,
+                subject: undefined,
+                message: undefined,
+                consent: undefined,
+            });
+            expect(validateContactFormField(data, "name")).toBeUndefined();
+            expect(validateContactFormField(data, "email")).toBeUndefined();
+            expect(validateContactFormField(data, "subject")).toBeUndefined();
+            expect(validateContactFormField(data, "message")).toBeUndefined();
+        });
+
         it("returns undefined for unknown fields", () => {
              const data = {
                 name: "Anubhav",

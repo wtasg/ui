@@ -14,79 +14,87 @@ export function validateMinLength(value: string, min: number): boolean {
     return value.trim().length >= min;
 }
 
+function validateName(name: string): string | undefined {
+    if (!name) {
+        return "Name is required.";
+    }
+
+    if (name.length < 2) {
+        return "Name must be at least 2 characters.";
+    }
+
+    return undefined;
+}
+
+function validateEmailField(email: string): string | undefined {
+    if (!email) {
+        return "Email is required.";
+    }
+
+    if (!EMAIL_PATTERN.test(email)) {
+        return "Please enter a valid email address.";
+    }
+
+    return undefined;
+}
+
+function validateSubject(subject: string): string | undefined {
+    if (subject.length > 120) {
+        return "Subject must be 120 characters or fewer.";
+    }
+
+    return undefined;
+}
+
+function validateMessage(message: string): string | undefined {
+    if (!message) {
+        return "Message is required.";
+    }
+
+    if (message.length < 10) {
+        return "Message must be at least 10 characters.";
+    }
+
+    if (message.length > 2000) {
+        return "Message must be 2000 characters or fewer.";
+    }
+
+    return undefined;
+}
+
+function validateConsent(consent: boolean): string | undefined {
+    if (!consent) {
+        return "Consent is required before submitting.";
+    }
+
+    return undefined;
+}
+
 export function validateContactForm(data: ContactFormData): ContactFormErrors {
     return {
-        name: validateContactFormField(data, "name"),
-        email: validateContactFormField(data, "email"),
-        subject: validateContactFormField(data, "subject"),
-        message: validateContactFormField(data, "message"),
-        consent: validateContactFormField(data, "consent"),
+        name: validateName(data.name.trim()),
+        email: validateEmailField(data.email.trim()),
+        subject: validateSubject(data.subject.trim()),
+        message: validateMessage(data.message.trim()),
+        consent: validateConsent(data.consent),
     };
 }
 
 export function validateContactFormField(data: ContactFormData, field: ContactFormFieldName): string | undefined {
-    const name = data.name.trim();
-    const email = data.email.trim();
-    const subject = data.subject.trim();
-    const message = data.message.trim();
-
-    if (field === "name") {
-        if (!name) {
-            return "Name is required.";
-        }
-
-        if (name.length < 2) {
-            return "Name must be at least 2 characters.";
-        }
-
-        return undefined;
+    switch (field) {
+        case "name":
+            return validateName(data.name.trim());
+        case "email":
+            return validateEmailField(data.email.trim());
+        case "subject":
+            return validateSubject(data.subject.trim());
+        case "message":
+            return validateMessage(data.message.trim());
+        case "consent":
+            return validateConsent(data.consent);
+        default:
+            return undefined;
     }
-
-    if (field === "email") {
-        if (!email) {
-            return "Email is required.";
-        }
-
-        if (!EMAIL_PATTERN.test(email)) {
-            return "Please enter a valid email address.";
-        }
-
-        return undefined;
-    }
-
-    if (field === "subject") {
-        if (subject.length > 120) {
-            return "Subject must be 120 characters or fewer.";
-        }
-
-        return undefined;
-    }
-
-    if (field === "message") {
-        if (!message) {
-            return "Message is required.";
-        }
-
-        if (message.length < 10) {
-            return "Message must be at least 10 characters.";
-        }
-
-        if (message.length > 2000) {
-            return "Message must be 2000 characters or fewer.";
-        }
-
-        return undefined;
-    }
-
-    if (field === "consent") {
-        if (!data.consent) {
-            return "Consent is required before submitting.";
-        }
-
-        return undefined;
-    }
-
-    return undefined;
 }
 
 export function hasContactFormErrors(errors: ContactFormErrors): boolean {
