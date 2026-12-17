@@ -17,8 +17,8 @@ export const MICROBENCHMARKS = [
     {
         id: "cn-merge",
         label: "cn() conditional merge",
-        iterations: 50000,
-        samples: 5,
+        iterations: 100000,
+        samples: 7,
         create(lib) {
             return () => lib.cn("px-2 py-1", false && "hidden", "text-sm", ["px-4", { "font-bold": true }]);
         },
@@ -32,8 +32,8 @@ export const MICROBENCHMARKS = [
     {
         id: "validate-contact-form",
         label: "validateContactForm() full validation",
-        iterations: 50000,
-        samples: 5,
+        iterations: 100000,
+        samples: 7,
         create(lib) {
             return () => lib.validateContactForm(VALID_FORM_DATA);
         },
@@ -47,8 +47,8 @@ export const MICROBENCHMARKS = [
     {
         id: "button-variants",
         label: "buttonVariants() base classes",
-        iterations: 50000,
-        samples: 5,
+        iterations: 100000,
+        samples: 7,
         create(lib) {
             return () => lib.buttonVariants({ shape: "rectangle", priority: "primary", size: "md" });
         },
@@ -62,8 +62,8 @@ export const MICROBENCHMARKS = [
     {
         id: "button-variants-custom",
         label: "buttonVariants() with custom class",
-        iterations: 25000,
-        samples: 5,
+        iterations: 50000,
+        samples: 7,
         create(lib) {
             return () => lib.buttonVariants({ shape: "rectangle", priority: "primary", size: "md", className: "h-20 custom-class" });
         },
@@ -77,8 +77,8 @@ export const MICROBENCHMARKS = [
     {
         id: "ssr-button",
         label: "SSR render Button",
-        iterations: 2000,
-        samples: 5,
+        iterations: 4000,
+        samples: 7,
         create(lib) {
             const element = React.createElement(lib.Button, null, "Click me");
             return () => renderToString(element);
@@ -93,8 +93,8 @@ export const MICROBENCHMARKS = [
     {
         id: "ssr-contact-form",
         label: "SSR render ContactForm",
-        iterations: 500,
-        samples: 5,
+        iterations: 1000,
+        samples: 7,
         create(lib) {
             const element = React.createElement(lib.ContactForm, null);
             return () => renderToString(element);
