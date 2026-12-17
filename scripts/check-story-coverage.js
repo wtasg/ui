@@ -1,7 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
-import { SRC_DIR, loadComponentMeta, loadPublicModules } from "./lib/public-api.js";
+import {
+    COMPONENT_STATUSES,
+    SRC_DIR,
+    loadComponentMeta,
+    loadPublicModules,
+} from "./lib/public-api.js";
 
 function findFiles(directory, predicate) {
     const results = [];
@@ -43,6 +48,26 @@ function getProperty(objectLiteral, name) {
     );
 }
 
+function getMetaImportBindings(sourceFile) {
+    const bindings = new Set();
+
+    for (const statement of sourceFile.statements) {
+        if (
+            !ts.isImportDeclaration(statement) ||
+            !ts.isStringLiteral(statement.moduleSpecifier) ||
+            !statement.importClause?.name
+        ) {
+            continue;
+        }
+
+        if (statement.moduleSpecifier.text.endsWith("component-meta.json")) {
+            bindings.add(statement.importClause.name.text);
+        }
+    }
+
+    return bindings;
+}
+
 function inspectStoryMeta(sourceFile) {
     for (const statement of sourceFile.statements) {
         if (!ts.isVariableStatement(statement)) {
@@ -71,12 +96,87 @@ function inspectStoryMeta(sourceFile) {
 
             return {
                 title,
-                hasStatus: Boolean(statusProperty),
+                statusProperty,
             };
         }
     }
 
-    return { title: null, hasStatus: false };
+    return { title: null, statusProperty: null };
+}
+
+function getMetaStatusKey(node, metaBindings) {
+    if (ts.isPropertyAccessExpression(node)) {
+        const statusAccess = node.expression;
+        if (
+            ts.isPropertyAccessExpression(statusAccess) &&
+            statusAccess.name.text === "status" &&
+            ts.isIdentifier(statusAccess.expression) &&
+            metaBindings.has(statusAccess.expression.text)
+        ) {
+            return node.name.text;
+        }
+    }
+
+    if (ts.isElementAccessExpression(node)) {
+        const statusAccess = node.expression;
+        const key = node.argumentExpression;
+        if (
+            ts.isPropertyAccessExpression(statusAccess) &&
+            statusAccess.name.text === "status" &&
+            ts.isIdentifier(statusAccess.expression) &&
+            metaBindings.has(statusAccess.expression.text) &&
+            key &&
+            ts.isStringLiteralLike(key)
+        ) {
+            return key.text;
+        }
+    }
+
+    return null;
+}
+
+function validateStoryStatus(statusProperty, metaBindings, meta) {
+    if (!statusProperty) {
+        return { valid: false, reason: "missing parameters.status" };
+    }
+
+    const value = unwrapExpression(statusProperty.initializer);
+
+    if (ts.isStringLiteralLike(value)) {
+        if (COMPONENT_STATUSES.includes(value.text)) {
+            return { valid: true };
+        }
+        return {
+            valid: false,
+            reason: `invalid status "${value.text}" (expected ${COMPONENT_STATUSES.join(", ")})`,
+        };
+    }
+
+    const metaKey = getMetaStatusKey(value, metaBindings);
+    if (!metaKey) {
+        return {
+            valid: false,
+            reason: `parameters.status must be a ${COMPONENT_STATUSES.join(
+                "/",
+            )} literal or a componentMeta.status.<Module> reference`,
+        };
+    }
+
+    const status = meta.status?.[metaKey];
+    if (!status) {
+        return {
+            valid: false,
+            reason: `componentMeta.status.${metaKey} is not defined`,
+        };
+    }
+    if (!COMPONENT_STATUSES.includes(status)) {
+        return {
+            valid: false,
+            reason: `componentMeta.status.${metaKey} has invalid value "${status}"`,
+        };
+    }
+
+    return { valid: true };
 }
 
 function collectImports(sourceFile) {
@@ -136,8 +236,13 @@ function main() {
         }
 
         const storyMeta = inspectStoryMeta(sourceFile);
-        if (!storyMeta.hasStatus) {
-            storyIssues.push(path.relative(SRC_DIR, storyFile));
+        const statusCheck = validateStoryStatus(
+            storyMeta.statusProperty,
+            getMetaImportBindings(sourceFile),
+            meta,
+        );
+        if (!statusCheck.valid) {
+            storyIssues.push(`${path.relative(SRC_DIR, storyFile)} (${statusCheck.reason})`);
         }
     }
 
@@ -193,7 +298,7 @@ function main() {
 
     if (storyIssues.length > 0) {
         problems.push(
-            `Story files missing parameters.status: ${storyIssues.join(", ")}`,
+            `Invalid story status metadata: ${storyIssues.join(", ")}`,
         );
     }
 

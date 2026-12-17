@@ -100,15 +100,30 @@ function generateDocs() {
     fs.mkdirSync(DOCS_DIR, { recursive: true });
 
     const generated = [];
+    const generatedNames = new Set();
 
     for (const moduleRecord of modules.values()) {
         const docName = getDocName(moduleRecord);
-        const outputPath = path.join(DOCS_DIR, `${docName}.md`);
+        const fileName = `${docName}.md`;
+        const outputPath = path.join(DOCS_DIR, fileName);
         fs.writeFileSync(outputPath, renderModule(moduleRecord, meta), "utf-8");
         generated.push(path.relative(ROOT_DIR, outputPath));
+        generatedNames.add(fileName);
     }
 
-    console.log(`Generated ${generated.length} component docs from TypeScript source.`);
+    let removed = 0;
+    for (const entry of fs.readdirSync(DOCS_DIR, { withFileTypes: true })) {
+        if (!entry.isFile() || !entry.name.endsWith(".md")) {
+            continue;
+        }
+        if (!generatedNames.has(entry.name)) {
+            fs.rmSync(path.join(DOCS_DIR, entry.name), { force: true });
+            removed += 1;
+        }
+    }
+
+    const removedSuffix = removed > 0 ? ` Removed ${removed} stale doc${removed === 1 ? "" : "s"}.` : "";
+    console.log(`Generated ${generated.length} component docs from TypeScript source.${removedSuffix}`);
 }
 
 generateDocs();
