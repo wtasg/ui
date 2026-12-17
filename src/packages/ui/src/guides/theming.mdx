@@ -1,0 +1,58 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Theming and tokens" />
+
+# Theming and tokens
+
+The design system is defined in `src/packages/ui/src/styles/globals.css` using Tailwind CSS v4 `@theme` tokens. Components use those tokens and standard Tailwind neutrals so the palette, shadows, and motion can be adjusted in one place.
+
+## Available token groups
+
+- **Primary palette** — `--color-primary-50` through `--color-primary-950`, used for primary buttons, focus rings, links, and accents.
+- **Accent palette** — `--color-accent-50` through `--color-accent-950`, used for gradient accents and highlights.
+- **Shadows** — `--shadow-subtle`, `--shadow-soft`, `--shadow-medium`, `--shadow-heavy`, and `--shadow-glow`.
+- **Animations** — token aliases such as `--animate-fade-in` and `--animate-accordion-down`, backed by the keyframes in the stylesheet.
+
+## Override tokens
+
+Import the library stylesheet and override token values in your application stylesheet:
+
+```css
+@import "@wtasnorg/ui/styles.css";
+
+@theme {
+  --color-primary-500: #0ea5e9;
+  --color-primary-600: #0284c7;
+  --color-primary-700: #0369a1;
+  --color-accent-500: #8b5cf6;
+  --shadow-glow: 0 0 18px rgb(14 165 233 / 0.35);
+}
+```
+
+Because tokens are emitted as CSS custom properties, overrides cascade into component utilities that reference them. Keep the same token names so components continue to pick up your palette.
+
+## Component-level customization
+
+Every visual component accepts `className` and uses `cn` to merge overrides. Variant helpers expose the same class recipes for custom markup:
+
+```tsx
+import { buttonVariants, cn } from "@wtasnorg/ui";
+
+export function StyledLink() {
+  return (
+    <a href="/docs" className={cn(buttonVariants({ priority: "secondary" }), "uppercase")}>
+      Documentation
+    </a>
+  );
+}
+```
+
+Prefer changing semantic tokens for broad themes and `className` or variant helpers for one-off changes.
+
+## Status metadata
+
+Component maturity is tracked separately from visual tokens in `src/packages/ui/src/component-meta.json`. Each public module declares a status of `stable`, `experimental`, or `deprecated`, and every story exposes that value through `parameters.status`.
+
+## Dark mode and RTL
+
+First-class dark-mode and right-to-left support are not part of the current component API; dedicated dark-mode and RTL stories are intentionally deferred until theming and direction support are added in Phase 4. Until then, theme changes should be applied through the CSS tokens above and direction-specific layout through your application wrapper.

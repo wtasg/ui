@@ -1,0 +1,83 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Tailwind setup" />
+
+# Tailwind setup
+
+`@wtasnorg/ui` targets Tailwind CSS v4 and uses CSS-first configuration. Consumers need Tailwind v4 and the package stylesheet so utility classes resolve against the shared design tokens.
+
+## Install Tailwind CSS v4
+
+If your application does not already use Tailwind CSS v4, install it with your framework's Vite or PostCSS integration:
+
+```bash
+npm install tailwindcss @tailwindcss/vite
+```
+
+## Vite
+
+Add the Tailwind Vite plugin and import the library stylesheet:
+
+```ts
+// vite.config.ts
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+});
+```
+
+```css
+/* src/index.css */
+@import "@wtasnorg/ui/styles.css";
+```
+
+```ts
+// src/main.tsx
+import "./index.css";
+```
+
+## PostCSS
+
+If your build uses PostCSS instead of the Vite plugin, install `@tailwindcss/postcss` and enable it in `postcss.config.js`:
+
+```js
+export default {
+  plugins: {
+    "@tailwindcss/postcss": {},
+  },
+};
+```
+
+## Source scanning
+
+Tailwind must scan the built package so that classes used by the library are generated. The package stylesheet includes source directives for its own source tree; application builds should also scan the installed package output when needed:
+
+```css
+@import "@wtasnorg/ui/styles.css";
+@source "../node_modules/@wtasnorg/ui/dist/**/*.{js,cjs}";
+```
+
+Keep the `@import` at the top of your stylesheet, before any other rules.
+
+## Class names and `cn`
+
+Use the exported `cn` helper when extending component classes. It merges conditional class names with `clsx` and deduplicates conflicting Tailwind utilities with `tailwind-merge`:
+
+```tsx
+import { Button, cn } from "@wtasnorg/ui";
+
+export function FullWidthSave() {
+  return <Button className={cn("w-full", "mt-4")}>Save</Button>;
+}
+```
+
+Prefer `className` overrides over duplicating long utility strings. The styling helpers such as `buttonVariants` and `badgeVariants` return class strings when you need the same visual language on custom markup.
+
+## Consumer CSS checklist
+
+- Import `@wtasnorg/ui/styles.css` once in the application entry.
+- Keep Tailwind CSS v4 configured in the same build that processes app styles.
+- Do not redeclare library tokens unless you are intentionally theming; see [Theming and tokens](?path=/docs/guides-theming-and-tokens--docs).

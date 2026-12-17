@@ -1,4 +1,7 @@
+import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, screen, userEvent, within } from "storybook/test";
+import componentMeta from "../component-meta.json";
 import {
     Toast,
     ToastAction,
@@ -12,7 +15,16 @@ import {
 const meta = {
     title: "Components/Toast",
     component: Toast,
+    subcomponents: {
+        ToastProvider,
+        ToastViewport,
+        ToastTitle,
+        ToastDescription,
+        ToastClose,
+        ToastAction,
+    },
     parameters: {
+        status: componentMeta.status.Toast,
         layout: "centered",
     },
     argTypes: {
@@ -68,6 +80,40 @@ export const Variants: Story = {
             <ToastViewport />
         </ToastProvider>
     ),
+};
+
+function InteractiveToast() {
+    const [open, setOpen] = React.useState(false);
+
+    return (
+        <ToastProvider>
+            <button
+                type="button"
+                className="rounded-md border border-neutral-300 px-4 py-2 text-sm font-medium"
+                onClick={() => setOpen(true)}
+            >
+                Show toast
+            </button>
+            <Toast open={open} onOpenChange={setOpen}>
+                <div className="grid gap-1">
+                    <ToastTitle>Changes saved</ToastTitle>
+                    <ToastDescription>Your component changes were saved locally.</ToastDescription>
+                </div>
+                <ToastClose />
+            </Toast>
+            <ToastViewport />
+        </ToastProvider>
+    );
+}
+
+export const Interactive: Story = {
+    render: () => <InteractiveToast />,
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+
+        await userEvent.click(canvas.getByRole("button", { name: "Show toast" }));
+        await expect(screen.getByText("Changes saved")).toBeVisible();
+    },
 };
 
 export const WithAction: Story = {

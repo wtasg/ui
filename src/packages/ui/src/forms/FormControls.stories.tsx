@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import {
     FormActions,
     FormCheckbox,
@@ -18,7 +19,22 @@ import {
 const meta = {
     title: "Forms/Form controls",
     component: FormField,
+    subcomponents: {
+        FormActions,
+        FormCheckbox,
+        FormDivider,
+        FormError,
+        FormHint,
+        FormInput,
+        FormLabel,
+        FormSelect,
+        FormSpinner,
+        FormSuccessMessage,
+        FormTextarea,
+        SubmitButton,
+    },
     parameters: {
+        status: componentMeta.status.FormField,
         layout: "centered",
     },
 } satisfies Meta<typeof FormField>;

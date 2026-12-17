@@ -1,10 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Button } from "@repo/ui";
+import componentMeta from "../component-meta.json";
+import { Button, ButtonGroup, ButtonLink, IconButton } from "@repo/ui";
 
 const meta = {
     title: "Primitives/Button",
     component: Button,
+    subcomponents: { ButtonGroup, ButtonLink, IconButton },
     parameters: {
+        status: componentMeta.status.Button,
         layout: "centered",
     },
     args: {
@@ -105,13 +108,24 @@ export const Link: Story = {
 
 export const Group: Story = {
     render: () => (
-        <div className="inline-flex items-stretch overflow-hidden rounded-md border border-neutral-200">
+        <ButtonGroup>
             <Button priority="tertiary" shape="rectangle">
                 Previous
             </Button>
             <Button priority="tertiary" shape="rectangle">
                 Next
             </Button>
+        </ButtonGroup>
+    ),
+};
+
+export const Subcomponents: Story = {
+    render: () => (
+        <div className="flex flex-wrap items-center gap-4">
+            <ButtonLink href="/docs" priority="tertiary">
+                Read the docs
+            </ButtonLink>
+            <IconButton ariaLabel="Add item" icon={<span aria-hidden="true">+</span>} />
         </div>
     ),
 };

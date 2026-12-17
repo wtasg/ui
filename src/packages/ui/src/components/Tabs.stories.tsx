@@ -1,10 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, within } from "storybook/test";
+import componentMeta from "../component-meta.json";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@repo/ui";
 
 const meta = {
     title: "Components/Tabs",
     component: Tabs,
+    subcomponents: { TabsList, TabsTrigger, TabsContent },
     parameters: {
+        status: componentMeta.status.Tabs,
         layout: "centered",
     },
 } satisfies Meta<typeof Tabs>;
@@ -35,6 +39,30 @@ export const Default: Story = {
             </TabsContent>
         </Tabs>
     ),
+};
+
+export const Interactive: Story = {
+    render: () => (
+        <Tabs defaultValue="preview" className="w-96">
+            <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="preview">Preview</TabsTrigger>
+                <TabsTrigger value="code">Code</TabsTrigger>
+            </TabsList>
+            <TabsContent value="preview" className="p-4 text-sm">
+                Preview content
+            </TabsContent>
+            <TabsContent value="code" className="p-4 text-sm">
+                {"<Button>Save changes</Button>"}
+            </TabsContent>
+        </Tabs>
+    ),
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+
+        await userEvent.click(canvas.getByRole("tab", { name: "Code" }));
+        await expect(canvas.getByRole("tab", { name: "Code" })).toHaveAttribute("aria-selected", "true");
+        await expect(canvas.getByText("<Button>Save changes</Button>")).toBeVisible();
+    },
 };
 
 export const DisabledTab: Story = {

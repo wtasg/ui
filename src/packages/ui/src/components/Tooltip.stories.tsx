@@ -1,10 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, screen, userEvent, within } from "storybook/test";
+import componentMeta from "../component-meta.json";
 import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@repo/ui";
 
 const meta = {
     title: "Components/Tooltip",
     component: Tooltip,
+    subcomponents: { TooltipProvider, TooltipTrigger, TooltipContent },
     parameters: {
+        status: componentMeta.status.Tooltip,
         layout: "centered",
     },
     decorators: [
@@ -28,6 +32,25 @@ export const Default: Story = {
             <TooltipContent>Saved changes sync automatically.</TooltipContent>
         </Tooltip>
     ),
+};
+
+export const Interactive: Story = {
+    render: () => (
+        <Tooltip>
+            <TooltipTrigger asChild>
+                <Button priority="tertiary">Hover for details</Button>
+            </TooltipTrigger>
+            <TooltipContent>Saved changes sync automatically.</TooltipContent>
+        </Tooltip>
+    ),
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+
+        await userEvent.hover(canvas.getByRole("button", { name: "Hover for details" }));
+        await expect(await screen.findByRole("tooltip")).toHaveTextContent(
+            "Saved changes sync automatically.",
+        );
+    },
 };
 
 export const Sides: Story = {

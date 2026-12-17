@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import {
     Avatar,
     Badge,
@@ -20,7 +21,15 @@ import type { BlogPost, FeatureItem, Testimonial } from "@repo/ui";
 const meta = {
     title: "Layouts/Marketing sections",
     component: HeroSection,
+    subcomponents: {
+        FeatureSection,
+        CardGridSection,
+        TestimonialSection,
+        BlogGridSection,
+        CTASection,
+    },
     parameters: {
+        status: componentMeta.status.HeroSection,
         layout: "fullscreen",
     },
 } satisfies Meta<typeof HeroSection>;

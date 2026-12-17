@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import {
     Avatar,
     Button,
@@ -11,7 +12,9 @@ import {
 const meta = {
     title: "Layouts/Page chrome",
     component: Navbar,
+    subcomponents: { Footer, StickyHeader, ResponsiveWrapper },
     parameters: {
+        status: componentMeta.status.Navbar,
         layout: "fullscreen",
     },
 } satisfies Meta<typeof Navbar>;

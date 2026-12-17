@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import { Textarea } from "@repo/ui";
 
 const meta = {
     title: "Primitives/Textarea",
     component: Textarea,
     parameters: {
+        status: componentMeta.status.Textarea,
         layout: "centered",
     },
     args: {

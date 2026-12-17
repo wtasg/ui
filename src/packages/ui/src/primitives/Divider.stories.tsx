@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import { Divider } from "@repo/ui";
 
 const meta = {
     title: "Primitives/Divider",
     component: Divider,
     parameters: {
+        status: componentMeta.status.Divider,
         layout: "padded",
     },
     argTypes: {

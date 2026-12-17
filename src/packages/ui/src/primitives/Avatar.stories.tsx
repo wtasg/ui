@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import { Avatar } from "@repo/ui";
 
 const meta = {
     title: "Primitives/Avatar",
     component: Avatar,
     parameters: {
+        status: componentMeta.status.Avatar,
         layout: "centered",
     },
     args: {

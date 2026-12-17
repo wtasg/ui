@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import componentMeta from "../component-meta.json";
 import { Container } from "@repo/ui";
 
 const meta = {
     title: "Primitives/Container",
     component: Container,
     parameters: {
+        status: componentMeta.status.Container,
         layout: "fullscreen",
     },
     argTypes: {
