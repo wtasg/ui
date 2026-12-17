@@ -112,6 +112,41 @@ function resolveButtonSize(size?: ButtonSize | LegacyButtonSize): ButtonSize {
     return size;
 }
 
+const buttonBaseClassCache = new Map<string, string>();
+
+function getButtonBaseClasses(options: {
+    shape: ButtonShape;
+    priority: ButtonPriority;
+    size?: ButtonSize | LegacyButtonSize;
+    fullWidth?: boolean;
+}): string {
+    const cacheKey = [
+        options.shape,
+        options.priority,
+        options.size ?? "",
+        options.fullWidth ? "full" : "auto",
+    ].join("|");
+    const cached = buttonBaseClassCache.get(cacheKey);
+
+    if (cached !== undefined) {
+        return cached;
+    }
+
+    const resolvedSize = resolveButtonSize(options.size);
+    const isIconOnly = options.shape === "circle" || options.shape === "square" || options.size === "icon";
+    const sizeClass = isIconOnly ? iconSizeClasses[options.size ?? resolvedSize] : sizeClasses[resolvedSize];
+    const classes = cn(
+        baseButtonClasses,
+        shapeClasses[options.shape],
+        priorityClasses[options.priority],
+        sizeClass,
+        options.fullWidth && "w-full"
+    );
+
+    buttonBaseClassCache.set(cacheKey, classes);
+    return classes;
+}
+
 export function getButtonClasses(options: {
     shape: ButtonShape;
     priority: ButtonPriority;
@@ -119,16 +154,7 @@ export function getButtonClasses(options: {
     fullWidth?: boolean;
     className?: string;
 }): string {
-    const resolvedSize = resolveButtonSize(options.size);
-    const isIconOnly = options.shape === "circle" || options.shape === "square" || options.size === "icon";
-    const sizeClass = isIconOnly ? iconSizeClasses[options.size ?? resolvedSize] : sizeClasses[resolvedSize];
+    const baseClasses = getButtonBaseClasses(options);
 
-    return cn(
-        baseButtonClasses,
-        shapeClasses[options.shape],
-        priorityClasses[options.priority],
-        sizeClass,
-        options.fullWidth && "w-full",
-        options.className
-    );
+    return options.className ? cn(baseClasses, options.className) : baseClasses;
 }

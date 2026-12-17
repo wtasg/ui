@@ -46,6 +46,7 @@
   ],
   "scripts": {
     "build": "tsup --config src/packages/ui/tsup.config.ts && npm run build:docs && npm run build:showcase",
+    "build:lib": "tsup --config src/packages/ui/tsup.config.ts",
     "build:docs": "node scripts/generate-docs.js",
     "check:stories": "node scripts/check-story-coverage.js",
     "build:showcase": "vite build src/apps/showcase --config src/apps/showcase/vite.config.ts",
@@ -63,6 +64,10 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
+    "perf:test": "npm run build && npm run build-storybook && node scripts/perf/run.js --browser",
+    "perf:test:node": "npm run build && node scripts/perf/run.js",
+    "perf:report": "node scripts/perf/report.js",
+    "perf:baseline": "npm run build && npm run build-storybook && node scripts/perf/run.js --browser --update-baseline --no-fail",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d io",
     "prepublishOnly": "npm run typecheck && npm run test && npm run build"

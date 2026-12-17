@@ -74,4 +74,17 @@ describe("button styles", () => {
         expect(classes).toContain("custom-class");
         expect(classes).toContain("h-8");
     });
+
+    it("caches base classes without leaking custom classes between calls", () => {
+        const options = { shape: "rectangle", priority: "primary", size: "md" } as const;
+        const base = getButtonClasses(options);
+        const customized = getButtonClasses({ ...options, className: "h-20 custom-class" });
+        const cached = getButtonClasses(options);
+
+        expect(customized).toContain("h-20");
+        expect(customized).not.toContain("h-10");
+        expect(cached).toBe(base);
+        expect(cached).not.toContain("custom-class");
+        expect(cached).toContain("h-10");
+    });
 });
