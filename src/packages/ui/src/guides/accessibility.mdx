@@ -24,7 +24,7 @@ Accessible behavior is part of the public contract for `@wtasnorg/ui`. Interacti
 3. **Keep visible focus** — components already provide `focus-visible` rings; avoid removing outlines without a replacement.
 4. **Describe errors** — use `FormError` with matching ids and set `aria-invalid` on the field, as `ContactForm` does.
 5. **Respect motion and contrast** — when overriding tokens, verify color contrast for text, borders, and focus rings in light, dark, and high-contrast scopes.
-6. **Label sliders and comboboxes** — provide `aria-label`/`aria-labelledby` for sliders and associate labels with combobox inputs.
+6. **Label sliders and comboboxes** — provide `aria-label`/`aria-labelledby` for sliders, and use `inputLabel` on `CommandPalette` and `Combobox` (or an equivalent labelled-by relationship) so search inputs have explicit accessible names.
 7. **Test direction and theme** — verify overlays, logical spacing, and icon mirroring in the `DarkMode`, `HighContrast`, and `RTL` theming stories.
 
 ## Verify with Storybook

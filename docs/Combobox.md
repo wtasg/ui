@@ -18,6 +18,7 @@ Searchable combobox with filtering, keyboard navigation, descriptions, disabled 
 | `defaultInputValue` | `string` | No | — |
 | `onInputChange` | `((value: string) => void)` | No | — |
 | `placeholder` | `string` | No | — |
+| `inputLabel` | `string` | No | Accessible name for the search input. Defaults to \`placeholder\`. |
 | `emptyMessage` | `string` | No | — |
 | `disabled` | `boolean` | No | — |
 | `allowClear` | `boolean` | No | — |

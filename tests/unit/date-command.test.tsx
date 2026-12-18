@@ -212,7 +212,7 @@ describe("Combobox", () => {
             />,
         );
 
-        const input = screen.getByRole("combobox", { name: "" });
+        const input = screen.getByRole("combobox", { name: "Choose team" });
         expect(input.getAttribute("id")).toBe("team");
         expect((input as HTMLInputElement).value).toBe("Design");
 
@@ -245,13 +245,14 @@ describe("Combobox", () => {
                 options={options}
                 value="support"
                 inputValue=""
+                inputLabel="Team member"
                 onChange={onChange}
                 onInputChange={vi.fn()}
                 allowClear
             />,
         );
 
-        const input = screen.getByRole("combobox");
+        const input = screen.getByRole("combobox", { name: "Team member" });
         fireEvent.focus(input);
         fireEvent.keyDown(input, { key: "ArrowDown" });
         fireEvent.click(screen.getByRole("option", { name: /Support/ }));

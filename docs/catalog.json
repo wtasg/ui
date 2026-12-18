@@ -2714,6 +2714,12 @@
               "description": ""
             },
             {
+              "name": "inputLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible name for the search input. Defaults to `placeholder`."
+            },
+            {
               "name": "emptyMessage",
               "type": "string",
               "required": false,

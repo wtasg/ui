@@ -23,6 +23,8 @@ export interface ComboboxProps extends Omit<
     defaultInputValue?: string;
     onInputChange?: (value: string) => void;
     placeholder?: string;
+    /** Accessible name for the search input. Defaults to `placeholder`. */
+    inputLabel?: string;
     emptyMessage?: string;
     disabled?: boolean;
     allowClear?: boolean;
@@ -44,6 +46,7 @@ const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(
             defaultInputValue,
             onInputChange,
             placeholder = "Select an option",
+            inputLabel,
             emptyMessage = "No options found.",
             disabled = false,
             allowClear = false,
@@ -165,6 +168,7 @@ const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(
                         id={inputId}
                         name={name}
                         role="combobox"
+                        aria-label={inputLabel ?? placeholder}
                         autoComplete="off"
                         aria-expanded={open}
                         aria-controls={listId}
