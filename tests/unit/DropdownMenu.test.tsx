@@ -2,21 +2,15 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import {
     DropdownMenu,
-    DropdownMenuTrigger,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuCheckboxItem,
     DropdownMenuRadioGroup,
     DropdownMenuRadioItem,
-    DropdownMenuSub,
-    DropdownMenuSubTrigger,
-    DropdownMenuSubContent,
-    DropdownMenuPortal,
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuShortcut
 } from "../../src/packages/ui/src/components/DropdownMenu";
-import { Button } from "../../src/packages/ui/src/primitives/Button";
 import * as React from "react";
 
 // Mock ResizeObserver which is used by Radix UI

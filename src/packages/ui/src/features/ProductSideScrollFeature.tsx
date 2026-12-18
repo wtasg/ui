@@ -6,6 +6,7 @@ import { Text } from "../primitives/Text";
 import { Button } from "../primitives/Button";
 import { FeatureSectionHeader } from "./FeatureSectionHeader";
 import { FeatureChip } from "./FeatureChip";
+import { sanitizeImageSrc } from "../utils/url";
 import {
     HorizontalScroller,
     HorizontalScrollerItem,
@@ -70,44 +71,47 @@ const ProductSideScrollFeature = React.forwardRef<
 
                     <HorizontalScroller>
                         <HorizontalScrollerTrack>
-                            {items.map((item) => (
-                                <HorizontalScrollerItem key={item.id} className="min-w-[260px] sm:min-w-[280px]">
-                                    <Card variant="default" className="h-full" padding="none">
-                                        <CardHeader className="p-4 pb-0">
-                                            <div className="aspect-square overflow-hidden rounded-md bg-neutral-100">
-                                                {item.imageSrc ? (
-                                                    <img
-                                                        src={item.imageSrc}
-                                                        alt={item.imageAlt ?? item.name}
-                                                        className="h-full w-full object-cover"
-                                                    />
-                                                ) : (
-                                                    <div className="flex h-full w-full items-center justify-center text-neutral-400">
-                                                        <Text as="span" color="muted" size="sm">
-                                                            No image
-                                                        </Text>
-                                                    </div>
-                                                )}
-                                            </div>
-                                        </CardHeader>
-                                        <CardContent className="p-4">
-                                            <CardTitle className="text-lg">{item.name}</CardTitle>
-                                            <Text weight="semibold" color="primary" className="mt-2">
-                                                {item.price}
-                                            </Text>
-                                        </CardContent>
-                                        <CardFooter className="p-4 pt-0">
-                                            <Button
-                                                variant="outline"
-                                                size="sm"
-                                                onClick={() => onViewDetails?.(item)}
-                                            >
-                                                View Details
-                                            </Button>
-                                        </CardFooter>
-                                    </Card>
-                                </HorizontalScrollerItem>
-                            ))}
+                            {items.map((item) => {
+                                const safeImageSrc = sanitizeImageSrc(item.imageSrc);
+                                return (
+                                    <HorizontalScrollerItem key={item.id} className="min-w-[260px] sm:min-w-[280px]">
+                                        <Card variant="default" className="h-full" padding="none">
+                                            <CardHeader className="p-4 pb-0">
+                                                <div className="aspect-square overflow-hidden rounded-md bg-neutral-100">
+                                                    {safeImageSrc ? (
+                                                        <img
+                                                            src={safeImageSrc}
+                                                            alt={item.imageAlt ?? item.name}
+                                                            className="h-full w-full object-cover"
+                                                        />
+                                                    ) : (
+                                                        <div className="flex h-full w-full items-center justify-center text-neutral-400">
+                                                            <Text as="span" color="muted" size="sm">
+                                                                No image
+                                                            </Text>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </CardHeader>
+                                            <CardContent className="p-4">
+                                                <CardTitle className="text-lg">{item.name}</CardTitle>
+                                                <Text weight="semibold" color="primary" className="mt-2">
+                                                    {item.price}
+                                                </Text>
+                                            </CardContent>
+                                            <CardFooter className="p-4 pt-0">
+                                                <Button
+                                                    variant="outline"
+                                                    size="sm"
+                                                    onClick={() => onViewDetails?.(item)}
+                                                >
+                                                    View Details
+                                                </Button>
+                                            </CardFooter>
+                                        </Card>
+                                    </HorizontalScrollerItem>
+                                );
+                            })}
                         </HorizontalScrollerTrack>
                     </HorizontalScroller>
                 </div>

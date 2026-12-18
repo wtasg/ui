@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "../utils/cn";
+import { sanitizeLinkHref } from "../utils/url";
 import { Container } from "../primitives/Container";
 
 export interface FooterColumn {
@@ -55,25 +56,33 @@ const Footer = React.forwardRef<HTMLElement, FooterProps>(
                                             {column.title}
                                         </h3>
                                         <ul className="space-y-2">
-                                            {column.links.map((link, linkIndex) => (
-                                                <li key={linkIndex}>
-                                                    {link.href ? (
-                                                        <a
-                                                            href={link.href}
-                                                            className="text-sm text-neutral-600 transition-colors hover:text-neutral-900"
-                                                        >
-                                                            {link.label}
-                                                        </a>
-                                                    ) : (
-                                                        <button
-                                                            onClick={link.onClick}
-                                                            className="text-sm text-neutral-600 transition-colors hover:text-neutral-900"
-                                                        >
-                                                            {link.label}
-                                                        </button>
-                                                    )}
-                                                </li>
-                                            ))}
+                                            {column.links.map((link, linkIndex) => {
+                                                const safeHref = sanitizeLinkHref(link.href);
+                                                return (
+                                                    <li key={linkIndex}>
+                                                        {safeHref ? (
+                                                            <a
+                                                                href={safeHref}
+                                                                className="text-sm text-neutral-600 transition-colors hover:text-neutral-900"
+                                                            >
+                                                                {link.label}
+                                                            </a>
+                                                        ) : link.onClick ? (
+                                                            <button
+                                                                type="button"
+                                                                onClick={link.onClick}
+                                                                className="text-sm text-neutral-600 transition-colors hover:text-neutral-900"
+                                                            >
+                                                                {link.label}
+                                                            </button>
+                                                        ) : (
+                                                            <span className="text-sm text-neutral-600">
+                                                                {link.label}
+                                                            </span>
+                                                        )}
+                                                    </li>
+                                                );
+                                            })}
                                         </ul>
                                     </div>
                                 ))}

@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
+import { sanitizeImageSrc } from "../utils/url";
 
 const avatarVariants = cva(
     "relative inline-flex shrink-0 overflow-hidden rounded-full bg-neutral-200",
@@ -30,25 +31,28 @@ export interface AvatarProps
 }
 
 const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
-    ({ className, size, src, alt, fallback, ...props }, ref) => (
-        <div
-            ref={ref}
-            className={cn(avatarVariants({ size, className }))}
-            {...props}
-        >
-            {src ? (
-                <img
-                    src={src}
-                    alt={alt || ""}
-                    className="aspect-square h-full w-full object-cover"
-                />
-            ) : (
-                <span className="flex h-full w-full items-center justify-center bg-neutral-300 text-sm font-medium text-neutral-700">
-                    {fallback || alt?.charAt(0)?.toUpperCase() || "?"}
-                </span>
-            )}
-        </div>
-    )
+    ({ className, size, src, alt, fallback, ...props }, ref) => {
+        const safeSrc = sanitizeImageSrc(src);
+        return (
+            <div
+                ref={ref}
+                className={cn(avatarVariants({ size, className }))}
+                {...props}
+            >
+                {safeSrc ? (
+                    <img
+                        src={safeSrc}
+                        alt={alt || ""}
+                        className="aspect-square h-full w-full object-cover"
+                    />
+                ) : (
+                    <span className="flex h-full w-full items-center justify-center bg-neutral-300 text-sm font-medium text-neutral-700">
+                        {fallback || alt?.charAt(0)?.toUpperCase() || "?"}
+                    </span>
+                )}
+            </div>
+        );
+    }
 );
 Avatar.displayName = "Avatar";
 

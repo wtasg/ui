@@ -19,6 +19,7 @@ A React component library for building accessible, responsive product interfaces
 - **Documentation portal and showcase** - a lightweight Vite landing page with a searchable component index, category pages, copyable examples, and TypeScript-derived prop tables; it links to Storybook instead of duplicating live component examples.
 - **Storybook workbench** - the canonical source of truth for interactive component stories, guides, status metadata, and story coverage, with autodocs, controls, and accessibility checks for every component category.
 - **Performance tooling** - local bundle-size budgets, microbenchmarks, browser performance scenes, and JSON/Markdown reports with baseline comparisons.
+- **Security and safety** - React escaping by default, validated link/image URLs, new-tab `rel` hardening, local lint rules for unsafe DOM/URL patterns, and a documented [security policy](./SECURITY.md).
 
 ## Installation
 
@@ -211,6 +212,7 @@ tests/e2e/          Playwright browser tests, page objects, and fixtures
 
 ```bash
 npm install
+npm run lint
 npm run typecheck
 npm run test
 npm run build
@@ -219,6 +221,7 @@ npm run build
 Available scripts:
 
 - `npm run dev` - start the Vite showcase app
+- `npm run lint` - run ESLint security and unsafe-pattern rules across source, scripts, stories, and tests
 - `npm run storybook` - start Storybook on port 6006
 - `npm run build-storybook` - build a static Storybook into `storybook-static/`
 - `npm run storybook:build` - alias for `npm run build-storybook`
@@ -246,6 +249,20 @@ Available scripts:
 The documentation generator uses the TypeScript compiler API to enumerate every public export, reads status descriptions and examples from `src/packages/ui/src/component-meta.json`, extracts component prop tables from the TypeScript types, and writes one Markdown file per public module into `docs/`. It also writes `docs/catalog.json`, which drives the showcase's component index, search, category landing pages, copyable examples, prop tables, and Storybook links.
 
 Storybook is the canonical interactive component browser and source of truth for examples, controls, accessibility checks, and long-form guides under `src/packages/ui/src/guides/`. The Vite showcase is intentionally a thin documentation portal: it no longer duplicates the five-component live demo browser, and instead links each catalog entry to its Storybook docs page while providing searchable metadata, copyable snippets, and generated prop tables.
+
+## Security and Safety
+
+Components escape content through React by default and do not use raw HTML APIs, `eval`, scripted/server-side network
+requests, cookies, or browser storage. Link-producing components (`Button`, `ButtonLink`, `Navbar`, `Footer`,
+`NavigationMenuLink`) validate `href` values against relative URLs plus `http:`, `https:`, `mailto:`, `tel:`, and
+`sms:`; unsafe schemes such as `javascript:` and `data:` are rejected. New-context targets are hardened with
+`noopener noreferrer`, and image sources reject script-capable schemes and SVG data URLs. Images rendered from
+consumer-provided `http:`/`https:` URLs can still trigger browser image requests.
+
+Passing `dangerouslySetInnerHTML`, custom render functions, or `asChild` child props remains an explicit consumer trust
+decision. Client-side form validation is not a security boundary—validate and authorize submissions on the server. Run
+`npm run lint` to catch unsafe patterns such as `dangerouslySetInnerHTML`, `javascript:` URLs, `eval`, and unguarded
+`innerHTML` writes. See [`SECURITY.md`](./SECURITY.md) for the trust model, OWASP Top 10 mapping, and reporting process.
 
 ## Performance
 

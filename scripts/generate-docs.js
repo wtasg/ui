@@ -12,6 +12,11 @@ import {
 } from "./lib/public-api.js";
 import { loadComponentProps } from "./lib/props.js";
 import { buildCatalog } from "./lib/catalog.js";
+import {
+    escapeMarkdownText,
+    escapeTableCell,
+    formatCodeSpan,
+} from "./lib/markdown.js";
 
 const DOCS_DIR = path.join(ROOT_DIR, "docs");
 const CATALOG_PATH = path.join(DOCS_DIR, "catalog.json");
@@ -29,16 +34,13 @@ function kindLabel(kind) {
     }[kind] ?? "Export";
 }
 
-function escapeTableCell(value) {
-    return String(value).replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
-}
-
 function renderExport(moduleRecord, entry, meta) {
-    const description =
-        getExportDescription(moduleRecord, entry.name, meta) ||
-        `${kindLabel(entry.kind)} exported from \`${moduleRecord.relativeFile}\`.`;
+    const rawDescription = getExportDescription(moduleRecord, entry.name, meta);
+    const description = rawDescription
+        ? escapeMarkdownText(rawDescription)
+        : `${kindLabel(entry.kind)} exported from ${formatCodeSpan(moduleRecord.relativeFile)}.`;
 
-    return `### \`${entry.name}\`\n\n_${kindLabel(entry.kind)}_\n\n${description}\n\n`;
+    return `### ${formatCodeSpan(entry.name)}\n\n_${kindLabel(entry.kind)}_\n\n${description}\n\n`;
 }
 
 function renderProps(componentProps) {
@@ -50,16 +52,18 @@ function renderProps(componentProps) {
     const lines = ["## Props", ""];
 
     for (const component of documented) {
-        lines.push(`### \`${component.name}\``, "");
+        lines.push(`### ${formatCodeSpan(component.name)}`, "");
         lines.push("| Prop | Type | Required | Description |");
         lines.push("| --- | --- | --- | --- |");
 
         for (const prop of component.props) {
-            const description = prop.description || "—";
+            const description = prop.description
+                ? escapeTableCell(prop.description)
+                : "—";
             lines.push(
-                `| \`${escapeTableCell(prop.name)}\` | \`${escapeTableCell(prop.type)}\` | ${
+                `| ${formatCodeSpan(prop.name)} | ${formatCodeSpan(prop.type)} | ${
                     prop.required ? "Yes" : "No"
-                } | ${escapeTableCell(description)} |`,
+                } | ${description} |`,
             );
         }
 
@@ -97,7 +101,7 @@ function renderModule(moduleRecord, meta, componentProps) {
         lines.push(`# ${docName}`, "");
     }
 
-    lines.push(`**Status:** ${capitalize(status)}`, "", description, "");
+    lines.push(`**Status:** ${capitalize(status)}`, "", escapeMarkdownText(description), "");
 
     if (example) {
         lines.push("## Usage Example", "", "```tsx", example, "```", "");
@@ -126,8 +130,8 @@ function renderModule(moduleRecord, meta, componentProps) {
             const description = getExportDescription(moduleRecord, entry.name, meta);
             lines.push(
                 description
-                    ? `- \`${entry.name}\` — ${description}`
-                    : `- \`${entry.name}\``,
+                    ? `- ${formatCodeSpan(entry.name)} — ${escapeMarkdownText(description)}`
+                    : `- ${formatCodeSpan(entry.name)}`,
             );
         }
         lines.push("");

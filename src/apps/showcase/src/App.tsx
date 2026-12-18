@@ -65,11 +65,13 @@ const storybookBaseUrl = import.meta.env.DEV
   : `${import.meta.env.BASE_URL}storybook/`;
 
 function getStorybookUrl(storyId?: string | null): string {
-  return storyId ? `${storybookBaseUrl}?path=/docs/${storyId}` : storybookBaseUrl;
+  return storyId
+    ? `${storybookBaseUrl}?path=/docs/${encodeURIComponent(storyId)}`
+    : storybookBaseUrl;
 }
 
 function getDocsGitHubUrl(docName: string): string {
-  return `https://github.com/wtasg/ui/blob/main/docs/${docName}.md`;
+  return `https://github.com/wtasg/ui/blob/main/docs/${encodeURIComponent(docName)}.md`;
 }
 
 function safeDecodeSegment(segment: string): string {
@@ -257,7 +259,7 @@ function ComponentCard({ module }: { module: CatalogModule }) {
           <a
             href={getStorybookUrl(module.storyId)}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="font-medium text-neutral-600 hover:text-neutral-900"
           >
             Open in Storybook ↗
@@ -315,7 +317,7 @@ export function Example() {
           <a
             href={getStorybookUrl()}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="rounded-lg bg-primary-600 px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:bg-primary-700"
           >
             Open Storybook workbench ↗
@@ -360,7 +362,7 @@ export function Example() {
             <a
               href={getStorybookUrl()}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="rounded-xl border border-neutral-200 bg-white p-5 shadow-subtle transition hover:border-primary-200"
             >
               <h3 className="font-bold text-neutral-900">Storybook workbench ↗</h3>
@@ -379,7 +381,7 @@ export function Example() {
             <a
               href="https://github.com/wtasg/ui/tree/main/docs"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="rounded-xl border border-neutral-200 bg-white p-5 shadow-subtle transition hover:border-primary-200"
             >
               <h3 className="font-bold text-neutral-900">Generated Markdown docs ↗</h3>
@@ -403,7 +405,7 @@ export function Example() {
             return (
               <a
                 key={category.id}
-                href={`#/category/${category.id}`}
+                href={`#/category/${encodeURIComponent(category.id)}`}
                 className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-5 shadow-subtle transition hover:border-primary-200 hover:shadow-soft"
               >
                 <div className="flex items-center justify-between gap-3">
@@ -500,7 +502,7 @@ function CatalogPage({
           {catalog.categories.map((item) => (
             <a
               key={item.id}
-              href={`#/category/${item.id}`}
+              href={`#/category/${encodeURIComponent(item.id)}`}
               className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
                 category?.id === item.id
                   ? "border-primary-200 bg-primary-50 text-primary-700"
@@ -519,7 +521,7 @@ function CatalogPage({
           <p className="font-semibold text-neutral-800">No components found</p>
           <p className="mt-1 text-sm text-neutral-600">Try a different search term or browse all categories.</p>
           {query && (
-            <a href={categoryId ? `#/category/${categoryId}` : "#/catalog"} className="mt-4 inline-block text-sm font-semibold text-primary-700">
+            <a href={categoryId ? `#/category/${encodeURIComponent(categoryId)}` : "#/catalog"} className="mt-4 inline-block text-sm font-semibold text-primary-700">
               Clear search
             </a>
           )}
@@ -618,7 +620,7 @@ function ComponentDetailPage({ name }: { name: string }) {
         {category && (
           <>
             <span aria-hidden="true">/</span>
-            <a href={`#/category/${category.id}`} className="hover:text-neutral-900">
+            <a href={`#/category/${encodeURIComponent(category.id)}`} className="hover:text-neutral-900">
               {category.label}
             </a>
           </>
@@ -633,7 +635,7 @@ function ComponentDetailPage({ name }: { name: string }) {
           <StatusBadge status={module.status} />
           {category && (
             <a
-              href={`#/category/${category.id}`}
+              href={`#/category/${encodeURIComponent(category.id)}`}
               className="text-sm font-medium text-neutral-500 hover:text-neutral-900"
             >
               {category.label}
@@ -646,7 +648,7 @@ function ComponentDetailPage({ name }: { name: string }) {
             <a
               href={getStorybookUrl(module.storyId)}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="rounded-lg bg-primary-600 px-4 py-2 font-semibold text-white transition hover:bg-primary-700"
             >
               Open interactive docs in Storybook ↗
@@ -655,7 +657,7 @@ function ComponentDetailPage({ name }: { name: string }) {
           <a
             href={getDocsGitHubUrl(module.docName)}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="rounded-lg border border-neutral-300 bg-white px-4 py-2 font-semibold text-neutral-800 transition hover:border-primary-300 hover:text-primary-700"
           >
             View generated Markdown ↗
@@ -752,7 +754,7 @@ export default function App() {
             <a
               href={getStorybookUrl()}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="transition hover:text-primary-700"
             >
               Storybook ↗

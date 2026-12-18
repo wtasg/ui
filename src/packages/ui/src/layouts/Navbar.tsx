@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "../utils/cn";
+import { sanitizeLinkHref } from "../utils/url";
 import { Container } from "../primitives/Container";
 
 export interface NavItem {
@@ -52,7 +53,7 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                                     : items.map((item, index) => (
                                         <a
                                             key={index}
-                                            href={item.href}
+                                            href={sanitizeLinkHref(item.href)}
                                             onClick={item.onClick}
                                             className="text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-900"
                                         >
@@ -121,10 +122,12 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                                 {items.map((item, index) => (
                                     <a
                                         key={index}
-                                        href={item.href}
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            item.onClick?.();
+                                        href={sanitizeLinkHref(item.href)}
+                                        onClick={(event) => {
+                                            if (item.onClick) {
+                                                event.preventDefault();
+                                                item.onClick();
+                                            }
                                             setMobileMenuOpen(false);
                                         }}
                                         className="rounded-md px-3 py-2 text-sm font-medium text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"

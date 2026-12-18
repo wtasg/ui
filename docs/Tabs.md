@@ -32,7 +32,7 @@ function Example() {
 | `value` | `string` | No | The value for the selected tab, if controlled |
 | `defaultValue` | `string` | No | The value of the tab to select by default, if uncontrolled |
 | `onValueChange` | `((value: string) => void)` | No | A function called when a new tab is selected |
-| `orientation` | `Orientation` | No | The orientation the tabs are layed out. Mainly so arrow navigation is done accordingly (left & right vs. up & down) |
+| `orientation` | `Orientation` | No | The orientation the tabs are layed out. Mainly so arrow navigation is done accordingly (left &amp; right vs. up &amp; down) |
 | `dir` | `Direction` | No | The direction of navigation between toolbar items. |
 | `activationMode` | `ActivationMode` | No | Whether a tab is activated automatically or manually. |
 | `asChild` | `boolean` | No | — |

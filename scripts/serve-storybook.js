@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
-import { extname, join, normalize, resolve, sep } from "node:path";
+import { extname, join, resolve } from "node:path";
+import { resolveStaticRequestPath } from "./lib/static-request-path.js";
 
 const rootDirectory = resolve(process.cwd(), "storybook-static");
 const port = Number(process.env.PORT ?? 6006);
@@ -25,30 +26,16 @@ const contentTypes = {
 };
 
 const send = (response, statusCode, body, contentType = "text/plain; charset=utf-8") => {
-    response.writeHead(statusCode, { "Content-Type": contentType });
+    response.writeHead(statusCode, {
+        "Content-Type": contentType,
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+    });
     response.end(body);
 };
 
-const safeDecodePath = (pathname) => {
-    try {
-        return decodeURIComponent(pathname);
-    } catch {
-        return pathname;
-    }
-};
-
-const resolveRequestPath = (requestUrl) => {
-    const { pathname } = new URL(requestUrl, `http://${host}:${port}`);
-    const decodedPath = safeDecodePath(pathname);
-    const relativePath = decodedPath === "/" ? "index.html" : decodedPath.replace(/^\/+/, "");
-    const filePath = resolve(rootDirectory, normalize(relativePath));
-
-    if (filePath !== rootDirectory && !filePath.startsWith(`${rootDirectory}${sep}`)) {
-        return null;
-    }
-
-    return filePath;
-};
+const resolveRequestPath = (requestUrl) =>
+    resolveStaticRequestPath(requestUrl, { rootDirectory, host, port });
 
 try {
     const buildStats = await stat(join(rootDirectory, "index.html"));

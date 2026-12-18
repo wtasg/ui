@@ -42,6 +42,7 @@
   "files": [
     "dist",
     "README.md",
+    "SECURITY.md",
     "LICENSE"
   ],
   "scripts": {
@@ -58,6 +59,7 @@
     "typecheck": "npm run typecheck:lib && npm run typecheck:storybook",
     "typecheck:lib": "tsc --noEmit -p src/packages/ui/tsconfig.json",
     "typecheck:storybook": "tsc --noEmit -p tsconfig.storybook.json",
+    "lint": "eslint .",
     "test": "vitest run",
     "test:unit": "vitest run --config vitest.config.ts",
     "test:unit:watch": "vitest --config vitest.config.ts",
@@ -70,7 +72,7 @@
     "perf:baseline": "npm run build && npm run build-storybook && node scripts/perf/run.js --browser --update-baseline --no-fail",
     "predeploy": "npm run build && npm run build-storybook && node scripts/copy-storybook.js",
     "deploy": "gh-pages -d io",
-    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+    "prepublishOnly": "npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.3.4",
@@ -91,6 +93,7 @@
     "tailwindcss": ">=4.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.66.0",
     "@storybook/addon-a11y": "^11.0.6",
     "@storybook/addon-docs": "^11.0.6",
@@ -103,13 +106,19 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-no-unsanitized": "^4.1.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-security": "^4.2.1",
     "gh-pages": "^6.3.0",
+    "globals": "^17.15.0",
     "jsdom": "^31.3.0",
     "postcss": "^8.5.35",
     "storybook": "^11.0.6",
     "tailwindcss": "^4.1.4",
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
   },
