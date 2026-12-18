@@ -66,9 +66,9 @@ the showcase. Run `npm run perf:test` when changing browser-facing behavior or p
 
 ## Issues and pull requests
 
-Open an issue with a clear description and reproduction steps for bugs or proposed features. Report
-security vulnerabilities privately as described in [`SECURITY.md`](./SECURITY.md). In pull requests,
-include the verification commands you ran. Do not add `.github/` files or GitHub Actions workflows.
+Use the issue templates under `.github/ISSUE_TEMPLATE/` for bug reports and feature requests. Report
+security vulnerabilities privately as described in [`SECURITY.md`](./SECURITY.md). Use the pull
+request template and include the verification commands you ran.
 
 ## Releases
 
