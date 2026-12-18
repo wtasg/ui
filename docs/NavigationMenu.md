@@ -65,9 +65,9 @@ _Also accepts standard HTML/React DOM attributes for the underlying element._
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
-| `active` | `boolean` | No | — |
-| `onSelect` | `((event: Event) => void)` | No | — |
 | `asChild` | `boolean` | No | — |
+| `onSelect` | `((event: Event) => void)` | No | — |
+| `active` | `boolean` | No | — |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 

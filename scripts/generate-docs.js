@@ -12,6 +12,11 @@ import {
 } from "./lib/public-api.js";
 import { loadComponentProps } from "./lib/props.js";
 import { buildCatalog } from "./lib/catalog.js";
+import {
+    escapeCodeSpan,
+    escapeMarkdownText,
+    escapeTableCell,
+} from "./lib/markdown.js";
 
 const DOCS_DIR = path.join(ROOT_DIR, "docs");
 const CATALOG_PATH = path.join(DOCS_DIR, "catalog.json");
@@ -29,16 +34,12 @@ function kindLabel(kind) {
     }[kind] ?? "Export";
 }
 
-function escapeTableCell(value) {
-    return String(value).replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
-}
-
 function renderExport(moduleRecord, entry, meta) {
     const description =
         getExportDescription(moduleRecord, entry.name, meta) ||
         `${kindLabel(entry.kind)} exported from \`${moduleRecord.relativeFile}\`.`;
 
-    return `### \`${entry.name}\`\n\n_${kindLabel(entry.kind)}_\n\n${description}\n\n`;
+    return `### \`${entry.name}\`\n\n_${kindLabel(entry.kind)}_\n\n${escapeMarkdownText(description)}\n\n`;
 }
 
 function renderProps(componentProps) {
@@ -55,11 +56,13 @@ function renderProps(componentProps) {
         lines.push("| --- | --- | --- | --- |");
 
         for (const prop of component.props) {
-            const description = prop.description || "—";
+            const description = prop.description
+                ? escapeTableCell(prop.description)
+                : "—";
             lines.push(
-                `| \`${escapeTableCell(prop.name)}\` | \`${escapeTableCell(prop.type)}\` | ${
+                `| \`${escapeCodeSpan(prop.name)}\` | \`${escapeCodeSpan(prop.type)}\` | ${
                     prop.required ? "Yes" : "No"
-                } | ${escapeTableCell(description)} |`,
+                } | ${description} |`,
             );
         }
 
@@ -97,7 +100,7 @@ function renderModule(moduleRecord, meta, componentProps) {
         lines.push(`# ${docName}`, "");
     }
 
-    lines.push(`**Status:** ${capitalize(status)}`, "", description, "");
+    lines.push(`**Status:** ${capitalize(status)}`, "", escapeMarkdownText(description), "");
 
     if (example) {
         lines.push("## Usage Example", "", "```tsx", example, "```", "");
@@ -126,7 +129,7 @@ function renderModule(moduleRecord, meta, componentProps) {
             const description = getExportDescription(moduleRecord, entry.name, meta);
             lines.push(
                 description
-                    ? `- \`${entry.name}\` — ${description}`
+                    ? `- \`${entry.name}\` — ${escapeMarkdownText(description)}`
                     : `- \`${entry.name}\``,
             );
         }

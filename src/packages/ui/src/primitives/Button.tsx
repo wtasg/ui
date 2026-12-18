@@ -1,6 +1,10 @@
 import * as React from "react";
+// Button centralizes target/rel hardening through getSafeLinkRel, so the dynamic
+// target expression cannot be validated statically by this rule.
+/* eslint-disable react/jsx-no-target-blank */
 import { Slot } from "@radix-ui/react-slot";
 import { cn } from "../utils/cn";
+import { getSafeLinkRel, sanitizeLinkHref } from "../utils/url";
 import { getButtonClasses, resolveButtonPriority, resolveButtonShape } from "./button.styles";
 import type { ButtonGroupProps, ButtonLinkProps, ButtonProps, IconButtonProps } from "./button.types";
 
@@ -47,13 +51,17 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             onClick,
             onKeyDown,
             onAuxClick,
+            onContextMenu,
             ...props
         },
         ref
     ) => {
+        const safeHref = sanitizeLinkHref(href);
+        const hasUnsafeHref = Boolean(href) && !safeHref;
         const resolvedPriority = resolveButtonPriority(priority, variant);
         const resolvedShape = resolveButtonShape(shape, radius);
-        const isDisabled = Boolean(disabled || loading);
+        const isDisabled = Boolean(disabled || loading || hasUnsafeHref);
+        const safeRel = safeHref ? getSafeLinkRel(target, rel) : undefined;
         const buttonClasses = getButtonClasses({
             shape: resolvedShape,
             priority: resolvedPriority,
@@ -74,9 +82,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             return (
                 <a
                     className={buttonClasses}
-                    href={href}
-                    target={target}
-                    rel={rel}
+                    href={safeHref}
+                    target={safeHref ? target : undefined}
+                    rel={safeRel}
                     aria-disabled={isDisabled || undefined}
                     aria-busy={loading || undefined}
                     aria-label={ariaLabel}
@@ -106,6 +114,15 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                         }
 
                         onAuxClick?.(event);
+                    }}
+                    onContextMenu={(event) => {
+                        if (isDisabled) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                            return;
+                        }
+
+                        onContextMenu?.(event);
                     }}
                     {...props}
                 >
@@ -150,6 +167,15 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                     }
 
                     onAuxClick?.(event as React.MouseEvent<HTMLButtonElement>);
+                }}
+                onContextMenu={(event) => {
+                    if (isDisabled) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        return;
+                    }
+
+                    onContextMenu?.(event as React.MouseEvent<HTMLButtonElement>);
                 }}
                 {...props}
             >

@@ -2430,7 +2430,7 @@
           "name": "NavigationMenuLink",
           "props": [
             {
-              "name": "active",
+              "name": "asChild",
               "type": "boolean",
               "required": false,
               "description": ""
@@ -2442,7 +2442,7 @@
               "description": ""
             },
             {
-              "name": "asChild",
+              "name": "active",
               "type": "boolean",
               "required": false,
               "description": ""

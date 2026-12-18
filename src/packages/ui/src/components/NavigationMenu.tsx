@@ -2,6 +2,7 @@ import * as React from "react";
 import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
 import { cva } from "class-variance-authority";
 import { cn } from "../utils/cn";
+import { getSafeLinkRel, sanitizeLinkHref } from "../utils/url";
 
 const NavigationMenu = React.forwardRef<
     React.ComponentRef<typeof NavigationMenuPrimitive.Root>,
@@ -80,7 +81,22 @@ const NavigationMenuContent = React.forwardRef<
 ));
 NavigationMenuContent.displayName = NavigationMenuPrimitive.Content.displayName;
 
-const NavigationMenuLink = NavigationMenuPrimitive.Link;
+const NavigationMenuLink = React.forwardRef<
+    React.ComponentRef<typeof NavigationMenuPrimitive.Link>,
+    React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Link>
+>(({ href, target, rel, ...props }, ref) => {
+    const safeHref = typeof href === "string" ? sanitizeLinkHref(href) : undefined;
+    return (
+        <NavigationMenuPrimitive.Link
+            ref={ref}
+            href={safeHref}
+            target={safeHref ? target : undefined}
+            rel={safeHref ? getSafeLinkRel(target, rel) : undefined}
+            {...props}
+        />
+    );
+});
+NavigationMenuLink.displayName = NavigationMenuPrimitive.Link.displayName;
 
 const NavigationMenuViewport = React.forwardRef<
     React.ComponentRef<typeof NavigationMenuPrimitive.Viewport>,
