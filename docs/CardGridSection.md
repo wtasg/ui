@@ -4,6 +4,19 @@
 
 Section wrapper with a heading, subtitle, and responsive card grid.
 
+## Props
+
+### `CardGridSection`
+
+| Prop | Type | Required | Description |
+| --- | --- | --- | --- |
+| `heading` | `ReactNode` | No | Section heading |
+| `subtitle` | `ReactNode` | No | Section subtitle |
+| `spacing` | `"default" \| "sm" \| "lg" \| null` | No | — |
+| `columns` | `2 \| 4 \| 3 \| null` | No | — |
+
+_Also accepts standard HTML/React DOM attributes for the underlying element._
+
 ## Subcomponents & Utilities
 
 ### `cardGridSectionVariants`

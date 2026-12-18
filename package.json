@@ -68,7 +68,7 @@
     "perf:test:node": "npm run build && node scripts/perf/run.js",
     "perf:report": "node scripts/perf/report.js",
     "perf:baseline": "npm run build && npm run build-storybook && node scripts/perf/run.js --browser --update-baseline --no-fail",
-    "predeploy": "npm run build",
+    "predeploy": "npm run build && npm run build-storybook && node scripts/copy-storybook.js",
     "deploy": "gh-pages -d io",
     "prepublishOnly": "npm run typecheck && npm run test && npm run build"
   },

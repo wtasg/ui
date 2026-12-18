@@ -29,9 +29,17 @@ const send = (response, statusCode, body, contentType = "text/plain; charset=utf
     response.end(body);
 };
 
+const safeDecodePath = (pathname) => {
+    try {
+        return decodeURIComponent(pathname);
+    } catch {
+        return pathname;
+    }
+};
+
 const resolveRequestPath = (requestUrl) => {
     const { pathname } = new URL(requestUrl, `http://${host}:${port}`);
-    const decodedPath = decodeURIComponent(pathname);
+    const decodedPath = safeDecodePath(pathname);
     const relativePath = decodedPath === "/" ? "index.html" : decodedPath.replace(/^\/+/, "");
     const filePath = resolve(rootDirectory, normalize(relativePath));
 

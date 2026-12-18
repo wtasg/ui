@@ -4,6 +4,17 @@
 
 Card component for grouping related content with header, title, description, content, and footer sections.
 
+## Props
+
+### `Card`
+
+| Prop | Type | Required | Description |
+| --- | --- | --- | --- |
+| `variant` | `"ghost" \| "default" \| "elevated" \| "outlined" \| null` | No | — |
+| `padding` | `"none" \| "default" \| "sm" \| "lg" \| null` | No | — |
+
+_Also accepts standard HTML/React DOM attributes for the underlying element._
+
 ## Subcomponents & Utilities
 
 ### `CardHeader`

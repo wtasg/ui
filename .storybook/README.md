@@ -82,3 +82,7 @@ npm test
 Review changes to this directory, `package.json`, and story files before committing.
 
 See the main [README](../README.md#storybook) for the full guide.
+
+## Deployed docs
+
+`npm run deploy` builds the package, generated docs, showcase, and Storybook, copies the static Storybook output to `io/storybook/`, and publishes `io/` to GitHub Pages. README component catalog links and the Vite showcase point to the deployed Storybook docs pages under `/ui/storybook/`; during local development use `http://localhost:6006/` with the same `?path=/docs/<id>` paths.

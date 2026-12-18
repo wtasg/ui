@@ -4,6 +4,16 @@
 
 Multi-line text input component with default and error variants.
 
+## Props
+
+### `Textarea`
+
+| Prop | Type | Required | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "error" \| null` | No | — |
+
+_Also accepts standard HTML/React DOM attributes for the underlying element._
+
 ## Subcomponents & Utilities
 
 ### `textareaVariants`

@@ -1,0 +1,37 @@
+import { describe, expect, it } from "vitest";
+import { parseRoute } from "../../src/apps/showcase/src/App";
+
+describe("showcase hash routing", () => {
+    it("decodes valid path segments", () => {
+        expect(parseRoute("#/component/Button")).toEqual({
+            page: "component",
+            name: "Button",
+        });
+        expect(parseRoute("#/component/Form%20Checkbox")).toEqual({
+            page: "component",
+            name: "Form Checkbox",
+        });
+        expect(parseRoute("#/category/primitives?q=button")).toEqual({
+            page: "category",
+            category: "primitives",
+            query: "button",
+        });
+    });
+
+    it("falls back to the raw segment for malformed percent escapes", () => {
+        expect(parseRoute("#/component/%")).toEqual({
+            page: "component",
+            name: "%",
+        });
+        expect(parseRoute("#/category/%E0%A4%A?q=%")).toEqual({
+            page: "category",
+            category: "%E0%A4%A",
+            query: "%",
+        });
+    });
+
+    it("falls back to the home route for unknown paths", () => {
+        expect(parseRoute("#/unknown")).toEqual({ page: "home" });
+        expect(parseRoute("")).toEqual({ page: "home" });
+    });
+});

@@ -4,6 +4,16 @@
 
 Horizontal scroll container with track and item primitives and configurable snap behavior.
 
+## Props
+
+### `HorizontalScrollerTrack`
+
+| Prop | Type | Required | Description |
+| --- | --- | --- | --- |
+| `snap` | `"none" \| "mandatory" \| "proximity" \| null` | No | — |
+
+_Also accepts standard HTML/React DOM attributes for the underlying element._
+
 ## Subcomponents & Utilities
 
 ### `HorizontalScrollerTrack`
