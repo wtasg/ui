@@ -27,17 +27,12 @@ const gridVariants = cva("grid", {
 });
 
 export interface GridProps
-    extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof gridVariants> { }
+    extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof gridVariants> {}
 
 const Grid = React.forwardRef<HTMLDivElement, GridProps>(
     ({ className, cols, gap, ...props }, ref) => (
-        <div
-            ref={ref}
-            className={cn(gridVariants({ cols, gap, className }))}
-            {...props}
-        />
-    )
+        <div ref={ref} className={cn(gridVariants({ cols, gap, className }))} {...props} />
+    ),
 );
 Grid.displayName = "Grid";
 

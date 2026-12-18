@@ -12,11 +12,7 @@ import {
 } from "./lib/public-api.js";
 import { loadComponentProps } from "./lib/props.js";
 import { buildCatalog } from "./lib/catalog.js";
-import {
-    escapeMarkdownText,
-    escapeTableCell,
-    formatCodeSpan,
-} from "./lib/markdown.js";
+import { escapeMarkdownText, escapeTableCell, formatCodeSpan } from "./lib/markdown.js";
 
 const DOCS_DIR = path.join(ROOT_DIR, "docs");
 const CATALOG_PATH = path.join(DOCS_DIR, "catalog.json");
@@ -26,12 +22,14 @@ function capitalize(value) {
 }
 
 function kindLabel(kind) {
-    return {
-        component: "Component",
-        hook: "Hook",
-        utility: "Utility",
-        type: "Type",
-    }[kind] ?? "Export";
+    return (
+        {
+            component: "Component",
+            hook: "Hook",
+            utility: "Utility",
+            type: "Type",
+        }[kind] ?? "Export"
+    );
 }
 
 function renderExport(moduleRecord, entry, meta) {
@@ -57,9 +55,7 @@ function renderProps(componentProps) {
         lines.push("| --- | --- | --- | --- |");
 
         for (const prop of component.props) {
-            const description = prop.description
-                ? escapeTableCell(prop.description)
-                : "—";
+            const description = prop.description ? escapeTableCell(prop.description) : "—";
             lines.push(
                 `| ${formatCodeSpan(prop.name)} | ${formatCodeSpan(prop.type)} | ${
                     prop.required ? "Yes" : "No"
@@ -87,8 +83,7 @@ function renderModule(moduleRecord, meta, componentProps) {
     const primaryComponent =
         moduleRecord.runtimeExports.find(
             (entry) => entry.kind === "component" && entry.name === docName,
-        ) ??
-        moduleRecord.runtimeExports.find((entry) => entry.kind === "component");
+        ) ?? moduleRecord.runtimeExports.find((entry) => entry.kind === "component");
     const primaryHook = moduleRecord.runtimeExports.find((entry) => entry.kind === "hook");
 
     const lines = [];
@@ -177,7 +172,8 @@ function generateDocs() {
         }
     }
 
-    const removedSuffix = removed > 0 ? ` Removed ${removed} stale doc${removed === 1 ? "" : "s"}.` : "";
+    const removedSuffix =
+        removed > 0 ? ` Removed ${removed} stale doc${removed === 1 ? "" : "s"}.` : "";
     console.log(
         `Generated ${generated.length} component docs and docs/catalog.json from TypeScript source.${removedSuffix}`,
     );

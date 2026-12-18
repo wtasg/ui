@@ -28,7 +28,7 @@ export interface FooterProps extends React.HTMLAttributes<HTMLElement> {
 const Footer = React.forwardRef<HTMLElement, FooterProps>(
     (
         { className, logo, description, columns, socialLinks, bottomContent, children, ...props },
-        ref
+        ref,
     ) => (
         <footer
             ref={ref}
@@ -94,16 +94,14 @@ const Footer = React.forwardRef<HTMLElement, FooterProps>(
                 {/* Bottom bar */}
                 {bottomContent && (
                     <div className="border-t border-neutral-200 py-6">
-                        <div className="text-center text-sm text-neutral-500">
-                            {bottomContent}
-                        </div>
+                        <div className="text-center text-sm text-neutral-500">{bottomContent}</div>
                     </div>
                 )}
 
                 {children}
             </Container>
         </footer>
-    )
+    ),
 );
 Footer.displayName = "Footer";
 

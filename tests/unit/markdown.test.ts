@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-    escapeMarkdownText,
-    escapeTableCell,
-    formatCodeSpan,
-} from "../../scripts/lib/markdown.js";
+import { escapeMarkdownText, escapeTableCell, formatCodeSpan } from "../../scripts/lib/markdown.js";
 
 describe("Markdown escaping for generated docs", () => {
     it("escapes HTML entities and pipes in prose", () => {
@@ -34,9 +30,7 @@ describe("Markdown escaping for generated docs", () => {
     });
 
     it("formats code spans safely without breaking on backticks or table pipes", () => {
-        expect(formatCodeSpan("Array<string> | null")).toBe(
-            "`Array<string> \\| null`",
-        );
+        expect(formatCodeSpan("Array<string> | null")).toBe("`Array<string> \\| null`");
         expect(formatCodeSpan("Promise<Record<string, unknown>>")).toBe(
             "`Promise<Record<string, unknown>>`",
         );

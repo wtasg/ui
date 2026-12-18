@@ -25,21 +25,28 @@ Under frameworks such as the Next.js App Router, components that use hooks, cont
 ```tsx
 "use client";
 
-import { Button, Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@wtasnorg/ui";
+import {
+    Button,
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@wtasnorg/ui";
 
 export function ClientDialog() {
-  return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button>Open dialog</Button>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Client boundary example</DialogTitle>
-        </DialogHeader>
-      </DialogContent>
-    </Dialog>
-  );
+    return (
+        <Dialog>
+            <DialogTrigger asChild>
+                <Button>Open dialog</Button>
+            </DialogTrigger>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Client boundary example</DialogTitle>
+                </DialogHeader>
+            </DialogContent>
+        </Dialog>
+    );
 }
 ```
 
@@ -57,8 +64,8 @@ Keep server components responsible for data fetching and layout, then pass seria
 import { useMediaQuery } from "@wtasnorg/ui";
 
 export function ViewportLabel() {
-  const isDesktop = useMediaQuery("(min-width: 768px)");
-  return <span>{isDesktop ? "Desktop" : "Compact"}</span>;
+    const isDesktop = useMediaQuery("(min-width: 768px)");
+    return <span>{isDesktop ? "Desktop" : "Compact"}</span>;
 }
 ```
 

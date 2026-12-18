@@ -38,7 +38,11 @@ function getFreePort() {
             const port = typeof address === "object" && address ? address.port : null;
             server.close(() => {
                 if (port === null) {
-                    reject(new Error("Unable to allocate a local port for the Storybook preview server"));
+                    reject(
+                        new Error(
+                            "Unable to allocate a local port for the Storybook preview server",
+                        ),
+                    );
                     return;
                 }
                 resolve(port);
@@ -167,7 +171,9 @@ async function collectRunMetrics(page, scene, baseUrl) {
 
     return {
         storyMountMs: round(storyMountMs, 2),
-        ...(scene.interaction ? { interactionMs: interactionMs === null ? null : round(interactionMs, 2) } : {}),
+        ...(scene.interaction
+            ? { interactionMs: interactionMs === null ? null : round(interactionMs, 2) }
+            : {}),
         ...Object.fromEntries(
             Object.entries(pageMetrics).map(([key, value]) => [
                 key,
@@ -204,7 +210,9 @@ export async function collectBrowserMetrics({ samples = 3, scenes = BROWSER_SCEN
     const storybookIndex = path.join(ROOT_DIR, "storybook-static/index.html");
 
     if (!fs.existsSync(storybookIndex)) {
-        throw new Error("Missing storybook-static/index.html. Run `npm run build-storybook` before browser performance tests.");
+        throw new Error(
+            "Missing storybook-static/index.html. Run `npm run build-storybook` before browser performance tests.",
+        );
     }
 
     const server = await startPreviewServer();
@@ -214,7 +222,9 @@ export async function collectBrowserMetrics({ samples = 3, scenes = BROWSER_SCEN
         try {
             browser = await chromium.launch();
         } catch (error) {
-            throw new Error(`Unable to launch Chromium for performance tests: ${error.message}. Run \`npx playwright install chromium\` locally.`);
+            throw new Error(
+                `Unable to launch Chromium for performance tests: ${error.message}. Run \`npx playwright install chromium\` locally.`,
+            );
         }
 
         const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });

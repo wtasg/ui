@@ -1,14 +1,14 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
-import { 
-  Dialog, 
-  DialogTrigger, 
-  DialogContent, 
-  DialogHeader, 
-  DialogTitle, 
-  DialogDescription,
-  DialogFooter,
-  DialogClose
+import {
+    Dialog,
+    DialogTrigger,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogDescription,
+    DialogFooter,
+    DialogClose,
 } from "../../src/packages/ui/src/components/Dialog";
 import { Button } from "../../src/packages/ui/src/primitives/Button";
 import * as React from "react";
@@ -39,7 +39,7 @@ describe("Dialog", () => {
                         </DialogClose>
                     </DialogFooter>
                 </DialogContent>
-            </Dialog>
+            </Dialog>,
         );
 
         fireEvent.click(screen.getByText("Open Dialog"));

@@ -15,12 +15,12 @@ const FormTextarea = React.forwardRef<HTMLTextAreaElement, FormTextareaProps>(
                     baseInputClasses,
                     "min-h-30 resize-y py-3",
                     hasError ? "border-red-500 focus:ring-red-500" : "border-neutral-300",
-                    className
+                    className,
                 )}
                 {...props}
             />
         );
-    }
+    },
 );
 
 FormTextarea.displayName = "FormTextarea";

@@ -162,7 +162,8 @@ export function compareToBaseline(metrics, baseline, warningThresholdPercent = 1
         environment: baseline.environment ?? null,
         warningThresholdPercent,
         comparisons,
-        regressions: comparisons.filter((comparison) => comparison.direction === "regressed").length,
+        regressions: comparisons.filter((comparison) => comparison.direction === "regressed")
+            .length,
     };
 }
 
@@ -187,7 +188,10 @@ export function createReport({
 
     const microbenchmarkResults = microbenchmarks.map((benchmark) => {
         const spec = budgets.microbenchmarks?.[benchmark.id] ?? {};
-        const { checks, passed } = ensureChecks(evaluateMicrobenchmarkBudget(benchmark, spec), "microbenchmark");
+        const { checks, passed } = ensureChecks(
+            evaluateMicrobenchmarkBudget(benchmark, spec),
+            "microbenchmark",
+        );
         collectChecks(violations, "microbenchmarks", benchmark.id, benchmark.label, checks);
         return {
             ...benchmark,
@@ -387,7 +391,10 @@ export function renderMarkdownReport(report) {
     );
     lines.push("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |");
     for (const benchmark of report.microbenchmarks ?? []) {
-        const budget = benchmark.budgetMs === null ? "no budget configured" : `median ≤ ${benchmark.budgetMs} ms`;
+        const budget =
+            benchmark.budgetMs === null
+                ? "no budget configured"
+                : `median ≤ ${benchmark.budgetMs} ms`;
         lines.push(
             `| ${benchmark.label} | ${benchmark.iterations} | ${benchmark.samples} | ${formatMilliseconds(benchmark.medianMs)} | ${formatMilliseconds(benchmark.meanMs)} | ${formatMilliseconds(benchmark.minMs)} | ${formatMilliseconds(benchmark.maxMs)} | ${(benchmark.msPerOp * 1000).toFixed(2)} | ${Math.round(benchmark.opsPerSec)} | ${budget} | ${statusLabel(benchmark.passed)} |`,
         );
@@ -397,12 +404,16 @@ export function renderMarkdownReport(report) {
     if (report.browser) {
         lines.push("## Browser Scenes");
         lines.push("");
-        lines.push(`Median of ${report.browser.samples} sample${report.browser.samples === 1 ? "" : "s"} per scene.`);
+        lines.push(
+            `Median of ${report.browser.samples} sample${report.browser.samples === 1 ? "" : "s"} per scene.`,
+        );
         lines.push("");
         lines.push(
             "| Scene | Story | Story mount | DCL | FCP | First paint | Load | DOM nodes | Resources | Transfer | Interaction | Budgets | Status |",
         );
-        lines.push("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |");
+        lines.push(
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |",
+        );
         for (const scene of report.browser.scenes) {
             lines.push(
                 `| ${scene.label} | \`${scene.storyId}\` | ${formatMilliseconds(scene.metrics.storyMountMs)} | ${formatMilliseconds(scene.metrics.domContentLoadedMs)} | ${formatMilliseconds(scene.metrics.firstContentfulPaintMs)} | ${formatMilliseconds(scene.metrics.firstPaintMs)} | ${formatMilliseconds(scene.metrics.loadMs)} | ${scene.metrics.domNodes ?? "—"} | ${scene.metrics.resourceCount ?? "—"} | ${formatMetricValue("transferBytes", scene.metrics.transferBytes)} | ${formatMilliseconds(scene.metrics.interactionMs)} | ${formatBrowserBudgets(scene.checks)} | ${statusLabel(scene.passed)} |`,
@@ -427,9 +438,10 @@ export function renderMarkdownReport(report) {
         lines.push("| Metric | Current | Baseline | Delta | Direction |");
         lines.push("| --- | ---: | ---: | ---: | --- |");
         for (const comparison of report.baseline.comparisons) {
-            const delta = comparison.deltaPercent === null
-                ? "—"
-                : `${comparison.deltaPercent > 0 ? "+" : ""}${comparison.deltaPercent.toFixed(2)}%`;
+            const delta =
+                comparison.deltaPercent === null
+                    ? "—"
+                    : `${comparison.deltaPercent > 0 ? "+" : ""}${comparison.deltaPercent.toFixed(2)}%`;
             lines.push(
                 `| ${comparison.label} | ${formatMetricValue(comparison.id, comparison.current)} | ${formatMetricValue(comparison.id, comparison.baseline)} | ${delta} | ${comparison.direction} |`,
             );

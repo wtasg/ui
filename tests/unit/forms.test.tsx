@@ -24,11 +24,13 @@ describe("form primitives", () => {
                 <FormInput id="email" hasError placeholder="you@example.com" />
                 <FormHint>We never share your email.</FormHint>
                 <FormError>Email is required.</FormError>
-            </FormField>
+            </FormField>,
         );
 
         expect(screen.getByText("Email")).toBeTruthy();
-        expect(screen.getByPlaceholderText("you@example.com").className).toContain("border-red-500");
+        expect(screen.getByPlaceholderText("you@example.com").className).toContain(
+            "border-red-500",
+        );
         expect(screen.getByText("We never share your email.")).toBeTruthy();
         expect(screen.getByText("Email is required.")).toBeTruthy();
     });
@@ -45,7 +47,7 @@ describe("form primitives", () => {
                 <FormSelect aria-label="Unlabelled select" defaultValue="one">
                     <option value="one">One</option>
                 </FormSelect>
-            </>
+            </>,
         );
 
         expect(screen.getByRole("combobox", { name: "Role" })).toBeTruthy();
@@ -63,7 +65,7 @@ describe("form primitives", () => {
                 </FormActions>
                 <FormSpinner />
                 <FormSuccessMessage>Saved successfully.</FormSuccessMessage>
-            </>
+            </>,
         );
 
         expect(screen.getByText("or")).toBeTruthy();
@@ -76,7 +78,7 @@ describe("form primitives", () => {
         render(
             <SubmitButton loading loadingLabel="Saving...">
                 Save
-            </SubmitButton>
+            </SubmitButton>,
         );
 
         const button = screen.getByRole("button", { name: "Saving..." });
@@ -99,11 +101,13 @@ describe("form primitives", () => {
                 </FormCheckbox>
                 <FormCheckbox id="default-checkbox" name="default" hasError />
                 <FormCheckbox id="custom-checkbox" name="custom" aria-label="Custom checkbox" />
-            </>
+            </>,
         );
 
         expect(screen.getByRole("checkbox", { name: "Child label" })).toBeTruthy();
-        expect(screen.getByRole("checkbox", { name: "Checkbox" }).className).toContain("border-red-500");
+        expect(screen.getByRole("checkbox", { name: "Checkbox" }).className).toContain(
+            "border-red-500",
+        );
         expect(screen.getByRole("checkbox", { name: "Custom checkbox" })).toBeTruthy();
     });
 
@@ -116,7 +120,7 @@ describe("form primitives", () => {
                 <FormSelect defaultValue="one">
                     <option value="one">One</option>
                 </FormSelect>
-            </>
+            </>,
         );
 
         const custom = screen.getByRole("combobox", { name: "Custom select" });

@@ -1,5 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { validateEmail, validateRequired, validateMinLength, validateContactForm, validateContactFormField } from "../../src/packages/ui/src/forms/form.validation";
+import {
+    validateEmail,
+    validateRequired,
+    validateMinLength,
+    validateContactForm,
+    validateContactFormField,
+} from "../../src/packages/ui/src/forms/form.validation";
 
 describe("form.validation", () => {
     describe("validateEmail", () => {
@@ -43,10 +49,12 @@ describe("form.validation", () => {
                 email: "test@example.com",
                 subject: "Support Request",
                 message: "This is a long enough message for testing purposes.",
-                consent: true
+                consent: true,
             };
             const result = validateContactForm(data);
-            expect(Object.keys(result).every(k => result[k as keyof typeof result] === undefined)).toBe(true);
+            expect(
+                Object.keys(result).every((k) => result[k as keyof typeof result] === undefined),
+            ).toBe(true);
         });
 
         it("returns errors for invalid data", () => {
@@ -55,7 +63,7 @@ describe("form.validation", () => {
                 email: "invalid",
                 subject: "A".repeat(121),
                 message: "", // empty
-                consent: false
+                consent: false,
             };
             const result = validateContactForm(data);
             expect(result.name).toBe("Name must be at least 2 characters.");
@@ -71,19 +79,19 @@ describe("form.validation", () => {
                 email: "test@example.com",
                 subject: "Sub",
                 message: "This is a valid message.",
-                consent: false
+                consent: false,
             };
             const result = validateContactForm(data);
             expect(result.consent).toBe("Consent is required before submitting.");
         });
 
         it("validates message max length", () => {
-             const data = {
+            const data = {
                 name: "Anubhav",
                 email: "test@example.com",
                 subject: "Sub",
                 message: "A".repeat(2001),
-                consent: true
+                consent: true,
             };
             const result = validateContactForm(data);
             expect(result.message).toBe("Message must be 2000 characters or fewer.");
@@ -94,7 +102,7 @@ describe("form.validation", () => {
                 email: "test@example.com",
                 subject: "Sub",
                 message: "12345", // too short (min 10)
-                consent: true
+                consent: true,
             };
             const result = validateContactForm(data);
             expect(result.message).toBe("Message must be at least 10 characters.");
@@ -106,7 +114,7 @@ describe("form.validation", () => {
                 email: "  test@example.com  ",
                 subject: "  Support Request  ",
                 message: "  This is a valid message.  ",
-                consent: true
+                consent: true,
             };
 
             expect(validateContactForm(data)).toEqual({
@@ -123,12 +131,12 @@ describe("form.validation", () => {
         });
 
         it("returns undefined for unknown fields", () => {
-             const data = {
+            const data = {
                 name: "Anubhav",
                 email: "test@example.com",
                 subject: "Sub",
                 message: "This is a valid message.",
-                consent: true
+                consent: true,
             };
             // @ts-ignore - testing fallthrough
             const result = validateContactFormField(data, "unknown");

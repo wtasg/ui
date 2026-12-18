@@ -30,8 +30,7 @@ const dividerVariants = cva("shrink-0 bg-neutral-200", {
 });
 
 export interface DividerProps
-    extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof dividerVariants> {
+    extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof dividerVariants> {
     decorative?: boolean;
 }
 
@@ -44,7 +43,7 @@ const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
             className={cn(dividerVariants({ orientation, spacing, className }))}
             {...props}
         />
-    )
+    ),
 );
 Divider.displayName = "Divider";
 

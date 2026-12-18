@@ -29,8 +29,7 @@ export interface FeatureItem {
 }
 
 export interface FeatureSectionProps
-    extends React.HTMLAttributes<HTMLElement>,
-    VariantProps<typeof featureSectionVariants> {
+    extends React.HTMLAttributes<HTMLElement>, VariantProps<typeof featureSectionVariants> {
     /** Section heading */
     heading?: React.ReactNode;
     /** Section subtitle */
@@ -40,10 +39,7 @@ export interface FeatureSectionProps
 }
 
 const FeatureSection = React.forwardRef<HTMLElement, FeatureSectionProps>(
-    (
-        { className, heading, subtitle, features, columns, spacing, children, ...props },
-        ref
-    ) => {
+    ({ className, heading, subtitle, features, columns, spacing, children, ...props }, ref) => {
         const gridCols = {
             2: "sm:grid-cols-2",
             3: "sm:grid-cols-2 lg:grid-cols-3",
@@ -90,7 +86,7 @@ const FeatureSection = React.forwardRef<HTMLElement, FeatureSectionProps>(
                 </Container>
             </section>
         );
-    }
+    },
 );
 FeatureSection.displayName = "FeatureSection";
 

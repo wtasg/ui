@@ -24,10 +24,7 @@ export interface NavbarProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
-    (
-        { className, logo, items, actions, sticky = true, renderNav, children, ...props },
-        ref
-    ) => {
+    ({ className, logo, items, actions, sticky = true, renderNav, children, ...props }, ref) => {
         const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
         return (
@@ -36,7 +33,7 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                 className={cn(
                     "w-full border-b border-neutral-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60",
                     sticky && "sticky top-0 z-50",
-                    className
+                    className,
                 )}
                 {...props}
             >
@@ -51,15 +48,15 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                                 {renderNav
                                     ? renderNav(items)
                                     : items.map((item, index) => (
-                                        <a
-                                            key={index}
-                                            href={sanitizeLinkHref(item.href)}
-                                            onClick={item.onClick}
-                                            className="text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-900"
-                                        >
-                                            {item.label}
-                                        </a>
-                                    ))}
+                                          <a
+                                              key={index}
+                                              href={sanitizeLinkHref(item.href)}
+                                              onClick={item.onClick}
+                                              className="text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-900"
+                                          >
+                                              {item.label}
+                                          </a>
+                                      ))}
                             </nav>
                         )}
 
@@ -147,7 +144,7 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                 {children}
             </header>
         );
-    }
+    },
 );
 Navbar.displayName = "Navbar";
 

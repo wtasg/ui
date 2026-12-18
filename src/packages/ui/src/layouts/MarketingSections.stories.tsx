@@ -155,7 +155,9 @@ export const CardGrid: Story = {
                 <Card key={category}>
                     <CardHeader>
                         <CardTitle>{category}</CardTitle>
-                        <CardDescription>Explore the {category.toLowerCase()} catalog.</CardDescription>
+                        <CardDescription>
+                            Explore the {category.toLowerCase()} catalog.
+                        </CardDescription>
                     </CardHeader>
                     <CardContent className="pt-4">
                         <Badge variant="secondary">{category}</Badge>

@@ -17,8 +17,9 @@ const featureSectionHeaderVariants = cva("flex gap-4", {
 });
 
 export interface FeatureSectionHeaderProps
-    extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof featureSectionHeaderVariants> {
+    extends
+        React.HTMLAttributes<HTMLDivElement>,
+        VariantProps<typeof featureSectionHeaderVariants> {
     heading: React.ReactNode;
     subtitle?: React.ReactNode;
     actions?: React.ReactNode;
@@ -26,7 +27,11 @@ export interface FeatureSectionHeaderProps
 
 const FeatureSectionHeader = React.forwardRef<HTMLDivElement, FeatureSectionHeaderProps>(
     ({ className, align, heading, subtitle, actions, ...props }, ref) => (
-        <div ref={ref} className={cn(featureSectionHeaderVariants({ align, className }))} {...props}>
+        <div
+            ref={ref}
+            className={cn(featureSectionHeaderVariants({ align, className }))}
+            {...props}
+        >
             <div className="space-y-2">
                 <Heading as="h2" size="lg">
                     {heading}
@@ -39,7 +44,7 @@ const FeatureSectionHeader = React.forwardRef<HTMLDivElement, FeatureSectionHead
             </div>
             {actions}
         </div>
-    )
+    ),
 );
 
 FeatureSectionHeader.displayName = "FeatureSectionHeader";

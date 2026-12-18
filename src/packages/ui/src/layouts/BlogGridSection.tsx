@@ -10,8 +10,7 @@ export interface BlogPost {
     href?: string;
 }
 
-export interface BlogGridSectionProps
-    extends React.HTMLAttributes<HTMLElement> {
+export interface BlogGridSectionProps extends React.HTMLAttributes<HTMLElement> {
     /** Section heading */
     heading?: React.ReactNode;
     /** Section subtitle */
@@ -24,11 +23,7 @@ export interface BlogGridSectionProps
 
 const BlogGridSection = React.forwardRef<HTMLElement, BlogGridSectionProps>(
     ({ className, heading, subtitle, posts, renderPost, children, ...props }, ref) => (
-        <section
-            ref={ref}
-            className={cn("w-full py-12 md:py-16", className)}
-            {...props}
-        >
+        <section ref={ref} className={cn("w-full py-12 md:py-16", className)} {...props}>
             <Container>
                 {(heading || subtitle) && (
                     <div className="mb-12 text-center">
@@ -37,9 +32,7 @@ const BlogGridSection = React.forwardRef<HTMLElement, BlogGridSectionProps>(
                                 {heading}
                             </h2>
                         )}
-                        {subtitle && (
-                            <p className="mt-4 text-lg text-neutral-600">{subtitle}</p>
-                        )}
+                        {subtitle && <p className="mt-4 text-lg text-neutral-600">{subtitle}</p>}
                     </div>
                 )}
                 {posts && posts.length > 0 && (
@@ -59,24 +52,28 @@ const BlogGridSection = React.forwardRef<HTMLElement, BlogGridSectionProps>(
                                     )}
                                     <div className="flex flex-1 flex-col p-6">
                                         {post.meta && (
-                                            <div className="mb-2 text-sm text-neutral-500">{post.meta}</div>
+                                            <div className="mb-2 text-sm text-neutral-500">
+                                                {post.meta}
+                                            </div>
                                         )}
                                         <h3 className="mb-2 text-lg font-semibold text-neutral-900 group-hover:text-primary-600">
                                             {post.title}
                                         </h3>
                                         {post.excerpt && (
-                                            <p className="flex-1 text-neutral-600">{post.excerpt}</p>
+                                            <p className="flex-1 text-neutral-600">
+                                                {post.excerpt}
+                                            </p>
                                         )}
                                     </div>
                                 </article>
-                            )
+                            ),
                         )}
                     </div>
                 )}
                 {children}
             </Container>
         </section>
-    )
+    ),
 );
 BlogGridSection.displayName = "BlogGridSection";
 

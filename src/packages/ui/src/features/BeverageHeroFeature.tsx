@@ -22,8 +22,7 @@ const beverageHeroFeatureVariants = cva("relative", {
 });
 
 export interface BeverageHeroFeatureProps
-    extends React.HTMLAttributes<HTMLElement>,
-    VariantProps<typeof beverageHeroFeatureVariants> {
+    extends React.HTMLAttributes<HTMLElement>, VariantProps<typeof beverageHeroFeatureVariants> {
     eyebrow?: React.ReactNode;
     heading: React.ReactNode;
     description?: React.ReactNode;
@@ -47,7 +46,7 @@ const BeverageHeroFeature = React.forwardRef<HTMLElement, BeverageHeroFeaturePro
             onSecondaryAction,
             ...props
         },
-        ref
+        ref,
     ) => (
         <Section
             ref={ref}
@@ -57,7 +56,12 @@ const BeverageHeroFeature = React.forwardRef<HTMLElement, BeverageHeroFeaturePro
         >
             <Container>
                 <Stack gap="lg" className="mx-auto max-w-3xl text-center">
-                    <Text as="span" weight="semibold" color="primary" className="tracking-wide uppercase">
+                    <Text
+                        as="span"
+                        weight="semibold"
+                        color="primary"
+                        className="tracking-wide uppercase"
+                    >
                         {eyebrow}
                     </Text>
                     <Heading as="h1" size="2xl">
@@ -79,7 +83,7 @@ const BeverageHeroFeature = React.forwardRef<HTMLElement, BeverageHeroFeaturePro
                 </Stack>
             </Container>
         </Section>
-    )
+    ),
 );
 
 BeverageHeroFeature.displayName = "BeverageHeroFeature";

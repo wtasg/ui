@@ -16,7 +16,16 @@ const meta = {
     argTypes: {
         priority: {
             control: "select",
-            options: ["primary", "secondary", "tertiary", "ghost", "danger", "success", "warning", "link"],
+            options: [
+                "primary",
+                "secondary",
+                "tertiary",
+                "ghost",
+                "danger",
+                "success",
+                "warning",
+                "link",
+            ],
         },
         size: {
             control: "select",

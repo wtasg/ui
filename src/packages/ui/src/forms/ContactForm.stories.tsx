@@ -43,7 +43,10 @@ export const Submitting: Story = {
 
         await userEvent.type(canvas.getByLabelText("Name"), "Ada Lovelace");
         await userEvent.type(canvas.getByLabelText("Email"), "ada@example.com");
-        await userEvent.type(canvas.getByLabelText("Message"), "I would like to learn more about the library.");
+        await userEvent.type(
+            canvas.getByLabelText("Message"),
+            "I would like to learn more about the library.",
+        );
         await userEvent.click(
             canvas.getByRole("checkbox", { name: "I agree to be contacted regarding my inquiry." }),
         );
@@ -63,13 +66,18 @@ export const Interactive: Story = {
         await userEvent.type(canvas.getByLabelText("Name"), "Ada Lovelace");
         await userEvent.type(canvas.getByLabelText("Email"), "ada@example.com");
         await userEvent.type(canvas.getByLabelText("Subject"), "Partnership inquiry");
-        await userEvent.type(canvas.getByLabelText("Message"), "I would like to learn more about the library.");
+        await userEvent.type(
+            canvas.getByLabelText("Message"),
+            "I would like to learn more about the library.",
+        );
         await userEvent.click(
             canvas.getByRole("checkbox", { name: "I agree to be contacted regarding my inquiry." }),
         );
         await userEvent.click(canvas.getByRole("button", { name: "Send Message" }));
 
-        await expect(await screen.findByText("Your message has been sent successfully.")).toBeVisible();
+        await expect(
+            await screen.findByText("Your message has been sent successfully."),
+        ).toBeVisible();
         await expect(canvas.getByLabelText("Name")).toHaveValue("");
     },
 };

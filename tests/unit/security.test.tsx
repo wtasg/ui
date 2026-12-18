@@ -26,7 +26,7 @@ describe("security hardening", () => {
                 <ButtonLink href="data:text/html,<script>alert(1)</script>">
                     Unsafe ButtonLink
                 </ButtonLink>
-            </>
+            </>,
         );
 
         const unsafeButton = screen.getByText("Unsafe button link").closest("a");
@@ -47,7 +47,7 @@ describe("security hardening", () => {
         render(
             <Button href="https://example.com" target="_blank" rel="opener custom">
                 External
-            </Button>
+            </Button>,
         );
 
         const anchor = screen.getByRole("link", { name: "External" });
@@ -61,7 +61,7 @@ describe("security hardening", () => {
         render(
             <Button href="/account" disabled onContextMenu={onContextMenu}>
                 Disabled account
-            </Button>
+            </Button>,
         );
 
         const anchor = screen.getByRole("link", { name: "Disabled account" });
@@ -93,7 +93,7 @@ describe("security hardening", () => {
                         },
                     ]}
                 />
-            </>
+            </>,
         );
 
         expect(screen.getByText("Unsafe nav").closest("a")?.getAttribute("href")).toBeNull();
@@ -120,12 +120,10 @@ describe("security hardening", () => {
                         </NavigationMenuLink>
                     </NavigationMenuItem>
                 </NavigationMenuList>
-            </NavigationMenu>
+            </NavigationMenu>,
         );
 
-        expect(
-            screen.getByText("Unsafe menu link").closest("a")?.getAttribute("href"),
-        ).toBeNull();
+        expect(screen.getByText("Unsafe menu link").closest("a")?.getAttribute("href")).toBeNull();
         const external = screen.getByText("External menu link").closest("a");
         expect(external?.getAttribute("href")).toBe("https://example.com");
         expect(external?.getAttribute("rel")).toBe("noopener noreferrer");
@@ -153,7 +151,7 @@ describe("security hardening", () => {
                         },
                     ]}
                 />
-            </>
+            </>,
         );
 
         expect(screen.getByText("UA")).toBeTruthy();

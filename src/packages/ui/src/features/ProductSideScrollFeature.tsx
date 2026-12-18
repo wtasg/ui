@@ -21,8 +21,7 @@ export interface ProductSideScrollItem {
     imageAlt?: string;
 }
 
-export interface ProductSideScrollFeatureProps
-    extends React.HTMLAttributes<HTMLElement> {
+export interface ProductSideScrollFeatureProps extends React.HTMLAttributes<HTMLElement> {
     heading?: React.ReactNode;
     subtitle?: React.ReactNode;
     categories?: string[];
@@ -32,10 +31,7 @@ export interface ProductSideScrollFeatureProps
     onViewDetails?: (item: ProductSideScrollItem) => void;
 }
 
-const ProductSideScrollFeature = React.forwardRef<
-    HTMLElement,
-    ProductSideScrollFeatureProps
->(
+const ProductSideScrollFeature = React.forwardRef<HTMLElement, ProductSideScrollFeatureProps>(
     (
         {
             heading = "Our Popular Products",
@@ -48,7 +44,7 @@ const ProductSideScrollFeature = React.forwardRef<
             className,
             ...props
         },
-        ref
+        ref,
     ) => (
         <Section ref={ref} spacing="lg" className={className} {...props}>
             <Container>
@@ -74,7 +70,10 @@ const ProductSideScrollFeature = React.forwardRef<
                             {items.map((item) => {
                                 const safeImageSrc = sanitizeImageSrc(item.imageSrc);
                                 return (
-                                    <HorizontalScrollerItem key={item.id} className="min-w-[260px] sm:min-w-[280px]">
+                                    <HorizontalScrollerItem
+                                        key={item.id}
+                                        className="min-w-[260px] sm:min-w-[280px]"
+                                    >
                                         <Card variant="default" className="h-full" padding="none">
                                             <CardHeader className="p-4 pb-0">
                                                 <div className="aspect-square overflow-hidden rounded-md bg-neutral-100">
@@ -94,8 +93,14 @@ const ProductSideScrollFeature = React.forwardRef<
                                                 </div>
                                             </CardHeader>
                                             <CardContent className="p-4">
-                                                <CardTitle className="text-lg">{item.name}</CardTitle>
-                                                <Text weight="semibold" color="primary" className="mt-2">
+                                                <CardTitle className="text-lg">
+                                                    {item.name}
+                                                </CardTitle>
+                                                <Text
+                                                    weight="semibold"
+                                                    color="primary"
+                                                    className="mt-2"
+                                                >
                                                     {item.price}
                                                 </Text>
                                             </CardContent>
@@ -117,7 +122,7 @@ const ProductSideScrollFeature = React.forwardRef<
                 </div>
             </Container>
         </Section>
-    )
+    ),
 );
 
 ProductSideScrollFeature.displayName = "ProductSideScrollFeature";

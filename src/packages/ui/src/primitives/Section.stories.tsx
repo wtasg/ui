@@ -49,7 +49,9 @@ export const Backgrounds: Story = {
             {(["default", "muted", "primary", "accent", "dark"] as const).map((background) => (
                 <Section key={background} background={background} spacing="sm">
                     <div className="mx-auto max-w-3xl px-6">
-                        <h3 className="text-lg font-semibold capitalize">{background} background</h3>
+                        <h3 className="text-lg font-semibold capitalize">
+                            {background} background
+                        </h3>
                     </div>
                 </Section>
             ))}
@@ -61,7 +63,12 @@ export const Spacing: Story = {
     render: () => (
         <div>
             {(["none", "sm", "default", "lg", "xl"] as const).map((spacing) => (
-                <Section key={spacing} spacing={spacing} background="muted" className="border-b border-neutral-200">
+                <Section
+                    key={spacing}
+                    spacing={spacing}
+                    background="muted"
+                    className="border-b border-neutral-200"
+                >
                     <div className="mx-auto max-w-3xl px-6 text-sm text-neutral-600">
                         spacing {spacing}
                     </div>

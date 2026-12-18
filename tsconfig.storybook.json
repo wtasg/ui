@@ -4,20 +4,10 @@
         "noEmit": true,
         "baseUrl": ".",
         "paths": {
-            "@repo/ui": [
-                "src/packages/ui/src"
-            ],
-            "@repo/ui/*": [
-                "src/packages/ui/src/*"
-            ]
+            "@repo/ui": ["src/packages/ui/src"],
+            "@repo/ui/*": ["src/packages/ui/src/*"]
         }
     },
-    "include": [
-        "src/packages/ui/src/**/*.stories.tsx",
-        ".storybook/**/*.ts"
-    ],
-    "exclude": [
-        "node_modules",
-        "storybook-static"
-    ]
+    "include": ["src/packages/ui/src/**/*.stories.tsx", ".storybook/**/*.ts"],
+    "exclude": ["node_modules", "storybook-static"]
 }

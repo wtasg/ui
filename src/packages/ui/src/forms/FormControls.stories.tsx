@@ -59,12 +59,22 @@ export const ValidationStates: Story = {
         <div className="w-96 space-y-5">
             <FormField>
                 <FormLabel htmlFor="story-error">Work email</FormLabel>
-                <FormInput id="story-error" hasError defaultValue="not-an-email" aria-invalid="true" />
+                <FormInput
+                    id="story-error"
+                    hasError
+                    defaultValue="not-an-email"
+                    aria-invalid="true"
+                />
                 <FormError>Please enter a valid email address.</FormError>
             </FormField>
             <FormField>
                 <FormLabel htmlFor="story-textarea">Message</FormLabel>
-                <FormTextarea id="story-textarea" hasError defaultValue="Too short" aria-invalid="true" />
+                <FormTextarea
+                    id="story-textarea"
+                    hasError
+                    defaultValue="Too short"
+                    aria-invalid="true"
+                />
                 <FormError>Message must be at least 10 characters.</FormError>
             </FormField>
             <FormField>

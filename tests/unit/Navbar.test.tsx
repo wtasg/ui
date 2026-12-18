@@ -19,19 +19,19 @@ describe("Navbar", () => {
     it("toggles mobile menu", () => {
         render(<Navbar items={items} actions={<button>Action</button>} />);
         const toggle = screen.getByLabelText(/toggle navigation menu/i);
-        
+
         fireEvent.click(toggle);
         expect(screen.getAllByText("Home").length).toBeGreaterThan(0);
         expect(screen.getAllByText("Action").length).toBeGreaterThan(0);
-        
+
         fireEvent.click(toggle);
     });
 
     it("triggers onClick and closes mobile menu", () => {
         render(<Navbar items={items} />);
         fireEvent.click(screen.getByLabelText(/toggle navigation menu/i));
-        
-        const aboutLink = screen.getAllByText("About").find(el => el.closest('.md\\:hidden'));
+
+        const aboutLink = screen.getAllByText("About").find((el) => el.closest(".md\\:hidden"));
         if (aboutLink) {
             fireEvent.click(aboutLink);
             expect(items[1].onClick).toHaveBeenCalled();

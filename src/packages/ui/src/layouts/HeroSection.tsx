@@ -24,8 +24,7 @@ const heroVariants = cva("relative flex items-center", {
 });
 
 export interface HeroSectionProps
-    extends React.HTMLAttributes<HTMLElement>,
-    VariantProps<typeof heroVariants> {
+    extends React.HTMLAttributes<HTMLElement>, VariantProps<typeof heroVariants> {
     /** Main heading */
     heading?: React.ReactNode;
     /** Subtitle or description */
@@ -49,13 +48,9 @@ const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
             children,
             ...props
         },
-        ref
+        ref,
     ) => (
-        <section
-            ref={ref}
-            className={cn(heroVariants({ height, align, className }))}
-            {...props}
-        >
+        <section ref={ref} className={cn(heroVariants({ height, align, className }))} {...props}>
             {backgroundElement && (
                 <div className="absolute inset-0 overflow-hidden">{backgroundElement}</div>
             )}
@@ -65,7 +60,7 @@ const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
                         "mx-auto flex max-w-3xl flex-col gap-6",
                         align === "center" && "items-center",
                         align === "right" && "items-end",
-                        align === "left" && "items-start"
+                        align === "left" && "items-start",
                     )}
                 >
                     {heading && (
@@ -74,18 +69,14 @@ const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
                         </h1>
                     )}
                     {subtitle && (
-                        <p className="max-w-2xl text-lg text-neutral-600 sm:text-xl">
-                            {subtitle}
-                        </p>
+                        <p className="max-w-2xl text-lg text-neutral-600 sm:text-xl">{subtitle}</p>
                     )}
-                    {actions && (
-                        <div className="flex flex-wrap gap-4">{actions}</div>
-                    )}
+                    {actions && <div className="flex flex-wrap gap-4">{actions}</div>}
                     {children}
                 </div>
             </Container>
         </section>
-    )
+    ),
 );
 HeroSection.displayName = "HeroSection";
 

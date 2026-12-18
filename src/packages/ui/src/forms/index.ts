@@ -13,4 +13,8 @@ export { FormSuccessMessage, type FormSuccessMessageProps } from "./FormSuccessM
 export { FormTextarea, type FormTextareaProps } from "./FormTextarea";
 export { SubmitButton, type SubmitButtonProps } from "./SubmitButton";
 export type { ContactFormData, ContactFormErrors, ContactFormFieldName } from "./form.types";
-export { hasContactFormErrors, validateContactForm, validateContactFormField } from "./form.validation";
+export {
+    hasContactFormErrors,
+    validateContactForm,
+    validateContactFormField,
+} from "./form.validation";

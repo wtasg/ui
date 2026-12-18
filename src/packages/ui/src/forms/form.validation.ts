@@ -80,7 +80,10 @@ export function validateContactForm(data: ContactFormData): ContactFormErrors {
     };
 }
 
-export function validateContactFormField(data: ContactFormData, field: ContactFormFieldName): string | undefined {
+export function validateContactFormField(
+    data: ContactFormData,
+    field: ContactFormFieldName,
+): string | undefined {
     switch (field) {
         case "name":
             return validateName(data.name.trim());

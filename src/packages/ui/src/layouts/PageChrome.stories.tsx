@@ -1,13 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import componentMeta from "../component-meta.json";
-import {
-    Avatar,
-    Button,
-    Footer,
-    Navbar,
-    ResponsiveWrapper,
-    StickyHeader,
-} from "@repo/ui";
+import { Avatar, Button, Footer, Navbar, ResponsiveWrapper, StickyHeader } from "@repo/ui";
 
 const meta = {
     title: "Layouts/Page chrome",
@@ -81,7 +74,11 @@ export const NavbarWithCustomNav: Story = {
             renderNav={(items) => (
                 <div className="flex items-center gap-4 text-sm font-medium text-neutral-600">
                     {items.map((item) => (
-                        <a key={String(item.label)} href={item.href} className="hover:text-neutral-900">
+                        <a
+                            key={String(item.label)}
+                            href={item.href}
+                            className="hover:text-neutral-900"
+                        >
                             {item.label}
                         </a>
                     ))}

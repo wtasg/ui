@@ -14,12 +14,13 @@ const featureChipVariants = cva(
         defaultVariants: {
             variant: "default",
         },
-    }
+    },
 );
 
 export interface FeatureChipProps
-    extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof featureChipVariants> {}
+    extends
+        React.ButtonHTMLAttributes<HTMLButtonElement>,
+        VariantProps<typeof featureChipVariants> {}
 
 const FeatureChip = React.forwardRef<HTMLButtonElement, FeatureChipProps>(
     ({ className, variant, type = "button", ...props }, ref) => (
@@ -29,7 +30,7 @@ const FeatureChip = React.forwardRef<HTMLButtonElement, FeatureChipProps>(
             className={cn(featureChipVariants({ variant, className }))}
             {...props}
         />
-    )
+    ),
 );
 
 FeatureChip.displayName = "FeatureChip";

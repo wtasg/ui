@@ -19,12 +19,11 @@ const avatarVariants = cva(
         defaultVariants: {
             size: "default",
         },
-    }
+    },
 );
 
 export interface AvatarProps
-    extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof avatarVariants> {
+    extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof avatarVariants> {
     src?: string;
     alt?: string;
     fallback?: string;
@@ -34,11 +33,7 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
     ({ className, size, src, alt, fallback, ...props }, ref) => {
         const safeSrc = sanitizeImageSrc(src);
         return (
-            <div
-                ref={ref}
-                className={cn(avatarVariants({ size, className }))}
-                {...props}
-            >
+            <div ref={ref} className={cn(avatarVariants({ size, className }))} {...props}>
                 {safeSrc ? (
                     <img
                         src={safeSrc}
@@ -52,7 +47,7 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
                 )}
             </div>
         );
-    }
+    },
 );
 Avatar.displayName = "Avatar";
 

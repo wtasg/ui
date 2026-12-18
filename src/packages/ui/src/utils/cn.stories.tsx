@@ -3,12 +3,10 @@ import componentMeta from "../component-meta.json";
 import { cn } from "@repo/ui";
 
 function CnDemo() {
-    const merged = cn(
-        "rounded-md px-3 py-2 text-sm",
-        "px-5",
-        false && "hidden",
-        ["bg-neutral-100", "text-neutral-900"],
-    );
+    const merged = cn("rounded-md px-3 py-2 text-sm", "px-5", false && "hidden", [
+        "bg-neutral-100",
+        "text-neutral-900",
+    ]);
 
     return (
         <div className="space-y-2 text-sm">
@@ -17,7 +15,8 @@ function CnDemo() {
                 {merged}
             </pre>
             <p className="text-neutral-600">
-                The later <code>px-5</code> replaces <code>px-3</code> while conditional classes are ignored.
+                The later <code>px-5</code> replaces <code>px-3</code> while conditional classes are
+                ignored.
             </p>
         </div>
     );

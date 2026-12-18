@@ -9,8 +9,7 @@ export interface Testimonial {
     avatar?: React.ReactNode;
 }
 
-export interface TestimonialSectionProps
-    extends React.HTMLAttributes<HTMLElement> {
+export interface TestimonialSectionProps extends React.HTMLAttributes<HTMLElement> {
     /** Section heading */
     heading?: React.ReactNode;
     /** Section subtitle */
@@ -21,11 +20,7 @@ export interface TestimonialSectionProps
 
 const TestimonialSection = React.forwardRef<HTMLElement, TestimonialSectionProps>(
     ({ className, heading, subtitle, testimonials, children, ...props }, ref) => (
-        <section
-            ref={ref}
-            className={cn("w-full py-12 md:py-16", className)}
-            {...props}
-        >
+        <section ref={ref} className={cn("w-full py-12 md:py-16", className)} {...props}>
             <Container>
                 {(heading || subtitle) && (
                     <div className="mb-12 text-center">
@@ -34,9 +29,7 @@ const TestimonialSection = React.forwardRef<HTMLElement, TestimonialSectionProps
                                 {heading}
                             </h2>
                         )}
-                        {subtitle && (
-                            <p className="mt-4 text-lg text-neutral-600">{subtitle}</p>
-                        )}
+                        {subtitle && <p className="mt-4 text-lg text-neutral-600">{subtitle}</p>}
                     </div>
                 )}
                 {testimonials && testimonials.length > 0 && (
@@ -69,7 +62,7 @@ const TestimonialSection = React.forwardRef<HTMLElement, TestimonialSectionProps
                 {children}
             </Container>
         </section>
-    )
+    ),
 );
 TestimonialSection.displayName = "TestimonialSection";
 

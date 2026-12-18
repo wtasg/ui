@@ -34,7 +34,10 @@ export const Default: Story = {
                     <code>{"<Button>Save changes</Button>"}</code>
                 </pre>
             </TabsContent>
-            <TabsContent value="notes" className="rounded-md border border-neutral-200 p-4 text-sm text-neutral-600">
+            <TabsContent
+                value="notes"
+                className="rounded-md border border-neutral-200 p-4 text-sm text-neutral-600"
+            >
                 Use tabs to switch between related views without leaving the page.
             </TabsContent>
         </Tabs>
@@ -60,7 +63,10 @@ export const Interactive: Story = {
         const canvas = within(canvasElement);
 
         await userEvent.click(canvas.getByRole("tab", { name: "Code" }));
-        await expect(canvas.getByRole("tab", { name: "Code" })).toHaveAttribute("aria-selected", "true");
+        await expect(canvas.getByRole("tab", { name: "Code" })).toHaveAttribute(
+            "aria-selected",
+            "true",
+        );
         await expect(canvas.getByText("<Button>Save changes</Button>")).toBeVisible();
     },
 };

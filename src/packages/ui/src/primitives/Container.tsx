@@ -19,17 +19,12 @@ const containerVariants = cva("mx-auto w-full px-4 sm:px-6 lg:px-8", {
 });
 
 export interface ContainerProps
-    extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof containerVariants> { }
+    extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof containerVariants> {}
 
 const Container = React.forwardRef<HTMLDivElement, ContainerProps>(
     ({ className, size, ...props }, ref) => (
-        <div
-            ref={ref}
-            className={cn(containerVariants({ size, className }))}
-            {...props}
-        />
-    )
+        <div ref={ref} className={cn(containerVariants({ size, className }))} {...props} />
+    ),
 );
 Container.displayName = "Container";
 

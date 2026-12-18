@@ -43,19 +43,9 @@ export {
 
 export { Tabs, TabsList, TabsTrigger, TabsContent } from "./Tabs";
 
-export {
-    Accordion,
-    AccordionItem,
-    AccordionTrigger,
-    AccordionContent,
-} from "./Accordion";
+export { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "./Accordion";
 
-export {
-    Tooltip,
-    TooltipTrigger,
-    TooltipContent,
-    TooltipProvider,
-} from "./Tooltip";
+export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "./Tooltip";
 
 export {
     type ToastActionElement,

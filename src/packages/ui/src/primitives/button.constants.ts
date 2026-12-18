@@ -1,4 +1,11 @@
-export const BUTTON_SHAPES = ["rectangle", "square", "round", "circle", "squircle", "link"] as const;
+export const BUTTON_SHAPES = [
+    "rectangle",
+    "square",
+    "round",
+    "circle",
+    "squircle",
+    "link",
+] as const;
 
 export const BUTTON_PRIORITIES = [
     "primary",

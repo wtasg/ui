@@ -30,7 +30,10 @@ const helpers = [
     { name: "avatarVariants", classes: avatarVariants() },
     { name: "badgeVariants", classes: badgeVariants() },
     { name: "beverageHeroFeatureVariants", classes: beverageHeroFeatureVariants() },
-    { name: "buttonVariants", classes: buttonVariants({ shape: "rectangle", priority: "primary" }) },
+    {
+        name: "buttonVariants",
+        classes: buttonVariants({ shape: "rectangle", priority: "primary" }),
+    },
     { name: "cardGridSectionVariants", classes: cardGridSectionVariants() },
     { name: "cardVariants", classes: cardVariants() },
     { name: "containerVariants", classes: containerVariants() },

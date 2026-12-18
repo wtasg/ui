@@ -1,97 +1,97 @@
 {
-  "version": 1,
-  "bundles": {
-    "package-esm": {
-      "label": "dist/index.js (ESM)",
-      "path": "dist/index.js",
-      "maxRawBytes": 120000,
-      "maxGzipBytes": 22000,
-      "maxBrotliBytes": 20000
+    "version": 1,
+    "bundles": {
+        "package-esm": {
+            "label": "dist/index.js (ESM)",
+            "path": "dist/index.js",
+            "maxRawBytes": 120000,
+            "maxGzipBytes": 22000,
+            "maxBrotliBytes": 20000
+        },
+        "package-cjs": {
+            "label": "dist/index.cjs (CJS)",
+            "path": "dist/index.cjs",
+            "maxRawBytes": 135000,
+            "maxGzipBytes": 23000,
+            "maxBrotliBytes": 21000
+        },
+        "package-css": {
+            "label": "dist/index.css",
+            "path": "dist/index.css",
+            "maxRawBytes": 6000,
+            "maxGzipBytes": 2000,
+            "maxBrotliBytes": 1800
+        },
+        "showcase-js": {
+            "label": "io/assets/*.js",
+            "glob": "io/assets/*.js",
+            "maxRawBytes": 450000,
+            "maxGzipBytes": 140000,
+            "maxBrotliBytes": 120000
+        },
+        "showcase-css": {
+            "label": "io/assets/*.css",
+            "glob": "io/assets/*.css",
+            "maxRawBytes": 75000,
+            "maxGzipBytes": 15000,
+            "maxBrotliBytes": 14000
+        }
     },
-    "package-cjs": {
-      "label": "dist/index.cjs (CJS)",
-      "path": "dist/index.cjs",
-      "maxRawBytes": 135000,
-      "maxGzipBytes": 23000,
-      "maxBrotliBytes": 21000
+    "microbenchmarks": {
+        "cn-merge": {
+            "maxMedianMs": 250
+        },
+        "validate-contact-form": {
+            "maxMedianMs": 250
+        },
+        "button-variants": {
+            "maxMedianMs": 250
+        },
+        "button-variants-custom": {
+            "maxMedianMs": 250
+        },
+        "ssr-button": {
+            "maxMedianMs": 500
+        },
+        "ssr-contact-form": {
+            "maxMedianMs": 1000
+        }
     },
-    "package-css": {
-      "label": "dist/index.css",
-      "path": "dist/index.css",
-      "maxRawBytes": 6000,
-      "maxGzipBytes": 2000,
-      "maxBrotliBytes": 1800
+    "browser": {
+        "samples": 3,
+        "scenes": {
+            "button-primary": {
+                "maxStoryMountMs": 5000,
+                "maxLoadMs": 5000,
+                "maxDomContentLoadedMs": 5000,
+                "maxFirstContentfulPaintMs": 5000,
+                "maxDomNodes": 250
+            },
+            "contact-form": {
+                "maxStoryMountMs": 5000,
+                "maxLoadMs": 5000,
+                "maxDomContentLoadedMs": 5000,
+                "maxFirstContentfulPaintMs": 5000,
+                "maxDomNodes": 1000
+            },
+            "marketing-hero": {
+                "maxStoryMountMs": 5000,
+                "maxLoadMs": 5000,
+                "maxDomContentLoadedMs": 5000,
+                "maxFirstContentfulPaintMs": 5000,
+                "maxDomNodes": 1500
+            },
+            "dialog-open": {
+                "maxStoryMountMs": 5000,
+                "maxLoadMs": 5000,
+                "maxDomContentLoadedMs": 5000,
+                "maxFirstContentfulPaintMs": 5000,
+                "maxDomNodes": 500,
+                "maxInteractionMs": 2000
+            }
+        }
     },
-    "showcase-js": {
-      "label": "io/assets/*.js",
-      "glob": "io/assets/*.js",
-      "maxRawBytes": 450000,
-      "maxGzipBytes": 140000,
-      "maxBrotliBytes": 120000
-    },
-    "showcase-css": {
-      "label": "io/assets/*.css",
-      "glob": "io/assets/*.css",
-      "maxRawBytes": 75000,
-      "maxGzipBytes": 15000,
-      "maxBrotliBytes": 14000
+    "baseline": {
+        "warningThresholdPercent": 25
     }
-  },
-  "microbenchmarks": {
-    "cn-merge": {
-      "maxMedianMs": 250
-    },
-    "validate-contact-form": {
-      "maxMedianMs": 250
-    },
-    "button-variants": {
-      "maxMedianMs": 250
-    },
-    "button-variants-custom": {
-      "maxMedianMs": 250
-    },
-    "ssr-button": {
-      "maxMedianMs": 500
-    },
-    "ssr-contact-form": {
-      "maxMedianMs": 1000
-    }
-  },
-  "browser": {
-    "samples": 3,
-    "scenes": {
-      "button-primary": {
-        "maxStoryMountMs": 5000,
-        "maxLoadMs": 5000,
-        "maxDomContentLoadedMs": 5000,
-        "maxFirstContentfulPaintMs": 5000,
-        "maxDomNodes": 250
-      },
-      "contact-form": {
-        "maxStoryMountMs": 5000,
-        "maxLoadMs": 5000,
-        "maxDomContentLoadedMs": 5000,
-        "maxFirstContentfulPaintMs": 5000,
-        "maxDomNodes": 1000
-      },
-      "marketing-hero": {
-        "maxStoryMountMs": 5000,
-        "maxLoadMs": 5000,
-        "maxDomContentLoadedMs": 5000,
-        "maxFirstContentfulPaintMs": 5000,
-        "maxDomNodes": 1500
-      },
-      "dialog-open": {
-        "maxStoryMountMs": 5000,
-        "maxLoadMs": 5000,
-        "maxDomContentLoadedMs": 5000,
-        "maxFirstContentfulPaintMs": 5000,
-        "maxDomNodes": 500,
-        "maxInteractionMs": 2000
-      }
-    }
-  },
-  "baseline": {
-    "warningThresholdPercent": 25
-  }
 }

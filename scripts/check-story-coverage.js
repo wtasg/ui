@@ -273,13 +273,9 @@ function main() {
             components.length - missingComponents.length
         }/${components.length} covered`,
     );
+    console.log(`  Hooks: ${hooks.length - missingHooks.length}/${hooks.length} covered`);
     console.log(
-        `  Hooks: ${hooks.length - missingHooks.length}/${hooks.length} covered`,
-    );
-    console.log(
-        `  Utilities: ${
-            utilities.length - missingUtilities.length
-        }/${utilities.length} covered`,
+        `  Utilities: ${utilities.length - missingUtilities.length}/${utilities.length} covered`,
     );
     console.log(
         `  Types: ${types.length - missingTypes.length}/${types.length} covered (informational)`,
@@ -297,9 +293,7 @@ function main() {
     ];
 
     if (storyIssues.length > 0) {
-        problems.push(
-            `Invalid story status metadata: ${storyIssues.join(", ")}`,
-        );
+        problems.push(`Invalid story status metadata: ${storyIssues.join(", ")}`);
     }
 
     if (missingTypes.length > 0) {

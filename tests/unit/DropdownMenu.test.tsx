@@ -9,7 +9,7 @@ import {
     DropdownMenuRadioItem,
     DropdownMenuLabel,
     DropdownMenuSeparator,
-    DropdownMenuShortcut
+    DropdownMenuShortcut,
 } from "../../src/packages/ui/src/components/DropdownMenu";
 import * as React from "react";
 
@@ -27,7 +27,7 @@ describe("DropdownMenu", () => {
                 <DropdownMenuContent>
                     <DropdownMenuItem>Item 1</DropdownMenuItem>
                 </DropdownMenuContent>
-            </DropdownMenu>
+            </DropdownMenu>,
         );
 
         expect(screen.getByText("Item 1")).toBeTruthy();
@@ -42,7 +42,7 @@ describe("DropdownMenu", () => {
                         Checkbox Item
                     </DropdownMenuCheckboxItem>
                 </DropdownMenuContent>
-            </DropdownMenu>
+            </DropdownMenu>,
         );
 
         const item = screen.getByText("Checkbox Item");
@@ -60,7 +60,7 @@ describe("DropdownMenu", () => {
                         <DropdownMenuRadioItem value="two">Option Two</DropdownMenuRadioItem>
                     </DropdownMenuRadioGroup>
                 </DropdownMenuContent>
-            </DropdownMenu>
+            </DropdownMenu>,
         );
 
         fireEvent.click(screen.getByText("Option Two"));
@@ -94,7 +94,7 @@ describe("DropdownMenu", () => {
                     <DropdownMenuLabel>Group Label</DropdownMenuLabel>
                     <DropdownMenuItem>Item</DropdownMenuItem>
                 </DropdownMenuContent>
-            </DropdownMenu>
+            </DropdownMenu>,
         );
 
         expect(screen.getByText("Group Label")).toBeTruthy();
@@ -133,7 +133,7 @@ describe("DropdownMenu", () => {
                     <DropdownMenuSeparator />
                     <DropdownMenuItem>Exit</DropdownMenuItem>
                 </DropdownMenuContent>
-            </DropdownMenu>
+            </DropdownMenu>,
         );
 
         expect(screen.getByText("⌘S")).toBeTruthy();

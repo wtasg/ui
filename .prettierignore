@@ -1,0 +1,14 @@
+# Build and generated output
+coverage/
+dist/
+docs/
+io/
+node_modules/
+performance-report/
+playwright-report/
+storybook-static/
+test-results/
+
+# Binary assets and generated lockfiles
+imgs/
+package-lock.json

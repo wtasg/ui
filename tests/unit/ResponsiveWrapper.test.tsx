@@ -7,7 +7,7 @@ describe("ResponsiveWrapper", () => {
         render(
             <ResponsiveWrapper>
                 <div>Wrapped content</div>
-            </ResponsiveWrapper>
+            </ResponsiveWrapper>,
         );
 
         expect(screen.getByText("Wrapped content")).toBeTruthy();
@@ -17,7 +17,7 @@ describe("ResponsiveWrapper", () => {
         render(
             <ResponsiveWrapper>
                 <div>Content</div>
-            </ResponsiveWrapper>
+            </ResponsiveWrapper>,
         );
 
         const container = screen.getByTestId("responsive-wrapper-container");
@@ -34,7 +34,7 @@ describe("ResponsiveWrapper", () => {
         render(
             <ResponsiveWrapper preview>
                 <div>Preview content</div>
-            </ResponsiveWrapper>
+            </ResponsiveWrapper>,
         );
 
         const desktopButton = screen.getByRole("button", { name: "Preview Desktop layout" });
@@ -56,7 +56,7 @@ describe("ResponsiveWrapper", () => {
         render(
             <ResponsiveWrapper preview>
                 <div>Preview width</div>
-            </ResponsiveWrapper>
+            </ResponsiveWrapper>,
         );
 
         const container = screen.getByTestId("responsive-wrapper-container");
@@ -76,7 +76,7 @@ describe("ResponsiveWrapper", () => {
         render(
             <ResponsiveWrapper className="custom-wrapper" containerClassName="custom-container">
                 <div>Custom classes</div>
-            </ResponsiveWrapper>
+            </ResponsiveWrapper>,
         );
 
         const wrapper = screen.getByText("Custom classes").closest("section");
@@ -92,7 +92,7 @@ describe("ResponsiveWrapper", () => {
         render(
             <ResponsiveWrapper preview layoutMode="tablet" onLayoutModeChange={onLayoutModeChange}>
                 <div>Controlled preview</div>
-            </ResponsiveWrapper>
+            </ResponsiveWrapper>,
         );
 
         const tabletButton = screen.getByRole("button", { name: "Preview Tablet layout" });
@@ -117,7 +117,7 @@ describe("ResponsiveWrapper", () => {
                 paddingOverrides={{ tablet: "px-10" }}
             >
                 <div>Override preview</div>
-            </ResponsiveWrapper>
+            </ResponsiveWrapper>,
         );
 
         fireEvent.click(screen.getByRole("button", { name: "Preview Tablet layout" }));
@@ -135,7 +135,7 @@ describe("ResponsiveWrapper", () => {
                 paddingOverrides={{ mobile: "px-2", tablet: "px-5" }}
             >
                 <div>Responsive overrides</div>
-            </ResponsiveWrapper>
+            </ResponsiveWrapper>,
         );
 
         const container = screen.getByTestId("responsive-wrapper-container");
@@ -152,7 +152,7 @@ describe("ResponsiveWrapper", () => {
         render(
             <ResponsiveWrapper preview previewLabel="Viewport controls">
                 <div>Label preview</div>
-            </ResponsiveWrapper>
+            </ResponsiveWrapper>,
         );
 
         expect(screen.getByRole("toolbar", { name: "Viewport controls" })).toBeTruthy();
