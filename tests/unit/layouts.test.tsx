@@ -21,7 +21,7 @@ describe("layout sections", () => {
                 backgroundElement={<div data-testid="hero-background" />}
                 height="lg"
                 align="left"
-            />
+            />,
         );
 
         expect(screen.getByRole("heading", { name: "Build faster" }).tagName).toBe("H1");
@@ -40,7 +40,7 @@ describe("layout sections", () => {
                     { title: "Fast", description: "Ships quickly." },
                     { title: "Accessible", description: "Works with assistive tech." },
                 ]}
-            />
+            />,
         );
 
         expect(screen.getByRole("heading", { name: "Features" })).toBeTruthy();
@@ -56,11 +56,9 @@ describe("layout sections", () => {
                 </CardGridSection>
                 <TestimonialSection
                     heading="Loved by teams"
-                    testimonials={[
-                        { quote: "Excellent.", author: "Ada", role: "Engineer" },
-                    ]}
+                    testimonials={[{ quote: "Excellent.", author: "Ada", role: "Engineer" }]}
                 />
-            </>
+            </>,
         );
 
         expect(screen.getByText("Card one")).toBeTruthy();
@@ -74,9 +72,7 @@ describe("layout sections", () => {
             <>
                 <BlogGridSection
                     heading="Updates"
-                    posts={[
-                        { title: "Launch week", excerpt: "What shipped.", meta: "December" },
-                    ]}
+                    posts={[{ title: "Launch week", excerpt: "What shipped.", meta: "December" }]}
                 />
                 <CTASection
                     variant="gradient"
@@ -84,7 +80,7 @@ describe("layout sections", () => {
                     description="Install the package today."
                     actions={<button type="button">Install</button>}
                 />
-            </>
+            </>,
         );
 
         expect(screen.getByText("Launch week")).toBeTruthy();
@@ -111,7 +107,7 @@ describe("layout sections", () => {
                     },
                 ]}
                 bottomContent="Copyright"
-            />
+            />,
         );
 
         expect(screen.getByText("Brand")).toBeTruthy();
@@ -130,13 +126,19 @@ describe("layout sections", () => {
                 navigation={<span>Navigation</span>}
                 breadcrumbs={<span>Breadcrumbs</span>}
                 account={<span>Account</span>}
-            />
+            />,
         );
 
         expect(screen.getByText("Breadcrumbs")).toBeTruthy();
         expect(screen.getByText("Account")).toBeTruthy();
 
-        rerender(<StickyHeader collapsed brand={<span>Collapsed brand</span>} navigation={<span>Compact nav</span>} />);
+        rerender(
+            <StickyHeader
+                collapsed
+                brand={<span>Collapsed brand</span>}
+                navigation={<span>Compact nav</span>}
+            />,
+        );
 
         expect(screen.getByText("Collapsed brand")).toBeTruthy();
         expect(screen.getByText("Compact nav")).toBeTruthy();
@@ -153,7 +155,7 @@ describe("layout sections", () => {
                 <FeatureSection subtitle="Feature subtitle only" />
                 <TestimonialSection heading="Testimonial heading only" />
                 <TestimonialSection subtitle="Testimonial subtitle only" />
-            </>
+            </>,
         );
 
         expect(screen.getByText("Heading only")).toBeTruthy();
@@ -174,9 +176,7 @@ describe("layout sections", () => {
         render(
             <>
                 <BlogGridSection
-                    posts={[
-                        { title: "With image", image: <img src="/cover.png" alt="Cover" /> },
-                    ]}
+                    posts={[{ title: "With image", image: <img src="/cover.png" alt="Cover" /> }]}
                 />
                 <BlogGridSection
                     posts={[
@@ -186,13 +186,16 @@ describe("layout sections", () => {
                     renderPost={renderPost}
                 />
                 <BlogGridSection posts={[]} />
-            </>
+            </>,
         );
 
         expect(screen.getAllByRole("img", { name: "Cover" })).toHaveLength(1);
         expect(screen.getByText("Custom: With image")).toBeTruthy();
         expect(renderPost).toHaveBeenCalledTimes(2);
-        expect(renderPost).toHaveBeenCalledWith(expect.objectContaining({ title: "Custom post" }), 1);
+        expect(renderPost).toHaveBeenCalledWith(
+            expect.objectContaining({ title: "Custom post" }),
+            1,
+        );
     });
 
     it("renders all grid and spacing variants", () => {
@@ -207,12 +210,18 @@ describe("layout sections", () => {
                 <CardGridSection>
                     <div>Default columns</div>
                 </CardGridSection>
-            </>
+            </>,
         );
 
-        expect(screen.getByText("Two columns").parentElement?.className).toContain("sm:grid-cols-2");
-        expect(screen.getByText("Four columns").parentElement?.className).toContain("lg:grid-cols-4");
-        expect(screen.getByText("Default columns").parentElement?.className).toContain("lg:grid-cols-3");
+        expect(screen.getByText("Two columns").parentElement?.className).toContain(
+            "sm:grid-cols-2",
+        );
+        expect(screen.getByText("Four columns").parentElement?.className).toContain(
+            "lg:grid-cols-4",
+        );
+        expect(screen.getByText("Default columns").parentElement?.className).toContain(
+            "lg:grid-cols-3",
+        );
     });
 
     it("renders feature icons and all feature grid variants", () => {
@@ -222,35 +231,39 @@ describe("layout sections", () => {
                     columns={2}
                     spacing="sm"
                     features={[
-                        { icon: <span data-testid="feature-icon" />, title: "Two", description: "Two columns" },
+                        {
+                            icon: <span data-testid="feature-icon" />,
+                            title: "Two",
+                            description: "Two columns",
+                        },
                     ]}
                 />
                 <FeatureSection
                     columns={4}
-                    features={[
-                        { title: "Four", description: "Four columns" },
-                    ]}
+                    features={[{ title: "Four", description: "Four columns" }]}
                 />
-                <FeatureSection
-                    features={[
-                        { title: "Three", description: "Default columns" },
-                    ]}
-                />
+                <FeatureSection features={[{ title: "Three", description: "Default columns" }]} />
                 <FeatureSection features={[]} />
-            </>
+            </>,
         );
 
         expect(screen.getByTestId("feature-icon")).toBeTruthy();
-        expect(screen.getByText("Two columns").closest(".grid")?.className).toContain("sm:grid-cols-2");
-        expect(screen.getByText("Four columns").closest(".grid")?.className).toContain("lg:grid-cols-4");
-        expect(screen.getByText("Default columns").closest(".grid")?.className).toContain("lg:grid-cols-3");
+        expect(screen.getByText("Two columns").closest(".grid")?.className).toContain(
+            "sm:grid-cols-2",
+        );
+        expect(screen.getByText("Four columns").closest(".grid")?.className).toContain(
+            "lg:grid-cols-4",
+        );
+        expect(screen.getByText("Default columns").closest(".grid")?.className).toContain(
+            "lg:grid-cols-3",
+        );
     });
 
     it("renders footer social links and optional children", () => {
         render(
             <Footer socialLinks={<a href="/social">Social</a>}>
                 <div>Footer child</div>
-            </Footer>
+            </Footer>,
         );
 
         expect(screen.getByRole("link", { name: "Social" })).toBeTruthy();
@@ -260,13 +273,21 @@ describe("layout sections", () => {
     it("supports every hero alignment", () => {
         const { rerender } = render(<HeroSection heading="Right" align="right" height="full" />);
 
-        expect(screen.getByRole("heading", { name: "Right" }).parentElement?.className).toContain("items-end");
-        expect(screen.getByRole("heading", { name: "Right" }).closest("section")?.className).toContain("min-h-screen");
+        expect(screen.getByRole("heading", { name: "Right" }).parentElement?.className).toContain(
+            "items-end",
+        );
+        expect(
+            screen.getByRole("heading", { name: "Right" }).closest("section")?.className,
+        ).toContain("min-h-screen");
 
         rerender(<HeroSection heading="Center" align="center" height="sm" />);
 
-        expect(screen.getByRole("heading", { name: "Center" }).parentElement?.className).toContain("items-center");
-        expect(screen.getByRole("heading", { name: "Center" }).closest("section")?.className).toContain("min-h-[40vh]");
+        expect(screen.getByRole("heading", { name: "Center" }).parentElement?.className).toContain(
+            "items-center",
+        );
+        expect(
+            screen.getByRole("heading", { name: "Center" }).closest("section")?.className,
+        ).toContain("min-h-[40vh]");
     });
 
     it("renders testimonial avatars and empty collections", () => {
@@ -282,7 +303,7 @@ describe("layout sections", () => {
                     ]}
                 />
                 <TestimonialSection testimonials={[]} />
-            </>
+            </>,
         );
 
         expect(screen.getByRole("img", { name: "Grace avatar" })).toBeTruthy();
@@ -310,7 +331,7 @@ describe("layout sections", () => {
                 collapsedAction={<button type="button">Custom action</button>}
                 brand={<span>Collapsed brand</span>}
                 navigation={<span>Collapsed navigation</span>}
-            />
+            />,
         );
 
         expect(screen.getByRole("button", { name: "Custom action" })).toBeTruthy();

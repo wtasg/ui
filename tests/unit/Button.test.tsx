@@ -10,7 +10,7 @@ describe("Button system", () => {
         render(
             <Button disabled onClick={onClick}>
                 Save
-            </Button>
+            </Button>,
         );
 
         const button = screen.getByRole("button", { name: "Save" });
@@ -29,7 +29,11 @@ describe("Button system", () => {
     });
 
     it("applies disabled styling via aria-disabled for anchor mode", () => {
-        render(<Button href="/docs" disabled>Docs</Button>);
+        render(
+            <Button href="/docs" disabled>
+                Docs
+            </Button>,
+        );
 
         const anchor = screen.getByRole("link", { name: "Docs" });
 
@@ -45,7 +49,7 @@ describe("Button system", () => {
         render(
             <Button href="/account" disabled onClick={onClick}>
                 Account
-            </Button>
+            </Button>,
         );
 
         const anchor = screen.getByRole("link", { name: "Account" });
@@ -60,7 +64,7 @@ describe("Button system", () => {
         render(
             <Button href="/account" disabled onAuxClick={onAuxClick}>
                 Account
-            </Button>
+            </Button>,
         );
 
         const anchor = screen.getByRole("link", { name: "Account" });
@@ -78,7 +82,7 @@ describe("Button system", () => {
         render(
             <Button href="/account" onAuxClick={onAuxClick}>
                 Account
-            </Button>
+            </Button>,
         );
 
         const anchor = screen.getByRole("link", { name: "Account" });
@@ -94,7 +98,7 @@ describe("Button system", () => {
         render(
             <Button href="/docs" target="_blank" rel="noreferrer">
                 Docs
-            </Button>
+            </Button>,
         );
 
         const anchor = screen.getByRole("link", { name: "Docs" });
@@ -110,7 +114,7 @@ describe("Button system", () => {
         render(
             <Button href="/account" disabled onClick={onClick}>
                 Account
-            </Button>
+            </Button>,
         );
 
         const anchor = screen.getByText("Account").closest("a");
@@ -160,7 +164,7 @@ describe("Button system", () => {
             <ButtonGroup aria-label="actions">
                 <ButtonLink href="/account">Account</ButtonLink>
                 <IconButton ariaLabel="Favorite">★</IconButton>
-            </ButtonGroup>
+            </ButtonGroup>,
         );
 
         expect(screen.getByRole("group", { name: "actions" })).toBeTruthy();
@@ -176,13 +180,15 @@ describe("Button system", () => {
     });
 
     it("forwards anchor clicks, keydown, and keyboard activation when enabled", () => {
-        const onClick = vi.fn((event: ReactMouseEvent<HTMLAnchorElement>) => event.preventDefault());
+        const onClick = vi.fn((event: ReactMouseEvent<HTMLAnchorElement>) =>
+            event.preventDefault(),
+        );
         const onKeyDown = vi.fn();
 
         render(
             <Button href="/account" onClick={onClick} onKeyDown={onKeyDown}>
                 Account
-            </Button>
+            </Button>,
         );
 
         const anchor = screen.getByRole("link", { name: "Account" });
@@ -201,11 +207,15 @@ describe("Button system", () => {
         render(
             <Button href="/account" disabled onKeyDown={onKeyDown}>
                 Account
-            </Button>
+            </Button>,
         );
 
         const anchor = screen.getByRole("link", { name: "Account" });
-        const enter = new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true });
+        const enter = new KeyboardEvent("keydown", {
+            key: "Enter",
+            bubbles: true,
+            cancelable: true,
+        });
         const space = new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true });
         const tab = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
 
@@ -223,7 +233,7 @@ describe("Button system", () => {
         render(
             <Button asChild>
                 <a href="/custom">Custom link</a>
-            </Button>
+            </Button>,
         );
 
         const link = screen.getByRole("link", { name: "Custom link" });
@@ -247,12 +257,16 @@ describe("Button system", () => {
                 onAuxClick={onAuxClick}
             >
                 <a href="/docs">Docs</a>
-            </Button>
+            </Button>,
         );
 
         const link = screen.getByRole("link", { name: "Docs" });
         const click = new MouseEvent("click", { bubbles: true, cancelable: true });
-        const enter = new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true });
+        const enter = new KeyboardEvent("keydown", {
+            key: "Enter",
+            bubbles: true,
+            cancelable: true,
+        });
         const space = new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true });
         const tab = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
         const auxClick = new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 });
@@ -276,14 +290,18 @@ describe("Button system", () => {
     });
 
     it("forwards events through asChild composition", () => {
-        const onClick = vi.fn((event: ReactMouseEvent<HTMLAnchorElement>) => event.preventDefault());
+        const onClick = vi.fn((event: ReactMouseEvent<HTMLAnchorElement>) =>
+            event.preventDefault(),
+        );
         const onKeyDown = vi.fn();
-        const onAuxClick = vi.fn((event: ReactMouseEvent<HTMLAnchorElement>) => event.preventDefault());
+        const onAuxClick = vi.fn((event: ReactMouseEvent<HTMLAnchorElement>) =>
+            event.preventDefault(),
+        );
 
         render(
             <Button asChild onClick={onClick} onKeyDown={onKeyDown} onAuxClick={onAuxClick}>
                 <a href="/custom">Custom link</a>
-            </Button>
+            </Button>,
         );
 
         const link = screen.getByRole("link", { name: "Custom link" });
@@ -298,7 +316,14 @@ describe("Button system", () => {
     });
 
     it("renders icon-only buttons without a content wrapper", () => {
-        render(<Button aria-label="Add item" shape="circle" size="icon" leftIcon={<span aria-hidden="true">+</span>} />);
+        render(
+            <Button
+                aria-label="Add item"
+                shape="circle"
+                size="icon"
+                leftIcon={<span aria-hidden="true">+</span>}
+            />,
+        );
 
         const button = screen.getByRole("button", { name: "Add item" });
 
@@ -316,7 +341,7 @@ describe("Button system", () => {
                 <Button variant="outline" radius="percent4">
                     Outline
                 </Button>
-            </>
+            </>,
         );
 
         const remove = screen.getByRole("button", { name: "Delete" });

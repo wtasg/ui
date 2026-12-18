@@ -20,18 +20,18 @@ Security expectations for the library:
 - **Escaping is the default.** Components render strings and React nodes as text through React. The library source
   does not use `dangerouslySetInnerHTML`, `innerHTML`, `outerHTML`, `eval`, or dynamic function construction.
 - **URLs are validated before rendering.**
-  - Link targets in `Button`, `ButtonLink`, `Navbar`, `Footer`, and `NavigationMenuLink` allow relative URLs and the
-    `http:`, `https:`, `mailto:`, `tel:`, and `sms:` schemes. `javascript:`, `data:`, `vbscript:`, unknown schemes,
-    ASCII control characters, and parser-obfuscated schemes are rejected.
-  - `Button` treats an invalid `href` as disabled and omits the `href` attribute. Other link rendering surfaces omit
-    invalid `href` values rather than emitting them.
-  - Image sources in `Avatar` and `ProductSideScrollFeature` allow relative URLs, `http:`, `https:`, `blob:`, and
-    raster `data:image/...` URLs; SVG data URLs and script-capable schemes are rejected.
-  - Any `target` that opens a new browsing context (including `_blank`) is hardened with `noopener noreferrer`, and
-    an explicit `opener` token is removed.
-  - Showcase hash routes decode each path segment defensively, and generated links encode dynamic segments. The
-    Storybook preview server rejects path traversal, null bytes, and malformed URLs, and handles malformed percent
-    escapes gracefully by falling back instead of crashing.
+    - Link targets in `Button`, `ButtonLink`, `Navbar`, `Footer`, and `NavigationMenuLink` allow relative URLs and the
+      `http:`, `https:`, `mailto:`, `tel:`, and `sms:` schemes. `javascript:`, `data:`, `vbscript:`, unknown schemes,
+      ASCII control characters, and parser-obfuscated schemes are rejected.
+    - `Button` treats an invalid `href` as disabled and omits the `href` attribute. Other link rendering surfaces omit
+      invalid `href` values rather than emitting them.
+    - Image sources in `Avatar` and `ProductSideScrollFeature` allow relative URLs, `http:`, `https:`, `blob:`, and
+      raster `data:image/...` URLs; SVG data URLs and script-capable schemes are rejected.
+    - Any `target` that opens a new browsing context (including `_blank`) is hardened with `noopener noreferrer`, and
+      an explicit `opener` token is removed.
+    - Showcase hash routes decode each path segment defensively, and generated links encode dynamic segments. The
+      Storybook preview server rejects path traversal, null bytes, and malformed URLs, and handles malformed percent
+      escapes gracefully by falling back instead of crashing.
 - **HTML is explicit opt-in.** Because components forward standard React DOM attributes, a consumer can pass
   `dangerouslySetInnerHTML` deliberately. Only pass trusted or sanitized HTML; prefer React children/text. The same
   trust applies to render callbacks (`renderNav`, `renderPost`), `asChild` child elements, icons, and `className`/`style`
@@ -47,27 +47,31 @@ Security expectations for the library:
 
 ## OWASP Top 10 mapping
 
-| Category | Applicability | Mitigation |
-| --- | --- | --- |
-| A01: Broken Access Control | Consumer responsibility; link safety applies here | Enforce authorization server-side; validate link targets; disabled states are not a security boundary. |
-| A02: Cryptographic Failures | Not applicable | No custom crypto, secrets, tokens, or credential storage in the library; use HTTPS and platform crypto/session controls in applications. |
-| A03: Injection | Applicable | React text escaping, no raw HTML APIs, URL scheme allowlists, defensive URI decoding, encoded generated links, escaped generated Markdown text, and lint rules for script URLs/eval/raw HTML. |
-| A04: Insecure Design | Applicable | Safe defaults for links (`noopener noreferrer`), explicit opt-in for dangerous HTML or custom renderers, generic form errors, and documented trust boundaries. |
-| A05: Security Misconfiguration | Partially applicable | Strict TypeScript, minimal package exports, safe local server defaults, path traversal/null-byte checks, and `nosniff`/`Referrer-Policy` headers on the preview server. |
-| A06: Vulnerable and Outdated Components | Maintainer/consumer responsibility | Keep Radix/React/Tailwind/Storybook and dev tooling current; run `npm audit`; avoid unnecessary runtime dependencies. |
-| A07: Identification and Authentication Failures | Not applicable | The library provides no auth flows or credential storage; applications must implement secure authentication, session expiry, and CSRF protection. |
-| A08: Software and Data Integrity Failures | Partially applicable | Generated catalog/docs are produced locally from reviewed source; scripts avoid untrusted code execution; review dependency and generated-file changes. |
-| A09: Security Logging and Monitoring Failures | Not applicable to components | Components do not log form values or secrets; applications should log security events server-side without sensitive payloads. |
-| A10: Server-Side Request Forgery | Not applicable to library code | The library performs no scripted/server-side requests; browser image fetches are limited to validated image `src` values. Applications must validate any server-side fetch targets in submission handlers. |
+| Category                                        | Applicability                                     | Mitigation                                                                                                                                                                                                 |
+| ----------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A01: Broken Access Control                      | Consumer responsibility; link safety applies here | Enforce authorization server-side; validate link targets; disabled states are not a security boundary.                                                                                                     |
+| A02: Cryptographic Failures                     | Not applicable                                    | No custom crypto, secrets, tokens, or credential storage in the library; use HTTPS and platform crypto/session controls in applications.                                                                   |
+| A03: Injection                                  | Applicable                                        | React text escaping, no raw HTML APIs, URL scheme allowlists, defensive URI decoding, encoded generated links, escaped generated Markdown text, and lint rules for script URLs/eval/raw HTML.              |
+| A04: Insecure Design                            | Applicable                                        | Safe defaults for links (`noopener noreferrer`), explicit opt-in for dangerous HTML or custom renderers, generic form errors, and documented trust boundaries.                                             |
+| A05: Security Misconfiguration                  | Partially applicable                              | Strict TypeScript, minimal package exports, safe local server defaults, path traversal/null-byte checks, and `nosniff`/`Referrer-Policy` headers on the preview server.                                    |
+| A06: Vulnerable and Outdated Components         | Maintainer/consumer responsibility                | Keep Radix/React/Tailwind/Storybook and dev tooling current; run `npm audit`; avoid unnecessary runtime dependencies.                                                                                      |
+| A07: Identification and Authentication Failures | Not applicable                                    | The library provides no auth flows or credential storage; applications must implement secure authentication, session expiry, and CSRF protection.                                                          |
+| A08: Software and Data Integrity Failures       | Partially applicable                              | Generated catalog/docs are produced locally from reviewed source; scripts avoid untrusted code execution; review dependency and generated-file changes.                                                    |
+| A09: Security Logging and Monitoring Failures   | Not applicable to components                      | Components do not log form values or secrets; applications should log security events server-side without sensitive payloads.                                                                              |
+| A10: Server-Side Request Forgery                | Not applicable to library code                    | The library performs no scripted/server-side requests; browser image fetches are limited to validated image `src` values. Applications must validate any server-side fetch targets in submission handlers. |
 
 ## Local checks
 
 ```bash
-npm run lint        # security ESLint rules (no-danger, no-script-url, no-eval, innerHTML, etc.)
-npm run typecheck   # TypeScript checks for library and Storybook stories
-npm run test        # unit and security regression tests
+npm run lint              # security ESLint rules (no-danger, no-script-url, no-eval, innerHTML, etc.)
+npm run typecheck         # TypeScript checks for library and Storybook stories
+npm run test              # unit and security regression tests
+npm run validate:package  # package exports, types, and tarball contents
 npm audit --audit-level=high
 ```
+
+Run `npm run check` for the full local quality gate (formatting, lint, typecheck, tests, coverage,
+builds, and package validation).
 
 The ESLint configuration enables `eslint-plugin-react`, `eslint-plugin-security`, `eslint-plugin-no-unsanitized`, and
 core rules to catch unsafe patterns such as `dangerouslySetInnerHTML`, `javascript:` URLs, `eval`, dynamic `Function`

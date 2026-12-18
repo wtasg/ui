@@ -33,7 +33,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const linkClass = "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-neutral-100";
+const linkClass =
+    "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-neutral-100";
 
 export const Default: Story = {
     render: () => (
@@ -46,13 +47,17 @@ export const Default: Story = {
                             <li>
                                 <NavigationMenuLink className={linkClass} href="/analytics">
                                     <div className="text-sm font-medium">Analytics</div>
-                                    <p className="text-sm text-neutral-500">Understand product usage.</p>
+                                    <p className="text-sm text-neutral-500">
+                                        Understand product usage.
+                                    </p>
                                 </NavigationMenuLink>
                             </li>
                             <li>
                                 <NavigationMenuLink className={linkClass} href="/automation">
                                     <div className="text-sm font-medium">Automation</div>
-                                    <p className="text-sm text-neutral-500">Remove repetitive work.</p>
+                                    <p className="text-sm text-neutral-500">
+                                        Remove repetitive work.
+                                    </p>
                                 </NavigationMenuLink>
                             </li>
                         </ul>
@@ -97,7 +102,9 @@ export const Interactive: Story = {
                             <li>
                                 <NavigationMenuLink className={linkClass} href="/analytics">
                                     <div className="text-sm font-medium">Analytics</div>
-                                    <p className="text-sm text-neutral-500">Understand product usage.</p>
+                                    <p className="text-sm text-neutral-500">
+                                        Understand product usage.
+                                    </p>
                                 </NavigationMenuLink>
                             </li>
                         </ul>
@@ -120,9 +127,7 @@ export const Interactive: Story = {
     ),
     play: async () => {
         await userEvent.click(screen.getByRole("button", { name: "Products" }));
-        await waitFor(() =>
-            expect(screen.getByRole("link", { name: /Analytics/ })).toBeVisible(),
-        );
+        await waitFor(() => expect(screen.getByRole("link", { name: /Analytics/ })).toBeVisible());
 
         await userEvent.hover(screen.getByRole("button", { name: "Resources" }));
         await waitFor(() =>

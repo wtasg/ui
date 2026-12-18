@@ -24,14 +24,15 @@ const HorizontalScroller = React.forwardRef<HTMLDivElement, HorizontalScrollerPr
             className={cn("w-full overflow-x-auto pb-2 [scrollbar-width:thin]", className)}
             {...props}
         />
-    )
+    ),
 );
 
 HorizontalScroller.displayName = "HorizontalScroller";
 
 export interface HorizontalScrollerTrackProps
-    extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof horizontalScrollerTrackVariants> {}
+    extends
+        React.HTMLAttributes<HTMLDivElement>,
+        VariantProps<typeof horizontalScrollerTrackVariants> {}
 
 const HorizontalScrollerTrack = React.forwardRef<HTMLDivElement, HorizontalScrollerTrackProps>(
     ({ className, snap, ...props }, ref) => (
@@ -40,7 +41,7 @@ const HorizontalScrollerTrack = React.forwardRef<HTMLDivElement, HorizontalScrol
             className={cn(horizontalScrollerTrackVariants({ snap, className }))}
             {...props}
         />
-    )
+    ),
 );
 
 HorizontalScrollerTrack.displayName = "HorizontalScrollerTrack";
@@ -50,7 +51,7 @@ export interface HorizontalScrollerItemProps extends React.HTMLAttributes<HTMLDi
 const HorizontalScrollerItem = React.forwardRef<HTMLDivElement, HorizontalScrollerItemProps>(
     ({ className, ...props }, ref) => (
         <div ref={ref} className={cn("min-w-[240px] shrink-0 snap-start", className)} {...props} />
-    )
+    ),
 );
 
 HorizontalScrollerItem.displayName = "HorizontalScrollerItem";

@@ -29,9 +29,7 @@ describe("component prop extraction", () => {
             throw new Error("Accordion props were not extracted");
         }
 
-        const propsByName = new Map(
-            accordion.props.map((prop) => [prop.name, prop]),
-        );
+        const propsByName = new Map(accordion.props.map((prop) => [prop.name, prop]));
 
         // `collapsible` only exists on AccordionSingleProps, so the shared
         // property list used to drop it entirely. It must appear as optional.

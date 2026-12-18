@@ -25,7 +25,10 @@ const NavigationMenuList = React.forwardRef<
 >(({ className, ...props }, ref) => (
     <NavigationMenuPrimitive.List
         ref={ref}
-        className={cn("group flex flex-1 list-none items-center justify-center space-x-1", className)}
+        className={cn(
+            "group flex flex-1 list-none items-center justify-center space-x-1",
+            className,
+        )}
         {...props}
     />
 ));
@@ -34,7 +37,7 @@ NavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName;
 const NavigationMenuItem = NavigationMenuPrimitive.Item;
 
 const navigationMenuTriggerStyle = cva(
-    "group inline-flex h-10 w-max items-center justify-center rounded-md bg-white px-4 py-2 text-sm font-medium transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus:bg-neutral-100 focus:text-neutral-900 focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-neutral-100/50 data-[state=open]:bg-neutral-100/50"
+    "group inline-flex h-10 w-max items-center justify-center rounded-md bg-white px-4 py-2 text-sm font-medium transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus:bg-neutral-100 focus:text-neutral-900 focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-neutral-100/50 data-[state=open]:bg-neutral-100/50",
 );
 
 const NavigationMenuTrigger = React.forwardRef<
@@ -74,7 +77,7 @@ const NavigationMenuContent = React.forwardRef<
         ref={ref}
         className={cn(
             "left-0 top-0 w-full data-[motion^=from-]:animate-fade-in data-[motion^=to-]:animate-fade-out sm:absolute sm:w-auto",
-            className
+            className,
         )}
         {...props}
     />
@@ -106,7 +109,7 @@ const NavigationMenuViewport = React.forwardRef<
         <NavigationMenuPrimitive.Viewport
             className={cn(
                 "origin-top-center relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-md border border-neutral-200 bg-white shadow-medium data-[state=open]:animate-scale-in md:w-[var(--radix-navigation-menu-viewport-width)]",
-                className
+                className,
             )}
             ref={ref}
             {...props}
@@ -123,7 +126,7 @@ const NavigationMenuIndicator = React.forwardRef<
         ref={ref}
         className={cn(
             "top-full z-[1] flex h-1.5 items-end justify-center overflow-hidden data-[state=visible]:animate-fade-in",
-            className
+            className,
         )}
         {...props}
     >

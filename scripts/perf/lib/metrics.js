@@ -78,12 +78,12 @@ function resolveGlob(pattern) {
     const filePattern = path.basename(absolutePattern);
 
     if (!fs.existsSync(directory)) {
-        throw new Error(`Missing performance input directory: ${path.relative(ROOT_DIR, directory)}. Run \`npm run build\` first.`);
+        throw new Error(
+            `Missing performance input directory: ${path.relative(ROOT_DIR, directory)}. Run \`npm run build\` first.`,
+        );
     }
 
-    const escapedPattern = filePattern
-        .replace(/[.+^${}()|[\]\\]/g, "\\$&")
-        .replace(/\*/g, ".*");
+    const escapedPattern = filePattern.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
     const matcher = new RegExp(`^${escapedPattern}$`);
 
     return fs
@@ -97,7 +97,9 @@ export function measureBundle(id, spec) {
     const files = spec.path ? [spec.path] : resolveGlob(spec.glob);
 
     if (files.length === 0) {
-        throw new Error(`No files matched performance bundle "${id}" (${spec.glob ?? spec.path}). Run \`npm run build\` first.`);
+        throw new Error(
+            `No files matched performance bundle "${id}" (${spec.glob ?? spec.path}). Run \`npm run build\` first.`,
+        );
     }
 
     const measuredFiles = files.map((filePath) => measureFile(filePath));

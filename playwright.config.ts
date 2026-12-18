@@ -4,29 +4,29 @@ const port = Number(process.env.PLAYWRIGHT_PORT ?? 6106);
 const baseURL = `http://localhost:${port}`;
 
 export default defineConfig({
-  testDir: "./tests/e2e",
-  fullyParallel: true,
-  forbidOnly: Boolean(process.env.CI),
-  retries: process.env.CI ? 2 : 0,
-  reporter: process.env.CI ? "github" : "list",
-  use: {
-    baseURL,
-    trace: "on-first-retry",
-  },
-  projects: [
-    {
-      name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+    testDir: "./tests/e2e",
+    fullyParallel: true,
+    forbidOnly: Boolean(process.env.CI),
+    retries: process.env.CI ? 2 : 0,
+    reporter: process.env.CI ? "github" : "list",
+    use: {
+        baseURL,
+        trace: "on-first-retry",
     },
-  ],
-  webServer: {
-    command: "npm run build-storybook && npm run storybook:preview",
-    url: `${baseURL}/iframe.html`,
-    env: {
-      HOST: "localhost",
-      PORT: String(port),
+    projects: [
+        {
+            name: "chromium",
+            use: { ...devices["Desktop Chrome"] },
+        },
+    ],
+    webServer: {
+        command: "npm run build-storybook && npm run storybook:preview",
+        url: `${baseURL}/iframe.html`,
+        env: {
+            HOST: "localhost",
+            PORT: String(port),
+        },
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
     },
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
 });

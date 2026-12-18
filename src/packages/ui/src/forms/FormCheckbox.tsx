@@ -1,7 +1,10 @@
 import * as React from "react";
 import { cn } from "../utils/cn";
 
-export interface FormCheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {
+export interface FormCheckboxProps extends Omit<
+    React.InputHTMLAttributes<HTMLInputElement>,
+    "type"
+> {
     label?: React.ReactNode;
     hasError?: boolean;
 }
@@ -17,15 +20,19 @@ const FormCheckbox = React.forwardRef<HTMLInputElement, FormCheckboxProps>(
                     className={cn(
                         "mt-0.5 h-4 w-4 rounded border text-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-60",
                         hasError ? "border-red-500 ring-red-500" : "border-neutral-300",
-                        className
+                        className,
                     )}
-                    aria-label={(!label && !children && typeof props['aria-label'] === 'undefined') ? 'Checkbox' : undefined}
+                    aria-label={
+                        !label && !children && typeof props["aria-label"] === "undefined"
+                            ? "Checkbox"
+                            : undefined
+                    }
                     {...props}
                 />
                 {(label || children) && <span>{label ?? children}</span>}
             </label>
         );
-    }
+    },
 );
 
 FormCheckbox.displayName = "FormCheckbox";

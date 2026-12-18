@@ -59,7 +59,7 @@ const ResponsiveWrapper = React.forwardRef<HTMLElement, ResponsiveWrapperProps>(
             previewLabel = "Responsive layout preview",
             ...props
         },
-        ref
+        ref,
     ) => {
         const [internalLayoutMode, setInternalLayoutMode] =
             React.useState<ResponsiveLayoutMode>(defaultLayoutMode);
@@ -84,7 +84,7 @@ const ResponsiveWrapper = React.forwardRef<HTMLElement, ResponsiveWrapperProps>(
         };
 
         const widthClasses = preview
-            ? maxWidthOverrides?.[activeLayoutMode] ?? defaultPreviewWidthByMode[activeLayoutMode]
+            ? (maxWidthOverrides?.[activeLayoutMode] ?? defaultPreviewWidthByMode[activeLayoutMode])
             : toResponsiveClass(mergedMaxWidthByMode);
 
         const paddingClasses = preview
@@ -113,7 +113,7 @@ const ResponsiveWrapper = React.forwardRef<HTMLElement, ResponsiveWrapperProps>(
                                         "rounded-md border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
                                         isSelected
                                             ? "border-primary-600 bg-primary-600 text-white"
-                                            : "border-neutral-300 bg-white text-neutral-700 hover:border-neutral-400"
+                                            : "border-neutral-300 bg-white text-neutral-700 hover:border-neutral-400",
                                     )}
                                 >
                                     {modeLabelByLayout[mode]}
@@ -130,14 +130,14 @@ const ResponsiveWrapper = React.forwardRef<HTMLElement, ResponsiveWrapperProps>(
                         widthClasses,
                         paddingClasses,
                         preview && "transition-[max-width,padding] duration-200",
-                        containerClassName
+                        containerClassName,
                     )}
                 >
                     {children}
                 </div>
             </section>
         );
-    }
+    },
 );
 
 ResponsiveWrapper.displayName = "ResponsiveWrapper";

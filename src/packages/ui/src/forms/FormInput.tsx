@@ -8,15 +8,21 @@ export interface FormInputProps extends React.InputHTMLAttributes<HTMLInputEleme
     hasError?: boolean;
 }
 
-const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(({ className, hasError = false, ...props }, ref) => {
-    return (
-        <input
-            ref={ref}
-            className={cn(baseInputClasses, hasError ? "border-red-500 focus:ring-red-500" : "border-neutral-300", className)}
-            {...props}
-        />
-    );
-});
+const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
+    ({ className, hasError = false, ...props }, ref) => {
+        return (
+            <input
+                ref={ref}
+                className={cn(
+                    baseInputClasses,
+                    hasError ? "border-red-500 focus:ring-red-500" : "border-neutral-300",
+                    className,
+                )}
+                {...props}
+            />
+        );
+    },
+);
 
 FormInput.displayName = "FormInput";
 

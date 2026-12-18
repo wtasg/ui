@@ -14,21 +14,18 @@ const textareaVariants = cva(
         defaultVariants: {
             variant: "default",
         },
-    }
+    },
 );
 
 export interface TextareaProps
-    extends React.TextareaHTMLAttributes<HTMLTextAreaElement>,
-    VariantProps<typeof textareaVariants> { }
+    extends
+        React.TextareaHTMLAttributes<HTMLTextAreaElement>,
+        VariantProps<typeof textareaVariants> {}
 
 const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     ({ className, variant, ...props }, ref) => (
-        <textarea
-            className={cn(textareaVariants({ variant, className }))}
-            ref={ref}
-            {...props}
-        />
-    )
+        <textarea className={cn(textareaVariants({ variant, className }))} ref={ref} {...props} />
+    ),
 );
 Textarea.displayName = "Textarea";
 

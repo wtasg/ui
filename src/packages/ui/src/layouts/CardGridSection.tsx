@@ -23,8 +23,7 @@ const cardGridSectionVariants = cva("w-full", {
 });
 
 export interface CardGridSectionProps
-    extends React.HTMLAttributes<HTMLElement>,
-    VariantProps<typeof cardGridSectionVariants> {
+    extends React.HTMLAttributes<HTMLElement>, VariantProps<typeof cardGridSectionVariants> {
     /** Section heading */
     heading?: React.ReactNode;
     /** Section subtitle */
@@ -64,7 +63,7 @@ const CardGridSection = React.forwardRef<HTMLElement, CardGridSectionProps>(
                 </Container>
             </section>
         );
-    }
+    },
 );
 CardGridSection.displayName = "CardGridSection";
 

@@ -37,9 +37,27 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const products = [
-    { id: "spark", name: "Sparkling Citrus", price: "$4.50", imageSrc: "/sample.png", imageAlt: "Sparkling citrus can" },
-    { id: "berry", name: "Wild Berry", price: "$4.50", imageSrc: "/sample.png", imageAlt: "Wild berry can" },
-    { id: "mint", name: "Cool Mint", price: "$4.50", imageSrc: "/sample.png", imageAlt: "Cool mint can" },
+    {
+        id: "spark",
+        name: "Sparkling Citrus",
+        price: "$4.50",
+        imageSrc: "/sample.png",
+        imageAlt: "Sparkling citrus can",
+    },
+    {
+        id: "berry",
+        name: "Wild Berry",
+        price: "$4.50",
+        imageSrc: "/sample.png",
+        imageAlt: "Wild berry can",
+    },
+    {
+        id: "mint",
+        name: "Cool Mint",
+        price: "$4.50",
+        imageSrc: "/sample.png",
+        imageAlt: "Cool mint can",
+    },
     { id: "mango", name: "Mango Sunset", price: "$4.50" },
 ];
 

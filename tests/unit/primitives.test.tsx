@@ -30,7 +30,7 @@ describe("primitives", () => {
                 </CardHeader>
                 <CardContent>Card content</CardContent>
                 <CardFooter>Card footer</CardFooter>
-            </Card>
+            </Card>,
         );
 
         const card = screen.getByTestId("card");
@@ -54,10 +54,17 @@ describe("primitives", () => {
                 <Grid cols={2} gap="lg" data-testid="grid">
                     Grid
                 </Grid>
-                <Stack direction="horizontal" align="center" justify="between" gap="sm" wrap data-testid="stack">
+                <Stack
+                    direction="horizontal"
+                    align="center"
+                    justify="between"
+                    gap="sm"
+                    wrap
+                    data-testid="stack"
+                >
                     Stack
                 </Stack>
-            </>
+            </>,
         );
 
         expect(screen.getByTestId("container").className).toContain("max-w-screen-lg");
@@ -81,7 +88,7 @@ describe("primitives", () => {
                 <Text as="span" size="sm" weight="semibold" color="muted" leading="relaxed">
                     Text
                 </Text>
-            </>
+            </>,
         );
 
         const heading = screen.getByRole("heading", { name: "Heading" });
@@ -101,7 +108,7 @@ describe("primitives", () => {
             <>
                 <Input variant="error" inputSize="lg" placeholder="Email" />
                 <Textarea variant="error" placeholder="Message" />
-            </>
+            </>,
         );
 
         const input = screen.getByPlaceholderText("Email");
@@ -122,11 +129,13 @@ describe("primitives", () => {
                 </Badge>
                 <Avatar src="/avatar.png" alt="Ada Lovelace" />
                 <Avatar fallback="AL" />
-            </>
+            </>,
         );
 
         expect(screen.getByText("Active").className).toContain("bg-green-600");
-        expect(screen.getByRole("img", { name: "Ada Lovelace" }).getAttribute("src")).toBe("/avatar.png");
+        expect(screen.getByRole("img", { name: "Ada Lovelace" }).getAttribute("src")).toBe(
+            "/avatar.png",
+        );
         expect(screen.getByText("AL")).toBeTruthy();
     });
 
@@ -146,12 +155,14 @@ describe("primitives", () => {
                 <Avatar alt="grace hopper" data-testid="initial-avatar" />
                 <Avatar data-testid="unknown-avatar" />
                 <Avatar src="/avatar.png" data-testid="empty-alt-avatar" />
-            </>
+            </>,
         );
 
         expect(screen.getByText("G")).toBeTruthy();
         expect(screen.getByText("?")).toBeTruthy();
-        expect(screen.getByTestId("empty-alt-avatar").querySelector("img")?.getAttribute("alt")).toBe("");
+        expect(
+            screen.getByTestId("empty-alt-avatar").querySelector("img")?.getAttribute("alt"),
+        ).toBe("");
         expect(screen.getByTestId("initial-avatar").className).toContain("h-10");
     });
 
@@ -164,7 +175,7 @@ describe("primitives", () => {
                 <Text asChild>
                     <a href="/text">Linked text</a>
                 </Text>
-            </>
+            </>,
         );
 
         expect(screen.getByRole("link", { name: "Linked heading" }).tagName).toBe("A");
@@ -178,11 +189,13 @@ describe("primitives", () => {
                     Aside
                 </Section>
                 <Divider decorative={false} data-testid="horizontal-divider" />
-            </>
+            </>,
         );
 
         expect(screen.getByTestId("aside").tagName).toBe("ASIDE");
         expect(screen.getByTestId("aside").className).toContain("bg-white");
-        expect(screen.getByTestId("horizontal-divider").getAttribute("aria-orientation")).toBe("horizontal");
+        expect(screen.getByTestId("horizontal-divider").getAttribute("aria-orientation")).toBe(
+            "horizontal",
+        );
     });
 });

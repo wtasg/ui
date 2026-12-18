@@ -19,7 +19,7 @@ describe("feature compositions", () => {
                 subtitle="Browse the catalog."
                 actions={<button type="button">View all</button>}
                 align="center"
-            />
+            />,
         );
 
         expect(screen.getByRole("heading", { name: "Popular products" })).toBeTruthy();
@@ -33,7 +33,7 @@ describe("feature compositions", () => {
         render(
             <FeatureChip variant="active" onClick={onClick}>
                 Coffee
-            </FeatureChip>
+            </FeatureChip>,
         );
 
         const chip = screen.getByRole("button", { name: "Coffee" });
@@ -50,7 +50,7 @@ describe("feature compositions", () => {
                 <HorizontalScrollerTrack snap="mandatory" data-testid="track">
                     <HorizontalScrollerItem data-testid="item">Item</HorizontalScrollerItem>
                 </HorizontalScrollerTrack>
-            </HorizontalScroller>
+            </HorizontalScroller>,
         );
 
         expect(screen.getByTestId("scroller").className).toContain("overflow-x-auto");
@@ -69,7 +69,7 @@ describe("feature compositions", () => {
                 description="Made daily."
                 onPrimaryAction={onPrimary}
                 onSecondaryAction={onSecondary}
-            />
+            />,
         );
 
         expect(screen.getByRole("heading", { name: "Try our drinks" })).toBeTruthy();
@@ -93,7 +93,7 @@ describe("feature compositions", () => {
                 onCategoryChange={onCategoryChange}
                 items={[{ id: "1", name: "Espresso", price: "$3" }]}
                 onViewDetails={onViewDetails}
-            />
+            />,
         );
 
         expect(screen.getByText("Espresso")).toBeTruthy();
@@ -119,13 +119,21 @@ describe("feature compositions", () => {
             <ProductSideScrollFeature
                 categories={[]}
                 items={[
-                    { id: "1", name: "Espresso", price: "$3", imageSrc: "/espresso.png", imageAlt: "A shot of espresso" },
+                    {
+                        id: "1",
+                        name: "Espresso",
+                        price: "$3",
+                        imageSrc: "/espresso.png",
+                        imageAlt: "A shot of espresso",
+                    },
                     { id: "2", name: "Latte", price: "$4", imageSrc: "/latte.png" },
                 ]}
-            />
+            />,
         );
 
-        expect(screen.getByRole("img", { name: "A shot of espresso" }).getAttribute("src")).toBe("/espresso.png");
+        expect(screen.getByRole("img", { name: "A shot of espresso" }).getAttribute("src")).toBe(
+            "/espresso.png",
+        );
         expect(screen.getByRole("img", { name: "Latte" }).getAttribute("src")).toBe("/latte.png");
         expect(screen.queryByRole("button", { name: "Coffee" })).toBeNull();
     });

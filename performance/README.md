@@ -4,12 +4,12 @@ This directory contains the local performance budget configuration and committed
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `npm run perf:test:node` | Builds the package, docs, and showcase, then runs bundle-size and microbenchmark checks without Playwright or a Storybook build. |
-| `npm run perf:test` | Builds everything, runs the Node checks plus Playwright browser metrics against `storybook-static/`, and exits non-zero if any budget fails. |
-| `npm run perf:report` | Re-renders `performance-report/report.md` from the latest `performance-report/latest.json`. |
-| `npm run perf:baseline` | Runs the full browser performance suite and refreshes the committed `performance/baseline.json`. |
+| Command                  | What it does                                                                                                                                 |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run perf:test:node` | Builds the package, docs, and showcase, then runs bundle-size and microbenchmark checks without Playwright or a Storybook build.             |
+| `npm run perf:test`      | Builds everything, runs the Node checks plus Playwright browser metrics against `storybook-static/`, and exits non-zero if any budget fails. |
+| `npm run perf:report`    | Re-renders `performance-report/report.md` from the latest `performance-report/latest.json`.                                                  |
+| `npm run perf:baseline`  | Runs the full browser performance suite and refreshes the committed `performance/baseline.json`.                                             |
 
 Browser performance tests use the Chromium installed for Playwright:
 

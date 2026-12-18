@@ -26,8 +26,8 @@ function ValidationDemo() {
     return (
         <div className="w-[32rem] space-y-3 rounded-lg border border-neutral-200 p-4 text-sm">
             <p className="text-neutral-600">
-                Validation helpers are framework-agnostic functions shared by ContactForm and available
-                for custom forms.
+                Validation helpers are framework-agnostic functions shared by ContactForm and
+                available for custom forms.
             </p>
             <div>
                 <p className="font-medium">validateContactForm(invalidData)</p>

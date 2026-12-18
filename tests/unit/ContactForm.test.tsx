@@ -20,8 +20,12 @@ describe("ContactForm", () => {
         render(<ContactForm onSubmit={onSubmit} />);
 
         fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Anubhav" } });
-        fireEvent.change(screen.getByLabelText("Email"), { target: { value: "anubhav@example.com" } });
-        fireEvent.change(screen.getByLabelText("Subject"), { target: { value: "Library question" } });
+        fireEvent.change(screen.getByLabelText("Email"), {
+            target: { value: "anubhav@example.com" },
+        });
+        fireEvent.change(screen.getByLabelText("Subject"), {
+            target: { value: "Library question" },
+        });
         fireEvent.change(screen.getByLabelText("Message"), {
             target: { value: "I want to know more about how to consume this package." },
         });
@@ -41,7 +45,9 @@ describe("ContactForm", () => {
         render(<ContactForm onSubmit={onSubmit} />);
 
         fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Anubhav" } });
-        fireEvent.change(screen.getByLabelText("Email"), { target: { value: "anubhav@example.com" } });
+        fireEvent.change(screen.getByLabelText("Email"), {
+            target: { value: "anubhav@example.com" },
+        });
         fireEvent.change(screen.getByLabelText("Message"), {
             target: { value: "Please help me with integration details." },
         });
@@ -60,17 +66,23 @@ describe("ContactForm", () => {
         const nameInput = screen.getByLabelText("Name");
         const emailInput = screen.getByLabelText("Email");
         const messageInput = screen.getByLabelText("Message");
-        const consentCheckbox = screen.getByLabelText("I agree to be contacted regarding my inquiry.");
+        const consentCheckbox = screen.getByLabelText(
+            "I agree to be contacted regarding my inquiry.",
+        );
 
         fireEvent.change(nameInput, { target: { value: "Anubhav" } });
         fireEvent.change(emailInput, { target: { value: "anubhav@example.com" } });
-        fireEvent.change(messageInput, { target: { value: "This message is long enough for validation." } });
+        fireEvent.change(messageInput, {
+            target: { value: "This message is long enough for validation." },
+        });
 
         fireEvent.keyDown(consentCheckbox, { key: " " });
         fireEvent.click(consentCheckbox);
 
         fireEvent.keyDown(messageInput, { key: "Enter" });
-        fireEvent.submit(screen.getByRole("button", { name: "Send Message" }).closest("form") as HTMLFormElement);
+        fireEvent.submit(
+            screen.getByRole("button", { name: "Send Message" }).closest("form") as HTMLFormElement,
+        );
 
         await waitFor(() => {
             expect(onSubmit).toHaveBeenCalledTimes(1);
@@ -79,21 +91,28 @@ describe("ContactForm", () => {
 
     it("shows loading state during submission", async () => {
         let resolveSubmit: (value: void | PromiseLike<void>) => void;
-        const onSubmit = vi.fn().mockImplementation(() => new Promise<void>((resolve) => {
-            resolveSubmit = resolve;
-        }));
+        const onSubmit = vi.fn().mockImplementation(
+            () =>
+                new Promise<void>((resolve) => {
+                    resolveSubmit = resolve;
+                }),
+        );
 
         render(<ContactForm onSubmit={onSubmit} />);
 
         fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Anubhav" } });
-        fireEvent.change(screen.getByLabelText("Email"), { target: { value: "anubhav@example.com" } });
-        fireEvent.change(screen.getByLabelText("Message"), { target: { value: "A valid message for testing." } });
+        fireEvent.change(screen.getByLabelText("Email"), {
+            target: { value: "anubhav@example.com" },
+        });
+        fireEvent.change(screen.getByLabelText("Message"), {
+            target: { value: "A valid message for testing." },
+        });
         fireEvent.click(screen.getByLabelText("I agree to be contacted regarding my inquiry."));
-        
+
         fireEvent.click(screen.getByRole("button", { name: "Send Message" }));
 
         expect(screen.getByRole("button", { name: /sending/i })).toBeTruthy();
-        
+
         // Resolve the promise to clean up correctly
         resolveSubmit!();
         await waitFor(() => expect(onSubmit).toHaveBeenCalled());
@@ -103,7 +122,9 @@ describe("ContactForm", () => {
         const onSubmitEvent = vi.fn((e) => e.preventDefault());
         render(<ContactForm onSubmitEvent={onSubmitEvent} />);
 
-        fireEvent.submit(screen.getByRole("button", { name: "Send Message" }).closest("form") as HTMLFormElement);
+        fireEvent.submit(
+            screen.getByRole("button", { name: "Send Message" }).closest("form") as HTMLFormElement,
+        );
         expect(onSubmitEvent).toHaveBeenCalledTimes(1);
     });
 
@@ -120,7 +141,9 @@ describe("ContactForm", () => {
         expect(await screen.findByText("Name must be at least 2 characters.")).toBeTruthy();
 
         fireEvent.change(name, { target: { value: "Ada" } });
-        await waitFor(() => expect(screen.queryByText("Name must be at least 2 characters.")).toBeNull());
+        await waitFor(() =>
+            expect(screen.queryByText("Name must be at least 2 characters.")).toBeNull(),
+        );
 
         fireEvent.blur(email);
         expect(await screen.findByText("Email is required.")).toBeTruthy();
@@ -138,7 +161,9 @@ describe("ContactForm", () => {
         expect(await screen.findByText("Subject must be 120 characters or fewer.")).toBeTruthy();
 
         const subject = screen.getByLabelText("Subject");
-        expect(subject.getAttribute("aria-describedby")).toBe("contact-subject-hint contact-subject-error");
+        expect(subject.getAttribute("aria-describedby")).toBe(
+            "contact-subject-hint contact-subject-error",
+        );
     });
 
     it("keeps values after success when resetOnSuccess is disabled", async () => {
@@ -149,7 +174,7 @@ describe("ContactForm", () => {
                 onSubmit={onSubmit}
                 resetOnSuccess={false}
                 defaultValues={{ name: "Grace", email: "grace@example.com" }}
-            />
+            />,
         );
 
         fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Ada" } });
@@ -168,7 +193,9 @@ describe("ContactForm", () => {
     it("falls back to the default error when a non-string failure message is provided", async () => {
         const onSubmit = vi.fn().mockRejectedValue(new Error("network"));
 
-        render(<ContactForm onSubmit={onSubmit} failureMessage={<strong>Custom failure</strong>} />);
+        render(
+            <ContactForm onSubmit={onSubmit} failureMessage={<strong>Custom failure</strong>} />,
+        );
 
         fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Ada" } });
         fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ada@example.com" } });

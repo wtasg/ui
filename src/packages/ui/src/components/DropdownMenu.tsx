@@ -20,7 +20,7 @@ const DropdownMenuSubTrigger = React.forwardRef<
         className={cn(
             "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-neutral-100 data-[state=open]:bg-neutral-100",
             inset && "pl-8",
-            className
+            className,
         )}
         {...props}
     >
@@ -51,7 +51,7 @@ const DropdownMenuSubContent = React.forwardRef<
         ref={ref}
         className={cn(
             "z-50 min-w-[8rem] overflow-hidden rounded-md border border-neutral-200 bg-white p-1 text-neutral-900 shadow-medium data-[state=open]:animate-scale-in",
-            className
+            className,
         )}
         {...props}
     />
@@ -68,7 +68,7 @@ const DropdownMenuContent = React.forwardRef<
             sideOffset={sideOffset}
             className={cn(
                 "z-50 min-w-[8rem] overflow-hidden rounded-md border border-neutral-200 bg-white p-1 text-neutral-900 shadow-medium data-[state=open]:animate-scale-in",
-                className
+                className,
             )}
             {...props}
         />
@@ -87,7 +87,7 @@ const DropdownMenuItem = React.forwardRef<
         className={cn(
             "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-neutral-100 focus:text-neutral-900 data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
             inset && "pl-8",
-            className
+            className,
         )}
         {...props}
     />
@@ -102,7 +102,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
         ref={ref}
         className={cn(
             "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-neutral-100 focus:text-neutral-900 data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-            className
+            className,
         )}
         checked={checked}
         {...props}
@@ -137,7 +137,7 @@ const DropdownMenuRadioItem = React.forwardRef<
         ref={ref}
         className={cn(
             "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-neutral-100 focus:text-neutral-900 data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-            className
+            className,
         )}
         {...props}
     >
@@ -167,11 +167,7 @@ const DropdownMenuLabel = React.forwardRef<
 >(({ className, inset, ...props }, ref) => (
     <DropdownMenuPrimitive.Label
         ref={ref}
-        className={cn(
-            "px-2 py-1.5 text-sm font-semibold",
-            inset && "pl-8",
-            className
-        )}
+        className={cn("px-2 py-1.5 text-sm font-semibold", inset && "pl-8", className)}
         {...props}
     />
 ));
@@ -189,14 +185,8 @@ const DropdownMenuSeparator = React.forwardRef<
 ));
 DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator.displayName;
 
-const DropdownMenuShortcut = ({
-    className,
-    ...props
-}: React.HTMLAttributes<HTMLSpanElement>) => (
-    <span
-        className={cn("ml-auto text-xs tracking-widest opacity-60", className)}
-        {...props}
-    />
+const DropdownMenuShortcut = ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) => (
+    <span className={cn("ml-auto text-xs tracking-widest opacity-60", className)} {...props} />
 );
 DropdownMenuShortcut.displayName = "DropdownMenuShortcut";
 

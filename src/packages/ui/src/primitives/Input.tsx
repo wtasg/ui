@@ -20,15 +20,16 @@ const inputVariants = cva(
             variant: "default",
             inputSize: "default",
         },
-    }
+    },
 );
 
 /**
  * Props for the Input component.
  */
 export interface InputProps
-    extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size">,
-    VariantProps<typeof inputVariants> { }
+    extends
+        Omit<React.InputHTMLAttributes<HTMLInputElement>, "size">,
+        VariantProps<typeof inputVariants> {}
 
 /**
  * Input component for text field inputs.
@@ -42,7 +43,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             {...props}
         />
-    )
+    ),
 );
 Input.displayName = "Input";
 

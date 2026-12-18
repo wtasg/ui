@@ -26,10 +26,7 @@ function loadProgram() {
 }
 
 function isInheritedReactOrLibDeclaration(fileName) {
-    return (
-        REACT_TYPE_DECLARATION.test(fileName) ||
-        TYPESCRIPT_LIB_DECLARATION.test(fileName)
-    );
+    return REACT_TYPE_DECLARATION.test(fileName) || TYPESCRIPT_LIB_DECLARATION.test(fileName);
 }
 
 function normalizeText(value) {
@@ -109,11 +106,7 @@ function collectTypeProperties(checker, type, seen = new Set()) {
         const merged = new Map();
 
         for (const constituent of type.types) {
-            for (const [name, info] of collectTypeProperties(
-                checker,
-                constituent,
-                new Set(seen),
-            )) {
+            for (const [name, info] of collectTypeProperties(checker, constituent, new Set(seen))) {
                 const existing = merged.get(name);
                 const property = directProperties.get(name) ?? info.property;
                 if (!getPropertyDeclaration(property)) {
@@ -147,8 +140,7 @@ function extractExportProps(checker, exportSymbol, entry) {
         exportSymbol.flags & ts.SymbolFlags.Alias
             ? checker.getAliasedSymbol(exportSymbol)
             : exportSymbol;
-    const declaration =
-        resolvedSymbol.valueDeclaration ?? resolvedSymbol.declarations?.[0];
+    const declaration = resolvedSymbol.valueDeclaration ?? resolvedSymbol.declarations?.[0];
 
     if (!declaration) {
         return null;

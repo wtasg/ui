@@ -10,26 +10,26 @@ This guide covers compatibility details for applications upgrading to the curren
 
 The preferred Button props are `priority`, `shape`, and `size`. Legacy `variant` and `radius` values remain supported as aliases, but new code should use the preferred names.
 
-| Legacy prop | Legacy value | Preferred prop | Preferred value |
-| --- | --- | --- | --- |
-| `variant` | `default` | `priority` | `primary` |
-| `variant` | `destructive` | `priority` | `danger` |
-| `variant` | `outline` | `priority` | `tertiary` |
-| `variant` | `minimal` | `priority` | `secondary` |
-| `variant` | `gradient` | `priority` | `primary` |
-| `variant` | `elevated` | `priority` | `primary` |
-| `variant` | `glass` | `priority` | `secondary` |
-| `radius` | `default` or `px4` | `shape` | `rectangle` |
-| `radius` | `percent4` | `shape` | `squircle` |
-| `radius` | `full` | `shape` | `round` |
-| `size` | `default` | `size` | `md` |
-| `size` | `icon` | `shape` | `circle` or `square` |
+| Legacy prop | Legacy value       | Preferred prop | Preferred value      |
+| ----------- | ------------------ | -------------- | -------------------- |
+| `variant`   | `default`          | `priority`     | `primary`            |
+| `variant`   | `destructive`      | `priority`     | `danger`             |
+| `variant`   | `outline`          | `priority`     | `tertiary`           |
+| `variant`   | `minimal`          | `priority`     | `secondary`          |
+| `variant`   | `gradient`         | `priority`     | `primary`            |
+| `variant`   | `elevated`         | `priority`     | `primary`            |
+| `variant`   | `glass`            | `priority`     | `secondary`          |
+| `radius`    | `default` or `px4` | `shape`        | `rectangle`          |
+| `radius`    | `percent4`         | `shape`        | `squircle`           |
+| `radius`    | `full`             | `shape`        | `round`              |
+| `size`      | `default`          | `size`         | `md`                 |
+| `size`      | `icon`             | `shape`        | `circle` or `square` |
 
 Before:
 
 ```tsx
 <Button variant="destructive" radius="full" size="default">
-  Delete
+    Delete
 </Button>
 ```
 
@@ -37,7 +37,7 @@ After:
 
 ```tsx
 <Button priority="danger" shape="round" size="md">
-  Delete
+    Delete
 </Button>
 ```
 

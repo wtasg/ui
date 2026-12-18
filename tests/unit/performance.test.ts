@@ -134,19 +134,31 @@ describe("performance tooling", () => {
         );
         expect(failingBundle.passed).toBe(false);
         expect(
-            failingBundle.checks.find((check: { metric: string }) => check.metric === "rawBytes")?.passed,
+            failingBundle.checks.find((check: { metric: string }) => check.metric === "rawBytes")
+                ?.passed,
         ).toBe(false);
 
-        const microCheck = evaluateMicrobenchmarkBudget(makeMicrobenchmark(), testBudgets.microbenchmarks["cn-merge"]);
+        const microCheck = evaluateMicrobenchmarkBudget(
+            makeMicrobenchmark(),
+            testBudgets.microbenchmarks["cn-merge"],
+        );
         expect(microCheck.passed).toBe(true);
-        expect(evaluateMicrobenchmarkBudget(makeMicrobenchmark({ medianMs: 6 }), { maxMedianMs: 5 }).passed).toBe(false);
+        expect(
+            evaluateMicrobenchmarkBudget(makeMicrobenchmark({ medianMs: 6 }), { maxMedianMs: 5 })
+                .passed,
+        ).toBe(false);
 
         const browserCheck = evaluateBrowserBudget(
             { metrics: { storyMountMs: 100, domNodes: 50 } },
             testBudgets.browser.scenes["button-primary"],
         );
         expect(browserCheck.passed).toBe(true);
-        expect(evaluateBrowserBudget({ metrics: { storyMountMs: 100, domNodes: 150 } }, { maxDomNodes: 100 }).passed).toBe(false);
+        expect(
+            evaluateBrowserBudget(
+                { metrics: { storyMountMs: 100, domNodes: 150 } },
+                { maxDomNodes: 100 },
+            ).passed,
+        ).toBe(false);
         expect(evaluateBrowserBudget({ metrics: {} }, { maxStoryMountMs: 100 }).passed).toBe(false);
     });
 
@@ -180,7 +192,9 @@ describe("performance tooling", () => {
                     microbenchmarks: { "cn-merge": {} },
                 }),
             );
-            expect(() => loadBudgets(budgetsPath)).toThrow(/microbenchmarks\.cn-merge.*at least one/);
+            expect(() => loadBudgets(budgetsPath)).toThrow(
+                /microbenchmarks\.cn-merge.*at least one/,
+            );
 
             writeFileSync(
                 budgetsPath,
@@ -190,7 +204,9 @@ describe("performance tooling", () => {
                     browser: { samples: 1, scenes: { "button-primary": {} } },
                 }),
             );
-            expect(() => loadBudgets(budgetsPath)).toThrow(/browser\.scenes\.button-primary.*at least one/);
+            expect(() => loadBudgets(budgetsPath)).toThrow(
+                /browser\.scenes\.button-primary.*at least one/,
+            );
         } finally {
             rmSync(directory, { recursive: true, force: true });
         }
@@ -298,12 +314,19 @@ describe("performance tooling", () => {
         expect(baseline.metrics["microbench:cn-merge:medianMs"]).toBe(2);
 
         const metrics = flattenMetrics(baselineReport);
-        expect(metrics.find((metric: { id: string }) => metric.id === "bundle:package-esm:rawBytes")?.value).toBe(1000);
+        expect(
+            metrics.find((metric: { id: string }) => metric.id === "bundle:package-esm:rawBytes")
+                ?.value,
+        ).toBe(1000);
 
         const unchanged = compareToBaseline(metrics, baseline, 10);
         expect(unchanged.available).toBe(true);
         expect(unchanged.regressions).toBe(0);
-        expect(unchanged.comparisons.every((comparison: { direction: string }) => comparison.direction === "unchanged")).toBe(true);
+        expect(
+            unchanged.comparisons.every(
+                (comparison: { direction: string }) => comparison.direction === "unchanged",
+            ),
+        ).toBe(true);
 
         const regressedReport = createReport({
             bundles: [makeBundle({ rawBytes: 1200 })],
@@ -321,7 +344,12 @@ describe("performance tooling", () => {
             regressedReport.baseline.comparisons.find(
                 (comparison: { id: string }) => comparison.id === "bundle:package-esm:rawBytes",
             ),
-        ).toMatchObject({ current: 1200, baseline: 1000, deltaPercent: 20, direction: "regressed" });
+        ).toMatchObject({
+            current: 1200,
+            baseline: 1000,
+            deltaPercent: 20,
+            direction: "regressed",
+        });
         expect(
             regressedReport.baseline.comparisons.find(
                 (comparison: { id: string }) => comparison.id === "microbench:cn-merge:medianMs",

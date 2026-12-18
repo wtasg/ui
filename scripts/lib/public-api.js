@@ -215,11 +215,7 @@ export function getModuleStatus(moduleRecord, meta) {
 }
 
 export function getExportDescription(moduleRecord, exportName, meta) {
-    return (
-        moduleRecord.descriptions.get(exportName) ||
-        meta.descriptions?.[exportName] ||
-        null
-    );
+    return moduleRecord.descriptions.get(exportName) || meta.descriptions?.[exportName] || null;
 }
 
 export function getModuleDescription(moduleRecord, meta) {

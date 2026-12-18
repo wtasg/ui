@@ -25,7 +25,7 @@ const ContactUsFeature = React.forwardRef<HTMLElement, ContactUsFeatureProps>(
             className,
             ...props
         },
-        ref
+        ref,
     ) => (
         <Section ref={ref} spacing="lg" background="muted" className={className} {...props}>
             <Container size="lg">
@@ -39,13 +39,17 @@ const ContactUsFeature = React.forwardRef<HTMLElement, ContactUsFeatureProps>(
                             </Text>
                         </CardHeader>
                         <CardContent>
-                            <ContactForm submitLabel={submitLabel} onSubmit={onSubmitData} onSubmitEvent={onFormSubmit} />
+                            <ContactForm
+                                submitLabel={submitLabel}
+                                onSubmit={onSubmitData}
+                                onSubmitEvent={onFormSubmit}
+                            />
                         </CardContent>
                     </Card>
                 </div>
             </Container>
         </Section>
-    )
+    ),
 );
 
 ContactUsFeature.displayName = "ContactUsFeature";

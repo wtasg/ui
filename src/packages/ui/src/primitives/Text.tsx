@@ -41,8 +41,7 @@ const textVariants = cva("", {
 });
 
 export interface TextProps
-    extends Omit<React.HTMLAttributes<HTMLElement>, "color">,
-    VariantProps<typeof textVariants> {
+    extends Omit<React.HTMLAttributes<HTMLElement>, "color">, VariantProps<typeof textVariants> {
     as?: "p" | "span" | "div" | "label" | "small" | "strong" | "em";
     asChild?: boolean;
 }
@@ -50,7 +49,7 @@ export interface TextProps
 const Text = React.forwardRef<HTMLElement, TextProps>(
     (
         { className, size, weight, color, leading, as: Tag = "p", asChild = false, ...props },
-        ref
+        ref,
     ) => {
         const Comp = asChild ? Slot : Tag;
         return (
@@ -60,7 +59,7 @@ const Text = React.forwardRef<HTMLElement, TextProps>(
                 {...props}
             />
         );
-    }
+    },
 );
 Text.displayName = "Text";
 

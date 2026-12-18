@@ -43,7 +43,7 @@ describe("Radix component wrappers", () => {
                     <AccordionTrigger>Shipping</AccordionTrigger>
                     <AccordionContent>Ships in two days.</AccordionContent>
                 </AccordionItem>
-            </Accordion>
+            </Accordion>,
         );
 
         fireEvent.click(screen.getByRole("button", { name: "Shipping" }));
@@ -60,7 +60,7 @@ describe("Radix component wrappers", () => {
                 </TabsList>
                 <TabsContent value="preview">Preview panel</TabsContent>
                 <TabsContent value="code">Code panel</TabsContent>
-            </Tabs>
+            </Tabs>,
         );
 
         expect(screen.getByText("Preview panel")).toBeTruthy();
@@ -81,7 +81,7 @@ describe("Radix component wrappers", () => {
                         </NavigationMenuContent>
                     </NavigationMenuItem>
                 </NavigationMenuList>
-            </NavigationMenu>
+            </NavigationMenu>,
         );
 
         fireEvent.click(screen.getByRole("button", { name: "Products" }));
@@ -98,7 +98,7 @@ describe("Radix component wrappers", () => {
                     </TooltipTrigger>
                     <TooltipContent>Tooltip text</TooltipContent>
                 </Tooltip>
-            </TooltipProvider>
+            </TooltipProvider>,
         );
 
         expect(screen.getByText("Tooltip text")).toBeTruthy();
@@ -115,7 +115,7 @@ describe("Radix component wrappers", () => {
                     <ToastClose />
                 </Toast>
                 <ToastViewport />
-            </ToastProvider>
+            </ToastProvider>,
         );
 
         expect(screen.getByText("Saved")).toBeTruthy();
@@ -130,7 +130,7 @@ describe("Radix component wrappers", () => {
                     <ToastAction altText="Undo the change">Undo</ToastAction>
                 </Toast>
                 <ToastViewport />
-            </ToastProvider>
+            </ToastProvider>,
         );
 
         const action = screen.getByRole("button", { name: "Undo" });
@@ -150,7 +150,7 @@ describe("Radix component wrappers", () => {
                         </DropdownMenuSubContent>
                     </DropdownMenuSub>
                 </DropdownMenuContent>
-            </DropdownMenu>
+            </DropdownMenu>,
         );
 
         expect(screen.getByText("Workspace").className).toContain("pl-8");
@@ -158,5 +158,4 @@ describe("Radix component wrappers", () => {
         expect(await screen.findByText("Nested item")).toBeTruthy();
         expect(screen.getByText("Nested item").className).toContain("pl-8");
     });
-
 });

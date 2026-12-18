@@ -9,8 +9,7 @@ const ctaSectionVariants = cva("w-full", {
             default: "bg-primary-600 text-white",
             outline: "border-y border-neutral-200 bg-white text-neutral-900",
             dark: "bg-neutral-900 text-white",
-            gradient:
-                "bg-gradient-to-r from-primary-600 to-accent-600 text-white",
+            gradient: "bg-gradient-to-r from-primary-600 to-accent-600 text-white",
         },
         spacing: {
             sm: "py-8 md:py-12",
@@ -25,8 +24,7 @@ const ctaSectionVariants = cva("w-full", {
 });
 
 export interface CTASectionProps
-    extends React.HTMLAttributes<HTMLElement>,
-    VariantProps<typeof ctaSectionVariants> {
+    extends React.HTMLAttributes<HTMLElement>, VariantProps<typeof ctaSectionVariants> {
     /** CTA heading */
     heading?: React.ReactNode;
     /** CTA description */
@@ -36,10 +34,7 @@ export interface CTASectionProps
 }
 
 const CTASection = React.forwardRef<HTMLElement, CTASectionProps>(
-    (
-        { className, heading, description, actions, variant, spacing, children, ...props },
-        ref
-    ) => (
+    ({ className, heading, description, actions, variant, spacing, children, ...props }, ref) => (
         <section
             ref={ref}
             className={cn(ctaSectionVariants({ variant, spacing, className }))}
@@ -48,23 +43,17 @@ const CTASection = React.forwardRef<HTMLElement, CTASectionProps>(
             <Container>
                 <div className="mx-auto max-w-2xl text-center">
                     {heading && (
-                        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                            {heading}
-                        </h2>
+                        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{heading}</h2>
                     )}
-                    {description && (
-                        <p className="mt-4 text-lg opacity-90">{description}</p>
-                    )}
+                    {description && <p className="mt-4 text-lg opacity-90">{description}</p>}
                     {actions && (
-                        <div className="mt-8 flex flex-wrap justify-center gap-4">
-                            {actions}
-                        </div>
+                        <div className="mt-8 flex flex-wrap justify-center gap-4">{actions}</div>
                     )}
                     {children}
                 </div>
             </Container>
         </section>
-    )
+    ),
 );
 CTASection.displayName = "CTASection";
 

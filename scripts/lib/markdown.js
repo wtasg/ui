@@ -7,10 +7,7 @@ function normalizeInlineText(value) {
 }
 
 function escapeHtmlEntities(value) {
-    return value
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+    return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 function escapeMarkdownDelimiters(value) {
@@ -43,10 +40,7 @@ export function escapeMarkdownText(value) {
  */
 export function formatCodeSpan(value) {
     const text = normalizeInlineText(value).replace(/\|/g, "\\|");
-    const longestBacktickRun = Math.max(
-        0,
-        ...(text.match(/`+/g) ?? []).map((run) => run.length),
-    );
+    const longestBacktickRun = Math.max(0, ...(text.match(/`+/g) ?? []).map((run) => run.length));
     const fence = "`".repeat(longestBacktickRun + 1);
     const needsPadding =
         text.startsWith("`") ||

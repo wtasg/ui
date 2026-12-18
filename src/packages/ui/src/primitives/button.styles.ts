@@ -21,16 +21,15 @@ const shapeClasses: Record<ButtonShape, string> = {
 };
 
 const priorityClasses: Record<ButtonPriority, string> = {
-    primary:
-        "bg-primary-600 text-white visited:bg-primary-700 visited:text-white hover:shadow-md",
-    secondary:
-        "bg-neutral-200 text-neutral-900 visited:bg-neutral-300 hover:shadow-md",
+    primary: "bg-primary-600 text-white visited:bg-primary-700 visited:text-white hover:shadow-md",
+    secondary: "bg-neutral-200 text-neutral-900 visited:bg-neutral-300 hover:shadow-md",
     tertiary:
         "border border-neutral-300 bg-transparent text-neutral-900 visited:text-neutral-900 hover:bg-neutral-100",
     ghost: "bg-transparent text-neutral-900 visited:text-neutral-900 hover:bg-neutral-100",
     danger: "bg-red-600 text-white visited:bg-red-700 visited:text-white hover:shadow-md",
     success: "bg-green-600 text-white visited:bg-green-700 visited:text-white hover:shadow-md",
-    warning: "bg-yellow-500 text-neutral-900 visited:bg-yellow-600 visited:text-neutral-900 hover:shadow-md",
+    warning:
+        "bg-yellow-500 text-neutral-900 visited:bg-yellow-600 visited:text-neutral-900 hover:shadow-md",
     link: "bg-transparent text-primary-600 visited:text-primary-700 hover:underline",
 };
 
@@ -71,7 +70,7 @@ const legacyRadiusToShape: Record<LegacyButtonRadius, ButtonShape> = {
 
 export function resolveButtonPriority(
     priority?: ButtonPriority,
-    variant?: ButtonPriority | LegacyButtonVariant
+    variant?: ButtonPriority | LegacyButtonVariant,
 ): ButtonPriority {
     if (priority) {
         return priority;
@@ -133,14 +132,17 @@ function getButtonBaseClasses(options: {
     }
 
     const resolvedSize = resolveButtonSize(options.size);
-    const isIconOnly = options.shape === "circle" || options.shape === "square" || options.size === "icon";
-    const sizeClass = isIconOnly ? iconSizeClasses[options.size ?? resolvedSize] : sizeClasses[resolvedSize];
+    const isIconOnly =
+        options.shape === "circle" || options.shape === "square" || options.size === "icon";
+    const sizeClass = isIconOnly
+        ? iconSizeClasses[options.size ?? resolvedSize]
+        : sizeClasses[resolvedSize];
     const classes = cn(
         baseButtonClasses,
         shapeClasses[options.shape],
         priorityClasses[options.priority],
         sizeClass,
-        options.fullWidth && "w-full"
+        options.fullWidth && "w-full",
     );
 
     buttonBaseClassCache.set(cacheKey, classes);

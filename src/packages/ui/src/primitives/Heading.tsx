@@ -22,8 +22,7 @@ const headingVariants = cva("font-bold tracking-tight text-neutral-900", {
 type HeadingElement = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
 export interface HeadingProps
-    extends React.HTMLAttributes<HTMLHeadingElement>,
-    VariantProps<typeof headingVariants> {
+    extends React.HTMLAttributes<HTMLHeadingElement>, VariantProps<typeof headingVariants> {
     as?: HeadingElement;
     asChild?: boolean;
 }
@@ -38,7 +37,7 @@ const Heading = React.forwardRef<HTMLHeadingElement, HeadingProps>(
                 {...props}
             />
         );
-    }
+    },
 );
 Heading.displayName = "Heading";
 

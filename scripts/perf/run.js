@@ -1,17 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import {
-    DEFAULT_BASELINE_PATH,
-    loadBudgets,
-    validateBudgetCoverage,
-} from "./lib/budgets.js";
+import { DEFAULT_BASELINE_PATH, loadBudgets, validateBudgetCoverage } from "./lib/budgets.js";
 import { ROOT_DIR, measureBundles } from "./lib/metrics.js";
-import {
-    DEFAULT_OUTPUT_DIR,
-    createBaseline,
-    createReport,
-    writeReports,
-} from "./lib/report.js";
+import { DEFAULT_OUTPUT_DIR, createBaseline, createReport, writeReports } from "./lib/report.js";
 import { MICROBENCHMARKS, runMicrobenchmarks } from "./bench.js";
 
 function parseArgs(argv) {
@@ -114,11 +105,7 @@ async function main() {
     if (options.updateBaseline) {
         baseline = createBaseline(report);
         fs.mkdirSync(path.dirname(options.baselinePath), { recursive: true });
-        fs.writeFileSync(
-            options.baselinePath,
-            `${JSON.stringify(baseline, null, 2)}\n`,
-            "utf-8",
-        );
+        fs.writeFileSync(options.baselinePath, `${JSON.stringify(baseline, null, 2)}\n`, "utf-8");
         report = createReport({
             bundles,
             microbenchmarks,
@@ -144,7 +131,9 @@ async function main() {
             `Baseline: ${report.baseline.comparisons.length} compared, ${report.baseline.regressions} regression${report.baseline.regressions === 1 ? "" : "s"} beyond ±${report.baseline.warningThresholdPercent}%`,
         );
     } else {
-        console.log("Baseline: none found (run with --update-baseline to create performance/baseline.json)");
+        console.log(
+            "Baseline: none found (run with --update-baseline to create performance/baseline.json)",
+        );
     }
     console.log(`JSON report: ${relativeJson}`);
     console.log(`Markdown report: ${relativeMarkdown}`);

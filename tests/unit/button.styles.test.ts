@@ -15,7 +15,14 @@ import {
 
 describe("button styles", () => {
     it("exposes the supported button option lists", () => {
-        expect(BUTTON_SHAPES).toEqual(["rectangle", "square", "round", "circle", "squircle", "link"]);
+        expect(BUTTON_SHAPES).toEqual([
+            "rectangle",
+            "square",
+            "round",
+            "circle",
+            "squircle",
+            "link",
+        ]);
         expect(BUTTON_PRIORITIES).toHaveLength(8);
         expect(BUTTON_SIZES).toEqual(["xs", "sm", "md", "lg", "xl"]);
         expect(LEGACY_BUTTON_VARIANTS).toHaveLength(7);
@@ -55,10 +62,18 @@ describe("button styles", () => {
 
     it("normalizes legacy sizes and icon-only shapes", () => {
         expect(getButtonClasses({ shape: "rectangle", priority: "primary" })).toContain("h-10");
-        expect(getButtonClasses({ shape: "rectangle", priority: "primary", size: "default" })).toContain("h-10");
-        expect(getButtonClasses({ shape: "rectangle", priority: "primary", size: "icon" })).toContain("w-10");
-        expect(getButtonClasses({ shape: "circle", priority: "primary", size: "lg" })).toContain("h-12");
-        expect(getButtonClasses({ shape: "square", priority: "primary", size: "xs" })).toContain("w-6");
+        expect(
+            getButtonClasses({ shape: "rectangle", priority: "primary", size: "default" }),
+        ).toContain("h-10");
+        expect(
+            getButtonClasses({ shape: "rectangle", priority: "primary", size: "icon" }),
+        ).toContain("w-10");
+        expect(getButtonClasses({ shape: "circle", priority: "primary", size: "lg" })).toContain(
+            "h-12",
+        );
+        expect(getButtonClasses({ shape: "square", priority: "primary", size: "xs" })).toContain(
+            "w-6",
+        );
     });
 
     it("combines custom classes and full width styling", () => {

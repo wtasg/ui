@@ -25,12 +25,7 @@ const slotClassName =
     "flex min-h-[4.75rem] items-center rounded-[1.25rem] border border-neutral-200 bg-white px-5 text-sm text-neutral-600 shadow-subtle";
 
 const arrowIcon = (
-    <svg
-        aria-hidden="true"
-        viewBox="0 0 16 16"
-        fill="none"
-        className="h-4 w-4"
-    >
+    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4">
         <path
             d="M5.5 3 10.5 8l-5 5"
             stroke="currentColor"
@@ -54,7 +49,7 @@ const StickyHeader = React.forwardRef<HTMLElement, StickyHeaderProps>(
             sticky = true,
             ...props
         },
-        ref
+        ref,
     ) => {
         const compactAction = collapsedAction ?? (
             <button
@@ -69,11 +64,7 @@ const StickyHeader = React.forwardRef<HTMLElement, StickyHeaderProps>(
         return (
             <header
                 ref={ref}
-                className={cn(
-                    "w-full",
-                    sticky && "sticky top-0 z-50",
-                    className
-                )}
+                className={cn("w-full", sticky && "sticky top-0 z-50", className)}
                 {...props}
             >
                 <div
@@ -82,18 +73,24 @@ const StickyHeader = React.forwardRef<HTMLElement, StickyHeaderProps>(
                         "mx-auto w-full max-w-7xl p-4 sm:p-5",
                         collapsed
                             ? "transition-[padding] duration-200"
-                            : "transition-[padding] duration-200"
+                            : "transition-[padding] duration-200",
                     )}
                 >
                     {collapsed ? (
                         <div className="grid gap-4 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)_auto] md:items-center">
-                            <div className={cn(slotClassName, "min-h-[4.25rem] justify-start px-4")}>
+                            <div
+                                className={cn(slotClassName, "min-h-[4.25rem] justify-start px-4")}
+                            >
                                 {brand ?? <span>Brand / Bread / Crumbs</span>}
                             </div>
-                            <div className={cn(slotClassName, "min-h-[4.25rem] justify-start px-6")}>
+                            <div
+                                className={cn(slotClassName, "min-h-[4.25rem] justify-start px-6")}
+                            >
                                 {navigation ?? <span>Navigation</span>}
                             </div>
-                            <div className="justify-self-start md:justify-self-end">{compactAction}</div>
+                            <div className="justify-self-start md:justify-self-end">
+                                {compactAction}
+                            </div>
                         </div>
                     ) : (
                         <div className="grid gap-5">
@@ -101,7 +98,12 @@ const StickyHeader = React.forwardRef<HTMLElement, StickyHeaderProps>(
                                 <div className={cn(slotClassName, "justify-center px-6 text-base")}>
                                     {brand ?? <span>BRAND</span>}
                                 </div>
-                                <div className={cn(slotClassName, "min-h-[8rem] flex-col items-stretch gap-5 px-6 py-5")}>
+                                <div
+                                    className={cn(
+                                        slotClassName,
+                                        "min-h-[8rem] flex-col items-stretch gap-5 px-6 py-5",
+                                    )}
+                                >
                                     {navigation ?? (
                                         <>
                                             <div className="text-center text-lg text-neutral-500">
@@ -124,7 +126,12 @@ const StickyHeader = React.forwardRef<HTMLElement, StickyHeaderProps>(
                                 <div className={cn(slotClassName, "justify-start px-6 text-base")}>
                                     {breadcrumbs ?? <span>/ Bread / Crumbs /</span>}
                                 </div>
-                                <div className={cn(slotClassName, "justify-between gap-3 px-4 text-base")}>
+                                <div
+                                    className={cn(
+                                        slotClassName,
+                                        "justify-between gap-3 px-4 text-base",
+                                    )}
+                                >
                                     <span className="truncate">
                                         {account ?? "Dropdown account and settings"}
                                     </span>
@@ -136,7 +143,7 @@ const StickyHeader = React.forwardRef<HTMLElement, StickyHeaderProps>(
                 </div>
             </header>
         );
-    }
+    },
 );
 StickyHeader.displayName = "StickyHeader";
 

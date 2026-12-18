@@ -6,7 +6,12 @@ import { Slot } from "@radix-ui/react-slot";
 import { cn } from "../utils/cn";
 import { getSafeLinkRel, sanitizeLinkHref } from "../utils/url";
 import { getButtonClasses, resolveButtonPriority, resolveButtonShape } from "./button.styles";
-import type { ButtonGroupProps, ButtonLinkProps, ButtonProps, IconButtonProps } from "./button.types";
+import type {
+    ButtonGroupProps,
+    ButtonLinkProps,
+    ButtonProps,
+    IconButtonProps,
+} from "./button.types";
 
 function Spinner() {
     return (
@@ -18,8 +23,19 @@ function Spinner() {
             aria-hidden="true"
             data-testid="button-spinner"
         >
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+            <circle
+                className="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="4"
+            />
+            <path
+                className="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+            />
         </svg>
     );
 }
@@ -54,7 +70,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             onContextMenu,
             ...props
         },
-        ref
+        ref,
     ) => {
         const safeHref = sanitizeLinkHref(href);
         const hasUnsafeHref = Boolean(href) && !safeHref;
@@ -182,7 +198,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                 {asChild ? children : content}
             </Comp>
         );
-    }
+    },
 );
 Button.displayName = "Button";
 
@@ -199,17 +215,11 @@ function ButtonLink({ href, ...props }: ButtonLinkProps) {
 const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
     ({ icon, children, shape = "circle", ariaLabel, ...props }, ref) => {
         return (
-            <Button
-                ref={ref}
-                shape={shape}
-                ariaLabel={ariaLabel}
-                aria-label={ariaLabel}
-                {...props}
-            >
+            <Button ref={ref} shape={shape} ariaLabel={ariaLabel} aria-label={ariaLabel} {...props}>
                 {icon ?? children}
             </Button>
         );
-    }
+    },
 );
 IconButton.displayName = "IconButton";
 
@@ -223,7 +233,7 @@ const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(
                 ref={ref}
                 className={cn(
                     "inline-flex items-stretch *:rounded-none [&>*:first-child]:rounded-l-md [&>*:last-child]:rounded-r-md [&>*:not(:first-child)]:-ml-px",
-                    className
+                    className,
                 )}
                 role="group"
                 {...props}
@@ -231,7 +241,7 @@ const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(
                 {children}
             </div>
         );
-    }
+    },
 );
 ButtonGroup.displayName = "ButtonGroup";
 

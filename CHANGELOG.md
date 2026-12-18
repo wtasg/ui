@@ -1,0 +1,35 @@
+# Changelog
+
+All notable changes to `@wtasnorg/ui` are documented in this file.
+
+The project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and adheres to
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). See [`RELEASING.md`](./RELEASING.md) for
+the versioning policy and release checklist.
+
+## [Unreleased]
+
+### Added
+
+- Local quality gates: Prettier formatting with `npm run format` / `npm run format:check`, an
+  aggregate `npm run check` command, and package validation with `publint`,
+  `@arethetypeswrong/cli`, and an `npm pack` smoke test (`npm run validate:package`).
+- Repository contributor documentation, changelog, release checklist, and issue/pull request
+  templates under `.github/` while keeping automation local-only.
+- Committed `package-lock.json` for reproducible installs.
+
+### Changed
+
+- Package exports now expose separate ESM and CommonJS type declarations
+  (`dist/index.d.ts` and `dist/index.d.cts`) so both module systems resolve types correctly.
+
+## [0.0.3] - 2026-12-16
+
+### Added
+
+- Initial packaged release of `@wtasnorg/ui` with primitives, Radix UI wrappers, forms and
+  validation helpers, layouts, feature compositions, hooks, and Tailwind v4 design tokens.
+- Storybook workbench with component stories, autodocs, accessibility addon, and MDX guides.
+- Generated Markdown component documentation and a searchable Vite showcase portal.
+- Playwright browser tests for interactive component stories.
+- Local performance budgets, microbenchmarks, browser scenes, and JSON/Markdown reports.
+- Security hardening for URL handling and local ESLint security rules.

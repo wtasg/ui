@@ -9,24 +9,24 @@ export type StoryName = string;
  * assertions. Tests never build Storybook URLs or selectors themselves.
  */
 export abstract class StoryPage<Story extends StoryName> {
-  protected readonly page: Page;
-  protected readonly root: Locator;
+    protected readonly page: Page;
+    protected readonly root: Locator;
 
-  abstract readonly stories: Record<Story, string>;
-  abstract readonly defaultStory: Story;
+    abstract readonly stories: Record<Story, string>;
+    abstract readonly defaultStory: Story;
 
-  constructor(page: Page) {
-    this.page = page;
-    this.root = page.locator("#storybook-root");
-  }
+    constructor(page: Page) {
+        this.page = page;
+        this.root = page.locator("#storybook-root");
+    }
 
-  async open(story: Story = this.defaultStory): Promise<this> {
-    await this.page.goto(`/iframe.html?id=${this.stories[story]}&viewMode=story`);
-    await this.root.waitFor({ state: "attached" });
-    return this;
-  }
+    async open(story: Story = this.defaultStory): Promise<this> {
+        await this.page.goto(`/iframe.html?id=${this.stories[story]}&viewMode=story`);
+        await this.root.waitFor({ state: "attached" });
+        return this;
+    }
 
-  protected async expectVisible(locator: Locator): Promise<void> {
-    await expect(locator).toBeVisible();
-  }
+    protected async expectVisible(locator: Locator): Promise<void> {
+        await expect(locator).toBeVisible();
+    }
 }

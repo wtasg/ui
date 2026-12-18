@@ -24,21 +24,16 @@ const badgeVariants = cva(
             variant: "default",
             size: "default",
         },
-    }
+    },
 );
 
 export interface BadgeProps
-    extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof badgeVariants> { }
+    extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof badgeVariants> {}
 
 const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
     ({ className, variant, size, ...props }, ref) => (
-        <div
-            ref={ref}
-            className={cn(badgeVariants({ variant, size, className }))}
-            {...props}
-        />
-    )
+        <div ref={ref} className={cn(badgeVariants({ variant, size, className }))} {...props} />
+    ),
 );
 Badge.displayName = "Badge";
 

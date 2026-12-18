@@ -19,6 +19,7 @@ A React component library for building accessible, responsive product interfaces
 - **Documentation portal and showcase** - a lightweight Vite landing page with a searchable component index, category pages, copyable examples, and TypeScript-derived prop tables; it links to Storybook instead of duplicating live component examples.
 - **Storybook workbench** - the canonical source of truth for interactive component stories, guides, status metadata, and story coverage, with autodocs, controls, and accessibility checks for every component category.
 - **Performance tooling** - local bundle-size budgets, microbenchmarks, browser performance scenes, and JSON/Markdown reports with baseline comparisons.
+- **Local quality gates** - ESLint, Prettier, an aggregate `npm run check`, and package validation with `publint`, `@arethetypeswrong/cli`, and an `npm pack` smoke test.
 - **Security and safety** - React escaping by default, validated link/image URLs, new-tab `rel` hardening, local lint rules for unsafe DOM/URL patterns, and a documented [security policy](./SECURITY.md).
 
 ## Installation
@@ -49,16 +50,16 @@ Then import components from the package root:
 import { Button, Card, CardContent, CardHeader, CardTitle } from "@wtasnorg/ui";
 
 export function Example() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>UI Kit</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <Button>Click me</Button>
-      </CardContent>
-    </Card>
-  );
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>UI Kit</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <Button>Click me</Button>
+            </CardContent>
+        </Card>
+    );
 }
 ```
 
@@ -81,21 +82,21 @@ Component names in the catalog link to their canonical Storybook docs pages, whi
 
 ### Primitives
 
-| Component | Exports | Variants and highlights |
-| --- | --- | --- |
-| [Button](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-button--docs) | `Button`, `ButtonGroup`, `ButtonLink`, `IconButton`, `buttonVariants` | `priority`: `primary`, `secondary`, `tertiary`, `ghost`, `danger`, `success`, `warning`, `link`; `shape`: `rectangle`, `square`, `round`, `circle`, `squircle`, `link`; `size`: `xs`, `sm`, `md`, `lg`, `xl`; supports `loading`, `fullWidth`, icons, anchor mode via `href`, and legacy `variant`/`radius` aliases. |
-| [Card](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-card--docs) | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`, `cardVariants` | `variant`: `default`, `outlined`, `elevated`, `ghost`; `padding`: `none`, `sm`, `default`, `lg`. |
-| [Container](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-container--docs) | `Container`, `containerVariants` | `size`: `sm`, `md`, `lg`, `xl`, `2xl`, `full`; centered responsive widths with horizontal padding. |
-| [Section](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-section--docs) | `Section`, `sectionVariants` | `spacing`: `none`, `sm`, `default`, `lg`, `xl`; `background`: `default`, `muted`, `primary`, `accent`, `dark`; `as`: `section`, `div`, `article`, `aside`. |
-| [Grid](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-grid--docs) | `Grid`, `gridVariants` | `cols`: `1`-`6`; `gap`: `none`, `sm`, `default`, `lg`, `xl`; responsive column classes. |
-| [Stack](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-stack--docs) | `Stack`, `stackVariants` | `direction`: `vertical`, `horizontal`; `align`, `justify`, `gap`: `none`-`2xl`; `wrap`. |
-| [Heading](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-heading--docs) | `Heading`, `headingVariants` | Semantic `as`: `h1`-`h6`; `size`: `xs`, `sm`, `default`, `lg`, `xl`, `2xl`; `asChild` support. |
-| [Text](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-text--docs) | `Text`, `textVariants` | Typography variants for `size`, `weight`, `color`, and `leading`; semantic `as` element and `asChild` support. |
-| [Input](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-input--docs) | `Input`, `inputVariants` | `variant`: `default`, `error`; `inputSize`: `sm`, `default`, `lg`; forwards native input attributes and refs. |
-| [Textarea](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-textarea--docs) | `Textarea`, `textareaVariants` | `variant`: `default`, `error`; forwards native textarea attributes and refs. |
-| [Badge](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-badge--docs) | `Badge`, `badgeVariants` | `variant`: `default`, `secondary`, `outline`, `destructive`, `success`, `warning`; `size`: `sm`, `default`, `lg`. |
-| [Avatar](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-avatar--docs) | `Avatar`, `avatarVariants` | `size`: `xs`, `sm`, `default`, `lg`, `xl`, `2xl`; image with `src`/`alt` or text `fallback`. |
-| [Divider](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-divider--docs) | `Divider`, `dividerVariants` | `orientation`: `horizontal`, `vertical`; `spacing`: `none`, `sm`, `default`, `lg`; optional semantic separator role via `decorative`. |
+| Component                                                                                | Exports                                                                                           | Variants and highlights                                                                                                                                                                                                                                                                                              |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Button](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-button--docs)       | `Button`, `ButtonGroup`, `ButtonLink`, `IconButton`, `buttonVariants`                             | `priority`: `primary`, `secondary`, `tertiary`, `ghost`, `danger`, `success`, `warning`, `link`; `shape`: `rectangle`, `square`, `round`, `circle`, `squircle`, `link`; `size`: `xs`, `sm`, `md`, `lg`, `xl`; supports `loading`, `fullWidth`, icons, anchor mode via `href`, and legacy `variant`/`radius` aliases. |
+| [Card](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-card--docs)           | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`, `cardVariants` | `variant`: `default`, `outlined`, `elevated`, `ghost`; `padding`: `none`, `sm`, `default`, `lg`.                                                                                                                                                                                                                     |
+| [Container](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-container--docs) | `Container`, `containerVariants`                                                                  | `size`: `sm`, `md`, `lg`, `xl`, `2xl`, `full`; centered responsive widths with horizontal padding.                                                                                                                                                                                                                   |
+| [Section](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-section--docs)     | `Section`, `sectionVariants`                                                                      | `spacing`: `none`, `sm`, `default`, `lg`, `xl`; `background`: `default`, `muted`, `primary`, `accent`, `dark`; `as`: `section`, `div`, `article`, `aside`.                                                                                                                                                           |
+| [Grid](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-grid--docs)           | `Grid`, `gridVariants`                                                                            | `cols`: `1`-`6`; `gap`: `none`, `sm`, `default`, `lg`, `xl`; responsive column classes.                                                                                                                                                                                                                              |
+| [Stack](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-stack--docs)         | `Stack`, `stackVariants`                                                                          | `direction`: `vertical`, `horizontal`; `align`, `justify`, `gap`: `none`-`2xl`; `wrap`.                                                                                                                                                                                                                              |
+| [Heading](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-heading--docs)     | `Heading`, `headingVariants`                                                                      | Semantic `as`: `h1`-`h6`; `size`: `xs`, `sm`, `default`, `lg`, `xl`, `2xl`; `asChild` support.                                                                                                                                                                                                                       |
+| [Text](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-text--docs)           | `Text`, `textVariants`                                                                            | Typography variants for `size`, `weight`, `color`, and `leading`; semantic `as` element and `asChild` support.                                                                                                                                                                                                       |
+| [Input](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-input--docs)         | `Input`, `inputVariants`                                                                          | `variant`: `default`, `error`; `inputSize`: `sm`, `default`, `lg`; forwards native input attributes and refs.                                                                                                                                                                                                        |
+| [Textarea](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-textarea--docs)   | `Textarea`, `textareaVariants`                                                                    | `variant`: `default`, `error`; forwards native textarea attributes and refs.                                                                                                                                                                                                                                         |
+| [Badge](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-badge--docs)         | `Badge`, `badgeVariants`                                                                          | `variant`: `default`, `secondary`, `outline`, `destructive`, `success`, `warning`; `size`: `sm`, `default`, `lg`.                                                                                                                                                                                                    |
+| [Avatar](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-avatar--docs)       | `Avatar`, `avatarVariants`                                                                        | `size`: `xs`, `sm`, `default`, `lg`, `xl`, `2xl`; image with `src`/`alt` or text `fallback`.                                                                                                                                                                                                                         |
+| [Divider](https://wtasg.github.io/ui/storybook/?path=/docs/primitives-divider--docs)     | `Divider`, `dividerVariants`                                                                      | `orientation`: `horizontal`, `vertical`; `spacing`: `none`, `sm`, `default`, `lg`; optional semantic separator role via `decorative`.                                                                                                                                                                                |
 
 #### Disabled Links
 
@@ -105,25 +106,25 @@ Anchor-mode buttons (`<Button href="..." disabled>`) keep their `href` and `aria
 
 These components wrap Radix UI primitives and inherit their accessibility behavior, keyboard interactions, and `asChild` composition support where provided.
 
-| Component | Exports | Description |
-| --- | --- | --- |
-| [Accordion](https://wtasg.github.io/ui/storybook/?path=/docs/components-accordion--docs) | `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent` | Collapsible content panels with animated open/close transitions and a rotating chevron indicator. |
-| [Dialog](https://wtasg.github.io/ui/storybook/?path=/docs/components-dialog--docs) | `Dialog`, `DialogPortal`, `DialogOverlay`, `DialogClose`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogFooter`, `DialogTitle`, `DialogDescription` | Accessible modal dialog with overlay, portal, header/footer layout helpers, and built-in close button. |
-| [DropdownMenu](https://wtasg.github.io/ui/storybook/?path=/docs/components-dropdown-menu--docs) | `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioItem`, `DropdownMenuRadioGroup`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuGroup`, `DropdownMenuPortal`, `DropdownMenuSub`, `DropdownMenuSubContent`, `DropdownMenuSubTrigger` | Context and dropdown menus with checkbox/radio items, labels, separators, shortcuts, and nested submenus. |
-| [NavigationMenu](https://wtasg.github.io/ui/storybook/?path=/docs/components-navigation-menu--docs) | `NavigationMenu`, `NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuContent`, `NavigationMenuTrigger`, `NavigationMenuLink`, `NavigationMenuIndicator`, `NavigationMenuViewport`, `navigationMenuTriggerStyle` | Responsive site navigation with viewport-based flyout content and shared trigger styling. |
-| [Tabs](https://wtasg.github.io/ui/storybook/?path=/docs/components-tabs--docs) | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` | Accessible tabbed interfaces with keyboard navigation and animated content panels. |
-| [Toast](https://wtasg.github.io/ui/storybook/?path=/docs/components-toast--docs) | `ToastProvider`, `ToastViewport`, `Toast`, `ToastTitle`, `ToastDescription`, `ToastClose`, `ToastAction`, `toastVariants`, `ToastActionElement` | Notification toasts with viewport positioning, swipe animations, actions, and `default`, `success`, `destructive`, `warning` variants. |
-| [Tooltip](https://wtasg.github.io/ui/storybook/?path=/docs/components-tooltip--docs) | `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent` | Accessible hover/focus tooltips with configurable side offset and entrance animation. |
+| Component                                                                                           | Exports                                                                                                                                                                                                                                                                                                                                                 | Description                                                                                                                            |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| [Accordion](https://wtasg.github.io/ui/storybook/?path=/docs/components-accordion--docs)            | `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`                                                                                                                                                                                                                                                                                    | Collapsible content panels with animated open/close transitions and a rotating chevron indicator.                                      |
+| [Dialog](https://wtasg.github.io/ui/storybook/?path=/docs/components-dialog--docs)                  | `Dialog`, `DialogPortal`, `DialogOverlay`, `DialogClose`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogFooter`, `DialogTitle`, `DialogDescription`                                                                                                                                                                                          | Accessible modal dialog with overlay, portal, header/footer layout helpers, and built-in close button.                                 |
+| [DropdownMenu](https://wtasg.github.io/ui/storybook/?path=/docs/components-dropdown-menu--docs)     | `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioItem`, `DropdownMenuRadioGroup`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuGroup`, `DropdownMenuPortal`, `DropdownMenuSub`, `DropdownMenuSubContent`, `DropdownMenuSubTrigger` | Context and dropdown menus with checkbox/radio items, labels, separators, shortcuts, and nested submenus.                              |
+| [NavigationMenu](https://wtasg.github.io/ui/storybook/?path=/docs/components-navigation-menu--docs) | `NavigationMenu`, `NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuContent`, `NavigationMenuTrigger`, `NavigationMenuLink`, `NavigationMenuIndicator`, `NavigationMenuViewport`, `navigationMenuTriggerStyle`                                                                                                                                 | Responsive site navigation with viewport-based flyout content and shared trigger styling.                                              |
+| [Tabs](https://wtasg.github.io/ui/storybook/?path=/docs/components-tabs--docs)                      | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`                                                                                                                                                                                                                                                                                                        | Accessible tabbed interfaces with keyboard navigation and animated content panels.                                                     |
+| [Toast](https://wtasg.github.io/ui/storybook/?path=/docs/components-toast--docs)                    | `ToastProvider`, `ToastViewport`, `Toast`, `ToastTitle`, `ToastDescription`, `ToastClose`, `ToastAction`, `toastVariants`, `ToastActionElement`                                                                                                                                                                                                         | Notification toasts with viewport positioning, swipe animations, actions, and `default`, `success`, `destructive`, `warning` variants. |
+| [Tooltip](https://wtasg.github.io/ui/storybook/?path=/docs/components-tooltip--docs)                | `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`                                                                                                                                                                                                                                                                                        | Accessible hover/focus tooltips with configurable side offset and entrance animation.                                                  |
 
 ### Forms and Validation
 
-| Component | Exports | Description |
-| --- | --- | --- |
-| [ContactForm](https://wtasg.github.io/ui/storybook/?path=/docs/forms-contact-form--docs) | `ContactForm`, `ContactFormProps` | Complete name, email, subject, message, and consent form with validated fields, loading state, success/failure messaging, and optional reset after submission. |
-| [Form primitives](https://wtasg.github.io/ui/storybook/?path=/docs/forms-form-controls--docs) | `FormField`, `FormLabel`, `FormInput`, `FormTextarea`, `FormSelect`, `FormCheckbox`, `FormHint`, `FormError`, `FormActions`, `FormDivider`, `FormSpinner`, `FormSuccessMessage` | Composable form layout and input components with error styling, accessible hints, checkbox labels, select labels, spinners, and status messages. |
-| [Submit button](https://wtasg.github.io/ui/storybook/?path=/docs/forms-form-controls--docs) | `SubmitButton` | Submit button with `loading` and `loadingLabel` support, built on `Button`. |
-| [Validation](https://wtasg.github.io/ui/storybook/?path=/docs/utilities-form-validation--docs) | `validateContactForm`, `validateContactFormField`, `hasContactFormErrors` | Framework-agnostic validation helpers for contact form data and individual fields. |
-| [Types](https://wtasg.github.io/ui/storybook/?path=/docs/forms-contact-form--docs) | `ContactFormData`, `ContactFormErrors`, `ContactFormFieldName` | Shared form data and error types. |
+| Component                                                                                      | Exports                                                                                                                                                                         | Description                                                                                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [ContactForm](https://wtasg.github.io/ui/storybook/?path=/docs/forms-contact-form--docs)       | `ContactForm`, `ContactFormProps`                                                                                                                                               | Complete name, email, subject, message, and consent form with validated fields, loading state, success/failure messaging, and optional reset after submission. |
+| [Form primitives](https://wtasg.github.io/ui/storybook/?path=/docs/forms-form-controls--docs)  | `FormField`, `FormLabel`, `FormInput`, `FormTextarea`, `FormSelect`, `FormCheckbox`, `FormHint`, `FormError`, `FormActions`, `FormDivider`, `FormSpinner`, `FormSuccessMessage` | Composable form layout and input components with error styling, accessible hints, checkbox labels, select labels, spinners, and status messages.               |
+| [Submit button](https://wtasg.github.io/ui/storybook/?path=/docs/forms-form-controls--docs)    | `SubmitButton`                                                                                                                                                                  | Submit button with `loading` and `loadingLabel` support, built on `Button`.                                                                                    |
+| [Validation](https://wtasg.github.io/ui/storybook/?path=/docs/utilities-form-validation--docs) | `validateContactForm`, `validateContactFormField`, `hasContactFormErrors`                                                                                                       | Framework-agnostic validation helpers for contact form data and individual fields.                                                                             |
+| [Types](https://wtasg.github.io/ui/storybook/?path=/docs/forms-contact-form--docs)             | `ContactFormData`, `ContactFormErrors`, `ContactFormFieldName`                                                                                                                  | Shared form data and error types.                                                                                                                              |
 
 Example:
 
@@ -131,51 +132,51 @@ Example:
 import { ContactForm, type ContactFormData } from "@wtasnorg/ui";
 
 export function ContactPage() {
-  const handleSubmit = async (data: ContactFormData) => {
-    await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-  };
+    const handleSubmit = async (data: ContactFormData) => {
+        await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+        });
+    };
 
-  return <ContactForm submitLabel="Send Message" onSubmit={handleSubmit} />;
+    return <ContactForm submitLabel="Send Message" onSubmit={handleSubmit} />;
 }
 ```
 
 ### Layouts and Page Sections
 
-| Component | Exports | Description |
-| --- | --- | --- |
-| [HeroSection](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-marketing-sections--docs) | `HeroSection`, `heroVariants` | Hero section with heading, subtitle, actions, optional background element, `height` (`default`, `sm`, `lg`, `full`), and `align` (`left`, `center`, `right`). |
-| [FeatureSection](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-marketing-sections--docs) | `FeatureSection`, `featureSectionVariants`, `FeatureItem` | Responsive feature grid with `features` items (`icon`, `title`, `description`), `columns` (`2`-`4`), and `spacing`. |
-| [CardGridSection](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-marketing-sections--docs) | `CardGridSection`, `cardGridSectionVariants` | Section wrapper with heading, subtitle, and responsive 2-4 column card grid. |
-| [TestimonialSection](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-marketing-sections--docs) | `TestimonialSection`, `Testimonial` | Testimonial grid with quotes, authors, roles, and optional avatars. |
-| [BlogGridSection](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-marketing-sections--docs) | `BlogGridSection`, `BlogPost` | Blog post grid with default card rendering or a custom `renderPost` renderer. |
-| [CTASection](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-marketing-sections--docs) | `CTASection`, `ctaSectionVariants` | Call-to-action banner with `default`, `outline`, `dark`, and `gradient` variants, heading, description, and actions. |
-| [Navbar](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-page-chrome--docs) | `Navbar`, `NavItem` | Responsive navigation header with sticky option, desktop links, mobile menu toggle, actions, and custom navigation renderer. |
-| [StickyHeader](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-page-chrome--docs) | `StickyHeader` | Sticky or inline header with expanded and compact `collapsed` layouts for brand, navigation, breadcrumbs, account content, and quick actions. |
-| [Footer](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-page-chrome--docs) | `Footer`, `FooterColumn` | Multi-column footer with brand/logo, description, link columns, social links, and bottom bar content. |
-| [ResponsiveWrapper](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-page-chrome--docs) | `ResponsiveWrapper`, `ResponsiveLayoutMode` | Responsive container with desktop/tablet/mobile modes, optional interactive preview toolbar, and custom width/padding overrides. |
+| Component                                                                                               | Exports                                                   | Description                                                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [HeroSection](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-marketing-sections--docs)        | `HeroSection`, `heroVariants`                             | Hero section with heading, subtitle, actions, optional background element, `height` (`default`, `sm`, `lg`, `full`), and `align` (`left`, `center`, `right`). |
+| [FeatureSection](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-marketing-sections--docs)     | `FeatureSection`, `featureSectionVariants`, `FeatureItem` | Responsive feature grid with `features` items (`icon`, `title`, `description`), `columns` (`2`-`4`), and `spacing`.                                           |
+| [CardGridSection](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-marketing-sections--docs)    | `CardGridSection`, `cardGridSectionVariants`              | Section wrapper with heading, subtitle, and responsive 2-4 column card grid.                                                                                  |
+| [TestimonialSection](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-marketing-sections--docs) | `TestimonialSection`, `Testimonial`                       | Testimonial grid with quotes, authors, roles, and optional avatars.                                                                                           |
+| [BlogGridSection](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-marketing-sections--docs)    | `BlogGridSection`, `BlogPost`                             | Blog post grid with default card rendering or a custom `renderPost` renderer.                                                                                 |
+| [CTASection](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-marketing-sections--docs)         | `CTASection`, `ctaSectionVariants`                        | Call-to-action banner with `default`, `outline`, `dark`, and `gradient` variants, heading, description, and actions.                                          |
+| [Navbar](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-page-chrome--docs)                    | `Navbar`, `NavItem`                                       | Responsive navigation header with sticky option, desktop links, mobile menu toggle, actions, and custom navigation renderer.                                  |
+| [StickyHeader](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-page-chrome--docs)              | `StickyHeader`                                            | Sticky or inline header with expanded and compact `collapsed` layouts for brand, navigation, breadcrumbs, account content, and quick actions.                 |
+| [Footer](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-page-chrome--docs)                    | `Footer`, `FooterColumn`                                  | Multi-column footer with brand/logo, description, link columns, social links, and bottom bar content.                                                         |
+| [ResponsiveWrapper](https://wtasg.github.io/ui/storybook/?path=/docs/layouts-page-chrome--docs)         | `ResponsiveWrapper`, `ResponsiveLayoutMode`               | Responsive container with desktop/tablet/mobile modes, optional interactive preview toolbar, and custom width/padding overrides.                              |
 
 ### Feature Compositions
 
-| Component | Exports | Description |
-| --- | --- | --- |
-| [FeatureSectionHeader](https://wtasg.github.io/ui/storybook/?path=/docs/features-compositions--docs) | `FeatureSectionHeader`, `featureSectionHeaderVariants` | Reusable section heading block with `heading`, `subtitle`, `actions`, and `left`/`center` alignment. |
-| [FeatureChip](https://wtasg.github.io/ui/storybook/?path=/docs/features-compositions--docs) | `FeatureChip`, `featureChipVariants` | Button-style chip/filter with `default` and `active` variants. |
-| [HorizontalScroller](https://wtasg.github.io/ui/storybook/?path=/docs/features-compositions--docs) | `HorizontalScroller`, `HorizontalScrollerTrack`, `HorizontalScrollerItem`, `horizontalScrollerTrackVariants` | Horizontal scroll container with track and item primitives supporting snap modes (`none`, `mandatory`, `proximity`). |
-| [BeverageHeroFeature](https://wtasg.github.io/ui/storybook/?path=/docs/features-compositions--docs) | `BeverageHeroFeature`, `beverageHeroFeatureVariants` | Hero composition with eyebrow, heading, description, two actions, and background variants. |
-| [ProductSideScrollFeature](https://wtasg.github.io/ui/storybook/?path=/docs/features-compositions--docs) | `ProductSideScrollFeature`, `ProductSideScrollItem` | Product carousel feature with optional category filters, product cards, and view-details callback. |
-| [ContactUsFeature](https://wtasg.github.io/ui/storybook/?path=/docs/features-compositions--docs) | `ContactUsFeature` | Contact section composition combining section heading, card, and `ContactForm` with submit callbacks. |
+| Component                                                                                                | Exports                                                                                                      | Description                                                                                                          |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| [FeatureSectionHeader](https://wtasg.github.io/ui/storybook/?path=/docs/features-compositions--docs)     | `FeatureSectionHeader`, `featureSectionHeaderVariants`                                                       | Reusable section heading block with `heading`, `subtitle`, `actions`, and `left`/`center` alignment.                 |
+| [FeatureChip](https://wtasg.github.io/ui/storybook/?path=/docs/features-compositions--docs)              | `FeatureChip`, `featureChipVariants`                                                                         | Button-style chip/filter with `default` and `active` variants.                                                       |
+| [HorizontalScroller](https://wtasg.github.io/ui/storybook/?path=/docs/features-compositions--docs)       | `HorizontalScroller`, `HorizontalScrollerTrack`, `HorizontalScrollerItem`, `horizontalScrollerTrackVariants` | Horizontal scroll container with track and item primitives supporting snap modes (`none`, `mandatory`, `proximity`). |
+| [BeverageHeroFeature](https://wtasg.github.io/ui/storybook/?path=/docs/features-compositions--docs)      | `BeverageHeroFeature`, `beverageHeroFeatureVariants`                                                         | Hero composition with eyebrow, heading, description, two actions, and background variants.                           |
+| [ProductSideScrollFeature](https://wtasg.github.io/ui/storybook/?path=/docs/features-compositions--docs) | `ProductSideScrollFeature`, `ProductSideScrollItem`                                                          | Product carousel feature with optional category filters, product cards, and view-details callback.                   |
+| [ContactUsFeature](https://wtasg.github.io/ui/storybook/?path=/docs/features-compositions--docs)         | `ContactUsFeature`                                                                                           | Contact section composition combining section heading, card, and `ContactForm` with submit callbacks.                |
 
 ### Hooks and Utilities
 
-| Export | Description |
-| --- | --- |
+| Export                                                                                                      | Description                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | [`useDisclosure(defaultOpen?)`](https://wtasg.github.io/ui/storybook/?path=/docs/hooks-usedisclosure--docs) | Manage open/close state and return `{ isOpen, open, close, toggle, onOpenChange }`. Useful for modals, drawers, and dropdowns. |
-| [`useMediaQuery(query)`](https://wtasg.github.io/ui/storybook/?path=/docs/hooks-usemediaquery--docs) | Subscribe to a CSS media query and return whether it currently matches. |
-| [`cn(...inputs)`](https://wtasg.github.io/ui/storybook/?path=/docs/utilities-cn--docs) | Merge conditional class names with `clsx` and deduplicate Tailwind utilities with `tailwind-merge`. |
+| [`useMediaQuery(query)`](https://wtasg.github.io/ui/storybook/?path=/docs/hooks-usemediaquery--docs)        | Subscribe to a CSS media query and return whether it currently matches.                                                        |
+| [`cn(...inputs)`](https://wtasg.github.io/ui/storybook/?path=/docs/utilities-cn--docs)                      | Merge conditional class names with `clsx` and deduplicate Tailwind utilities with `tailwind-merge`.                            |
 
 ## Package Outputs
 
@@ -210,18 +211,32 @@ tests/e2e/          Playwright browser tests, page objects, and fixtures
 
 ## Development
 
+`package-lock.json` is committed for reproducible installs. Use `npm ci` for a clean checkout and
+`npm install` when adding or updating dependencies.
+
 ```bash
-npm install
+npm ci
+npm run check
+```
+
+For a faster inner loop:
+
+```bash
+npm run format
 npm run lint
 npm run typecheck
 npm run test
-npm run build
 ```
 
 Available scripts:
 
 - `npm run dev` - start the Vite showcase app
+- `npm run format` - format the repository with Prettier
+- `npm run format:check` - verify formatting without modifying files
 - `npm run lint` - run ESLint security and unsafe-pattern rules across source, scripts, stories, and tests
+- `npm run check` - run format check, lint, typecheck, tests, coverage, story coverage, package/docs/showcase build, Storybook build, and package validation
+- `npm run validate:package` - build the library, validate package output with `publint` and `@arethetypeswrong/cli`, and run the `npm pack` smoke test
+- `npm run validate:package:built` - run package validation against the existing `dist/` output
 - `npm run storybook` - start Storybook on port 6006
 - `npm run build-storybook` - build a static Storybook into `storybook-static/`
 - `npm run storybook:build` - alias for `npm run build-storybook`
@@ -304,18 +319,18 @@ To test a non-default story, override its option in a `describe` block:
 
 ```ts
 test.describe("Contact form / Submit failure", () => {
-  test.use({ contactFormStory: "SubmitFailure" });
+    test.use({ contactFormStory: "SubmitFailure" });
 
-  test("shows the failure message", async ({ contactForm }) => {
-    await contactForm.fill({
-      name: "Ada Lovelace",
-      email: "ada@example.com",
-      message: "I would like to learn more about the component library.",
-      consent: true,
+    test("shows the failure message", async ({ contactForm }) => {
+        await contactForm.fill({
+            name: "Ada Lovelace",
+            email: "ada@example.com",
+            message: "I would like to learn more about the component library.",
+            consent: true,
+        });
+        await contactForm.submitForm();
+        await contactForm.expectFailure("We could not send your message.");
     });
-    await contactForm.submitForm();
-    await contactForm.expectFailure("We could not send your message.");
-  });
 });
 ```
 
@@ -458,6 +473,14 @@ npm test
 ```
 
 Review the generated changes to `.storybook/`, `package.json`, and any story files before committing. This repository does not use GitHub Actions; run the checks locally.
+
+## Contributing and releases
+
+All checks and releases run locally; no GitHub Actions workflows are used. See
+[`CONTRIBUTING.md`](./CONTRIBUTING.md) for the development workflow and quality gates,
+[`RELEASING.md`](./RELEASING.md) for the versioning policy and publishing checklist,
+[`CHANGELOG.md`](./CHANGELOG.md) for release history, and [`SECURITY.md`](./SECURITY.md) for the
+security policy and reporting process.
 
 ## License
 

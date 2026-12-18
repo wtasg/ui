@@ -10,7 +10,13 @@ export interface SubmitButtonProps extends Omit<ButtonProps, "type"> {
 const SubmitButton = React.forwardRef<HTMLButtonElement, SubmitButtonProps>(
     ({ loading = false, loadingLabel = "Sending...", children, disabled, ...props }, ref) => {
         return (
-            <Button ref={ref} type="submit" disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
+            <Button
+                ref={ref}
+                type="submit"
+                disabled={disabled || loading}
+                aria-busy={loading || undefined}
+                {...props}
+            >
                 {loading ? (
                     <span className="inline-flex items-center gap-2">
                         <FormSpinner />
@@ -21,7 +27,7 @@ const SubmitButton = React.forwardRef<HTMLButtonElement, SubmitButtonProps>(
                 )}
             </Button>
         );
-    }
+    },
 );
 
 SubmitButton.displayName = "SubmitButton";

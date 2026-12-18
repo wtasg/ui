@@ -20,11 +20,20 @@ export const MICROBENCHMARKS = [
         iterations: 100000,
         samples: 7,
         create(lib) {
-            return () => lib.cn("px-2 py-1", false && "hidden", "text-sm", ["px-4", { "font-bold": true }]);
+            return () =>
+                lib.cn("px-2 py-1", false && "hidden", "text-sm", ["px-4", { "font-bold": true }]);
         },
         verify(lib) {
-            const result = lib.cn("px-2 py-1", false && "hidden", "text-sm", ["px-4", { "font-bold": true }]);
-            if (!result.includes("px-4") || !result.includes("text-sm") || !result.includes("font-bold") || result.includes("px-2")) {
+            const result = lib.cn("px-2 py-1", false && "hidden", "text-sm", [
+                "px-4",
+                { "font-bold": true },
+            ]);
+            if (
+                !result.includes("px-4") ||
+                !result.includes("text-sm") ||
+                !result.includes("font-bold") ||
+                result.includes("px-2")
+            ) {
                 throw new Error(`cn() returned unexpected classes: ${result}`);
             }
         },
@@ -40,7 +49,9 @@ export const MICROBENCHMARKS = [
         verify(lib) {
             const result = lib.validateContactForm(VALID_FORM_DATA);
             if (Object.values(result).some(Boolean)) {
-                throw new Error(`validateContactForm() returned unexpected errors: ${JSON.stringify(result)}`);
+                throw new Error(
+                    `validateContactForm() returned unexpected errors: ${JSON.stringify(result)}`,
+                );
             }
         },
     },
@@ -50,10 +61,15 @@ export const MICROBENCHMARKS = [
         iterations: 100000,
         samples: 7,
         create(lib) {
-            return () => lib.buttonVariants({ shape: "rectangle", priority: "primary", size: "md" });
+            return () =>
+                lib.buttonVariants({ shape: "rectangle", priority: "primary", size: "md" });
         },
         verify(lib) {
-            const result = lib.buttonVariants({ shape: "rectangle", priority: "primary", size: "md" });
+            const result = lib.buttonVariants({
+                shape: "rectangle",
+                priority: "primary",
+                size: "md",
+            });
             if (!result.includes("h-10") || !result.includes("bg-primary-600")) {
                 throw new Error(`buttonVariants() returned unexpected classes: ${result}`);
             }
@@ -65,12 +81,29 @@ export const MICROBENCHMARKS = [
         iterations: 50000,
         samples: 7,
         create(lib) {
-            return () => lib.buttonVariants({ shape: "rectangle", priority: "primary", size: "md", className: "h-20 custom-class" });
+            return () =>
+                lib.buttonVariants({
+                    shape: "rectangle",
+                    priority: "primary",
+                    size: "md",
+                    className: "h-20 custom-class",
+                });
         },
         verify(lib) {
-            const result = lib.buttonVariants({ shape: "rectangle", priority: "primary", size: "md", className: "h-20 custom-class" });
-            if (!result.includes("h-20") || !result.includes("custom-class") || result.includes("h-10")) {
-                throw new Error(`buttonVariants() did not merge custom classes correctly: ${result}`);
+            const result = lib.buttonVariants({
+                shape: "rectangle",
+                priority: "primary",
+                size: "md",
+                className: "h-20 custom-class",
+            });
+            if (
+                !result.includes("h-20") ||
+                !result.includes("custom-class") ||
+                result.includes("h-10")
+            ) {
+                throw new Error(
+                    `buttonVariants() did not merge custom classes correctly: ${result}`,
+                );
             }
         },
     },
@@ -112,7 +145,9 @@ async function loadBuiltLibrary() {
     const distPath = path.join(ROOT_DIR, "dist/index.js");
 
     if (!fs.existsSync(distPath)) {
-        throw new Error("Missing dist/index.js. Run `npm run build` before running performance tests.");
+        throw new Error(
+            "Missing dist/index.js. Run `npm run build` before running performance tests.",
+        );
     }
 
     return import(pathToFileURL(distPath).href);
