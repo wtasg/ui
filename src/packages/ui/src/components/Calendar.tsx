@@ -111,6 +111,9 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
         });
 
         const changeMonth = (offset: number) => {
+            if (disabled) {
+                return;
+            }
             const nextMonth = addMonths(activeMonth, offset);
             if (month === undefined) {
                 setInternalMonth(nextMonth);
@@ -138,8 +141,9 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
                     <button
                         type="button"
                         aria-label="Previous month"
+                        disabled={disabled}
                         onClick={() => changeMonth(-1)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-neutral-100 hover:text-foreground dark:hover:bg-neutral-800"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-neutral-100 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-neutral-800"
                     >
                         <ChevronLeft aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
                     </button>
@@ -149,8 +153,9 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
                     <button
                         type="button"
                         aria-label="Next month"
+                        disabled={disabled}
                         onClick={() => changeMonth(1)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-neutral-100 hover:text-foreground dark:hover:bg-neutral-800"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-neutral-100 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-neutral-800"
                     >
                         <ChevronRight aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
                     </button>

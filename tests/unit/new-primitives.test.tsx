@@ -8,6 +8,9 @@ import {
     Checkbox,
     Icon,
     Label,
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
     Progress,
     RadioGroup,
     RadioGroupItem,
@@ -52,6 +55,12 @@ describe("new form and feedback primitives", () => {
                     description="Weekly product updates"
                     defaultChecked
                 />
+                <Checkbox
+                    id="custom-checkbox"
+                    label="Custom"
+                    description="Custom description"
+                    aria-describedby="external-help"
+                />
                 <Checkbox checked="indeterminate" onCheckedChange={() => undefined} />
                 <Checkbox description="Standalone description" />
             </>,
@@ -60,31 +69,60 @@ describe("new form and feedback primitives", () => {
         const checkbox = screen.getByRole("checkbox", { name: "Newsletter" });
         expect(checkbox.getAttribute("aria-checked")).toBe("true");
         expect(checkbox.getAttribute("id")).toBe("newsletter");
-        expect(screen.getByText("Weekly product updates")).toBeTruthy();
-        expect(screen.getAllByRole("checkbox")).toHaveLength(3);
-        expect(screen.getByText("Standalone description")).toBeTruthy();
+        expect(checkbox.getAttribute("aria-describedby")).toBe("newsletter-description");
+        expect(document.getElementById("newsletter-description")?.textContent).toBe(
+            "Weekly product updates",
+        );
+
+        const custom = screen.getByRole("checkbox", { name: "Custom" });
+        expect(custom.getAttribute("aria-describedby")).toBe(
+            "external-help custom-checkbox-description",
+        );
+
+        const standaloneDescription = screen.getByText("Standalone description");
+        const standaloneCheckbox = screen.getAllByRole("checkbox")[3];
+        expect(standaloneCheckbox.getAttribute("aria-describedby")).toBe(standaloneDescription.id);
+        expect(screen.getAllByRole("checkbox")).toHaveLength(4);
     });
 
     it("renders radio groups with labels and descriptions", () => {
         render(
             <RadioGroup defaultValue="one" onValueChange={vi.fn()}>
-                <RadioGroupItem value="one" label="One" description="First option" />
+                <RadioGroupItem
+                    value="one"
+                    label="One"
+                    description="First option"
+                    aria-describedby="external-radio-help"
+                />
                 <RadioGroupItem value="two" />
-                <RadioGroupItem value="three" description="Third option" />
+                <RadioGroupItem id="three" value="three" description="Third option" />
             </RadioGroup>,
         );
 
         const group = screen.getByRole("radiogroup");
-        expect(within(group).getByRole("radio", { name: "One" })).toBeTruthy();
+        const one = within(group).getByRole("radio", { name: "One" });
+        expect(one).toBeTruthy();
+        const oneDescription = screen.getByText("First option");
+        expect(one.getAttribute("aria-describedby")).toBe(
+            `external-radio-help ${oneDescription.id}`,
+        );
+        expect(oneDescription.id.endsWith("-description")).toBe(true);
+
+        const three = document.getElementById("three") as HTMLElement;
+        expect(three.getAttribute("aria-describedby")).toBe("three-description");
+        expect(document.getElementById("three-description")?.textContent).toBe("Third option");
         expect(screen.getAllByRole("radio")).toHaveLength(3);
-        expect(screen.getByText("First option")).toBeTruthy();
-        expect(screen.getByText("Third option")).toBeTruthy();
     });
 
     it("renders switches with labels and descriptions", () => {
         render(
             <>
-                <Switch id="dark-mode" label="Dark mode" description="Use dark colors" />
+                <Switch
+                    id="dark-mode"
+                    label="Dark mode"
+                    description="Use dark colors"
+                    aria-describedby="external-switch-help"
+                />
                 <Switch onCheckedChange={() => undefined} />
                 <Switch description="Description only" />
             </>,
@@ -92,9 +130,16 @@ describe("new form and feedback primitives", () => {
 
         const toggle = screen.getByRole("switch", { name: "Dark mode" });
         expect(toggle.getAttribute("id")).toBe("dark-mode");
-        expect(screen.getByText("Use dark colors")).toBeTruthy();
+        expect(toggle.getAttribute("aria-describedby")).toBe(
+            "external-switch-help dark-mode-description",
+        );
+        expect(document.getElementById("dark-mode-description")?.textContent).toBe(
+            "Use dark colors",
+        );
+        const descriptionOnly = screen.getByText("Description only");
+        const unlabelledToggle = screen.getAllByRole("switch")[2];
+        expect(unlabelledToggle.getAttribute("aria-describedby")).toBe(descriptionOnly.id);
         expect(screen.getAllByRole("switch")).toHaveLength(3);
-        expect(screen.getByText("Description only")).toBeTruthy();
     });
 
     it("renders select components with groups, labels, and separators", () => {
@@ -151,18 +196,45 @@ describe("new form and feedback primitives", () => {
         expect(document.querySelector(".plain-slider")).toBeTruthy();
     });
 
+    it("updates the displayed value for uncontrolled sliders", () => {
+        const onValueChange = vi.fn();
+        render(
+            <Slider
+                defaultValue={[40]}
+                showValue
+                formatValue={(current) => `${current}%`}
+                onValueChange={onValueChange}
+                aria-label="Uncontrolled volume"
+            />,
+        );
+
+        const slider = screen.getByRole("slider", { name: "Uncontrolled volume" });
+        expect(screen.getByText("40%")).toBeTruthy();
+        fireEvent.keyDown(slider, { key: "ArrowRight" });
+        expect(onValueChange).toHaveBeenCalledWith([41]);
+        expect(screen.getByText("41%")).toBeTruthy();
+    });
+
     it("renders progress bars with clamping and indeterminate state", () => {
         const { rerender } = render(<Progress value={50} max={100} indicatorClassName="bar" />);
 
         expect(screen.getByRole("progressbar")).toBeTruthy();
-        expect(document.querySelector(".bar")).toBeTruthy();
+        const indicator = document.querySelector('[role="progressbar"] > div') as HTMLElement;
+        expect(indicator.className).toContain("bar");
+        expect(indicator.style.transform).toBe("translateX(-50%)");
+
+        rerender(<Progress value={100} max={200} />);
+        expect(indicator.style.transform).toBe("translateX(-50%)");
 
         rerender(<Progress value={150} max={100} />);
         expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("100");
 
-        rerender(<Progress value={null} />);
+        rerender(<Progress value={null} indicatorClassName="indeterminate" />);
         expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBeNull();
-        expect(document.querySelector('[role="progressbar"] > div')).toBeTruthy();
+        const indeterminate = document.querySelector('[role="progressbar"] > div') as HTMLElement;
+        expect(indeterminate.className).toContain("animate-progress-indeterminate");
+        expect(indeterminate.className).toContain("indeterminate");
+        expect(indeterminate.style.transform).toBe("");
     });
 
     it("renders skeletons, alerts, and spinners", () => {
@@ -317,6 +389,27 @@ describe("ThemeProvider", () => {
         );
         fireEvent.click(screen.getByText("toggle"));
         expect(onThemeChange).toHaveBeenCalledWith("light");
+    });
+
+    it("renders portalled overlays inside the themed portal host", () => {
+        render(
+            <ThemeProvider theme="dark" contrast="high" direction="rtl" data-testid="provider">
+                <Popover open>
+                    <PopoverTrigger>Open popover</PopoverTrigger>
+                    <PopoverContent>
+                        <span>Portalled content</span>
+                    </PopoverContent>
+                </Popover>
+            </ThemeProvider>,
+        );
+
+        const provider = screen.getByTestId("provider");
+        const portalHost = provider.querySelector("[data-ui-portal-container]");
+        const content = screen.getByText("Portalled content");
+        expect(portalHost).toBeTruthy();
+        expect(portalHost?.contains(content)).toBe(true);
+        expect(provider.contains(content)).toBe(true);
+        expect(provider.getAttribute("dir")).toBe("rtl");
     });
 
     it("throws when useTheme is used outside a provider", () => {

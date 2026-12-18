@@ -20,13 +20,16 @@ export interface CheckboxProps extends Omit<
  * Accessible checkbox with optional label and description.
  */
 const Checkbox = React.forwardRef<React.ComponentRef<typeof CheckboxPrimitive.Root>, CheckboxProps>(
-    ({ className, label, description, id, ...props }, ref) => {
+    ({ className, label, description, id, "aria-describedby": ariaDescribedBy, ...props }, ref) => {
         const generatedId = React.useId();
         const checkboxId = id ?? generatedId;
+        const descriptionId = description ? `${checkboxId}-description` : undefined;
+        const describedBy = [ariaDescribedBy, descriptionId].filter(Boolean).join(" ") || undefined;
         const control = (
             <CheckboxPrimitive.Root
                 ref={ref}
                 id={checkboxId}
+                aria-describedby={describedBy}
                 className={cn(
                     "peer h-4 w-4 shrink-0 rounded border border-border bg-surface text-primary-600 shadow-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-primary-600 data-[state=checked]:bg-primary-600 data-[state=checked]:text-white",
                     className,
@@ -56,7 +59,9 @@ const Checkbox = React.forwardRef<React.ComponentRef<typeof CheckboxPrimitive.Ro
                         </label>
                     ) : null}
                     {description ? (
-                        <p className="text-xs text-muted-foreground">{description}</p>
+                        <p id={descriptionId} className="text-xs text-muted-foreground">
+                            {description}
+                        </p>
                     ) : null}
                 </div>
             </div>

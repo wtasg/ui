@@ -4,6 +4,7 @@ import * as React from "react";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import { cn } from "../utils/cn";
 import { useMediaQuery } from "../hooks/useMediaQuery";
+import { ThemePortalContainerContext } from "./PortalContainer";
 
 export type Theme = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
@@ -81,6 +82,7 @@ const ThemeProvider = React.forwardRef<HTMLDivElement, ThemeProviderProps>(
         ref,
     ) => {
         const prefersDark = useMediaQuery("(prefers-color-scheme: dark)");
+        const [portalContainer, setPortalContainer] = React.useState<HTMLDivElement | null>(null);
         const [currentTheme, setTheme] = useControllableState({
             value: theme,
             defaultValue: defaultTheme,
@@ -138,7 +140,14 @@ const ThemeProvider = React.forwardRef<HTMLDivElement, ThemeProviderProps>(
                         dir={currentDirection}
                         {...props}
                     >
-                        {children}
+                        <ThemePortalContainerContext.Provider value={portalContainer}>
+                            {children}
+                            <div
+                                ref={setPortalContainer}
+                                className="contents"
+                                data-ui-portal-container=""
+                            />
+                        </ThemePortalContainerContext.Provider>
                     </div>
                 </DirectionProvider>
             </ThemeContext.Provider>

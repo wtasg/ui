@@ -4,6 +4,7 @@ import * as React from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { Check, ChevronDown } from "lucide-react";
 import { cn } from "../utils/cn";
+import { ThemedPortal } from "../theming/PortalContainer";
 
 const Select = SelectPrimitive.Root;
 const SelectGroup = SelectPrimitive.Group;
@@ -33,7 +34,7 @@ const SelectContent = React.forwardRef<
     React.ComponentRef<typeof SelectPrimitive.Content>,
     React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content>
 >(({ className, children, position = "popper", ...props }, ref) => (
-    <SelectPrimitive.Portal>
+    <ThemedPortal portal={SelectPrimitive.Portal}>
         <SelectPrimitive.Content
             ref={ref}
             className={cn(
@@ -55,7 +56,7 @@ const SelectContent = React.forwardRef<
                 {children}
             </SelectPrimitive.Viewport>
         </SelectPrimitive.Content>
-    </SelectPrimitive.Portal>
+    </ThemedPortal>
 ));
 SelectContent.displayName = SelectPrimitive.Content.displayName;
 

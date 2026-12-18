@@ -38,13 +38,22 @@ const Slider = React.forwardRef<React.ComponentRef<typeof SliderPrimitive.Root>,
         },
         ref,
     ) => {
-        const values = value ?? defaultValue ?? [min];
+        const [internalValues, setInternalValues] = React.useState<number[]>(
+            () => defaultValue ?? [min],
+        );
+        const values = value ?? internalValues;
+        const handleValueChange = (nextValues: number[]) => {
+            if (value === undefined) {
+                setInternalValues(nextValues);
+            }
+            onValueChange?.(nextValues);
+        };
         const root = (
             <SliderPrimitive.Root
                 ref={ref}
                 value={value}
                 defaultValue={defaultValue}
-                onValueChange={onValueChange}
+                onValueChange={handleValueChange}
                 min={min}
                 max={max}
                 className={cn(

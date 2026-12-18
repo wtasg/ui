@@ -39,6 +39,7 @@ function Example() {
 | `emptyMessage` | `string` | No | — |
 | `title` | `string` | No | — |
 | `description` | `string` | No | — |
+| `inputLabel` | `string` | No | Accessible name for the search input. Defaults to \`title\`. |
 | `className` | `string` | No | — |
 
 ## Types

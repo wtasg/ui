@@ -5,11 +5,15 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import { cn } from "../utils/cn";
+import { ThemedPortal } from "../theming/PortalContainer";
 
 const Sheet = DialogPrimitive.Root;
 const SheetTrigger = DialogPrimitive.Trigger;
 const SheetClose = DialogPrimitive.Close;
-const SheetPortal = DialogPrimitive.Portal;
+const SheetPortal = (props: React.ComponentProps<typeof DialogPrimitive.Portal>) => (
+    <ThemedPortal portal={DialogPrimitive.Portal} {...props} />
+);
+SheetPortal.displayName = DialogPrimitive.Portal.displayName;
 
 const SheetOverlay = React.forwardRef<
     React.ComponentRef<typeof DialogPrimitive.Overlay>,

@@ -105,6 +105,7 @@
     --animate-scale-in: scale-in 0.2s ease-out;
     --animate-accordion-down: accordion-down 0.2s ease-out;
     --animate-accordion-up: accordion-up 0.2s ease-out;
+    --animate-progress-indeterminate: progress-indeterminate 1.4s ease-in-out infinite;
 }
 
 @keyframes fade-in {
@@ -187,5 +188,14 @@
     }
     to {
         height: 0;
+    }
+}
+
+@keyframes progress-indeterminate {
+    from {
+        inset-inline-start: -40%;
+    }
+    to {
+        inset-inline-start: 100%;
     }
 }

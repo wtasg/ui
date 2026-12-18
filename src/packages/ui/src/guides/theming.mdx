@@ -17,7 +17,7 @@ The design system is defined in `src/packages/ui/src/styles/globals.css` using T
 
 ## ThemeProvider
 
-`ThemeProvider` manages theme, contrast, and text direction for a subtree. It sets `data-theme`, `data-contrast`, and `dir` on its wrapper and feeds Radix's `DirectionProvider` so overlays, menus, and navigation primitives mirror correctly in RTL.
+`ThemeProvider` manages theme, contrast, and text direction for a subtree. It sets `data-theme`, `data-contrast`, and `dir` on its wrapper and feeds Radix's `DirectionProvider` so overlays, menus, and navigation primitives mirror correctly in RTL. Portalled overlays render into a provider-owned portal host inside the themed wrapper, so dialogs, popovers, selects, menus, hover cards, sheets, and command palettes keep the active theme, contrast, direction, and semantic tokens.
 
 ```tsx
 import { ThemeProvider, Button, Card } from "@wtasnorg/ui";

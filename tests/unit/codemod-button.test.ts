@@ -39,6 +39,25 @@ describe("Button legacy prop codemod", () => {
         expect(output).toMatch(/IconButton priority="secondary"/);
     });
 
+    it("handles namespaced member-expression tags such as UI.Button", () => {
+        const input = `const view = (
+    <div>
+        <UI.Button variant="destructive" radius="full">Delete</UI.Button>
+        <UI.ButtonLink variant="outline" radius="px4" />
+        <UI.IconButton variant="glass" />
+    </div>
+);
+`;
+        const output = transformButtonProps(input);
+
+        expect(output).toContain('<UI.Button priority="danger" shape="round">');
+        expect(output).toContain('priority="tertiary"');
+        expect(output).toContain('shape="rectangle"');
+        expect(output).toMatch(/UI\.IconButton priority="secondary"/);
+        expect(output).not.toContain("variant=");
+        expect(output).not.toContain("radius=");
+    });
+
     it("prefers existing priority and shape props over legacy aliases", () => {
         const input = `<Button priority="success" variant="destructive" shape="square" radius="full">Go</Button>;`;
         const output = transformButtonProps(input);

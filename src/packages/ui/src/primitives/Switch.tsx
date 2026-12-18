@@ -17,13 +17,16 @@ export interface SwitchProps extends Omit<
  * Accessible on/off switch with optional label and description.
  */
 const Switch = React.forwardRef<React.ComponentRef<typeof SwitchPrimitive.Root>, SwitchProps>(
-    ({ className, label, description, id, ...props }, ref) => {
+    ({ className, label, description, id, "aria-describedby": ariaDescribedBy, ...props }, ref) => {
         const generatedId = React.useId();
         const switchId = id ?? generatedId;
+        const descriptionId = description ? `${switchId}-description` : undefined;
+        const describedBy = [ariaDescribedBy, descriptionId].filter(Boolean).join(" ") || undefined;
         const control = (
             <SwitchPrimitive.Root
                 ref={ref}
                 id={switchId}
+                aria-describedby={describedBy}
                 className={cn(
                     "peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent bg-neutral-300 transition-colors dark:bg-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary-600",
                     className,
@@ -48,7 +51,9 @@ const Switch = React.forwardRef<React.ComponentRef<typeof SwitchPrimitive.Root>,
                         </label>
                     ) : null}
                     {description ? (
-                        <p className="text-xs text-muted-foreground">{description}</p>
+                        <p id={descriptionId} className="text-xs text-muted-foreground">
+                            {description}
+                        </p>
                     ) : null}
                 </div>
             </div>

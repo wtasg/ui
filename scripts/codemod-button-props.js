@@ -66,13 +66,14 @@ function createAttribute(factory, name, originalInitializer, value) {
     return factory.createJsxAttribute(factory.createIdentifier(name), initializer);
 }
 
-function transformTagName(tagName, sourceFile) {
+function transformTagName(tagName) {
     if (ts.isIdentifier(tagName)) {
         return BUTTON_TAGS.has(tagName.text);
     }
-    // Handle member expressions such as UI.Button.
-    const text = tagName.getText(sourceFile);
-    return BUTTON_TAGS.has(text);
+    if (ts.isPropertyAccessExpression(tagName)) {
+        return BUTTON_TAGS.has(tagName.name.text);
+    }
+    return false;
 }
 
 function transformAttributes(attributes, factory, sourceFile) {
@@ -164,7 +165,7 @@ export function transformButtonProps(sourceText, fileName = "component.tsx") {
             const factory = context.factory;
 
             const visit = (node) => {
-                if (ts.isJsxOpeningElement(node) && transformTagName(node.tagName, sourceFile)) {
+                if (ts.isJsxOpeningElement(node) && transformTagName(node.tagName)) {
                     const attributes = transformAttributes(node.attributes, factory, sourceFile);
                     if (attributes !== node.attributes) {
                         return factory.updateJsxOpeningElement(
@@ -176,10 +177,7 @@ export function transformButtonProps(sourceText, fileName = "component.tsx") {
                     }
                 }
 
-                if (
-                    ts.isJsxSelfClosingElement(node) &&
-                    transformTagName(node.tagName, sourceFile)
-                ) {
+                if (ts.isJsxSelfClosingElement(node) && transformTagName(node.tagName)) {
                     const attributes = transformAttributes(node.attributes, factory, sourceFile);
                     if (attributes !== node.attributes) {
                         return factory.updateJsxSelfClosingElement(

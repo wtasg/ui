@@ -16,9 +16,11 @@ export interface ProgressProps extends React.ComponentPropsWithoutRef<
  */
 const Progress = React.forwardRef<React.ComponentRef<typeof ProgressPrimitive.Root>, ProgressProps>(
     ({ className, indicatorClassName, value, max = 100, ...props }, ref) => {
-        const clamped =
-            value === null || value === undefined ? null : Math.min(Math.max(value, 0), max);
-        const percentage = clamped ?? 0;
+        const indeterminate = value === null || value === undefined;
+        const clamped = indeterminate
+            ? null
+            : Math.min(Math.max(Number.isFinite(value) ? value : 0, 0), max);
+        const percentage = clamped === null || max <= 0 ? 0 : (clamped / max) * 100;
 
         return (
             <ProgressPrimitive.Root
@@ -33,10 +35,16 @@ const Progress = React.forwardRef<React.ComponentRef<typeof ProgressPrimitive.Ro
             >
                 <ProgressPrimitive.Indicator
                     className={cn(
-                        "h-full w-full flex-1 bg-primary-600 transition-all",
+                        indeterminate
+                            ? "absolute inset-y-0 start-0 w-2/5 rounded-full bg-primary-600 animate-progress-indeterminate"
+                            : "h-full w-full flex-1 bg-primary-600 transition-all",
                         indicatorClassName,
                     )}
-                    style={{ transform: `translateX(-${100 - percentage}%)` }}
+                    style={
+                        indeterminate
+                            ? undefined
+                            : { transform: `translateX(-${100 - percentage}%)` }
+                    }
                 />
             </ProgressPrimitive.Root>
         );

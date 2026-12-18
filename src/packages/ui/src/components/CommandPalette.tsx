@@ -4,6 +4,7 @@ import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Search } from "lucide-react";
 import { cn } from "../utils/cn";
+import { ThemedPortal } from "../theming/PortalContainer";
 
 export interface CommandPaletteItem {
     id: string;
@@ -29,6 +30,8 @@ export interface CommandPaletteProps {
     emptyMessage?: string;
     title?: string;
     description?: string;
+    /** Accessible name for the search input. Defaults to `title`. */
+    inputLabel?: string;
     className?: string;
 }
 
@@ -50,6 +53,7 @@ const CommandPalette = React.forwardRef<HTMLDivElement, CommandPaletteProps>(
             emptyMessage = "No results found.",
             title = "Command palette",
             description = "Search for a command to run.",
+            inputLabel,
             className,
         },
         ref,
@@ -131,7 +135,7 @@ const CommandPalette = React.forwardRef<HTMLDivElement, CommandPaletteProps>(
 
         return (
             <DialogPrimitive.Root open={isOpen} onOpenChange={(nextOpen) => setOpenState(nextOpen)}>
-                <DialogPrimitive.Portal>
+                <ThemedPortal portal={DialogPrimitive.Portal}>
                     <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50 data-[state=open]:animate-fade-in" />
                     <DialogPrimitive.Content
                         ref={ref}
@@ -155,6 +159,7 @@ const CommandPalette = React.forwardRef<HTMLDivElement, CommandPaletteProps>(
                             />
                             <input
                                 role="combobox"
+                                aria-label={inputLabel ?? title}
                                 aria-expanded={isOpen}
                                 aria-controls={listId}
                                 aria-autocomplete="list"
@@ -235,7 +240,7 @@ const CommandPalette = React.forwardRef<HTMLDivElement, CommandPaletteProps>(
                             )}
                         </div>
                     </DialogPrimitive.Content>
-                </DialogPrimitive.Portal>
+                </ThemedPortal>
             </DialogPrimitive.Root>
         );
     },

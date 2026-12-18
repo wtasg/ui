@@ -103,7 +103,10 @@ describe("Calendar", () => {
     });
 
     it("supports fully disabled calendars", () => {
-        render(<Calendar defaultMonth={new Date(2027, 0, 1)} disabled />);
+        const onMonthChange = vi.fn();
+        render(
+            <Calendar defaultMonth={new Date(2027, 0, 1)} disabled onMonthChange={onMonthChange} />,
+        );
         expect(
             (
                 screen.getByRole("button", {
@@ -111,6 +114,16 @@ describe("Calendar", () => {
                 }) as HTMLButtonElement
             ).disabled,
         ).toBe(true);
+        const previous = screen.getByRole("button", {
+            name: "Previous month",
+        }) as HTMLButtonElement;
+        const next = screen.getByRole("button", { name: "Next month" }) as HTMLButtonElement;
+        expect(previous.disabled).toBe(true);
+        expect(next.disabled).toBe(true);
+        fireEvent.click(previous);
+        fireEvent.click(next);
+        expect(onMonthChange).not.toHaveBeenCalled();
+        expect(screen.getByRole("heading", { name: "January 2027" })).toBeTruthy();
     });
 });
 
@@ -308,7 +321,7 @@ describe("CommandPalette", () => {
             />,
         );
 
-        const input = screen.getByRole("combobox");
+        const input = screen.getByRole("combobox", { name: "Command palette" });
         expect(screen.getByRole("option", { name: /Open documentation/ })).toBeTruthy();
         expect(screen.getByText("Navigate")).toBeTruthy();
         expect(screen.getByText("⌘D")).toBeTruthy();
@@ -348,6 +361,7 @@ describe("CommandPalette", () => {
             />,
         );
 
+        expect(screen.getByRole("combobox", { name: "Palette" })).toBeTruthy();
         fireEvent.mouseEnter(screen.getByRole("option", { name: /First/ }));
         fireEvent.click(screen.getByRole("option", { name: /First/ }));
         expect(onSelect).toHaveBeenCalled();

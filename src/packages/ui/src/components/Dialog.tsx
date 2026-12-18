@@ -3,6 +3,7 @@
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cn } from "../utils/cn";
+import { ThemedPortal } from "../theming/PortalContainer";
 
 /**
  * Dialog root component that controls the overlay visibility state.
@@ -22,7 +23,10 @@ const DialogClose = DialogPrimitive.Close;
 /**
  * DialogPortal renders the dialog content into a React portal.
  */
-const DialogPortal = DialogPrimitive.Portal;
+const DialogPortal = (props: React.ComponentProps<typeof DialogPrimitive.Portal>) => (
+    <ThemedPortal portal={DialogPrimitive.Portal} {...props} />
+);
+DialogPortal.displayName = DialogPrimitive.Portal.displayName;
 
 /**
  * DialogOverlay provides a semi-transparent backdrop behind the active dialog content.
