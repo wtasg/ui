@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
@@ -8,8 +10,10 @@ const badgeVariants = cva(
         variants: {
             variant: {
                 default: "border-transparent bg-primary-600 text-white",
-                secondary: "border-transparent bg-neutral-200 text-neutral-900",
-                outline: "border-neutral-300 text-neutral-700",
+                secondary:
+                    "border-transparent bg-neutral-200 text-neutral-900 dark:bg-neutral-700 dark:text-neutral-100",
+                outline:
+                    "border-neutral-300 text-neutral-700 dark:border-neutral-700 dark:text-neutral-300",
                 destructive: "border-transparent bg-red-600 text-white",
                 success: "border-transparent bg-green-600 text-white",
                 warning: "border-transparent bg-yellow-500 text-white",

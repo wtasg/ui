@@ -34,7 +34,15 @@ export interface ButtonCommonProps {
     leftIcon?: React.ReactNode;
     rightIcon?: React.ReactNode;
     ariaLabel?: string;
+    /**
+     * @deprecated Use `priority` instead. Legacy aliases are mapped for
+     * backwards compatibility and will be removed in a future major version.
+     */
     variant?: ButtonPriority | LegacyButtonVariant;
+    /**
+     * @deprecated Use `shape` instead. Legacy radii are mapped for backwards
+     * compatibility and will be removed in a future major version.
+     */
     radius?: LegacyButtonRadius;
     asChild?: boolean;
 }

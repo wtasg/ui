@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "../utils/cn";
 import { baseInputClasses } from "./FormInput";
@@ -15,7 +17,9 @@ const FormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(
                 id={id}
                 className={cn(
                     baseInputClasses,
-                    hasError ? "border-red-500 focus:ring-red-500" : "border-neutral-300",
+                    hasError
+                        ? "border-red-500 focus:ring-red-500"
+                        : "border-neutral-300 dark:border-neutral-700",
                     className,
                 )}
                 aria-label={!label ? props["aria-label"] || "Select option" : undefined}
@@ -26,7 +30,10 @@ const FormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(
         if (label) {
             return (
                 <div className="space-y-1.5">
-                    <label htmlFor={id} className="text-sm font-medium text-neutral-700">
+                    <label
+                        htmlFor={id}
+                        className="text-sm font-medium text-neutral-700 dark:text-neutral-300"
+                    >
                         {label}
                     </label>
                     {select}

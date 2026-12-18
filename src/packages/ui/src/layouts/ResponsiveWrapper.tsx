@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "../utils/cn";
 
@@ -113,7 +115,7 @@ const ResponsiveWrapper = React.forwardRef<HTMLElement, ResponsiveWrapperProps>(
                                         "rounded-md border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
                                         isSelected
                                             ? "border-primary-600 bg-primary-600 text-white"
-                                            : "border-neutral-300 bg-white text-neutral-700 hover:border-neutral-400",
+                                            : "border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-500",
                                     )}
                                 >
                                     {modeLabelByLayout[mode]}

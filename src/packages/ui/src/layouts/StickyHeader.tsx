@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "../utils/cn";
 
@@ -16,13 +18,19 @@ export interface StickyHeaderProps extends React.HTMLAttributes<HTMLElement> {
     collapsed?: boolean;
     /** Whether the header sticks to the top of the viewport */
     sticky?: boolean;
+    /** Collapses automatically after scrolling past the threshold */
+    collapseOnScroll?: boolean;
+    /** Scroll offset in pixels that triggers automatic collapse */
+    scrollThreshold?: number;
+    /** Called when the collapsed state changes */
+    onCollapsedChange?: (collapsed: boolean) => void;
 }
 
 const panelClassName =
-    "rounded-[1.5rem] border border-neutral-200 bg-white/90 shadow-soft backdrop-blur supports-[backdrop-filter]:bg-white/75";
+    "rounded-[1.5rem] border border-border bg-surface/90 shadow-soft backdrop-blur supports-[backdrop-filter]:bg-surface/75";
 
 const slotClassName =
-    "flex min-h-[4.75rem] items-center rounded-[1.25rem] border border-neutral-200 bg-white px-5 text-sm text-neutral-600 shadow-subtle";
+    "flex min-h-[4.75rem] items-center rounded-[1.25rem] border border-border bg-surface px-5 text-sm text-muted-foreground shadow-subtle";
 
 const arrowIcon = (
     <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4">
@@ -45,17 +53,47 @@ const StickyHeader = React.forwardRef<HTMLElement, StickyHeaderProps>(
             breadcrumbs,
             account,
             collapsedAction,
-            collapsed = false,
+            collapsed,
             sticky = true,
+            collapseOnScroll = false,
+            scrollThreshold = 24,
+            onCollapsedChange,
             ...props
         },
         ref,
     ) => {
+        const [internalCollapsed, setInternalCollapsed] = React.useState(false);
+        const isCollapsed = collapsed ?? internalCollapsed;
+        const previousCollapsedRef = React.useRef(isCollapsed);
+
+        React.useEffect(() => {
+            if (!collapseOnScroll || collapsed !== undefined) {
+                return;
+            }
+
+            const handleScroll = () => {
+                setInternalCollapsed(window.scrollY > scrollThreshold);
+            };
+
+            handleScroll();
+            window.addEventListener("scroll", handleScroll, { passive: true });
+            return () => {
+                window.removeEventListener("scroll", handleScroll);
+            };
+        }, [collapseOnScroll, collapsed, scrollThreshold]);
+
+        React.useEffect(() => {
+            if (previousCollapsedRef.current !== isCollapsed) {
+                previousCollapsedRef.current = isCollapsed;
+                onCollapsedChange?.(isCollapsed);
+            }
+        }, [isCollapsed, onCollapsedChange]);
+
         const compactAction = collapsedAction ?? (
             <button
                 type="button"
                 aria-label="Open quick action"
-                className="flex h-14 w-14 items-center justify-center rounded-[1.125rem] border border-neutral-200 bg-white text-neutral-400 transition-colors hover:text-neutral-700"
+                className="flex h-14 w-14 items-center justify-center rounded-[1.125rem] border border-border bg-surface text-muted-foreground transition-colors hover:text-foreground"
             >
                 {arrowIcon}
             </button>
@@ -65,18 +103,16 @@ const StickyHeader = React.forwardRef<HTMLElement, StickyHeaderProps>(
             <header
                 ref={ref}
                 className={cn("w-full", sticky && "sticky top-0 z-50", className)}
+                data-collapsed={isCollapsed || undefined}
                 {...props}
             >
                 <div
                     className={cn(
                         panelClassName,
-                        "mx-auto w-full max-w-7xl p-4 sm:p-5",
-                        collapsed
-                            ? "transition-[padding] duration-200"
-                            : "transition-[padding] duration-200",
+                        "mx-auto w-full max-w-7xl p-4 transition-[padding] duration-200 sm:p-5",
                     )}
                 >
-                    {collapsed ? (
+                    {isCollapsed ? (
                         <div className="grid gap-4 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)_auto] md:items-center">
                             <div
                                 className={cn(slotClassName, "min-h-[4.25rem] justify-start px-4")}
@@ -106,14 +142,14 @@ const StickyHeader = React.forwardRef<HTMLElement, StickyHeaderProps>(
                                 >
                                     {navigation ?? (
                                         <>
-                                            <div className="text-center text-lg text-neutral-500">
+                                            <div className="text-center text-lg text-muted-foreground">
                                                 Primary Navigation
                                             </div>
                                             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                                                 {Array.from({ length: 4 }).map((_, index) => (
                                                     <span
                                                         key={index}
-                                                        className="h-px rounded-full bg-neutral-300"
+                                                        className="h-px rounded-full bg-neutral-300 dark:bg-neutral-700 dark:bg-neutral-700"
                                                     />
                                                 ))}
                                             </div>
@@ -135,7 +171,9 @@ const StickyHeader = React.forwardRef<HTMLElement, StickyHeaderProps>(
                                     <span className="truncate">
                                         {account ?? "Dropdown account and settings"}
                                     </span>
-                                    <span className="shrink-0 text-neutral-400">{arrowIcon}</span>
+                                    <span className="shrink-0 text-muted-foreground">
+                                        {arrowIcon}
+                                    </span>
                                 </div>
                             </div>
                         </div>

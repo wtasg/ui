@@ -32,9 +32,6 @@ _Also accepts standard HTML/React DOM attributes for the underlying element._
 | `asChild` | `boolean` | No | — |
 | `aria-label` | `string` | No | A more descriptive label for accessibility purpose |
 | `align` | `"start" \| "center" \| "end"` | No | — |
-| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |
-| `onEscapeKeyDown` | `((event: KeyboardEvent) => void)` | No | Event handler called when the escape key is down. Can be prevented. |
-| `onPointerDownOutside` | `((event: PointerDownOutsideEvent) => void)` | No | Event handler called when the a \`pointerdown\` event happens outside of the \`Tooltip\`. Can be prevented. |
 | `side` | `"top" \| "right" \| "bottom" \| "left"` | No | — |
 | `sideOffset` | `number` | No | — |
 | `alignOffset` | `number` | No | — |
@@ -45,6 +42,9 @@ _Also accepts standard HTML/React DOM attributes for the underlying element._
 | `sticky` | `Sticky` | No | — |
 | `hideWhenDetached` | `boolean` | No | — |
 | `updatePositionStrategy` | `UpdatePositionStrategy` | No | — |
+| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |
+| `onEscapeKeyDown` | `((event: KeyboardEvent) => void)` | No | Event handler called when the escape key is down. Can be prevented. |
+| `onPointerDownOutside` | `((event: PointerDownOutsideEvent) => void)` | No | Event handler called when the a \`pointerdown\` event happens outside of the \`Tooltip\`. Can be prevented. |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 

@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
@@ -64,12 +66,14 @@ const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
                     )}
                 >
                     {heading && (
-                        <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl md:text-6xl">
+                        <h1 className="text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-5xl md:text-6xl">
                             {heading}
                         </h1>
                     )}
                     {subtitle && (
-                        <p className="max-w-2xl text-lg text-neutral-600 sm:text-xl">{subtitle}</p>
+                        <p className="max-w-2xl text-lg text-neutral-600 dark:text-neutral-300 sm:text-xl">
+                            {subtitle}
+                        </p>
                     )}
                     {actions && <div className="flex flex-wrap gap-4">{actions}</div>}
                     {children}

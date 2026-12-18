@@ -19,10 +19,12 @@ src/packages/ui/dist/
 
 ## Testing (Vitest / Coverage)
 coverage/
-performance-report/
 *.lcov
 .nyc_output/
 coverage.txt
+
+## Performance Reports (generated locally; performance/baseline.json and budgets.json are tracked)
+performance-report/
 
 ## Playwright
 test-results/

@@ -9,7 +9,7 @@ import type {
 } from "./button.types";
 
 const baseButtonClasses =
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 hover:brightness-110 active:scale-95 active:brightness-90 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:cursor-not-allowed hover:aria-disabled:brightness-100 active:aria-disabled:scale-100 active:aria-disabled:brightness-100 cursor-pointer";
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-background hover:brightness-110 active:scale-95 active:brightness-90 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:cursor-not-allowed hover:aria-disabled:brightness-100 active:aria-disabled:scale-100 active:aria-disabled:brightness-100 cursor-pointer";
 
 const shapeClasses: Record<ButtonShape, string> = {
     rectangle: "rounded-md",
@@ -22,15 +22,16 @@ const shapeClasses: Record<ButtonShape, string> = {
 
 const priorityClasses: Record<ButtonPriority, string> = {
     primary: "bg-primary-600 text-white visited:bg-primary-700 visited:text-white hover:shadow-md",
-    secondary: "bg-neutral-200 text-neutral-900 visited:bg-neutral-300 hover:shadow-md",
+    secondary:
+        "bg-neutral-200 text-neutral-900 visited:bg-neutral-300 hover:shadow-md dark:bg-neutral-700 dark:text-neutral-100 dark:visited:bg-neutral-600",
     tertiary:
-        "border border-neutral-300 bg-transparent text-neutral-900 visited:text-neutral-900 hover:bg-neutral-100",
-    ghost: "bg-transparent text-neutral-900 visited:text-neutral-900 hover:bg-neutral-100",
+        "border border-neutral-300 bg-transparent text-neutral-900 visited:text-neutral-900 hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-100 dark:visited:text-neutral-100 dark:hover:bg-neutral-800",
+    ghost: "bg-transparent text-neutral-900 visited:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-100 dark:visited:text-neutral-100 dark:hover:bg-neutral-800",
     danger: "bg-red-600 text-white visited:bg-red-700 visited:text-white hover:shadow-md",
     success: "bg-green-600 text-white visited:bg-green-700 visited:text-white hover:shadow-md",
     warning:
         "bg-yellow-500 text-neutral-900 visited:bg-yellow-600 visited:text-neutral-900 hover:shadow-md",
-    link: "bg-transparent text-primary-600 visited:text-primary-700 hover:underline",
+    link: "bg-transparent text-primary-600 visited:text-primary-700 hover:underline dark:text-primary-400 dark:visited:text-primary-300",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

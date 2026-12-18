@@ -1,9 +1,11 @@
+"use client";
+
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
 
-const headingVariants = cva("font-bold tracking-tight text-neutral-900", {
+const headingVariants = cva("font-bold tracking-tight text-neutral-900 dark:text-neutral-100", {
     variants: {
         size: {
             xs: "text-lg",

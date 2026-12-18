@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "../utils/cn";
 import { Button } from "../primitives/Button";
@@ -39,6 +41,12 @@ export interface ContactFormProps extends Omit<
     submittingLabel?: string;
     successMessage?: React.ReactNode;
     failureMessage?: React.ReactNode;
+    /** Optional prefix for generated field IDs. Defaults to a unique per-form prefix. */
+    idPrefix?: string;
+    /** Optional sync or async validation invoked after built-in validation passes. */
+    validate?: (
+        data: ContactFormData,
+    ) => Promise<ContactFormErrors | void> | ContactFormErrors | void;
 }
 
 function getDescribedByIds(hintId?: string, errorId?: string) {
@@ -56,12 +64,23 @@ const ContactForm = React.forwardRef<HTMLFormElement, ContactFormProps>(
             submittingLabel = "Sending...",
             successMessage = "Your message has been sent successfully.",
             failureMessage = "Failed to send message. Please try again.",
+            idPrefix,
+            validate,
             className,
             disabled,
             ...props
         },
         ref,
     ) => {
+        const generatedId = React.useId();
+        const fieldPrefix = idPrefix ?? `contact-${generatedId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+        const nameId = `${fieldPrefix}-name`;
+        const emailId = `${fieldPrefix}-email`;
+        const subjectId = `${fieldPrefix}-subject`;
+        const subjectHintId = `${subjectId}-hint`;
+        const messageId = `${fieldPrefix}-message`;
+        const messageHintId = `${messageId}-hint`;
+        const consentId = `${fieldPrefix}-consent`;
         const [formData, setFormData] = React.useState<ContactFormData>({
             ...DEFAULT_FORM_DATA,
             ...defaultValues,
@@ -133,6 +152,14 @@ const ContactForm = React.forwardRef<HTMLFormElement, ContactFormProps>(
                 setIsSubmitting(true);
 
                 try {
+                    if (validate) {
+                        const asyncErrors = await validate(formData);
+                        if (asyncErrors && hasContactFormErrors(asyncErrors)) {
+                            setErrors(asyncErrors);
+                            setIsSubmitted(false);
+                            return;
+                        }
+                    }
                     await Promise.resolve(onSubmit?.(formData));
                     setIsSubmitted(true);
 
@@ -151,7 +178,15 @@ const ContactForm = React.forwardRef<HTMLFormElement, ContactFormProps>(
                     setIsSubmitting(false);
                 }
             },
-            [defaultValues, failureMessage, formData, onSubmit, onSubmitEvent, resetOnSuccess],
+            [
+                defaultValues,
+                failureMessage,
+                formData,
+                onSubmit,
+                onSubmitEvent,
+                resetOnSuccess,
+                validate,
+            ],
         );
 
         return (
@@ -159,13 +194,14 @@ const ContactForm = React.forwardRef<HTMLFormElement, ContactFormProps>(
                 ref={ref}
                 className={cn("mx-auto flex w-full max-w-md flex-col gap-4", className)}
                 onSubmit={handleSubmit}
+                aria-busy={isSubmitting || undefined}
                 noValidate
                 {...props}
             >
                 <FormField>
-                    <FormLabel htmlFor="contact-name">Name</FormLabel>
+                    <FormLabel htmlFor={nameId}>Name</FormLabel>
                     <FormInput
-                        id="contact-name"
+                        id={nameId}
                         name="name"
                         type="text"
                         placeholder="Your full name"
@@ -178,18 +214,18 @@ const ContactForm = React.forwardRef<HTMLFormElement, ContactFormProps>(
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={getDescribedByIds(
                             undefined,
-                            errors.name ? "contact-name-error" : undefined,
+                            errors.name ? `${nameId}-error` : undefined,
                         )}
                     />
                     {errors.name ? (
-                        <FormError id="contact-name-error">{errors.name}</FormError>
+                        <FormError id={`${nameId}-error`}>{errors.name}</FormError>
                     ) : null}
                 </FormField>
 
                 <FormField>
-                    <FormLabel htmlFor="contact-email">Email</FormLabel>
+                    <FormLabel htmlFor={emailId}>Email</FormLabel>
                     <FormInput
-                        id="contact-email"
+                        id={emailId}
                         name="email"
                         type="email"
                         placeholder="you@example.com"
@@ -202,18 +238,18 @@ const ContactForm = React.forwardRef<HTMLFormElement, ContactFormProps>(
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={getDescribedByIds(
                             undefined,
-                            errors.email ? "contact-email-error" : undefined,
+                            errors.email ? `${emailId}-error` : undefined,
                         )}
                     />
                     {errors.email ? (
-                        <FormError id="contact-email-error">{errors.email}</FormError>
+                        <FormError id={`${emailId}-error`}>{errors.email}</FormError>
                     ) : null}
                 </FormField>
 
                 <FormField>
-                    <FormLabel htmlFor="contact-subject">Subject</FormLabel>
+                    <FormLabel htmlFor={subjectId}>Subject</FormLabel>
                     <FormInput
-                        id="contact-subject"
+                        id={subjectId}
                         name="subject"
                         type="text"
                         placeholder="How can we help?"
@@ -224,20 +260,20 @@ const ContactForm = React.forwardRef<HTMLFormElement, ContactFormProps>(
                         hasError={Boolean(errors.subject)}
                         aria-invalid={Boolean(errors.subject)}
                         aria-describedby={getDescribedByIds(
-                            "contact-subject-hint",
-                            errors.subject ? "contact-subject-error" : undefined,
+                            subjectHintId,
+                            errors.subject ? `${subjectId}-error` : undefined,
                         )}
                     />
-                    <FormHint id="contact-subject-hint">Optional, up to 120 characters.</FormHint>
+                    <FormHint id={subjectHintId}>Optional, up to 120 characters.</FormHint>
                     {errors.subject ? (
-                        <FormError id="contact-subject-error">{errors.subject}</FormError>
+                        <FormError id={`${subjectId}-error`}>{errors.subject}</FormError>
                     ) : null}
                 </FormField>
 
                 <FormField>
-                    <FormLabel htmlFor="contact-message">Message</FormLabel>
+                    <FormLabel htmlFor={messageId}>Message</FormLabel>
                     <FormTextarea
-                        id="contact-message"
+                        id={messageId}
                         name="message"
                         placeholder="Tell us more about your request"
                         required
@@ -248,19 +284,19 @@ const ContactForm = React.forwardRef<HTMLFormElement, ContactFormProps>(
                         hasError={Boolean(errors.message)}
                         aria-invalid={Boolean(errors.message)}
                         aria-describedby={getDescribedByIds(
-                            "contact-message-hint",
-                            errors.message ? "contact-message-error" : undefined,
+                            messageHintId,
+                            errors.message ? `${messageId}-error` : undefined,
                         )}
                     />
-                    <FormHint id="contact-message-hint">Between 10 and 2000 characters.</FormHint>
+                    <FormHint id={messageHintId}>Between 10 and 2000 characters.</FormHint>
                     {errors.message ? (
-                        <FormError id="contact-message-error">{errors.message}</FormError>
+                        <FormError id={`${messageId}-error`}>{errors.message}</FormError>
                     ) : null}
                 </FormField>
 
                 <FormField>
                     <FormCheckbox
-                        id="contact-consent"
+                        id={consentId}
                         name="consent"
                         required
                         disabled={isDisabled}
@@ -270,12 +306,12 @@ const ContactForm = React.forwardRef<HTMLFormElement, ContactFormProps>(
                         aria-invalid={Boolean(errors.consent)}
                         aria-describedby={getDescribedByIds(
                             undefined,
-                            errors.consent ? "contact-consent-error" : undefined,
+                            errors.consent ? `${consentId}-error` : undefined,
                         )}
                         label="I agree to be contacted regarding my inquiry."
                     />
                     {errors.consent ? (
-                        <FormError id="contact-consent-error">{errors.consent}</FormError>
+                        <FormError id={`${consentId}-error`}>{errors.consent}</FormError>
                     ) : null}
                 </FormField>
 

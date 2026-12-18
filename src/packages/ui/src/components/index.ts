@@ -58,3 +58,43 @@ export {
     ToastAction,
     toastVariants,
 } from "./Toast";
+
+export { Popover, PopoverAnchor, PopoverClose, PopoverContent, PopoverTrigger } from "./Popover";
+
+export { HoverCard, HoverCardContent, HoverCardTrigger } from "./HoverCard";
+
+export {
+    Sheet,
+    SheetClose,
+    SheetContent,
+    SheetDescription,
+    SheetFooter,
+    SheetHeader,
+    SheetOverlay,
+    SheetPortal,
+    SheetTitle,
+    SheetTrigger,
+    sheetVariants,
+    type SheetContentProps,
+} from "./Sheet";
+
+export {
+    ToggleGroup,
+    ToggleGroupItem,
+    toggleGroupItemVariants,
+    toggleGroupVariants,
+    type ToggleGroupItemProps,
+    type ToggleGroupProps,
+} from "./ToggleGroup";
+
+export {
+    CommandPalette,
+    type CommandPaletteItem,
+    type CommandPaletteProps,
+} from "./CommandPalette";
+export { Calendar, type CalendarProps } from "./Calendar";
+export { DatePicker, type DatePickerProps } from "./DatePicker";
+export { Combobox, type ComboboxOption, type ComboboxProps } from "./Combobox";
+export { ScrollArea, ScrollBar, type ScrollAreaProps } from "./ScrollArea";
+export { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./Collapsible";
+export { AspectRatio, type AspectRatioProps } from "./AspectRatio";

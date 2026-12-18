@@ -1,13 +1,15 @@
+"use client";
+
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
 
 const textareaVariants = cva(
-    "flex min-h-[80px] w-full rounded-md border bg-white px-3 py-2 text-sm transition-colors placeholder:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+    "flex min-h-[80px] w-full rounded-md border bg-white px-3 py-2 text-sm text-neutral-900 transition-colors placeholder:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder:text-neutral-500",
     {
         variants: {
             variant: {
-                default: "border-neutral-300",
+                default: "border-neutral-300 dark:border-neutral-700",
                 error: "border-red-500 focus-visible:ring-red-500",
             },
         },

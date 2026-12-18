@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import { cn } from "../utils/cn";
@@ -16,7 +18,7 @@ const TooltipContent = React.forwardRef<
         ref={ref}
         sideOffset={sideOffset}
         className={cn(
-            "z-50 overflow-hidden rounded-md border border-neutral-200 bg-white px-3 py-1.5 text-sm text-neutral-900 shadow-medium animate-fade-in",
+            "z-50 overflow-hidden rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-foreground shadow-medium animate-fade-in",
             className,
         )}
         {...props}

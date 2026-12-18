@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 // Button centralizes target/rel hardening through getSafeLinkRel, so the dynamic
 // target expression cannot be validated statically by this rule.
@@ -232,7 +234,7 @@ const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(
             <div
                 ref={ref}
                 className={cn(
-                    "inline-flex items-stretch *:rounded-none [&>*:first-child]:rounded-l-md [&>*:last-child]:rounded-r-md [&>*:not(:first-child)]:-ml-px",
+                    "inline-flex items-stretch *:rounded-none [&>*:first-child]:rounded-s-md [&>*:last-child]:rounded-e-md [&>*:not(:first-child)]:-ms-px",
                     className,
                 )}
                 role="group"

@@ -2,16 +2,72 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 <Meta title="Guides/Theming and tokens" />
 
-# Theming and tokens
+# Theming, direction, and tokens
 
-The design system is defined in `src/packages/ui/src/styles/globals.css` using Tailwind CSS v4 `@theme` tokens. Components use those tokens and standard Tailwind neutrals so the palette, shadows, and motion can be adjusted in one place.
+The design system is defined in `src/packages/ui/src/styles/globals.css` using Tailwind CSS v4 `@theme` tokens. Components use semantic tokens (`background`, `foreground`, `surface`, `surface-muted`, `border`, `muted-foreground`) that resolve differently for light, dark, high-contrast, and right-to-left contexts so applications can switch themes without rewriting component classes.
 
 ## Available token groups
 
+- **Semantic colors** — CSS variables `--ui-background`, `--ui-foreground`, `--ui-surface`, `--ui-surface-muted`, `--ui-border`, and `--ui-muted-foreground`, exposed to Tailwind as `bg-background`, `text-foreground`, `bg-surface`, `border-border`, and related utilities.
+- **Theme scopes** — `:root` provides light defaults, `[data-theme="dark"]` applies dark tokens, `[data-contrast="high"]` increases border and text contrast, and the combined dark + high-contrast selector provides a dark high-contrast palette. The Tailwind `dark:` variant is bound to the `data-theme="dark"` scope through `@custom-variant`.
 - **Primary palette** — `--color-primary-50` through `--color-primary-950`, used for primary buttons, focus rings, links, and accents.
 - **Accent palette** — `--color-accent-50` through `--color-accent-950`, used for gradient accents and highlights.
 - **Shadows** — `--shadow-subtle`, `--shadow-soft`, `--shadow-medium`, `--shadow-heavy`, and `--shadow-glow`.
 - **Animations** — token aliases such as `--animate-fade-in` and `--animate-accordion-down`, backed by the keyframes in the stylesheet.
+
+## ThemeProvider
+
+`ThemeProvider` manages theme, contrast, and text direction for a subtree. It sets `data-theme`, `data-contrast`, and `dir` on its wrapper and feeds Radix's `DirectionProvider` so overlays, menus, and navigation primitives mirror correctly in RTL. Portalled overlays render into a provider-owned portal host inside the themed wrapper, so dialogs, popovers, selects, menus, hover cards, sheets, and command palettes keep the active theme, contrast, direction, and semantic tokens.
+
+```tsx
+import { ThemeProvider, Button, Card } from "@wtasnorg/ui";
+
+export function App() {
+    return (
+        <ThemeProvider defaultTheme="system" defaultContrast="normal" defaultDirection="ltr">
+            <Card>
+                <Button>Save changes</Button>
+            </Card>
+        </ThemeProvider>
+    );
+}
+```
+
+`theme` accepts `"light"`, `"dark"`, or `"system"`. `"system"` follows `prefers-color-scheme` through `useMediaQuery` and resolves to `"light"` or `"dark"` in the rendered `data-theme` attribute. Use `contrast="high"` (or `defaultContrast="high"`) for high-contrast scopes and `direction="rtl"` (or `defaultDirection="rtl"`) for right-to-left layouts.
+
+Every option supports controlled and uncontrolled usage:
+
+```tsx
+import { useTheme } from "@wtasnorg/ui";
+
+function ThemeToggle() {
+    const { resolvedTheme, contrast, direction, toggleTheme, setContrast, setDirection } =
+        useTheme();
+
+    return (
+        <div dir={direction}>
+            <button type="button" onClick={toggleTheme}>
+                Switch to {resolvedTheme === "dark" ? "light" : "dark"}
+            </button>
+            <button
+                type="button"
+                onClick={() => setContrast(contrast === "high" ? "normal" : "high")}
+            >
+                Toggle high contrast
+            </button>
+            <button type="button" onClick={() => setDirection(direction === "rtl" ? "ltr" : "rtl")}>
+                Toggle direction
+            </button>
+        </div>
+    );
+}
+```
+
+Pass `theme`/`onThemeChange`, `contrast`/`onContrastChange`, or `direction`/`onDirectionChange` to control state from outside. `useTheme` throws when called outside a `ThemeProvider`, so keep the provider near the application root.
+
+## Right-to-left and logical utilities
+
+Components use logical Tailwind utilities (`ps-*`, `pe-*`, `ms-*`, `me-*`, `start-*`, `end-*`, `text-start`, `text-end`, `rounded-s-*`, `rounded-e-*`) instead of physical left/right spacing. Directional icons and controls include `rtl:` adjustments where mirroring is appropriate. When adding components, prefer logical utilities and test both `direction="ltr"` and `direction="rtl"` stories.
 
 ## Override tokens
 
@@ -29,7 +85,15 @@ Import the library stylesheet and override token values in your application styl
 }
 ```
 
-Because tokens are emitted as CSS custom properties, overrides cascade into component utilities that reference them. Keep the same token names so components continue to pick up your palette.
+Because tokens are emitted as CSS custom properties, overrides cascade into component utilities that reference them. Keep the same token names so components continue to pick up your palette. You can also override semantic variables within your own scopes:
+
+```css
+[data-theme="dark"] {
+    --ui-background: #020617;
+    --ui-surface: #0f172a;
+    --ui-border: #334155;
+}
+```
 
 ## Component-level customization
 
@@ -53,6 +117,6 @@ Prefer changing semantic tokens for broad themes and `className` or variant help
 
 Component maturity is tracked separately from visual tokens in `src/packages/ui/src/component-meta.json`. Each public module declares a status of `stable`, `experimental`, or `deprecated`, and every story exposes that value through `parameters.status`.
 
-## Dark mode and RTL
+## Dark mode, high contrast, and RTL stories
 
-First-class dark-mode and right-to-left support are not part of the current component API; dedicated dark-mode and RTL stories are intentionally deferred until theming and direction support are added in Phase 4. Until then, theme changes should be applied through the CSS tokens above and direction-specific layout through your application wrapper.
+`Theming/ThemeProvider` includes dedicated `Light`, `DarkMode`, `HighContrast`, and `RTL` stories. Use them to verify semantic tokens, focus rings, borders, overlays, and mirrored layouts before shipping visual changes. New overlay and navigation components should include stories or examples that exercise both dark and RTL contexts where their layout is direction-sensitive.

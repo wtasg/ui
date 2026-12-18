@@ -3,11 +3,63 @@
 @source "../**/*.{ts,tsx}";
 @source "../../../../apps/showcase/src/**/*.{ts,tsx}";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /*
  * Design tokens for the UI component library.
  * Tailwind v4 uses CSS-first configuration via @theme blocks.
  * Consumers import this file or copy @theme values into their own CSS.
  */
+
+:root {
+    color-scheme: light;
+    --ui-background: #ffffff;
+    --ui-foreground: #171717;
+    --ui-surface: #ffffff;
+    --ui-surface-muted: #f5f5f5;
+    --ui-border: #e5e5e5;
+    --ui-muted-foreground: #737373;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --ui-background: #0a0a0a;
+    --ui-foreground: #fafafa;
+    --ui-surface: #171717;
+    --ui-surface-muted: #262626;
+    --ui-border: #404040;
+    --ui-muted-foreground: #a3a3a3;
+}
+
+[data-contrast="high"] {
+    --ui-background: #ffffff;
+    --ui-foreground: #000000;
+    --ui-surface: #ffffff;
+    --ui-surface-muted: #f5f5f5;
+    --ui-border: #000000;
+    --ui-muted-foreground: #262626;
+}
+
+[data-theme="dark"][data-contrast="high"] {
+    --ui-background: #000000;
+    --ui-foreground: #ffffff;
+    --ui-surface: #000000;
+    --ui-surface-muted: #1a1a1a;
+    --ui-border: #ffffff;
+    --ui-muted-foreground: #f5f5f5;
+}
+
+@theme inline {
+    /* Semantic colors that switch with ThemeProvider */
+    --color-background: var(--ui-background);
+    --color-foreground: var(--ui-foreground);
+    --color-surface: var(--ui-surface);
+    --color-surface-muted: var(--ui-surface-muted);
+    --color-border: var(--ui-border);
+    --color-muted-foreground: var(--ui-muted-foreground);
+    --color-primary: var(--color-primary-600);
+    --color-ring: var(--color-primary-500);
+}
 
 @theme {
     /* Primary palette */
@@ -53,6 +105,7 @@
     --animate-scale-in: scale-in 0.2s ease-out;
     --animate-accordion-down: accordion-down 0.2s ease-out;
     --animate-accordion-up: accordion-up 0.2s ease-out;
+    --animate-progress-indeterminate: progress-indeterminate 1.4s ease-in-out infinite;
 }
 
 @keyframes fade-in {
@@ -135,5 +188,14 @@
     }
     to {
         height: 0;
+    }
+}
+
+@keyframes progress-indeterminate {
+    from {
+        inset-inline-start: -40%;
+    }
+    to {
+        inset-inline-start: 100%;
     }
 }

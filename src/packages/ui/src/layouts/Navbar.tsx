@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "../utils/cn";
 import { sanitizeLinkHref } from "../utils/url";
@@ -26,12 +28,72 @@ export interface NavbarProps extends React.HTMLAttributes<HTMLElement> {
 const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
     ({ className, logo, items, actions, sticky = true, renderNav, children, ...props }, ref) => {
         const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+        const generatedId = React.useId();
+        const menuId = `navbar-menu-${generatedId}`;
+        const headerRef = React.useRef<HTMLElement | null>(null);
+        const menuRef = React.useRef<HTMLDivElement | null>(null);
+        const toggleRef = React.useRef<HTMLButtonElement | null>(null);
+        const hasItems = Boolean(items && items.length > 0);
+
+        const setHeaderRef = React.useCallback(
+            (node: HTMLElement | null) => {
+                headerRef.current = node;
+                if (typeof ref === "function") {
+                    ref(node);
+                } else if (ref) {
+                    ref.current = node;
+                }
+            },
+            [ref],
+        );
+
+        const closeMenu = React.useCallback((restoreFocus = false) => {
+            setMobileMenuOpen(false);
+            if (restoreFocus) {
+                toggleRef.current?.focus();
+            }
+        }, []);
+
+        React.useEffect(() => {
+            if (!mobileMenuOpen || !hasItems) {
+                return;
+            }
+
+            const previousOverflow = document.body.style.overflow;
+            document.body.style.overflow = "hidden";
+
+            const handleKeyDown = (event: KeyboardEvent) => {
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    closeMenu(true);
+                }
+            };
+
+            const handleOutsideClick = (event: MouseEvent) => {
+                const target = event.target as Node | null;
+                if (headerRef.current && target && !headerRef.current.contains(target)) {
+                    closeMenu();
+                }
+            };
+
+            document.addEventListener("keydown", handleKeyDown);
+            document.addEventListener("mousedown", handleOutsideClick);
+
+            const firstFocusable = menuRef.current?.querySelector<HTMLElement>("a, button");
+            firstFocusable?.focus();
+
+            return () => {
+                document.removeEventListener("keydown", handleKeyDown);
+                document.removeEventListener("mousedown", handleOutsideClick);
+                document.body.style.overflow = previousOverflow;
+            };
+        }, [closeMenu, hasItems, mobileMenuOpen]);
 
         return (
             <header
-                ref={ref}
+                ref={setHeaderRef}
                 className={cn(
-                    "w-full border-b border-neutral-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60",
+                    "w-full border-b border-border bg-surface/95 text-foreground backdrop-blur supports-[backdrop-filter]:bg-surface/75",
                     sticky && "sticky top-0 z-50",
                     className,
                 )}
@@ -43,16 +105,16 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                         {logo && <div className="flex shrink-0 items-center">{logo}</div>}
 
                         {/* Desktop Navigation */}
-                        {items && items.length > 0 && (
+                        {hasItems && (
                             <nav className="hidden md:flex md:items-center md:gap-6">
                                 {renderNav
-                                    ? renderNav(items)
-                                    : items.map((item, index) => (
+                                    ? renderNav(items ?? [])
+                                    : (items ?? []).map((item, index) => (
                                           <a
                                               key={index}
                                               href={sanitizeLinkHref(item.href)}
                                               onClick={item.onClick}
-                                              className="text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-900"
+                                              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                                           >
                                               {item.label}
                                           </a>
@@ -70,14 +132,17 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
 
                             {/* Mobile menu button */}
                             <button
+                                ref={toggleRef}
                                 type="button"
-                                className="inline-flex items-center justify-center rounded-md p-2 text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 md:hidden"
-                                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                                className="inline-flex items-center justify-center rounded-md p-2 text-muted-foreground hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-foreground md:hidden dark:hover:bg-neutral-800"
+                                onClick={() => setMobileMenuOpen((open) => !open)}
                                 aria-expanded={mobileMenuOpen}
+                                aria-controls={hasItems ? menuId : undefined}
                                 aria-label="Toggle navigation menu"
                             >
                                 {mobileMenuOpen ? (
                                     <svg
+                                        aria-hidden="true"
                                         xmlns="http://www.w3.org/2000/svg"
                                         width="24"
                                         height="24"
@@ -93,6 +158,7 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                                     </svg>
                                 ) : (
                                     <svg
+                                        aria-hidden="true"
                                         xmlns="http://www.w3.org/2000/svg"
                                         width="24"
                                         height="24"
@@ -113,10 +179,14 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                     </div>
 
                     {/* Mobile Navigation */}
-                    {mobileMenuOpen && items && items.length > 0 && (
-                        <div className="border-t border-neutral-200 py-4 md:hidden">
+                    {mobileMenuOpen && hasItems && (
+                        <div
+                            ref={menuRef}
+                            id={menuId}
+                            className="border-t border-border py-4 md:hidden"
+                        >
                             <nav className="flex flex-col gap-2">
-                                {items.map((item, index) => (
+                                {(items ?? []).map((item, index) => (
                                     <a
                                         key={index}
                                         href={sanitizeLinkHref(item.href)}
@@ -127,14 +197,14 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                                             }
                                             setMobileMenuOpen(false);
                                         }}
-                                        className="rounded-md px-3 py-2 text-sm font-medium text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
+                                        className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-foreground dark:hover:bg-neutral-800"
                                     >
                                         {item.label}
                                     </a>
                                 ))}
                             </nav>
                             {actions && (
-                                <div className="mt-4 flex flex-col gap-2 border-t border-neutral-200 pt-4">
+                                <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
                                     {actions}
                                 </div>
                             )}

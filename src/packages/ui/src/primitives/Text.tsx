@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -20,10 +22,10 @@ const textVariants = cva("", {
             bold: "font-bold",
         },
         color: {
-            default: "text-neutral-900",
-            muted: "text-neutral-500",
-            primary: "text-primary-600",
-            accent: "text-accent-600",
+            default: "text-neutral-900 dark:text-neutral-100",
+            muted: "text-neutral-500 dark:text-neutral-400",
+            primary: "text-primary-600 dark:text-primary-400",
+            accent: "text-accent-600 dark:text-accent-400",
             inherit: "text-inherit",
         },
         leading: {

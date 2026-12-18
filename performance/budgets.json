@@ -4,16 +4,16 @@
         "package-esm": {
             "label": "dist/index.js (ESM)",
             "path": "dist/index.js",
-            "maxRawBytes": 120000,
-            "maxGzipBytes": 22000,
-            "maxBrotliBytes": 20000
+            "maxRawBytes": 200000,
+            "maxGzipBytes": 36000,
+            "maxBrotliBytes": 30000
         },
         "package-cjs": {
             "label": "dist/index.cjs (CJS)",
             "path": "dist/index.cjs",
-            "maxRawBytes": 135000,
-            "maxGzipBytes": 23000,
-            "maxBrotliBytes": 21000
+            "maxRawBytes": 225000,
+            "maxGzipBytes": 39000,
+            "maxBrotliBytes": 32000
         },
         "package-css": {
             "label": "dist/index.css",

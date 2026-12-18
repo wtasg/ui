@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "../utils/cn";
 
@@ -8,7 +10,10 @@ const FormLabel = React.forwardRef<HTMLLabelElement, FormLabelProps>(
         return (
             <label
                 ref={ref}
-                className={cn("text-sm font-medium text-neutral-900", className)}
+                className={cn(
+                    "text-sm font-medium text-neutral-900 dark:text-neutral-100",
+                    className,
+                )}
                 {...props}
             />
         );

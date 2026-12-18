@@ -1,3 +1,5 @@
+"use client";
+
 import "./styles/globals.css";
 
 // Primitives
@@ -14,6 +16,12 @@ export * from "./features/index";
 
 // Forms
 export * from "./forms/index";
+
+// Theming
+export * from "./theming/index";
+
+// Icons
+export * from "./icons/index";
 
 // Hooks
 export * from "./hooks/index";
