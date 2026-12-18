@@ -9,9 +9,11 @@ the affected area without including exploit payloads or sensitive data.
 ## Scope and trust model
 
 `@wtasnorg/ui` is a client-side React component library. It renders content supplied by the consuming application and
-does not make network requests, store data in cookies or browser storage, perform cryptography, or manage
-authentication. Applications remain responsible for server-side authorization, validation, CSRF protection, rate
-limiting, secure session handling, and sanitizing any untrusted HTML they choose to pass to React or to library props.
+does not make scripted/server-side network requests, store data in cookies or browser storage, perform cryptography,
+or manage authentication. Image sources supplied through `src`/`imageSrc` props can trigger browser image requests to
+consumer-provided URLs. Applications remain responsible for server-side authorization, validation, CSRF protection,
+rate limiting, secure session handling, and sanitizing any untrusted HTML they choose to pass to React or to library
+props.
 
 Security expectations for the library:
 
@@ -28,7 +30,8 @@ Security expectations for the library:
   - Any `target` that opens a new browsing context (including `_blank`) is hardened with `noopener noreferrer`, and
     an explicit `opener` token is removed.
   - Showcase hash routes decode each path segment defensively, and generated links encode dynamic segments. The
-    Storybook preview server rejects path traversal, null bytes, malformed URLs, and malformed percent escapes.
+    Storybook preview server rejects path traversal, null bytes, and malformed URLs, and handles malformed percent
+    escapes gracefully by falling back instead of crashing.
 - **HTML is explicit opt-in.** Because components forward standard React DOM attributes, a consumer can pass
   `dangerouslySetInnerHTML` deliberately. Only pass trusted or sanitized HTML; prefer React children/text. The same
   trust applies to render callbacks (`renderNav`, `renderPost`), `asChild` child elements, icons, and `className`/`style`
@@ -55,7 +58,7 @@ Security expectations for the library:
 | A07: Identification and Authentication Failures | Not applicable | The library provides no auth flows or credential storage; applications must implement secure authentication, session expiry, and CSRF protection. |
 | A08: Software and Data Integrity Failures | Partially applicable | Generated catalog/docs are produced locally from reviewed source; scripts avoid untrusted code execution; review dependency and generated-file changes. |
 | A09: Security Logging and Monitoring Failures | Not applicable to components | Components do not log form values or secrets; applications should log security events server-side without sensitive payloads. |
-| A10: Server-Side Request Forgery | Not applicable | The library performs no network requests; applications must validate any server-side fetch targets in submission handlers. |
+| A10: Server-Side Request Forgery | Not applicable to library code | The library performs no scripted/server-side requests; browser image fetches are limited to validated image `src` values. Applications must validate any server-side fetch targets in submission handlers. |
 
 ## Local checks
 

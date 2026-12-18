@@ -22,7 +22,7 @@ Notification toast system with provider, viewport, titles, descriptions, actions
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
 | `asChild` | `boolean` | No | — |
-| `label` | `string` | No | An author-localized label for the toast viewport to provide context for screen reader users when navigating page landmarks. The available `{hotkey}` placeholder will be replaced for you. |
+| `label` | `string` | No | An author-localized label for the toast viewport to provide context for screen reader users when navigating page landmarks. The available \`{hotkey}\` placeholder will be replaced for you. |
 | `hotkey` | `string[]` | No | The keys to use as the keyboard shortcut that will move focus to the toast viewport. |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
@@ -39,7 +39,7 @@ _Also accepts standard HTML/React DOM attributes for the underlying element._
 | `defaultOpen` | `boolean` | No | — |
 | `open` | `boolean` | No | — |
 | `onOpenChange` | `((open: boolean) => void)` | No | — |
-| `duration` | `number` | No | Time in milliseconds that toast should remain visible for. Overrides value given to `ToastProvider`. |
+| `duration` | `number` | No | Time in milliseconds that toast should remain visible for. Overrides value given to \`ToastProvider\`. |
 | `onResume` | `(() => void)` | No | — |
 | `onSwipeStart` | `((event: SwipeEvent) => void)` | No | — |
 | `onSwipeMove` | `((event: SwipeEvent) => void)` | No | — |

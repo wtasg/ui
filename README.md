@@ -252,11 +252,12 @@ Storybook is the canonical interactive component browser and source of truth for
 
 ## Security and Safety
 
-Components escape content through React by default and do not use raw HTML APIs, `eval`, network requests, cookies, or
-browser storage. Link-producing components (`Button`, `ButtonLink`, `Navbar`, `Footer`, `NavigationMenuLink`) validate
-`href` values against relative URLs plus `http:`, `https:`, `mailto:`, `tel:`, and `sms:`; unsafe schemes such as
-`javascript:` and `data:` are rejected. New-context targets are hardened with `noopener noreferrer`, and image sources
-reject script-capable schemes and SVG data URLs.
+Components escape content through React by default and do not use raw HTML APIs, `eval`, scripted/server-side network
+requests, cookies, or browser storage. Link-producing components (`Button`, `ButtonLink`, `Navbar`, `Footer`,
+`NavigationMenuLink`) validate `href` values against relative URLs plus `http:`, `https:`, `mailto:`, `tel:`, and
+`sms:`; unsafe schemes such as `javascript:` and `data:` are rejected. New-context targets are hardened with
+`noopener noreferrer`, and image sources reject script-capable schemes and SVG data URLs. Images rendered from
+consumer-provided `http:`/`https:` URLs can still trigger browser image requests.
 
 Passing `dangerouslySetInnerHTML`, custom render functions, or `asChild` child props remains an explicit consumer trust
 decision. Client-side form validation is not a security boundary—validate and authorize submissions on the server. Run

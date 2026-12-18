@@ -13,9 +13,9 @@ import {
 import { loadComponentProps } from "./lib/props.js";
 import { buildCatalog } from "./lib/catalog.js";
 import {
-    escapeCodeSpan,
     escapeMarkdownText,
     escapeTableCell,
+    formatCodeSpan,
 } from "./lib/markdown.js";
 
 const DOCS_DIR = path.join(ROOT_DIR, "docs");
@@ -35,11 +35,12 @@ function kindLabel(kind) {
 }
 
 function renderExport(moduleRecord, entry, meta) {
-    const description =
-        getExportDescription(moduleRecord, entry.name, meta) ||
-        `${kindLabel(entry.kind)} exported from \`${moduleRecord.relativeFile}\`.`;
+    const rawDescription = getExportDescription(moduleRecord, entry.name, meta);
+    const description = rawDescription
+        ? escapeMarkdownText(rawDescription)
+        : `${kindLabel(entry.kind)} exported from ${formatCodeSpan(moduleRecord.relativeFile)}.`;
 
-    return `### \`${entry.name}\`\n\n_${kindLabel(entry.kind)}_\n\n${escapeMarkdownText(description)}\n\n`;
+    return `### ${formatCodeSpan(entry.name)}\n\n_${kindLabel(entry.kind)}_\n\n${description}\n\n`;
 }
 
 function renderProps(componentProps) {
@@ -51,7 +52,7 @@ function renderProps(componentProps) {
     const lines = ["## Props", ""];
 
     for (const component of documented) {
-        lines.push(`### \`${component.name}\``, "");
+        lines.push(`### ${formatCodeSpan(component.name)}`, "");
         lines.push("| Prop | Type | Required | Description |");
         lines.push("| --- | --- | --- | --- |");
 
@@ -60,7 +61,7 @@ function renderProps(componentProps) {
                 ? escapeTableCell(prop.description)
                 : "—";
             lines.push(
-                `| \`${escapeCodeSpan(prop.name)}\` | \`${escapeCodeSpan(prop.type)}\` | ${
+                `| ${formatCodeSpan(prop.name)} | ${formatCodeSpan(prop.type)} | ${
                     prop.required ? "Yes" : "No"
                 } | ${description} |`,
             );
@@ -129,8 +130,8 @@ function renderModule(moduleRecord, meta, componentProps) {
             const description = getExportDescription(moduleRecord, entry.name, meta);
             lines.push(
                 description
-                    ? `- \`${entry.name}\` — ${escapeMarkdownText(description)}`
-                    : `- \`${entry.name}\``,
+                    ? `- ${formatCodeSpan(entry.name)} — ${escapeMarkdownText(description)}`
+                    : `- ${formatCodeSpan(entry.name)}`,
             );
         }
         lines.push("");
