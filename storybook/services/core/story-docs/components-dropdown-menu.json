@@ -1,0 +1,37 @@
+{
+  "components": {
+    "components-dropdown-menu": {
+      "id": "components-dropdown-menu",
+      "name": "DropdownMenu",
+      "path": "./src/packages/ui/src/components/DropdownMenu.stories.tsx",
+      "import": "import {\n  Button,\n  DropdownMenu,\n  DropdownMenuCheckboxItem,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuPortal,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuSeparator,\n  DropdownMenuShortcut,\n  DropdownMenuSub,\n  DropdownMenuSubContent,\n  DropdownMenuSubTrigger,\n  DropdownMenuTrigger,\n} from '@wtasnorg/ui';",
+      "stories": {
+        "components-dropdown-menu--default": {
+          "id": "components-dropdown-menu--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n    <DropdownMenu>\n        <DropdownMenuTrigger asChild>\n            <Button priority=\"tertiary\">Open menu</Button>\n        </DropdownMenuTrigger>\n        <DropdownMenuContent align=\"start\" className=\"w-56\">\n            <DropdownMenuLabel>My account</DropdownMenuLabel>\n            <DropdownMenuSeparator />\n            <DropdownMenuGroup>\n                <DropdownMenuItem>\n                    Profile\n                    <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>\n                </DropdownMenuItem>\n                <DropdownMenuItem>\n                    Billing\n                    <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>\n                </DropdownMenuItem>\n                <DropdownMenuItem>\n                    Settings\n                    <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>\n                </DropdownMenuItem>\n            </DropdownMenuGroup>\n            <DropdownMenuSeparator />\n            <DropdownMenuSub>\n                <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>\n                <DropdownMenuSubContent>\n                    <DropdownMenuItem>Email invite</DropdownMenuItem>\n                    <DropdownMenuItem>Copy link</DropdownMenuItem>\n                </DropdownMenuSubContent>\n            </DropdownMenuSub>\n            <DropdownMenuSeparator />\n            <DropdownMenuItem disabled>API access</DropdownMenuItem>\n        </DropdownMenuContent>\n    </DropdownMenu>\n);",
+          "template": [
+            "const Default = () => (\n    <DropdownMenu>\n        <DropdownMenuTrigger asChild>\n            <Button priority=\"tertiary\">Open menu</Button>\n        </DropdownMenuTrigger>\n        <DropdownMenuContent align=\"start\" className=\"w-56\">\n            <DropdownMenuLabel>My account</DropdownMenuLabel>\n            <DropdownMenuSeparator />\n            <DropdownMenuGroup>\n                <DropdownMenuItem>\n                    Profile\n                    <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>\n                </DropdownMenuItem>\n                <DropdownMenuItem>\n                    Billing\n                    <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>\n                </DropdownMenuItem>\n                <DropdownMenuItem>\n                    Settings\n                    <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>\n                </DropdownMenuItem>\n            </DropdownMenuGroup>\n            <DropdownMenuSeparator />\n            <DropdownMenuSub>\n                <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>\n                <DropdownMenuSubContent>\n                    <DropdownMenuItem>Email invite</DropdownMenuItem>\n                    <DropdownMenuItem>Copy link</DropdownMenuItem>\n                </DropdownMenuSubContent>\n            </DropdownMenuSub>\n            <DropdownMenuSeparator />\n            <DropdownMenuItem disabled>API access</DropdownMenuItem>\n        </DropdownMenuContent>\n    </DropdownMenu>\n);"
+          ]
+        },
+        "components-dropdown-menu--interactive": {
+          "id": "components-dropdown-menu--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => (\n    <DropdownMenu>\n        <DropdownMenuTrigger asChild>\n            <Button priority=\"tertiary\">Open menu</Button>\n        </DropdownMenuTrigger>\n        <DropdownMenuContent align=\"start\" className=\"w-56\">\n            <DropdownMenuLabel>My account</DropdownMenuLabel>\n            <DropdownMenuSeparator />\n            <DropdownMenuItem>Profile</DropdownMenuItem>\n            <DropdownMenuItem>Billing</DropdownMenuItem>\n        </DropdownMenuContent>\n    </DropdownMenu>\n);",
+          "template": [
+            "const Interactive = () => (\n    <DropdownMenu>\n        <DropdownMenuTrigger asChild>\n            <Button priority=\"tertiary\">Open menu</Button>\n        </DropdownMenuTrigger>\n        <DropdownMenuContent align=\"start\" className=\"w-56\">\n            <DropdownMenuLabel>My account</DropdownMenuLabel>\n            <DropdownMenuSeparator />\n            <DropdownMenuItem>Profile</DropdownMenuItem>\n            <DropdownMenuItem>Billing</DropdownMenuItem>\n        </DropdownMenuContent>\n    </DropdownMenu>\n);"
+          ]
+        },
+        "components-dropdown-menu--selection-controls": {
+          "id": "components-dropdown-menu--selection-controls",
+          "name": "Selection Controls",
+          "snippet": "const SelectionControls = () => (\n    <DropdownMenu defaultOpen>\n        <DropdownMenuTrigger asChild>\n            <Button priority=\"tertiary\">View options</Button>\n        </DropdownMenuTrigger>\n        <DropdownMenuContent className=\"w-56\">\n            <DropdownMenuLabel>Display</DropdownMenuLabel>\n            <DropdownMenuCheckboxItem checked>Show sidebar</DropdownMenuCheckboxItem>\n            <DropdownMenuCheckboxItem>Show status bar</DropdownMenuCheckboxItem>\n            <DropdownMenuSeparator />\n            <DropdownMenuLabel>Density</DropdownMenuLabel>\n            <DropdownMenuRadioGroup value=\"comfortable\">\n                <DropdownMenuRadioItem value=\"compact\">Compact</DropdownMenuRadioItem>\n                <DropdownMenuRadioItem value=\"comfortable\">Comfortable</DropdownMenuRadioItem>\n                <DropdownMenuRadioItem value=\"spacious\">Spacious</DropdownMenuRadioItem>\n            </DropdownMenuRadioGroup>\n        </DropdownMenuContent>\n    </DropdownMenu>\n);",
+          "template": [
+            "const SelectionControls = () => (\n    <DropdownMenu defaultOpen>\n        <DropdownMenuTrigger asChild>\n            <Button priority=\"tertiary\">View options</Button>\n        </DropdownMenuTrigger>\n        <DropdownMenuContent className=\"w-56\">\n            <DropdownMenuLabel>Display</DropdownMenuLabel>\n            <DropdownMenuCheckboxItem checked>Show sidebar</DropdownMenuCheckboxItem>\n            <DropdownMenuCheckboxItem>Show status bar</DropdownMenuCheckboxItem>\n            <DropdownMenuSeparator />\n            <DropdownMenuLabel>Density</DropdownMenuLabel>\n            <DropdownMenuRadioGroup value=\"comfortable\">\n                <DropdownMenuRadioItem value=\"compact\">Compact</DropdownMenuRadioItem>\n                <DropdownMenuRadioItem value=\"comfortable\">Comfortable</DropdownMenuRadioItem>\n                <DropdownMenuRadioItem value=\"spacious\">Spacious</DropdownMenuRadioItem>\n            </DropdownMenuRadioGroup>\n        </DropdownMenuContent>\n    </DropdownMenu>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

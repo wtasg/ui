@@ -1,0 +1,14 @@
+{
+  "components": {
+    "primitives-avatar": {
+      "id": "primitives-avatar",
+      "path": "./src/packages/ui/src/primitives/Avatar.stories.tsx",
+      "name": "Avatar",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Avatar\" component.\nsrc/packages/ui/src/primitives/Avatar.stories.tsx: (5:0)\n> 5 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/Avatar.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport componentMeta from \"../component-meta.json\";\nimport { Avatar } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/Avatar\",\n    component: Avatar,\n    parameters: {\n        status: componentMeta.status.Avatar,\n        layout: \"centered\",\n    },\n    args: {\n        fallback: \"AL\",\n    },\n    argTypes: {\n        size: {\n            control: \"select\",\n            options: [\"xs\", \"sm\", \"default\", \"lg\", \"xl\", \"2xl\"],\n        },\n    },\n} satisfies Meta<typeof Avatar>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Fallback: Story = {};\n\nexport const Sizes: Story = {\n    render: () => (\n        <div className=\"flex flex-wrap items-end gap-4\">\n            {([\"xs\", \"sm\", \"default\", \"lg\", \"xl\", \"2xl\"] as const).map((size) => (\n                <Avatar key={size} size={size} fallback={size.slice(0, 2).toUpperCase()} />\n            ))}\n        </div>\n    ),\n};\n\nexport const InitialFromAlt: Story = {\n    args: {\n        alt: \"Ada Lovelace\",\n        fallback: undefined,\n    },\n};\n\nexport const Image: Story = {\n    args: {\n        src: \"/sample.png\",\n        alt: \"Sample portrait\",\n    },\n};\n"
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "components": {
+    "utilities-form-validation": {
+      "id": "utilities-form-validation",
+      "name": "ValidationDemo",
+      "path": "./src/packages/ui/src/forms/Validation.stories.tsx",
+      "import": "import { ValidationDemo } from '@wtasnorg/ui';",
+      "stories": {
+        "utilities-form-validation--default": {
+          "id": "utilities-form-validation--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ValidationDemo />;",
+          "template": [
+            "const Default = () => <ValidationDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,94 @@
+{
+  "components": {
+    "primitives-heading": {
+      "id": "primitives-heading",
+      "name": "Heading",
+      "path": "./src/packages/ui/src/primitives/Heading.stories.tsx",
+      "import": "import { Heading } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-heading--default": {
+          "id": "primitives-heading--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Heading size=\"xl\">\n    Build interfaces with confidence\n  </Heading>\n);",
+          "template": [
+            "const Default = () => (\n  <Heading",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"xl\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Build interfaces with confidence",
+              "space": "\n    "
+            },
+            "\n  </Heading>\n);"
+          ]
+        },
+        "primitives-heading--sizes": {
+          "id": "primitives-heading--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n    <div className=\"max-w-3xl space-y-4\">\n        <Heading as=\"h1\" size=\"2xl\">\n            Extra large heading\n        </Heading>\n        <Heading as=\"h2\" size=\"xl\">\n            Large heading\n        </Heading>\n        <Heading as=\"h3\" size=\"lg\">\n            Medium heading\n        </Heading>\n        <Heading as=\"h4\" size=\"default\">\n            Default heading\n        </Heading>\n        <Heading as=\"h5\" size=\"sm\">\n            Small heading\n        </Heading>\n        <Heading as=\"h6\" size=\"xs\">\n            Extra small heading\n        </Heading>\n    </div>\n);",
+          "template": [
+            "const Sizes = () => (\n    <div className=\"max-w-3xl space-y-4\">\n        <Heading as=\"h1\" size=\"2xl\">\n            Extra large heading\n        </Heading>\n        <Heading as=\"h2\" size=\"xl\">\n            Large heading\n        </Heading>\n        <Heading as=\"h3\" size=\"lg\">\n            Medium heading\n        </Heading>\n        <Heading as=\"h4\" size=\"default\">\n            Default heading\n        </Heading>\n        <Heading as=\"h5\" size=\"sm\">\n            Small heading\n        </Heading>\n        <Heading as=\"h6\" size=\"xs\">\n            Extra small heading\n        </Heading>\n    </div>\n);"
+          ]
+        },
+        "primitives-heading--as-child": {
+          "id": "primitives-heading--as-child",
+          "name": "As Child",
+          "snippet": "const AsChild = () => (\n  <Heading size=\"xl\" asChild>\n    <a href=\"#heading\">Heading as a link</a>\n  </Heading>\n);",
+          "template": [
+            "const AsChild = () => (\n  <Heading",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"xl\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "asChild",
+              "text": " asChild",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "asChild",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <a href=\"#heading\">Heading as a link</a>",
+              "space": "\n    "
+            },
+            "\n  </Heading>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

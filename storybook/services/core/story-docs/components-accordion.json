@@ -1,0 +1,37 @@
+{
+  "components": {
+    "components-accordion": {
+      "id": "components-accordion",
+      "name": "Accordion",
+      "path": "./src/packages/ui/src/components/Accordion.stories.tsx",
+      "import": "import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@wtasnorg/ui';",
+      "stories": {
+        "components-accordion--single": {
+          "id": "components-accordion--single",
+          "name": "Single",
+          "snippet": "const Single = () => (\n    <Accordion type=\"single\" collapsible className=\"w-96\">\n        <AccordionItem value=\"shipping\">\n            <AccordionTrigger>How long does shipping take?</AccordionTrigger>\n            <AccordionContent>\n                Standard orders arrive within two to four business days.\n            </AccordionContent>\n        </AccordionItem>\n        <AccordionItem value=\"returns\">\n            <AccordionTrigger>What is your return policy?</AccordionTrigger>\n            <AccordionContent>\n                Returns are accepted within 30 days of delivery in original condition.\n            </AccordionContent>\n        </AccordionItem>\n        <AccordionItem value=\"support\">\n            <AccordionTrigger>How do I contact support?</AccordionTrigger>\n            <AccordionContent>\n                Reach the support team through the contact form or by email.\n            </AccordionContent>\n        </AccordionItem>\n    </Accordion>\n);",
+          "template": [
+            "const Single = () => (\n    <Accordion type=\"single\" collapsible className=\"w-96\">\n        <AccordionItem value=\"shipping\">\n            <AccordionTrigger>How long does shipping take?</AccordionTrigger>\n            <AccordionContent>\n                Standard orders arrive within two to four business days.\n            </AccordionContent>\n        </AccordionItem>\n        <AccordionItem value=\"returns\">\n            <AccordionTrigger>What is your return policy?</AccordionTrigger>\n            <AccordionContent>\n                Returns are accepted within 30 days of delivery in original condition.\n            </AccordionContent>\n        </AccordionItem>\n        <AccordionItem value=\"support\">\n            <AccordionTrigger>How do I contact support?</AccordionTrigger>\n            <AccordionContent>\n                Reach the support team through the contact form or by email.\n            </AccordionContent>\n        </AccordionItem>\n    </Accordion>\n);"
+          ]
+        },
+        "components-accordion--interactive": {
+          "id": "components-accordion--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => (\n    <Accordion type=\"single\" collapsible className=\"w-96\">\n        <AccordionItem value=\"shipping\">\n            <AccordionTrigger>How long does shipping take?</AccordionTrigger>\n            <AccordionContent>\n                Standard orders arrive within two to four business days.\n            </AccordionContent>\n        </AccordionItem>\n    </Accordion>\n);",
+          "template": [
+            "const Interactive = () => (\n    <Accordion type=\"single\" collapsible className=\"w-96\">\n        <AccordionItem value=\"shipping\">\n            <AccordionTrigger>How long does shipping take?</AccordionTrigger>\n            <AccordionContent>\n                Standard orders arrive within two to four business days.\n            </AccordionContent>\n        </AccordionItem>\n    </Accordion>\n);"
+          ]
+        },
+        "components-accordion--multiple": {
+          "id": "components-accordion--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => (\n    <Accordion type=\"multiple\" defaultValue={[\"first\", \"third\"]} className=\"w-96\">\n        <AccordionItem value=\"first\">\n            <AccordionTrigger>First section</AccordionTrigger>\n            <AccordionContent>This section starts expanded.</AccordionContent>\n        </AccordionItem>\n        <AccordionItem value=\"second\">\n            <AccordionTrigger>Second section</AccordionTrigger>\n            <AccordionContent>This section starts collapsed.</AccordionContent>\n        </AccordionItem>\n        <AccordionItem value=\"third\">\n            <AccordionTrigger>Third section</AccordionTrigger>\n            <AccordionContent>This section also starts expanded.</AccordionContent>\n        </AccordionItem>\n    </Accordion>\n);",
+          "template": [
+            "const Multiple = () => (\n    <Accordion type=\"multiple\" defaultValue={[\"first\", \"third\"]} className=\"w-96\">\n        <AccordionItem value=\"first\">\n            <AccordionTrigger>First section</AccordionTrigger>\n            <AccordionContent>This section starts expanded.</AccordionContent>\n        </AccordionItem>\n        <AccordionItem value=\"second\">\n            <AccordionTrigger>Second section</AccordionTrigger>\n            <AccordionContent>This section starts collapsed.</AccordionContent>\n        </AccordionItem>\n        <AccordionItem value=\"third\">\n            <AccordionTrigger>Third section</AccordionTrigger>\n            <AccordionContent>This section also starts expanded.</AccordionContent>\n        </AccordionItem>\n    </Accordion>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "guides-tailwind-setup--docs": {
+      "id": "guides-tailwind-setup--docs",
+      "name": "guides-tailwind-setup--docs",
+      "docs": {
+        "guides-tailwind-setup--docs": {
+          "id": "guides-tailwind-setup--docs",
+          "name": "Docs",
+          "path": "./src/packages/ui/src/guides/tailwind.mdx",
+          "title": "Guides/Tailwind setup",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Guides/Tailwind setup\" />\n\n# Tailwind setup\n\n`@wtasnorg/ui` targets Tailwind CSS v4 and uses CSS-first configuration. Consumers need Tailwind v4 and the package stylesheet so utility classes resolve against the shared design tokens.\n\n## Install Tailwind CSS v4\n\nIf your application does not already use Tailwind CSS v4, install it with your framework's Vite or PostCSS integration:\n\n```bash\nnpm install tailwindcss @tailwindcss/vite\n```\n\n## Vite\n\nAdd the Tailwind Vite plugin and import the library stylesheet:\n\n```ts\n// vite.config.ts\nimport react from \"@vitejs/plugin-react\";\nimport tailwindcss from \"@tailwindcss/vite\";\nimport { defineConfig } from \"vite\";\n\nexport default defineConfig({\n    plugins: [react(), tailwindcss()],\n});\n```\n\n```css\n/* src/index.css */\n@import \"@wtasnorg/ui/styles.css\";\n```\n\n```ts\n// src/main.tsx\nimport \"./index.css\";\n```\n\n## PostCSS\n\nIf your build uses PostCSS instead of the Vite plugin, install `@tailwindcss/postcss` and enable it in `postcss.config.js`:\n\n```js\nexport default {\n    plugins: {\n        \"@tailwindcss/postcss\": {},\n    },\n};\n```\n\n## Source scanning\n\nTailwind must scan the built package so that classes used by the library are generated. The package stylesheet includes source directives for its own source tree; application builds should also scan the installed package output when needed:\n\n```css\n@import \"@wtasnorg/ui/styles.css\";\n@source \"../node_modules/@wtasnorg/ui/dist/**/*.{js,cjs}\";\n```\n\nKeep the `@import` at the top of your stylesheet, before any other rules.\n\n## Class names and `cn`\n\nUse the exported `cn` helper when extending component classes. It merges conditional class names with `clsx` and deduplicates conflicting Tailwind utilities with `tailwind-merge`:\n\n```tsx\nimport { Button, cn } from \"@wtasnorg/ui\";\n\nexport function FullWidthSave() {\n    return <Button className={cn(\"w-full\", \"mt-4\")}>Save</Button>;\n}\n```\n\nPrefer `className` overrides over duplicating long utility strings. The styling helpers such as `buttonVariants` and `badgeVariants` return class strings when you need the same visual language on custom markup.\n\n## Consumer CSS checklist\n\n- Import `@wtasnorg/ui/styles.css` once in the application entry.\n- Keep Tailwind CSS v4 configured in the same build that processes app styles.\n- Do not redeclare library tokens unless you are intentionally theming; see [Theming and tokens](?path=/docs/guides-theming-and-tokens--docs).\n",
+          "summary": "# Tailwind setup `@wtasnorg/ui` targets Tailwind CSS v4 and uses CSS-first configuration. ..."
+        }
+      }
+    }
+  }
+}

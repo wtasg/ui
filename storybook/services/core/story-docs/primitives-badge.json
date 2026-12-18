@@ -1,0 +1,54 @@
+{
+  "components": {
+    "primitives-badge": {
+      "id": "primitives-badge",
+      "name": "Badge",
+      "path": "./src/packages/ui/src/primitives/Badge.stories.tsx",
+      "import": "import { Badge } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-badge--default": {
+          "id": "primitives-badge--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Badge>Badge</Badge>;",
+          "template": [
+            "const Default = () => <Badge",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Badge"
+            },
+            "</Badge>;"
+          ]
+        },
+        "primitives-badge--variants": {
+          "id": "primitives-badge--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n    <div className=\"flex flex-wrap items-center gap-2\">\n        <Badge>Default</Badge>\n        <Badge variant=\"secondary\">Secondary</Badge>\n        <Badge variant=\"outline\">Outline</Badge>\n        <Badge variant=\"destructive\">Destructive</Badge>\n        <Badge variant=\"success\">Success</Badge>\n        <Badge variant=\"warning\">Warning</Badge>\n    </div>\n);",
+          "template": [
+            "const Variants = () => (\n    <div className=\"flex flex-wrap items-center gap-2\">\n        <Badge>Default</Badge>\n        <Badge variant=\"secondary\">Secondary</Badge>\n        <Badge variant=\"outline\">Outline</Badge>\n        <Badge variant=\"destructive\">Destructive</Badge>\n        <Badge variant=\"success\">Success</Badge>\n        <Badge variant=\"warning\">Warning</Badge>\n    </div>\n);"
+          ]
+        },
+        "primitives-badge--sizes": {
+          "id": "primitives-badge--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n    <div className=\"flex items-center gap-2\">\n        <Badge variant=\"success\" size=\"sm\">\n            Small\n        </Badge>\n        <Badge variant=\"success\" size=\"default\">\n            Default\n        </Badge>\n        <Badge variant=\"success\" size=\"lg\">\n            Large\n        </Badge>\n    </div>\n);",
+          "template": [
+            "const Sizes = () => (\n    <div className=\"flex items-center gap-2\">\n        <Badge variant=\"success\" size=\"sm\">\n            Small\n        </Badge>\n        <Badge variant=\"success\" size=\"default\">\n            Default\n        </Badge>\n        <Badge variant=\"success\" size=\"lg\">\n            Large\n        </Badge>\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

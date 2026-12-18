@@ -1,0 +1,14 @@
+{
+  "components": {
+    "primitives-divider": {
+      "id": "primitives-divider",
+      "path": "./src/packages/ui/src/primitives/Divider.stories.tsx",
+      "name": "Divider",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Divider\" component.\nsrc/packages/ui/src/primitives/Divider.stories.tsx: (5:0)\n> 5 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/Divider.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport componentMeta from \"../component-meta.json\";\nimport { Divider } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/Divider\",\n    component: Divider,\n    parameters: {\n        status: componentMeta.status.Divider,\n        layout: \"padded\",\n    },\n    argTypes: {\n        orientation: {\n            control: \"select\",\n            options: [\"horizontal\", \"vertical\"],\n        },\n        spacing: {\n            control: \"select\",\n            options: [\"none\", \"sm\", \"default\", \"lg\"],\n        },\n        decorative: { control: \"boolean\" },\n    },\n} satisfies Meta<typeof Divider>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Horizontal: Story = {\n    args: {\n        orientation: \"horizontal\",\n        spacing: \"default\",\n    },\n};\n\nexport const Vertical: Story = {\n    render: () => (\n        <div className=\"flex h-16 items-center gap-4\">\n            <span className=\"text-sm\">Item one</span>\n            <Divider orientation=\"vertical\" spacing=\"default\" className=\"h-8\" />\n            <span className=\"text-sm\">Item two</span>\n            <Divider orientation=\"vertical\" spacing=\"default\" className=\"h-8\" />\n            <span className=\"text-sm\">Item three</span>\n        </div>\n    ),\n};\n\nexport const Spacings: Story = {\n    render: () => (\n        <div className=\"w-80\">\n            {([\"sm\", \"default\", \"lg\"] as const).map((spacing) => (\n                <div key={spacing}>\n                    <p className=\"text-xs text-neutral-500\">spacing {spacing}</p>\n                    <Divider spacing={spacing} />\n                </div>\n            ))}\n        </div>\n    ),\n};\n\nexport const SemanticSeparator: Story = {\n    args: {\n        decorative: false,\n        orientation: \"horizontal\",\n    },\n};\n"
+      }
+    }
+  }
+}

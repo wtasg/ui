@@ -1,0 +1,49 @@
+{
+  "components": {
+    "primitives-card": {
+      "id": "primitives-card",
+      "name": "Card",
+      "path": "./src/packages/ui/src/primitives/Card.stories.tsx",
+      "import": "import {\n  Badge,\n  Button,\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-card--basic": {
+          "id": "primitives-card--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => <Card className=\"w-80\">\n    <CardHeader>\n        <CardTitle>Project update</CardTitle>\n        <CardDescription>Your weekly summary is ready.</CardDescription>\n    </CardHeader>\n    <CardContent className=\"pt-4\">\n        <p className=\"text-sm text-neutral-600\">\n            Review the latest changes and leave feedback for the team.\n        </p>\n    </CardContent>\n    <CardFooter className=\"gap-2 pt-6\">\n        <Button size=\"sm\">Open</Button>\n        <Button size=\"sm\" priority=\"tertiary\">\n            Dismiss\n        </Button>\n    </CardFooter>\n</Card>;",
+          "template": [
+            "const Basic = () => <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-80\">\n    <CardHeader>\n        <CardTitle>Project update</CardTitle>\n        <CardDescription>Your weekly summary is ready.</CardDescription>\n    </CardHeader>\n    <CardContent className=\"pt-4\">\n        <p className=\"text-sm text-neutral-600\">\n            Review the latest changes and leave feedback for the team.\n        </p>\n    </CardContent>\n    <CardFooter className=\"gap-2 pt-6\">\n        <Button size=\"sm\">Open</Button>\n        <Button size=\"sm\" priority=\"tertiary\">\n            Dismiss\n        </Button>\n    </CardFooter>\n</Card>;"
+          ]
+        },
+        "primitives-card--variants": {
+          "id": "primitives-card--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n    <div className=\"flex flex-wrap items-stretch gap-4\">\n        {([\"default\", \"outlined\", \"elevated\", \"ghost\"] as const).map((variant) => (\n            <Card key={variant} variant={variant} className=\"w-56\">\n                <CardHeader>\n                    <CardTitle className=\"text-base capitalize\">{variant}</CardTitle>\n                    <CardDescription>Card variant</CardDescription>\n                </CardHeader>\n                <CardContent className=\"pt-2\">\n                    <Badge variant=\"secondary\">{variant}</Badge>\n                </CardContent>\n            </Card>\n        ))}\n    </div>\n);",
+          "template": [
+            "const Variants = () => (\n    <div className=\"flex flex-wrap items-stretch gap-4\">\n        {([\"default\", \"outlined\", \"elevated\", \"ghost\"] as const).map((variant) => (\n            <Card key={variant} variant={variant} className=\"w-56\">\n                <CardHeader>\n                    <CardTitle className=\"text-base capitalize\">{variant}</CardTitle>\n                    <CardDescription>Card variant</CardDescription>\n                </CardHeader>\n                <CardContent className=\"pt-2\">\n                    <Badge variant=\"secondary\">{variant}</Badge>\n                </CardContent>\n            </Card>\n        ))}\n    </div>\n);"
+          ]
+        },
+        "primitives-card--padding": {
+          "id": "primitives-card--padding",
+          "name": "Padding",
+          "snippet": "const Padding = () => (\n    <div className=\"flex flex-wrap gap-4\">\n        {([\"none\", \"sm\", \"default\", \"lg\"] as const).map((padding) => (\n            <Card key={padding} padding={padding} className=\"w-48\">\n                <CardTitle className=\"text-base capitalize\">{padding}</CardTitle>\n                <CardDescription>Padding option</CardDescription>\n            </Card>\n        ))}\n    </div>\n);",
+          "template": [
+            "const Padding = () => (\n    <div className=\"flex flex-wrap gap-4\">\n        {([\"none\", \"sm\", \"default\", \"lg\"] as const).map((padding) => (\n            <Card key={padding} padding={padding} className=\"w-48\">\n                <CardTitle className=\"text-base capitalize\">{padding}</CardTitle>\n                <CardDescription>Padding option</CardDescription>\n            </Card>\n        ))}\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

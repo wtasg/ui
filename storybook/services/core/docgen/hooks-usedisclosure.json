@@ -1,0 +1,14 @@
+{
+  "components": {
+    "hooks-usedisclosure": {
+      "id": "hooks-usedisclosure",
+      "path": "./src/packages/ui/src/hooks/useDisclosure.stories.tsx",
+      "name": "DisclosureDemo",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"DisclosureDemo\" component.\nsrc/packages/ui/src/hooks/useDisclosure.stories.tsx: (35:0)\n> 35 | const meta = {\n     | ^\n\n./src/packages/ui/src/hooks/useDisclosure.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { expect, userEvent, within } from \"storybook/test\";\nimport componentMeta from \"../component-meta.json\";\nimport { Button, useDisclosure } from \"@repo/ui\";\n\nfunction DisclosureDemo() {\n    const { isOpen, open, close, toggle } = useDisclosure();\n\n    return (\n        <div className=\"w-80 space-y-3 rounded-lg border border-neutral-200 p-4\">\n            <div className=\"flex items-center justify-between gap-3\">\n                <span className=\"text-sm font-medium\">Disclosure state</span>\n                <Button size=\"sm\" priority=\"tertiary\" onClick={toggle}>\n                    {isOpen ? \"Toggle closed\" : \"Toggle open\"}\n                </Button>\n            </div>\n            <p className=\"text-sm text-neutral-600\">isOpen: {String(isOpen)}</p>\n            {isOpen ? (\n                <div className=\"space-y-2 rounded-md bg-primary-50 p-3 text-sm text-primary-700\">\n                    <p>Panel content is visible.</p>\n                    <div className=\"flex gap-2\">\n                        <Button size=\"xs\" onClick={close}>\n                            Close\n                        </Button>\n                        <Button size=\"xs\" priority=\"tertiary\" onClick={open}>\n                            Keep open\n                        </Button>\n                    </div>\n                </div>\n            ) : null}\n        </div>\n    );\n}\n\nconst meta = {\n    title: \"Hooks/useDisclosure\",\n    component: DisclosureDemo,\n    parameters: {\n        status: componentMeta.status.useDisclosure,\n        layout: \"centered\",\n    },\n} satisfies Meta<typeof DisclosureDemo>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n    play: async ({ canvasElement }) => {\n        const canvas = within(canvasElement);\n\n        await expect(canvas.getByText(\"isOpen: false\")).toBeVisible();\n        await userEvent.click(canvas.getByRole(\"button\", { name: \"Toggle open\" }));\n        await expect(canvas.getByText(\"isOpen: true\")).toBeVisible();\n        await expect(canvas.getByText(\"Panel content is visible.\")).toBeVisible();\n        await userEvent.click(canvas.getByRole(\"button\", { name: \"Close\" }));\n        await expect(canvas.getByText(\"isOpen: false\")).toBeVisible();\n    },\n};\n"
+      }
+    }
+  }
+}

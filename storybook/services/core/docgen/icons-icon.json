@@ -1,0 +1,15 @@
+{
+  "components": {
+    "icons-icon": {
+      "id": "icons-icon",
+      "path": "./src/packages/ui/src/icons/Icon.stories.tsx",
+      "name": "Icon",
+      "description": "Accessible wrapper around a Lucide icon. Icons are decorative by default and\nbecome labelled images when a `label` is provided.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Icon\" component.\nsrc/packages/ui/src/icons/Icon.stories.tsx: (6:0)\n> 6 | const meta = {\n    | ^\n\n./src/packages/ui/src/icons/Icon.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { Bell, Check, Settings } from \"lucide-react\";\nimport componentMeta from \"../component-meta.json\";\nimport { Icon } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Icons/Icon\",\n    component: Icon,\n    parameters: {\n        status: componentMeta.status.Icon,\n        layout: \"centered\",\n    },\n    args: {\n        icon: Check,\n        label: \"Check\",\n    },\n} satisfies Meta<typeof Icon>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {};\n\nexport const Sizes: Story = {\n    render: () => (\n        <div className=\"flex items-center gap-4\">\n            <Icon icon={Bell} label=\"Notifications\" className=\"h-4 w-4\" />\n            <Icon icon={Bell} label=\"Notifications\" className=\"h-6 w-6\" />\n            <Icon icon={Bell} label=\"Notifications\" className=\"h-8 w-8\" />\n            <Icon icon={Settings} aria-hidden=\"true\" className=\"h-6 w-6\" />\n        </div>\n    ),\n};\n"
+      }
+    }
+  }
+}

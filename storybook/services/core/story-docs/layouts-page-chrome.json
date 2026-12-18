@@ -1,0 +1,61 @@
+{
+  "components": {
+    "layouts-page-chrome": {
+      "id": "layouts-page-chrome",
+      "name": "Navbar",
+      "path": "./src/packages/ui/src/layouts/PageChrome.stories.tsx",
+      "import": "import { Avatar, Button, Footer, Navbar, ResponsiveWrapper, StickyHeader } from '@wtasnorg/ui';",
+      "stories": {
+        "layouts-page-chrome--navbar-default": {
+          "id": "layouts-page-chrome--navbar-default",
+          "name": "Navbar Default",
+          "snippet": "const NavbarDefault = () => (\n    <Navbar\n        logo={<span className=\"text-lg font-bold tracking-tight\">Acme UI</span>}\n        items={navItems}\n        actions={\n            <>\n                <Button priority=\"ghost\" size=\"sm\">\n                    Sign in\n                </Button>\n                <Button size=\"sm\">Get started</Button>\n            </>\n        }\n    />\n);",
+          "template": [
+            "const NavbarDefault = () => (\n    <Navbar\n        logo={<span className=\"text-lg font-bold tracking-tight\">Acme UI</span>}\n        items={navItems}\n        actions={\n            <>\n                <Button priority=\"ghost\" size=\"sm\">\n                    Sign in\n                </Button>\n                <Button size=\"sm\">Get started</Button>\n            </>\n        }\n    />\n);"
+          ]
+        },
+        "layouts-page-chrome--navbar-with-custom-nav": {
+          "id": "layouts-page-chrome--navbar-with-custom-nav",
+          "name": "Navbar With Custom Nav",
+          "snippet": "const NavbarWithCustomNav = () => (\n    <Navbar\n        logo={<span className=\"text-lg font-bold tracking-tight\">Acme UI</span>}\n        items={navItems}\n        renderNav={(items) => (\n            <div className=\"flex items-center gap-4 text-sm font-medium text-neutral-600\">\n                {items.map((item) => (\n                    <a\n                        key={String(item.label)}\n                        href={item.href}\n                        className=\"hover:text-neutral-900\"\n                    >\n                        {item.label}\n                    </a>\n                ))}\n            </div>\n        )}\n        actions={<Avatar size=\"sm\" fallback=\"AL\" />}\n    />\n);",
+          "template": [
+            "const NavbarWithCustomNav = () => (\n    <Navbar\n        logo={<span className=\"text-lg font-bold tracking-tight\">Acme UI</span>}\n        items={navItems}\n        renderNav={(items) => (\n            <div className=\"flex items-center gap-4 text-sm font-medium text-neutral-600\">\n                {items.map((item) => (\n                    <a\n                        key={String(item.label)}\n                        href={item.href}\n                        className=\"hover:text-neutral-900\"\n                    >\n                        {item.label}\n                    </a>\n                ))}\n            </div>\n        )}\n        actions={<Avatar size=\"sm\" fallback=\"AL\" />}\n    />\n);"
+          ]
+        },
+        "layouts-page-chrome--sticky-header-expanded": {
+          "id": "layouts-page-chrome--sticky-header-expanded",
+          "name": "Sticky Header Expanded",
+          "snippet": "const StickyHeaderExpanded = () => (\n    <StickyHeader\n        brand={<span className=\"font-semibold\">Acme UI</span>}\n        navigation={\n            <div className=\"text-center text-sm text-neutral-500\">\n                Primary navigation with breadcrumbs and account controls\n            </div>\n        }\n        breadcrumbs={<span>/ Components / Layouts</span>}\n        account=\"Ada Lovelace\"\n    />\n);",
+          "template": [
+            "const StickyHeaderExpanded = () => (\n    <StickyHeader\n        brand={<span className=\"font-semibold\">Acme UI</span>}\n        navigation={\n            <div className=\"text-center text-sm text-neutral-500\">\n                Primary navigation with breadcrumbs and account controls\n            </div>\n        }\n        breadcrumbs={<span>/ Components / Layouts</span>}\n        account=\"Ada Lovelace\"\n    />\n);"
+          ]
+        },
+        "layouts-page-chrome--sticky-header-collapsed": {
+          "id": "layouts-page-chrome--sticky-header-collapsed",
+          "name": "Sticky Header Collapsed",
+          "snippet": "const StickyHeaderCollapsed = () => (\n    <StickyHeader\n        collapsed\n        brand={<span className=\"font-semibold\">Acme UI</span>}\n        navigation={<span>Components</span>}\n        collapsedAction={<Button size=\"sm\">New</Button>}\n    />\n);",
+          "template": [
+            "const StickyHeaderCollapsed = () => (\n    <StickyHeader\n        collapsed\n        brand={<span className=\"font-semibold\">Acme UI</span>}\n        navigation={<span>Components</span>}\n        collapsedAction={<Button size=\"sm\">New</Button>}\n    />\n);"
+          ]
+        },
+        "layouts-page-chrome--responsive-preview": {
+          "id": "layouts-page-chrome--responsive-preview",
+          "name": "Responsive Preview",
+          "snippet": "const ResponsivePreview = () => (\n    <ResponsiveWrapper preview defaultLayoutMode=\"desktop\" className=\"p-6\">\n        <div className=\"rounded-lg border border-dashed border-neutral-300 bg-neutral-50 p-6\">\n            <h2 className=\"text-xl font-semibold\">Responsive container</h2>\n            <p className=\"mt-2 text-neutral-600\">\n                Toggle the preview width to inspect mobile, tablet, and desktop layouts.\n            </p>\n        </div>\n    </ResponsiveWrapper>\n);",
+          "template": [
+            "const ResponsivePreview = () => (\n    <ResponsiveWrapper preview defaultLayoutMode=\"desktop\" className=\"p-6\">\n        <div className=\"rounded-lg border border-dashed border-neutral-300 bg-neutral-50 p-6\">\n            <h2 className=\"text-xl font-semibold\">Responsive container</h2>\n            <p className=\"mt-2 text-neutral-600\">\n                Toggle the preview width to inspect mobile, tablet, and desktop layouts.\n            </p>\n        </div>\n    </ResponsiveWrapper>\n);"
+          ]
+        },
+        "layouts-page-chrome--footer-default": {
+          "id": "layouts-page-chrome--footer-default",
+          "name": "Footer Default",
+          "snippet": "const FooterDefault = () => (\n    <Footer\n        logo={<span className=\"text-lg font-bold tracking-tight\">Acme UI</span>}\n        description=\"A component library for building accessible product interfaces.\"\n        columns={footerColumns}\n        socialLinks={\n            <div className=\"flex gap-3 text-sm text-neutral-500\">\n                <a href=\"#github\" className=\"hover:text-neutral-900\">\n                    GitHub\n                </a>\n                <a href=\"#x\" className=\"hover:text-neutral-900\">\n                    X\n                </a>\n                <a href=\"#linkedin\" className=\"hover:text-neutral-900\">\n                    LinkedIn\n                </a>\n            </div>\n        }\n        bottomContent=\"© 2026 Acme UI. All rights reserved.\"\n    />\n);",
+          "template": [
+            "const FooterDefault = () => (\n    <Footer\n        logo={<span className=\"text-lg font-bold tracking-tight\">Acme UI</span>}\n        description=\"A component library for building accessible product interfaces.\"\n        columns={footerColumns}\n        socialLinks={\n            <div className=\"flex gap-3 text-sm text-neutral-500\">\n                <a href=\"#github\" className=\"hover:text-neutral-900\">\n                    GitHub\n                </a>\n                <a href=\"#x\" className=\"hover:text-neutral-900\">\n                    X\n                </a>\n                <a href=\"#linkedin\" className=\"hover:text-neutral-900\">\n                    LinkedIn\n                </a>\n            </div>\n        }\n        bottomContent=\"© 2026 Acme UI. All rights reserved.\"\n    />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

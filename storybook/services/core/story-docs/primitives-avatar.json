@@ -1,0 +1,117 @@
+{
+  "components": {
+    "primitives-avatar": {
+      "id": "primitives-avatar",
+      "name": "Avatar",
+      "path": "./src/packages/ui/src/primitives/Avatar.stories.tsx",
+      "import": "import { Avatar } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-avatar--fallback": {
+          "id": "primitives-avatar--fallback",
+          "name": "Fallback",
+          "snippet": "const Fallback = () => <Avatar fallback=\"AL\" />;",
+          "template": [
+            "const Fallback = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "fallback",
+              "text": " fallback=\"AL\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fallback"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-avatar--sizes": {
+          "id": "primitives-avatar--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n    <div className=\"flex flex-wrap items-end gap-4\">\n        {([\"xs\", \"sm\", \"default\", \"lg\", \"xl\", \"2xl\"] as const).map((size) => (\n            <Avatar key={size} size={size} fallback={size.slice(0, 2).toUpperCase()} />\n        ))}\n    </div>\n);",
+          "template": [
+            "const Sizes = () => (\n    <div className=\"flex flex-wrap items-end gap-4\">\n        {([\"xs\", \"sm\", \"default\", \"lg\", \"xl\", \"2xl\"] as const).map((size) => (\n            <Avatar key={size} size={size} fallback={size.slice(0, 2).toUpperCase()} />\n        ))}\n    </div>\n);"
+          ]
+        },
+        "primitives-avatar--initial-from-alt": {
+          "id": "primitives-avatar--initial-from-alt",
+          "name": "Initial From Alt",
+          "snippet": "const InitialFromAlt = () => <Avatar fallback={undefined} alt=\"Ada Lovelace\" />;",
+          "template": [
+            "const InitialFromAlt = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "fallback",
+              "text": " fallback={undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": " alt=\"Ada Lovelace\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fallback",
+                "alt"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-avatar--image": {
+          "id": "primitives-avatar--image",
+          "name": "Image",
+          "snippet": "const Image = () => (\n  <Avatar fallback=\"AL\" src=\"/sample.png\" alt=\"Sample portrait\" />\n);",
+          "template": [
+            "const Image = () => (\n  <Avatar",
+            {
+              "kind": "attr",
+              "arg": "fallback",
+              "text": " fallback=\"AL\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": " src=\"/sample.png\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": " alt=\"Sample portrait\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fallback",
+                "src",
+                "alt"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

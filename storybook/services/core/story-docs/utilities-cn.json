@@ -1,0 +1,30 @@
+{
+  "components": {
+    "utilities-cn": {
+      "id": "utilities-cn",
+      "name": "CnDemo",
+      "path": "./src/packages/ui/src/utils/cn.stories.tsx",
+      "import": "import { CnDemo } from '@wtasnorg/ui';",
+      "stories": {
+        "utilities-cn--default": {
+          "id": "utilities-cn--default",
+          "name": "Default",
+          "snippet": "const Default = () => <CnDemo />;",
+          "template": [
+            "const Default = () => <CnDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

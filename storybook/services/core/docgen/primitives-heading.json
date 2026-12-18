@@ -1,0 +1,14 @@
+{
+  "components": {
+    "primitives-heading": {
+      "id": "primitives-heading",
+      "path": "./src/packages/ui/src/primitives/Heading.stories.tsx",
+      "name": "Heading",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Heading\" component.\nsrc/packages/ui/src/primitives/Heading.stories.tsx: (5:0)\n> 5 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/Heading.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport componentMeta from \"../component-meta.json\";\nimport { Heading } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/Heading\",\n    component: Heading,\n    parameters: {\n        status: componentMeta.status.Heading,\n        layout: \"padded\",\n    },\n    args: {\n        children: \"Build interfaces with confidence\",\n        size: \"xl\",\n    },\n    argTypes: {\n        size: {\n            control: \"select\",\n            options: [\"xs\", \"sm\", \"default\", \"lg\", \"xl\", \"2xl\"],\n        },\n        as: {\n            control: \"select\",\n            options: [\"h1\", \"h2\", \"h3\", \"h4\", \"h5\", \"h6\"],\n        },\n    },\n} satisfies Meta<typeof Heading>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {};\n\nexport const Sizes: Story = {\n    render: () => (\n        <div className=\"max-w-3xl space-y-4\">\n            <Heading as=\"h1\" size=\"2xl\">\n                Extra large heading\n            </Heading>\n            <Heading as=\"h2\" size=\"xl\">\n                Large heading\n            </Heading>\n            <Heading as=\"h3\" size=\"lg\">\n                Medium heading\n            </Heading>\n            <Heading as=\"h4\" size=\"default\">\n                Default heading\n            </Heading>\n            <Heading as=\"h5\" size=\"sm\">\n                Small heading\n            </Heading>\n            <Heading as=\"h6\" size=\"xs\">\n                Extra small heading\n            </Heading>\n        </div>\n    ),\n};\n\nexport const AsChild: Story = {\n    args: {\n        asChild: true,\n        children: <a href=\"#heading\">Heading as a link</a>,\n    },\n};\n"
+      }
+    }
+  }
+}

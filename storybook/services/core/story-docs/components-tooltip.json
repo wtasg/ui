@@ -1,0 +1,45 @@
+{
+  "components": {
+    "components-tooltip": {
+      "id": "components-tooltip",
+      "name": "Tooltip",
+      "path": "./src/packages/ui/src/components/Tooltip.stories.tsx",
+      "import": "import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@wtasnorg/ui';",
+      "stories": {
+        "components-tooltip--default": {
+          "id": "components-tooltip--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n    <Tooltip>\n        <TooltipTrigger asChild>\n            <Button priority=\"tertiary\">Hover for details</Button>\n        </TooltipTrigger>\n        <TooltipContent>Saved changes sync automatically.</TooltipContent>\n    </Tooltip>\n);",
+          "template": [
+            "const Default = () => (\n    <Tooltip>\n        <TooltipTrigger asChild>\n            <Button priority=\"tertiary\">Hover for details</Button>\n        </TooltipTrigger>\n        <TooltipContent>Saved changes sync automatically.</TooltipContent>\n    </Tooltip>\n);"
+          ]
+        },
+        "components-tooltip--interactive": {
+          "id": "components-tooltip--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => (\n    <Tooltip>\n        <TooltipTrigger asChild>\n            <Button priority=\"tertiary\">Hover for details</Button>\n        </TooltipTrigger>\n        <TooltipContent>Saved changes sync automatically.</TooltipContent>\n    </Tooltip>\n);",
+          "template": [
+            "const Interactive = () => (\n    <Tooltip>\n        <TooltipTrigger asChild>\n            <Button priority=\"tertiary\">Hover for details</Button>\n        </TooltipTrigger>\n        <TooltipContent>Saved changes sync automatically.</TooltipContent>\n    </Tooltip>\n);"
+          ]
+        },
+        "components-tooltip--sides": {
+          "id": "components-tooltip--sides",
+          "name": "Sides",
+          "snippet": "const Sides = () => (\n    <div className=\"flex items-center gap-4\">\n        {([\"top\", \"right\", \"bottom\", \"left\"] as const).map((side) => (\n            <Tooltip key={side}>\n                <TooltipTrigger asChild>\n                    <Button size=\"sm\" priority=\"tertiary\">\n                        {side}\n                    </Button>\n                </TooltipTrigger>\n                <TooltipContent side={side}>Tooltip on {side}</TooltipContent>\n            </Tooltip>\n        ))}\n    </div>\n);",
+          "template": [
+            "const Sides = () => (\n    <div className=\"flex items-center gap-4\">\n        {([\"top\", \"right\", \"bottom\", \"left\"] as const).map((side) => (\n            <Tooltip key={side}>\n                <TooltipTrigger asChild>\n                    <Button size=\"sm\" priority=\"tertiary\">\n                        {side}\n                    </Button>\n                </TooltipTrigger>\n                <TooltipContent side={side}>Tooltip on {side}</TooltipContent>\n            </Tooltip>\n        ))}\n    </div>\n);"
+          ]
+        },
+        "components-tooltip--with-long-content": {
+          "id": "components-tooltip--with-long-content",
+          "name": "With Long Content",
+          "snippet": "const WithLongContent = () => (\n    <Tooltip>\n        <TooltipTrigger asChild>\n            <Button>Keyboard shortcuts</Button>\n        </TooltipTrigger>\n        <TooltipContent className=\"max-w-xs\">\n            Press Command + K to open the command palette, or Command + Shift + P to run a\n            command directly.\n        </TooltipContent>\n    </Tooltip>\n);",
+          "template": [
+            "const WithLongContent = () => (\n    <Tooltip>\n        <TooltipTrigger asChild>\n            <Button>Keyboard shortcuts</Button>\n        </TooltipTrigger>\n        <TooltipContent className=\"max-w-xs\">\n            Press Command + K to open the command palette, or Command + Shift + P to run a\n            command directly.\n        </TooltipContent>\n    </Tooltip>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

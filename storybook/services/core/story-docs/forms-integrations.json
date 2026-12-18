@@ -1,0 +1,38 @@
+{
+  "components": {
+    "forms-integrations": {
+      "id": "forms-integrations",
+      "name": "FormIntegrationsDemo",
+      "path": "./src/packages/ui/src/forms/FormIntegrations.stories.tsx",
+      "import": "import { FormIntegrationsDemo } from '@wtasnorg/ui';",
+      "stories": {
+        "forms-integrations--default": {
+          "id": "forms-integrations--default",
+          "name": "Default",
+          "snippet": "const Default = () => <FormIntegrationsDemo />;",
+          "template": [
+            "const Default = () => <FormIntegrationsDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "forms-integrations--async-validation": {
+          "id": "forms-integrations--async-validation",
+          "name": "Async Validation",
+          "snippet": "const AsyncValidation = () => (\n    <div className=\"w-96 text-sm\">\n        <p>\n            ContactForm accepts an async <code>validate</code> prop for server or schema\n            validation in addition to its built-in validation rules.\n        </p>\n    </div>\n);",
+          "template": [
+            "const AsyncValidation = () => (\n    <div className=\"w-96 text-sm\">\n        <p>\n            ContactForm accepts an async <code>validate</code> prop for server or schema\n            validation in addition to its built-in validation rules.\n        </p>\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

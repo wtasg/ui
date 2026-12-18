@@ -1,0 +1,30 @@
+{
+  "components": {
+    "hooks-usemediaquery": {
+      "id": "hooks-usemediaquery",
+      "name": "MediaQueryDemo",
+      "path": "./src/packages/ui/src/hooks/useMediaQuery.stories.tsx",
+      "import": "import { MediaQueryDemo } from '@wtasnorg/ui';",
+      "stories": {
+        "hooks-usemediaquery--default": {
+          "id": "hooks-usemediaquery--default",
+          "name": "Default",
+          "snippet": "const Default = () => <MediaQueryDemo />;",
+          "template": [
+            "const Default = () => <MediaQueryDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

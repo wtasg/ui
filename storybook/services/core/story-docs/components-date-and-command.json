@@ -1,0 +1,69 @@
+{
+  "components": {
+    "components-date-and-command": {
+      "id": "components-date-and-command",
+      "name": "Calendar",
+      "path": "./src/packages/ui/src/components/DateAndCommand.stories.tsx",
+      "import": "import { Calendar, Combobox, CommandPalette, DatePicker } from '@wtasnorg/ui';",
+      "stories": {
+        "components-date-and-command--calendar-default": {
+          "id": "components-date-and-command--calendar-default",
+          "name": "Calendar Default",
+          "snippet": "const CalendarDefault = () => (\n  <Calendar\n    defaultValue={new Date(2027, 0, 15)}\n    defaultMonth={new Date(2027, 0, 1)}\n  />\n);",
+          "template": [
+            "const CalendarDefault = () => (\n  <Calendar",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={new Date(2027, 0, 15)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultMonth",
+              "text": "\n    defaultMonth={new Date(2027, 0, 1)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "defaultMonth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-date-and-command--date-picker-default": {
+          "id": "components-date-and-command--date-picker-default",
+          "name": "Date Picker Default",
+          "snippet": "const DatePickerDefault = () => (\n    <div className=\"w-80\">\n        <DatePicker\n            label=\"Due date\"\n            defaultValue={new Date(2027, 0, 15)}\n            minDate={new Date(2027, 0, 1)}\n            maxDate={new Date(2027, 11, 31)}\n        />\n    </div>\n);",
+          "template": [
+            "const DatePickerDefault = () => (\n    <div className=\"w-80\">\n        <DatePicker\n            label=\"Due date\"\n            defaultValue={new Date(2027, 0, 15)}\n            minDate={new Date(2027, 0, 1)}\n            maxDate={new Date(2027, 11, 31)}\n        />\n    </div>\n);"
+          ]
+        },
+        "components-date-and-command--combobox-default": {
+          "id": "components-date-and-command--combobox-default",
+          "name": "Combobox Default",
+          "snippet": "const ComboboxDefault = () => (\n    <div className=\"w-80\">\n        <Combobox\n            allowClear\n            defaultValue=\"design\"\n            placeholder=\"Select a team\"\n            options={[\n                { value: \"design\", label: \"Design\", description: \"Product and brand design\" },\n                { value: \"engineering\", label: \"Engineering\", description: \"Platform teams\" },\n                { value: \"support\", label: \"Support\", description: \"Customer support\" },\n            ]}\n        />\n    </div>\n);",
+          "template": [
+            "const ComboboxDefault = () => (\n    <div className=\"w-80\">\n        <Combobox\n            allowClear\n            defaultValue=\"design\"\n            placeholder=\"Select a team\"\n            options={[\n                { value: \"design\", label: \"Design\", description: \"Product and brand design\" },\n                { value: \"engineering\", label: \"Engineering\", description: \"Platform teams\" },\n                { value: \"support\", label: \"Support\", description: \"Customer support\" },\n            ]}\n        />\n    </div>\n);"
+          ]
+        },
+        "components-date-and-command--command-palette-default": {
+          "id": "components-date-and-command--command-palette-default",
+          "name": "Command Palette Default",
+          "snippet": "const CommandPaletteDefault = () => (\n    <CommandPalette\n        defaultOpen\n        items={[\n            {\n                id: \"docs\",\n                label: \"Open documentation\",\n                group: \"Navigate\",\n                shortcut: \"⌘D\",\n                keywords: [\"help\", \"guide\"],\n            },\n            {\n                id: \"new\",\n                label: \"Create project\",\n                group: \"Actions\",\n                shortcut: \"⌘N\",\n            },\n            {\n                id: \"disabled\",\n                label: \"Archived workspace\",\n                group: \"Actions\",\n                disabled: true,\n            },\n        ]}\n    />\n);",
+          "template": [
+            "const CommandPaletteDefault = () => (\n    <CommandPalette\n        defaultOpen\n        items={[\n            {\n                id: \"docs\",\n                label: \"Open documentation\",\n                group: \"Navigate\",\n                shortcut: \"⌘D\",\n                keywords: [\"help\", \"guide\"],\n            },\n            {\n                id: \"new\",\n                label: \"Create project\",\n                group: \"Actions\",\n                shortcut: \"⌘N\",\n            },\n            {\n                id: \"disabled\",\n                label: \"Archived workspace\",\n                group: \"Actions\",\n                disabled: true,\n            },\n        ]}\n    />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

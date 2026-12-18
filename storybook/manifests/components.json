@@ -1,0 +1,378 @@
+{
+  "v": 1,
+  "components": {
+    "components-accordion": {
+      "id": "components-accordion",
+      "name": "Accordion",
+      "description": "Accordion component for displaying collapsible content panels.\nBuilt on top of Radix UI Accordion Root.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-accordion.json#/components/components-accordion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-accordion.json#/components/components-accordion"
+      }
+    },
+    "components-date-and-command": {
+      "id": "components-date-and-command",
+      "name": "Calendar",
+      "description": "Accessible month calendar for picking a single date.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-date-and-command.json#/components/components-date-and-command"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-date-and-command.json#/components/components-date-and-command"
+      }
+    },
+    "components-dialog": {
+      "id": "components-dialog",
+      "name": "Dialog",
+      "description": "Dialog root component that controls the overlay visibility state.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-dialog.json#/components/components-dialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-dialog.json#/components/components-dialog"
+      }
+    },
+    "components-dropdown-menu": {
+      "id": "components-dropdown-menu",
+      "name": "DropdownMenu",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-dropdown-menu.json#/components/components-dropdown-menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-dropdown-menu.json#/components/components-dropdown-menu"
+      }
+    },
+    "components-navigation-menu": {
+      "id": "components-navigation-menu",
+      "name": "NavigationMenu",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-navigation-menu.json#/components/components-navigation-menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-navigation-menu.json#/components/components-navigation-menu"
+      }
+    },
+    "components-overlays-and-disclosure": {
+      "id": "components-overlays-and-disclosure",
+      "name": "Sheet",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-overlays-and-disclosure.json#/components/components-overlays-and-disclosure"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-overlays-and-disclosure.json#/components/components-overlays-and-disclosure"
+      }
+    },
+    "components-tabs": {
+      "id": "components-tabs",
+      "name": "Tabs",
+      "description": "Tabs root component that manages the active state of tab contents.\nBuilt on top of Radix UI Tabs Root.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tabs.json#/components/components-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tabs.json#/components/components-tabs"
+      }
+    },
+    "components-toast": {
+      "id": "components-toast",
+      "name": "Toast",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-toast.json#/components/components-toast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-toast.json#/components/components-toast"
+      }
+    },
+    "components-tooltip": {
+      "id": "components-tooltip",
+      "name": "Tooltip",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tooltip.json#/components/components-tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tooltip.json#/components/components-tooltip"
+      }
+    },
+    "features-compositions": {
+      "id": "features-compositions",
+      "name": "FeatureSectionHeader",
+      "docgen": {
+        "$ref": "../services/core/docgen/features-compositions.json#/components/features-compositions"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/features-compositions.json#/components/features-compositions"
+      }
+    },
+    "forms-contact-form": {
+      "id": "forms-contact-form",
+      "name": "ContactForm",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-contact-form.json#/components/forms-contact-form"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-contact-form.json#/components/forms-contact-form"
+      }
+    },
+    "forms-form-controls": {
+      "id": "forms-form-controls",
+      "name": "FormField",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-form-controls.json#/components/forms-form-controls"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-form-controls.json#/components/forms-form-controls"
+      }
+    },
+    "forms-integrations": {
+      "id": "forms-integrations",
+      "name": "FormIntegrationsDemo",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-integrations.json#/components/forms-integrations"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-integrations.json#/components/forms-integrations"
+      }
+    },
+    "utilities-form-validation": {
+      "id": "utilities-form-validation",
+      "name": "ValidationDemo",
+      "docgen": {
+        "$ref": "../services/core/docgen/utilities-form-validation.json#/components/utilities-form-validation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/utilities-form-validation.json#/components/utilities-form-validation"
+      }
+    },
+    "hooks-usedisclosure": {
+      "id": "hooks-usedisclosure",
+      "name": "DisclosureDemo",
+      "docgen": {
+        "$ref": "../services/core/docgen/hooks-usedisclosure.json#/components/hooks-usedisclosure"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/hooks-usedisclosure.json#/components/hooks-usedisclosure"
+      }
+    },
+    "hooks-usemediaquery": {
+      "id": "hooks-usemediaquery",
+      "name": "MediaQueryDemo",
+      "docgen": {
+        "$ref": "../services/core/docgen/hooks-usemediaquery.json#/components/hooks-usemediaquery"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/hooks-usemediaquery.json#/components/hooks-usemediaquery"
+      }
+    },
+    "icons-icon": {
+      "id": "icons-icon",
+      "name": "Icon",
+      "description": "Accessible wrapper around a Lucide icon. Icons are decorative by default and\nbecome labelled images when a `label` is provided.",
+      "docgen": {
+        "$ref": "../services/core/docgen/icons-icon.json#/components/icons-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/icons-icon.json#/components/icons-icon"
+      }
+    },
+    "layouts-marketing-sections": {
+      "id": "layouts-marketing-sections",
+      "name": "HeroSection",
+      "docgen": {
+        "$ref": "../services/core/docgen/layouts-marketing-sections.json#/components/layouts-marketing-sections"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layouts-marketing-sections.json#/components/layouts-marketing-sections"
+      }
+    },
+    "layouts-page-chrome": {
+      "id": "layouts-page-chrome",
+      "name": "Navbar",
+      "docgen": {
+        "$ref": "../services/core/docgen/layouts-page-chrome.json#/components/layouts-page-chrome"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layouts-page-chrome.json#/components/layouts-page-chrome"
+      }
+    },
+    "primitives-inputs-and-feedback": {
+      "id": "primitives-inputs-and-feedback",
+      "name": "Checkbox",
+      "description": "Accessible checkbox with optional label and description.",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-inputs-and-feedback.json#/components/primitives-inputs-and-feedback"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-inputs-and-feedback.json#/components/primitives-inputs-and-feedback"
+      }
+    },
+    "primitives-avatar": {
+      "id": "primitives-avatar",
+      "name": "Avatar",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-avatar.json#/components/primitives-avatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-avatar.json#/components/primitives-avatar"
+      }
+    },
+    "primitives-badge": {
+      "id": "primitives-badge",
+      "name": "Badge",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-badge.json#/components/primitives-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-badge.json#/components/primitives-badge"
+      }
+    },
+    "primitives-button": {
+      "id": "primitives-button",
+      "name": "Button",
+      "description": "Button component for triggering actions or navigating to links.\nSupports different shapes, priorities, sizes, icons, and loading states.",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-button.json#/components/primitives-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-button.json#/components/primitives-button"
+      }
+    },
+    "primitives-card": {
+      "id": "primitives-card",
+      "name": "Card",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-card.json#/components/primitives-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-card.json#/components/primitives-card"
+      }
+    },
+    "primitives-container": {
+      "id": "primitives-container",
+      "name": "Container",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-container.json#/components/primitives-container"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-container.json#/components/primitives-container"
+      }
+    },
+    "primitives-divider": {
+      "id": "primitives-divider",
+      "name": "Divider",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-divider.json#/components/primitives-divider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-divider.json#/components/primitives-divider"
+      }
+    },
+    "primitives-grid": {
+      "id": "primitives-grid",
+      "name": "Grid",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-grid.json#/components/primitives-grid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-grid.json#/components/primitives-grid"
+      }
+    },
+    "primitives-heading": {
+      "id": "primitives-heading",
+      "name": "Heading",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-heading.json#/components/primitives-heading"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-heading.json#/components/primitives-heading"
+      }
+    },
+    "primitives-input": {
+      "id": "primitives-input",
+      "name": "Input",
+      "description": "Input component for text field inputs.\nSupports sizes (`sm`, `default`, `lg`) and variants (`default`, `error`).",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-input.json#/components/primitives-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-input.json#/components/primitives-input"
+      }
+    },
+    "primitives-section": {
+      "id": "primitives-section",
+      "name": "Section",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-section.json#/components/primitives-section"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-section.json#/components/primitives-section"
+      }
+    },
+    "primitives-stack": {
+      "id": "primitives-stack",
+      "name": "Stack",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-stack.json#/components/primitives-stack"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-stack.json#/components/primitives-stack"
+      }
+    },
+    "primitives-text": {
+      "id": "primitives-text",
+      "name": "Text",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-text.json#/components/primitives-text"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-text.json#/components/primitives-text"
+      }
+    },
+    "primitives-textarea": {
+      "id": "primitives-textarea",
+      "name": "Textarea",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-textarea.json#/components/primitives-textarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-textarea.json#/components/primitives-textarea"
+      }
+    },
+    "theming-themeprovider": {
+      "id": "theming-themeprovider",
+      "name": "ThemeProvider",
+      "description": "Provides semantic theme, contrast, and text-direction state to descendants.\nApplies `data-theme`, `data-contrast`, and `dir` to its wrapper element and\nfeeds the Radix direction context used by overlay and navigation primitives.",
+      "docgen": {
+        "$ref": "../services/core/docgen/theming-themeprovider.json#/components/theming-themeprovider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/theming-themeprovider.json#/components/theming-themeprovider"
+      }
+    },
+    "utilities-styling-helpers": {
+      "id": "utilities-styling-helpers",
+      "name": "StylingHelpersDemo",
+      "docgen": {
+        "$ref": "../services/core/docgen/utilities-styling-helpers.json#/components/utilities-styling-helpers"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/utilities-styling-helpers.json#/components/utilities-styling-helpers"
+      }
+    },
+    "utilities-cn": {
+      "id": "utilities-cn",
+      "name": "CnDemo",
+      "docgen": {
+        "$ref": "../services/core/docgen/utilities-cn.json#/components/utilities-cn"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/utilities-cn.json#/components/utilities-cn"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

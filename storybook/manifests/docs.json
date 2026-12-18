@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "docs": {
+    "guides-accessibility--docs": {
+      "id": "guides-accessibility--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-accessibility--docs.json#/components/guides-accessibility--docs/docs/guides-accessibility--docs"
+      },
+      "title": "Guides/Accessibility",
+      "summary": "# Accessibility Accessible behavior is part of the public contract for `@wtasnorg/ui`. Int..."
+    },
+    "guides-getting-started--docs": {
+      "id": "guides-getting-started--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-getting-started--docs.json#/components/guides-getting-started--docs/docs/guides-getting-started--docs"
+      },
+      "title": "Guides/Getting started",
+      "summary": "# Getting started `@wtasnorg/ui` is a React component library built with TypeScript, Tailw..."
+    },
+    "guides-migration--docs": {
+      "id": "guides-migration--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-migration--docs.json#/components/guides-migration--docs/docs/guides-migration--docs"
+      },
+      "title": "Guides/Migration",
+      "summary": "# Migration guide This guide covers compatibility details for applications upgrading to th..."
+    },
+    "guides-ssr-and-rsc--docs": {
+      "id": "guides-ssr-and-rsc--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-ssr-and-rsc--docs.json#/components/guides-ssr-and-rsc--docs/docs/guides-ssr-and-rsc--docs"
+      },
+      "title": "Guides/SSR and RSC",
+      "summary": "# SSR and RSC `@wtasnorg/ui` can be rendered during server-side rendering and imported int..."
+    },
+    "guides-tailwind-setup--docs": {
+      "id": "guides-tailwind-setup--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-tailwind-setup--docs.json#/components/guides-tailwind-setup--docs/docs/guides-tailwind-setup--docs"
+      },
+      "title": "Guides/Tailwind setup",
+      "summary": "# Tailwind setup `@wtasnorg/ui` targets Tailwind CSS v4 and uses CSS-first configuration. ..."
+    },
+    "guides-theming-and-tokens--docs": {
+      "id": "guides-theming-and-tokens--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-theming-and-tokens--docs.json#/components/guides-theming-and-tokens--docs/docs/guides-theming-and-tokens--docs"
+      },
+      "title": "Guides/Theming and tokens",
+      "summary": "# Theming, direction, and tokens The design system is defined in `src/packages/ui/src/styl..."
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "components": {
+    "primitives-button": {
+      "id": "primitives-button",
+      "name": "Button",
+      "path": "./src/packages/ui/src/primitives/Button.stories.tsx",
+      "import": "import { Button, ButtonGroup, ButtonLink, IconButton } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-button--primary": {
+          "id": "primitives-button--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Button>Button</Button>;",
+          "template": [
+            "const Primary = () => <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Button"
+            },
+            "</Button>;"
+          ]
+        },
+        "primitives-button--priorities": {
+          "id": "primitives-button--priorities",
+          "name": "Priorities",
+          "snippet": "const Priorities = () => (\n    <div className=\"flex flex-wrap items-center gap-3\">\n        <Button>Primary</Button>\n        <Button priority=\"secondary\">Secondary</Button>\n        <Button priority=\"tertiary\">Tertiary</Button>\n        <Button priority=\"ghost\">Ghost</Button>\n        <Button priority=\"danger\">Danger</Button>\n        <Button priority=\"success\">Success</Button>\n        <Button priority=\"warning\">Warning</Button>\n        <Button priority=\"link\">Link</Button>\n    </div>\n);",
+          "template": [
+            "const Priorities = () => (\n    <div className=\"flex flex-wrap items-center gap-3\">\n        <Button>Primary</Button>\n        <Button priority=\"secondary\">Secondary</Button>\n        <Button priority=\"tertiary\">Tertiary</Button>\n        <Button priority=\"ghost\">Ghost</Button>\n        <Button priority=\"danger\">Danger</Button>\n        <Button priority=\"success\">Success</Button>\n        <Button priority=\"warning\">Warning</Button>\n        <Button priority=\"link\">Link</Button>\n    </div>\n);"
+          ]
+        },
+        "primitives-button--sizes": {
+          "id": "primitives-button--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n    <div className=\"flex flex-wrap items-center gap-3\">\n        <Button size=\"xs\">Extra small</Button>\n        <Button size=\"sm\">Small</Button>\n        <Button size=\"md\">Medium</Button>\n        <Button size=\"lg\">Large</Button>\n        <Button size=\"xl\">Extra large</Button>\n    </div>\n);",
+          "template": [
+            "const Sizes = () => (\n    <div className=\"flex flex-wrap items-center gap-3\">\n        <Button size=\"xs\">Extra small</Button>\n        <Button size=\"sm\">Small</Button>\n        <Button size=\"md\">Medium</Button>\n        <Button size=\"lg\">Large</Button>\n        <Button size=\"xl\">Extra large</Button>\n    </div>\n);"
+          ]
+        },
+        "primitives-button--shapes": {
+          "id": "primitives-button--shapes",
+          "name": "Shapes",
+          "snippet": "const Shapes = () => (\n    <div className=\"flex flex-wrap items-center gap-3\">\n        <Button shape=\"rectangle\">Rectangle</Button>\n        <Button shape=\"round\">Round</Button>\n        <Button shape=\"squircle\">Squircle</Button>\n        <Button shape=\"square\" ariaLabel=\"Square icon\">\n            +\n        </Button>\n        <Button shape=\"circle\" ariaLabel=\"Circle icon\">\n            +\n        </Button>\n    </div>\n);",
+          "template": [
+            "const Shapes = () => (\n    <div className=\"flex flex-wrap items-center gap-3\">\n        <Button shape=\"rectangle\">Rectangle</Button>\n        <Button shape=\"round\">Round</Button>\n        <Button shape=\"squircle\">Squircle</Button>\n        <Button shape=\"square\" ariaLabel=\"Square icon\">\n            +\n        </Button>\n        <Button shape=\"circle\" ariaLabel=\"Circle icon\">\n            +\n        </Button>\n    </div>\n);"
+          ]
+        },
+        "primitives-button--loading": {
+          "id": "primitives-button--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <Button loading>Saving...</Button>;",
+          "template": [
+            "const Loading = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "loading",
+              "text": " loading",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "loading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Saving..."
+            },
+            "</Button>;"
+          ]
+        },
+        "primitives-button--with-icons": {
+          "id": "primitives-button--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => (\n    <div className=\"flex flex-wrap items-center gap-3\">\n        <Button leftIcon={<span aria-hidden=\"true\">+</span>}>Add item</Button>\n        <Button rightIcon={<span aria-hidden=\"true\">→</span>}>Continue</Button>\n        <Button priority=\"tertiary\" leftIcon={<span aria-hidden=\"true\">↓</span>}>\n            Download\n        </Button>\n    </div>\n);",
+          "template": [
+            "const WithIcons = () => (\n    <div className=\"flex flex-wrap items-center gap-3\">\n        <Button leftIcon={<span aria-hidden=\"true\">+</span>}>Add item</Button>\n        <Button rightIcon={<span aria-hidden=\"true\">→</span>}>Continue</Button>\n        <Button priority=\"tertiary\" leftIcon={<span aria-hidden=\"true\">↓</span>}>\n            Download\n        </Button>\n    </div>\n);"
+          ]
+        },
+        "primitives-button--link": {
+          "id": "primitives-button--link",
+          "name": "Link",
+          "snippet": "const Link = () => <Button href=\"/docs\">Read the docs</Button>;",
+          "template": [
+            "const Link = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"/docs\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "href",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Read the docs"
+            },
+            "</Button>;"
+          ]
+        },
+        "primitives-button--group": {
+          "id": "primitives-button--group",
+          "name": "Group",
+          "snippet": "const Group = () => (\n    <ButtonGroup>\n        <Button priority=\"tertiary\" shape=\"rectangle\">\n            Previous\n        </Button>\n        <Button priority=\"tertiary\" shape=\"rectangle\">\n            Next\n        </Button>\n    </ButtonGroup>\n);",
+          "template": [
+            "const Group = () => (\n    <ButtonGroup>\n        <Button priority=\"tertiary\" shape=\"rectangle\">\n            Previous\n        </Button>\n        <Button priority=\"tertiary\" shape=\"rectangle\">\n            Next\n        </Button>\n    </ButtonGroup>\n);"
+          ]
+        },
+        "primitives-button--subcomponents": {
+          "id": "primitives-button--subcomponents",
+          "name": "Subcomponents",
+          "snippet": "const Subcomponents = () => (\n    <div className=\"flex flex-wrap items-center gap-4\">\n        <ButtonLink href=\"/docs\" priority=\"tertiary\">\n            Read the docs\n        </ButtonLink>\n        <IconButton ariaLabel=\"Add item\" icon={<span aria-hidden=\"true\">+</span>} />\n    </div>\n);",
+          "template": [
+            "const Subcomponents = () => (\n    <div className=\"flex flex-wrap items-center gap-4\">\n        <ButtonLink href=\"/docs\" priority=\"tertiary\">\n            Read the docs\n        </ButtonLink>\n        <IconButton ariaLabel=\"Add item\" icon={<span aria-hidden=\"true\">+</span>} />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

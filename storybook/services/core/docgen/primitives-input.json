@@ -1,0 +1,15 @@
+{
+  "components": {
+    "primitives-input": {
+      "id": "primitives-input",
+      "path": "./src/packages/ui/src/primitives/Input.stories.tsx",
+      "name": "Input",
+      "description": "Input component for text field inputs.\nSupports sizes (`sm`, `default`, `lg`) and variants (`default`, `error`).",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Input\" component.\nsrc/packages/ui/src/primitives/Input.stories.tsx: (5:0)\n> 5 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/Input.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport componentMeta from \"../component-meta.json\";\nimport { Input } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/Input\",\n    component: Input,\n    parameters: {\n        status: componentMeta.status.Input,\n        layout: \"centered\",\n    },\n    args: {\n        placeholder: \"you@example.com\",\n    },\n    argTypes: {\n        variant: {\n            control: \"select\",\n            options: [\"default\", \"error\"],\n        },\n        inputSize: {\n            control: \"select\",\n            options: [\"sm\", \"default\", \"lg\"],\n        },\n    },\n} satisfies Meta<typeof Input>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {};\n\nexport const Sizes: Story = {\n    render: () => (\n        <div className=\"w-80 space-y-4\">\n            <Input inputSize=\"sm\" placeholder=\"Small input\" />\n            <Input inputSize=\"default\" placeholder=\"Default input\" />\n            <Input inputSize=\"lg\" placeholder=\"Large input\" />\n        </div>\n    ),\n};\n\nexport const Error: Story = {\n    args: {\n        variant: \"error\",\n        defaultValue: \"not-an-email\",\n        \"aria-invalid\": true,\n    },\n};\n\nexport const Disabled: Story = {\n    args: {\n        disabled: true,\n        defaultValue: \"Disabled value\",\n    },\n};\n\nexport const FileInput: Story = {\n    args: {\n        type: \"file\",\n    },\n};\n"
+      }
+    }
+  }
+}

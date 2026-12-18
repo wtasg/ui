@@ -1,0 +1,14 @@
+{
+  "components": {
+    "utilities-cn": {
+      "id": "utilities-cn",
+      "path": "./src/packages/ui/src/utils/cn.stories.tsx",
+      "name": "CnDemo",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"CnDemo\" component.\nsrc/packages/ui/src/utils/cn.stories.tsx: (25:0)\n> 25 | const meta = {\n     | ^\n\n./src/packages/ui/src/utils/cn.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport componentMeta from \"../component-meta.json\";\nimport { cn } from \"@repo/ui\";\n\nfunction CnDemo() {\n    const merged = cn(\"rounded-md px-3 py-2 text-sm\", \"px-5\", false && \"hidden\", [\n        \"bg-neutral-100\",\n        \"text-neutral-900\",\n    ]);\n\n    return (\n        <div className=\"space-y-2 text-sm\">\n            <p className=\"font-medium\">cn() result</p>\n            <pre className=\"max-w-md whitespace-pre-wrap rounded-md bg-neutral-100 p-3 text-neutral-700\">\n                {merged}\n            </pre>\n            <p className=\"text-neutral-600\">\n                The later <code>px-5</code> replaces <code>px-3</code> while conditional classes are\n                ignored.\n            </p>\n        </div>\n    );\n}\n\nconst meta = {\n    title: \"Utilities/cn\",\n    component: CnDemo,\n    parameters: {\n        status: componentMeta.status.cn,\n        layout: \"centered\",\n    },\n} satisfies Meta<typeof CnDemo>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {};\n"
+      }
+    }
+  }
+}

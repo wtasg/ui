@@ -1,0 +1,48 @@
+{
+  "components": {
+    "primitives-grid": {
+      "id": "primitives-grid",
+      "name": "Grid",
+      "path": "./src/packages/ui/src/primitives/Grid.stories.tsx",
+      "import": "import { Grid } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-grid--default": {
+          "id": "primitives-grid--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Grid>\n    {items.map((item) => (\n        <div\n            key={item}\n            className=\"flex h-20 items-center justify-center rounded-lg bg-primary-50 text-sm font-medium text-primary-700\"\n        >\n            Item {item}\n        </div>\n    ))}\n</Grid>;",
+          "template": [
+            "const Default = () => <Grid",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    {items.map((item) => (\n        <div\n            key={item}\n            className=\"flex h-20 items-center justify-center rounded-lg bg-primary-50 text-sm font-medium text-primary-700\"\n        >\n            Item {item}\n        </div>\n    ))}\n</Grid>;"
+          ]
+        },
+        "primitives-grid--columns": {
+          "id": "primitives-grid--columns",
+          "name": "Columns",
+          "snippet": "const Columns = () => (\n    <div className=\"space-y-6\">\n        {([2, 3, 4] as const).map((cols) => (\n            <Grid key={cols} cols={cols} gap=\"default\">\n                {items.slice(0, cols).map((item) => (\n                    <div\n                        key={item}\n                        className=\"flex h-16 items-center justify-center rounded-lg bg-neutral-100 text-sm text-neutral-600\"\n                    >\n                        {cols} columns\n                    </div>\n                ))}\n            </Grid>\n        ))}\n    </div>\n);",
+          "template": [
+            "const Columns = () => (\n    <div className=\"space-y-6\">\n        {([2, 3, 4] as const).map((cols) => (\n            <Grid key={cols} cols={cols} gap=\"default\">\n                {items.slice(0, cols).map((item) => (\n                    <div\n                        key={item}\n                        className=\"flex h-16 items-center justify-center rounded-lg bg-neutral-100 text-sm text-neutral-600\"\n                    >\n                        {cols} columns\n                    </div>\n                ))}\n            </Grid>\n        ))}\n    </div>\n);"
+          ]
+        },
+        "primitives-grid--gaps": {
+          "id": "primitives-grid--gaps",
+          "name": "Gaps",
+          "snippet": "const Gaps = () => (\n    <div className=\"space-y-6\">\n        {([\"sm\", \"default\", \"lg\", \"xl\"] as const).map((gap) => (\n            <Grid key={gap} cols={3} gap={gap}>\n                {[1, 2, 3].map((item) => (\n                    <div\n                        key={item}\n                        className=\"flex h-12 items-center justify-center rounded bg-accent-50 text-xs text-accent-700\"\n                    >\n                        gap {gap}\n                    </div>\n                ))}\n            </Grid>\n        ))}\n    </div>\n);",
+          "template": [
+            "const Gaps = () => (\n    <div className=\"space-y-6\">\n        {([\"sm\", \"default\", \"lg\", \"xl\"] as const).map((gap) => (\n            <Grid key={gap} cols={3} gap={gap}>\n                {[1, 2, 3].map((item) => (\n                    <div\n                        key={item}\n                        className=\"flex h-12 items-center justify-center rounded bg-accent-50 text-xs text-accent-700\"\n                    >\n                        gap {gap}\n                    </div>\n                ))}\n            </Grid>\n        ))}\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,71 @@
+{
+  "components": {
+    "primitives-text": {
+      "id": "primitives-text",
+      "name": "Text",
+      "path": "./src/packages/ui/src/primitives/Text.stories.tsx",
+      "import": "import { Text } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-text--default": {
+          "id": "primitives-text--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Text>\n    Default body copy with normal weight and neutral color.\n  </Text>\n);",
+          "template": [
+            "const Default = () => (\n  <Text",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Default body copy with normal weight and neutral color.",
+              "space": "\n    "
+            },
+            "\n  </Text>\n);"
+          ]
+        },
+        "primitives-text--sizes": {
+          "id": "primitives-text--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n    <div className=\"max-w-2xl space-y-4\">\n        <Text size=\"xl\">Extra large text</Text>\n        <Text size=\"lg\">Large text</Text>\n        <Text size=\"default\">Default text</Text>\n        <Text size=\"sm\">Small text</Text>\n        <Text size=\"xs\">Extra small text</Text>\n    </div>\n);",
+          "template": [
+            "const Sizes = () => (\n    <div className=\"max-w-2xl space-y-4\">\n        <Text size=\"xl\">Extra large text</Text>\n        <Text size=\"lg\">Large text</Text>\n        <Text size=\"default\">Default text</Text>\n        <Text size=\"sm\">Small text</Text>\n        <Text size=\"xs\">Extra small text</Text>\n    </div>\n);"
+          ]
+        },
+        "primitives-text--weights": {
+          "id": "primitives-text--weights",
+          "name": "Weights",
+          "snippet": "const Weights = () => (\n    <div className=\"max-w-2xl space-y-2\">\n        <Text weight=\"light\">Light weight</Text>\n        <Text weight=\"normal\">Normal weight</Text>\n        <Text weight=\"medium\">Medium weight</Text>\n        <Text weight=\"semibold\">Semibold weight</Text>\n        <Text weight=\"bold\">Bold weight</Text>\n    </div>\n);",
+          "template": [
+            "const Weights = () => (\n    <div className=\"max-w-2xl space-y-2\">\n        <Text weight=\"light\">Light weight</Text>\n        <Text weight=\"normal\">Normal weight</Text>\n        <Text weight=\"medium\">Medium weight</Text>\n        <Text weight=\"semibold\">Semibold weight</Text>\n        <Text weight=\"bold\">Bold weight</Text>\n    </div>\n);"
+          ]
+        },
+        "primitives-text--colors": {
+          "id": "primitives-text--colors",
+          "name": "Colors",
+          "snippet": "const Colors = () => (\n    <div className=\"max-w-2xl space-y-2\">\n        <Text color=\"default\">Default color</Text>\n        <Text color=\"muted\">Muted color</Text>\n        <Text color=\"primary\">Primary color</Text>\n        <Text color=\"accent\">Accent color</Text>\n    </div>\n);",
+          "template": [
+            "const Colors = () => (\n    <div className=\"max-w-2xl space-y-2\">\n        <Text color=\"default\">Default color</Text>\n        <Text color=\"muted\">Muted color</Text>\n        <Text color=\"primary\">Primary color</Text>\n        <Text color=\"accent\">Accent color</Text>\n    </div>\n);"
+          ]
+        },
+        "primitives-text--semantic-elements": {
+          "id": "primitives-text--semantic-elements",
+          "name": "Semantic Elements",
+          "snippet": "const SemanticElements = () => (\n    <div className=\"max-w-2xl space-y-3\">\n        <Text as=\"p\">Paragraph text</Text>\n        <Text as=\"span\">Inline span text</Text>\n        <Text as=\"label\">Label text</Text>\n        <Text as=\"small\">Small print</Text>\n        <Text as=\"strong\" weight=\"bold\">\n            Strong emphasis\n        </Text>\n        <Text as=\"em\" weight=\"semibold\">\n            Emphasized text\n        </Text>\n    </div>\n);",
+          "template": [
+            "const SemanticElements = () => (\n    <div className=\"max-w-2xl space-y-3\">\n        <Text as=\"p\">Paragraph text</Text>\n        <Text as=\"span\">Inline span text</Text>\n        <Text as=\"label\">Label text</Text>\n        <Text as=\"small\">Small print</Text>\n        <Text as=\"strong\" weight=\"bold\">\n            Strong emphasis\n        </Text>\n        <Text as=\"em\" weight=\"semibold\">\n            Emphasized text\n        </Text>\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

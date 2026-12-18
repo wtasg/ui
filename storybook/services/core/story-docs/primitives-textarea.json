@@ -1,0 +1,152 @@
+{
+  "components": {
+    "primitives-textarea": {
+      "id": "primitives-textarea",
+      "name": "Textarea",
+      "path": "./src/packages/ui/src/primitives/Textarea.stories.tsx",
+      "import": "import { Textarea } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-textarea--default": {
+          "id": "primitives-textarea--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Textarea placeholder=\"Write a message...\" rows={4} />;",
+          "template": [
+            "const Default = () => <Textarea",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Write a message...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": " rows={4}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "rows"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-textarea--error": {
+          "id": "primitives-textarea--error",
+          "name": "Error",
+          "snippet": "const Error = () => (\n  <Textarea\n    placeholder=\"Write a message...\"\n    rows={4}\n    variant=\"error\"\n    defaultValue=\"Too short\"\n    aria-invalid\n  />\n);",
+          "template": [
+            "const Error = () => (\n  <Textarea",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Write a message...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={4}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"error\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"Too short\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-invalid",
+              "text": "\n    aria-invalid",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "rows",
+                "variant",
+                "defaultValue",
+                "aria-invalid"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-textarea--disabled": {
+          "id": "primitives-textarea--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Textarea\n    placeholder=\"Write a message...\"\n    rows={4}\n    disabled\n    defaultValue=\"Disabled textarea\"\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <Textarea",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Write a message...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={4}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"Disabled textarea\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "rows",
+                "disabled",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-textarea--sizes": {
+          "id": "primitives-textarea--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n    <div className=\"w-80 space-y-4\">\n        <Textarea rows={2} placeholder=\"Two rows\" />\n        <Textarea rows={4} placeholder=\"Four rows\" />\n        <Textarea rows={8} placeholder=\"Eight rows\" />\n    </div>\n);",
+          "template": [
+            "const Sizes = () => (\n    <div className=\"w-80 space-y-4\">\n        <Textarea rows={2} placeholder=\"Two rows\" />\n        <Textarea rows={4} placeholder=\"Four rows\" />\n        <Textarea rows={8} placeholder=\"Eight rows\" />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

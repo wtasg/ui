@@ -1,0 +1,14 @@
+{
+  "components": {
+    "primitives-textarea": {
+      "id": "primitives-textarea",
+      "path": "./src/packages/ui/src/primitives/Textarea.stories.tsx",
+      "name": "Textarea",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Textarea\" component.\nsrc/packages/ui/src/primitives/Textarea.stories.tsx: (5:0)\n> 5 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/Textarea.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport componentMeta from \"../component-meta.json\";\nimport { Textarea } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/Textarea\",\n    component: Textarea,\n    parameters: {\n        status: componentMeta.status.Textarea,\n        layout: \"centered\",\n    },\n    args: {\n        placeholder: \"Write a message...\",\n        rows: 4,\n    },\n    argTypes: {\n        variant: {\n            control: \"select\",\n            options: [\"default\", \"error\"],\n        },\n    },\n} satisfies Meta<typeof Textarea>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {};\n\nexport const Error: Story = {\n    args: {\n        variant: \"error\",\n        defaultValue: \"Too short\",\n        \"aria-invalid\": true,\n    },\n};\n\nexport const Disabled: Story = {\n    args: {\n        disabled: true,\n        defaultValue: \"Disabled textarea\",\n    },\n};\n\nexport const Sizes: Story = {\n    render: () => (\n        <div className=\"w-80 space-y-4\">\n            <Textarea rows={2} placeholder=\"Two rows\" />\n            <Textarea rows={4} placeholder=\"Four rows\" />\n            <Textarea rows={8} placeholder=\"Eight rows\" />\n        </div>\n    ),\n};\n"
+      }
+    }
+  }
+}

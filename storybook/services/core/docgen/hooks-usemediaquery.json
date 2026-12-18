@@ -1,0 +1,14 @@
+{
+  "components": {
+    "hooks-usemediaquery": {
+      "id": "hooks-usemediaquery",
+      "path": "./src/packages/ui/src/hooks/useMediaQuery.stories.tsx",
+      "name": "MediaQueryDemo",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"MediaQueryDemo\" component.\nsrc/packages/ui/src/hooks/useMediaQuery.stories.tsx: (23:0)\n> 23 | const meta = {\n     | ^\n\n./src/packages/ui/src/hooks/useMediaQuery.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport componentMeta from \"../component-meta.json\";\nimport { useMediaQuery } from \"@repo/ui\";\n\nfunction MediaQueryDemo() {\n    const isDesktop = useMediaQuery(\"(min-width: 768px)\");\n    const prefersDark = useMediaQuery(\"(prefers-color-scheme: dark)\");\n\n    return (\n        <dl className=\"w-80 space-y-2 rounded-lg border border-neutral-200 p-4 text-sm\">\n            <div className=\"flex items-center justify-between gap-4\">\n                <dt className=\"text-neutral-600\">(min-width: 768px)</dt>\n                <dd className=\"font-medium\">{String(isDesktop)}</dd>\n            </div>\n            <div className=\"flex items-center justify-between gap-4\">\n                <dt className=\"text-neutral-600\">(prefers-color-scheme: dark)</dt>\n                <dd className=\"font-medium\">{String(prefersDark)}</dd>\n            </div>\n        </dl>\n    );\n}\n\nconst meta = {\n    title: \"Hooks/useMediaQuery\",\n    component: MediaQueryDemo,\n    parameters: {\n        status: componentMeta.status.useMediaQuery,\n        layout: \"centered\",\n    },\n} satisfies Meta<typeof MediaQueryDemo>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n    parameters: {\n        docs: {\n            description: {\n                story: \"Resize the Storybook viewport to see the media query result update.\",\n            },\n        },\n    },\n};\n"
+      }
+    }
+  }
+}

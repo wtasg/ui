@@ -1,0 +1,205 @@
+{
+  "components": {
+    "primitives-stack": {
+      "id": "primitives-stack",
+      "name": "Stack",
+      "path": "./src/packages/ui/src/primitives/Stack.stories.tsx",
+      "import": "import { Stack } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-stack--vertical": {
+          "id": "primitives-stack--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => (\n  <Stack direction=\"vertical\" gap=\"default\">\n    <>\n        <Box>One</Box>\n        <Box>Two</Box>\n        <Box>Three</Box>\n    </>\n  </Stack>\n);",
+          "template": [
+            "const Vertical = () => (\n  <Stack",
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": " direction=\"vertical\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "direction",
+                "gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n        <Box>One</Box>\n        <Box>Two</Box>\n        <Box>Three</Box>\n    </>",
+              "space": "\n    "
+            },
+            "\n  </Stack>\n);"
+          ],
+          "warning": "Incomplete snippet: `Box` could not be resolved statically."
+        },
+        "primitives-stack--horizontal": {
+          "id": "primitives-stack--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => (\n  <Stack direction=\"horizontal\" gap=\"default\" align=\"center\">\n    <>\n        <Box>One</Box>\n        <Box>Two</Box>\n        <Box>Three</Box>\n    </>\n  </Stack>\n);",
+          "template": [
+            "const Horizontal = () => (\n  <Stack",
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": " direction=\"horizontal\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"center\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "direction",
+                "gap",
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n        <Box>One</Box>\n        <Box>Two</Box>\n        <Box>Three</Box>\n    </>",
+              "space": "\n    "
+            },
+            "\n  </Stack>\n);"
+          ],
+          "warning": "Incomplete snippet: `Box` could not be resolved statically."
+        },
+        "primitives-stack--space-between": {
+          "id": "primitives-stack--space-between",
+          "name": "Space Between",
+          "snippet": "const SpaceBetween = () => (\n  <Stack direction=\"horizontal\" gap=\"default\" justify=\"between\" align=\"center\">\n    <>\n        <Box>Left</Box>\n        <Box>Right</Box>\n    </>\n  </Stack>\n);",
+          "template": [
+            "const SpaceBetween = () => (\n  <Stack",
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": " direction=\"horizontal\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "justify",
+              "text": " justify=\"between\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"center\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "direction",
+                "gap",
+                "justify",
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n        <Box>Left</Box>\n        <Box>Right</Box>\n    </>",
+              "space": "\n    "
+            },
+            "\n  </Stack>\n);"
+          ],
+          "warning": "Incomplete snippet: `Box` could not be resolved statically."
+        },
+        "primitives-stack--wrapping": {
+          "id": "primitives-stack--wrapping",
+          "name": "Wrapping",
+          "snippet": "const Wrapping = () => (\n  <Stack direction=\"horizontal\" gap=\"sm\" wrap>\n    {Array.from({ length: 8 }, (_, index) => (\n        <Box key={String(index)}>Item {index + 1}</Box>\n    ))}\n  </Stack>\n);",
+          "template": [
+            "const Wrapping = () => (\n  <Stack",
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": " direction=\"horizontal\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "wrap",
+              "text": " wrap",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "direction",
+                "gap",
+                "wrap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {Array.from({ length: 8 }, (_, index) => (\n        <Box key={String(index)}>Item {index + 1}</Box>\n    ))}",
+              "space": "\n    "
+            },
+            "\n  </Stack>\n);"
+          ],
+          "warning": "Incomplete snippet: `Box` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

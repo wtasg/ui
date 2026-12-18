@@ -1,0 +1,37 @@
+{
+  "components": {
+    "components-dialog": {
+      "id": "components-dialog",
+      "name": "Dialog",
+      "path": "./src/packages/ui/src/components/Dialog.stories.tsx",
+      "import": "import {\n  Button,\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogOverlay,\n  DialogPortal,\n  DialogTitle,\n  DialogTrigger,\n} from '@wtasnorg/ui';",
+      "stories": {
+        "components-dialog--default": {
+          "id": "components-dialog--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n    <Dialog>\n        <DialogTrigger asChild>\n            <Button>Open dialog</Button>\n        </DialogTrigger>\n        <DialogContent>\n            <DialogHeader>\n                <DialogTitle>Invite teammates</DialogTitle>\n                <DialogDescription>\n                    Share this workspace with people who need access to the project.\n                </DialogDescription>\n            </DialogHeader>\n            <div className=\"space-y-3 text-sm text-neutral-600\">\n                <p>Invited teammates can view builds, docs, and component previews.</p>\n            </div>\n            <DialogFooter>\n                <DialogClose asChild>\n                    <Button priority=\"tertiary\">Cancel</Button>\n                </DialogClose>\n                <Button>Send invite</Button>\n            </DialogFooter>\n        </DialogContent>\n    </Dialog>\n);",
+          "template": [
+            "const Default = () => (\n    <Dialog>\n        <DialogTrigger asChild>\n            <Button>Open dialog</Button>\n        </DialogTrigger>\n        <DialogContent>\n            <DialogHeader>\n                <DialogTitle>Invite teammates</DialogTitle>\n                <DialogDescription>\n                    Share this workspace with people who need access to the project.\n                </DialogDescription>\n            </DialogHeader>\n            <div className=\"space-y-3 text-sm text-neutral-600\">\n                <p>Invited teammates can view builds, docs, and component previews.</p>\n            </div>\n            <DialogFooter>\n                <DialogClose asChild>\n                    <Button priority=\"tertiary\">Cancel</Button>\n                </DialogClose>\n                <Button>Send invite</Button>\n            </DialogFooter>\n        </DialogContent>\n    </Dialog>\n);"
+          ]
+        },
+        "components-dialog--interactive": {
+          "id": "components-dialog--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => (\n    <Dialog>\n        <DialogTrigger asChild>\n            <Button>Open dialog</Button>\n        </DialogTrigger>\n        <DialogContent>\n            <DialogHeader>\n                <DialogTitle>Invite teammates</DialogTitle>\n                <DialogDescription>\n                    Share this workspace with people who need access to the project.\n                </DialogDescription>\n            </DialogHeader>\n            <DialogFooter>\n                <DialogClose asChild>\n                    <Button priority=\"tertiary\">Cancel</Button>\n                </DialogClose>\n                <Button>Send invite</Button>\n            </DialogFooter>\n        </DialogContent>\n    </Dialog>\n);",
+          "template": [
+            "const Interactive = () => (\n    <Dialog>\n        <DialogTrigger asChild>\n            <Button>Open dialog</Button>\n        </DialogTrigger>\n        <DialogContent>\n            <DialogHeader>\n                <DialogTitle>Invite teammates</DialogTitle>\n                <DialogDescription>\n                    Share this workspace with people who need access to the project.\n                </DialogDescription>\n            </DialogHeader>\n            <DialogFooter>\n                <DialogClose asChild>\n                    <Button priority=\"tertiary\">Cancel</Button>\n                </DialogClose>\n                <Button>Send invite</Button>\n            </DialogFooter>\n        </DialogContent>\n    </Dialog>\n);"
+          ]
+        },
+        "components-dialog--open": {
+          "id": "components-dialog--open",
+          "name": "Open",
+          "snippet": "const Open = () => (\n    <Dialog open>\n        <DialogContent>\n            <DialogHeader>\n                <DialogTitle>Delete project</DialogTitle>\n                <DialogDescription>\n                    This action cannot be undone. All project data will be permanently removed.\n                </DialogDescription>\n            </DialogHeader>\n            <DialogFooter>\n                <DialogClose asChild>\n                    <Button priority=\"tertiary\">Cancel</Button>\n                </DialogClose>\n                <Button priority=\"danger\">Delete project</Button>\n            </DialogFooter>\n        </DialogContent>\n    </Dialog>\n);",
+          "template": [
+            "const Open = () => (\n    <Dialog open>\n        <DialogContent>\n            <DialogHeader>\n                <DialogTitle>Delete project</DialogTitle>\n                <DialogDescription>\n                    This action cannot be undone. All project data will be permanently removed.\n                </DialogDescription>\n            </DialogHeader>\n            <DialogFooter>\n                <DialogClose asChild>\n                    <Button priority=\"tertiary\">Cancel</Button>\n                </DialogClose>\n                <Button priority=\"danger\">Delete project</Button>\n            </DialogFooter>\n        </DialogContent>\n    </Dialog>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

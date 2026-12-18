@@ -1,0 +1,45 @@
+{
+  "components": {
+    "components-toast": {
+      "id": "components-toast",
+      "name": "Toast",
+      "path": "./src/packages/ui/src/components/Toast.stories.tsx",
+      "import": "import {\n  Toast,\n  ToastAction,\n  ToastClose,\n  ToastDescription,\n  ToastProvider,\n  ToastTitle,\n  ToastViewport,\n} from '@wtasnorg/ui';",
+      "stories": {
+        "components-toast--default": {
+          "id": "components-toast--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n    <ToastProvider>\n        <Toast open>\n            <div className=\"grid gap-1\">\n                <ToastTitle>Changes saved</ToastTitle>\n                <ToastDescription>Your component changes were saved locally.</ToastDescription>\n            </div>\n            <ToastClose />\n        </Toast>\n        <ToastViewport />\n    </ToastProvider>\n);",
+          "template": [
+            "const Default = () => (\n    <ToastProvider>\n        <Toast open>\n            <div className=\"grid gap-1\">\n                <ToastTitle>Changes saved</ToastTitle>\n                <ToastDescription>Your component changes were saved locally.</ToastDescription>\n            </div>\n            <ToastClose />\n        </Toast>\n        <ToastViewport />\n    </ToastProvider>\n);"
+          ]
+        },
+        "components-toast--variants": {
+          "id": "components-toast--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n    <ToastProvider>\n        <Toast open variant=\"success\">\n            <div className=\"grid gap-1\">\n                <ToastTitle>Build complete</ToastTitle>\n                <ToastDescription>The package was built successfully.</ToastDescription>\n            </div>\n            <ToastClose />\n        </Toast>\n        <Toast open variant=\"warning\">\n            <div className=\"grid gap-1\">\n                <ToastTitle>Deprecated prop</ToastTitle>\n                <ToastDescription>Replace `variant` with `priority`.</ToastDescription>\n            </div>\n            <ToastClose />\n        </Toast>\n        <Toast open variant=\"destructive\">\n            <div className=\"grid gap-1\">\n                <ToastTitle>Upload failed</ToastTitle>\n                <ToastDescription>Check your connection and try again.</ToastDescription>\n            </div>\n            <ToastClose />\n        </Toast>\n        <ToastViewport />\n    </ToastProvider>\n);",
+          "template": [
+            "const Variants = () => (\n    <ToastProvider>\n        <Toast open variant=\"success\">\n            <div className=\"grid gap-1\">\n                <ToastTitle>Build complete</ToastTitle>\n                <ToastDescription>The package was built successfully.</ToastDescription>\n            </div>\n            <ToastClose />\n        </Toast>\n        <Toast open variant=\"warning\">\n            <div className=\"grid gap-1\">\n                <ToastTitle>Deprecated prop</ToastTitle>\n                <ToastDescription>Replace `variant` with `priority`.</ToastDescription>\n            </div>\n            <ToastClose />\n        </Toast>\n        <Toast open variant=\"destructive\">\n            <div className=\"grid gap-1\">\n                <ToastTitle>Upload failed</ToastTitle>\n                <ToastDescription>Check your connection and try again.</ToastDescription>\n            </div>\n            <ToastClose />\n        </Toast>\n        <ToastViewport />\n    </ToastProvider>\n);"
+          ]
+        },
+        "components-toast--interactive": {
+          "id": "components-toast--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => <InteractiveToast />;",
+          "template": [
+            "const Interactive = () => <InteractiveToast />;"
+          ]
+        },
+        "components-toast--with-action": {
+          "id": "components-toast--with-action",
+          "name": "With Action",
+          "snippet": "const WithAction = () => (\n    <ToastProvider>\n        <Toast open>\n            <div className=\"grid gap-1\">\n                <ToastTitle>File archived</ToastTitle>\n                <ToastDescription>The document moved to the archive.</ToastDescription>\n            </div>\n            <ToastAction altText=\"Undo archive action\">Undo</ToastAction>\n            <ToastClose />\n        </Toast>\n        <ToastViewport />\n    </ToastProvider>\n);",
+          "template": [
+            "const WithAction = () => (\n    <ToastProvider>\n        <Toast open>\n            <div className=\"grid gap-1\">\n                <ToastTitle>File archived</ToastTitle>\n                <ToastDescription>The document moved to the archive.</ToastDescription>\n            </div>\n            <ToastAction altText=\"Undo archive action\">Undo</ToastAction>\n            <ToastClose />\n        </Toast>\n        <ToastViewport />\n    </ToastProvider>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

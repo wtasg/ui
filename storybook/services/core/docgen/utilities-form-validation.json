@@ -1,0 +1,14 @@
+{
+  "components": {
+    "utilities-form-validation": {
+      "id": "utilities-form-validation",
+      "path": "./src/packages/ui/src/forms/Validation.stories.tsx",
+      "name": "ValidationDemo",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"ValidationDemo\" component.\nsrc/packages/ui/src/forms/Validation.stories.tsx: (54:0)\n> 54 | const meta = {\n     | ^\n\n./src/packages/ui/src/forms/Validation.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport componentMeta from \"../component-meta.json\";\nimport {\n    hasContactFormErrors,\n    validateContactForm,\n    validateContactFormField,\n    type ContactFormData,\n    type ContactFormErrors,\n    type ContactFormFieldName,\n} from \"@repo/ui\";\n\nconst invalidData: ContactFormData = {\n    name: \"A\",\n    email: \"not-an-email\",\n    subject: \"\",\n    message: \"Too short\",\n    consent: false,\n};\n\nconst field: ContactFormFieldName = \"email\";\n\nfunction ValidationDemo() {\n    const errors: ContactFormErrors = validateContactForm(invalidData);\n    const fieldError = validateContactFormField(invalidData, field);\n\n    return (\n        <div className=\"w-[32rem] space-y-3 rounded-lg border border-neutral-200 p-4 text-sm\">\n            <p className=\"text-neutral-600\">\n                Validation helpers are framework-agnostic functions shared by ContactForm and\n                available for custom forms.\n            </p>\n            <div>\n                <p className=\"font-medium\">validateContactForm(invalidData)</p>\n                <pre className=\"mt-1 overflow-auto rounded-md bg-neutral-100 p-3 text-xs text-neutral-700\">\n                    {JSON.stringify(errors, null, 2)}\n                </pre>\n            </div>\n            <div>\n                <p className=\"font-medium\">validateContactFormField(invalidData, \"email\")</p>\n                <pre className=\"mt-1 rounded-md bg-neutral-100 p-3 text-xs text-neutral-700\">\n                    {fieldError}\n                </pre>\n            </div>\n            <div>\n                <p className=\"font-medium\">hasContactFormErrors(errors)</p>\n                <pre className=\"mt-1 rounded-md bg-neutral-100 p-3 text-xs text-neutral-700\">\n                    {String(hasContactFormErrors(errors))}\n                </pre>\n            </div>\n        </div>\n    );\n}\n\nconst meta = {\n    title: \"Utilities/Form validation\",\n    component: ValidationDemo,\n    parameters: {\n        status: componentMeta.status[\"form.validation\"],\n        layout: \"centered\",\n    },\n} satisfies Meta<typeof ValidationDemo>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {};\n"
+      }
+    }
+  }
+}

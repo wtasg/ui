@@ -1,0 +1,45 @@
+{
+  "components": {
+    "theming-themeprovider": {
+      "id": "theming-themeprovider",
+      "name": "ThemeProvider",
+      "path": "./src/packages/ui/src/theming/ThemeProvider.stories.tsx",
+      "import": "import {\n  Alert,\n  AlertDescription,\n  AlertTitle,\n  Badge,\n  Button,\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n  Input,\n  ThemeProvider,\n} from '@wtasnorg/ui';",
+      "stories": {
+        "theming-themeprovider--light": {
+          "id": "theming-themeprovider--light",
+          "name": "Light",
+          "snippet": "const Light = () => (\n    <ThemeProvider theme=\"light\">\n        <ThemePreview />\n    </ThemeProvider>\n);",
+          "template": [
+            "const Light = () => (\n    <ThemeProvider theme=\"light\">\n        <ThemePreview />\n    </ThemeProvider>\n);"
+          ]
+        },
+        "theming-themeprovider--dark-mode": {
+          "id": "theming-themeprovider--dark-mode",
+          "name": "Dark Mode",
+          "snippet": "const DarkMode = () => (\n    <ThemeProvider theme=\"dark\">\n        <ThemePreview />\n    </ThemeProvider>\n);",
+          "template": [
+            "const DarkMode = () => (\n    <ThemeProvider theme=\"dark\">\n        <ThemePreview />\n    </ThemeProvider>\n);"
+          ]
+        },
+        "theming-themeprovider--high-contrast": {
+          "id": "theming-themeprovider--high-contrast",
+          "name": "High Contrast",
+          "snippet": "const HighContrast = () => (\n    <ThemeProvider theme=\"dark\" contrast=\"high\">\n        <ThemePreview />\n    </ThemeProvider>\n);",
+          "template": [
+            "const HighContrast = () => (\n    <ThemeProvider theme=\"dark\" contrast=\"high\">\n        <ThemePreview />\n    </ThemeProvider>\n);"
+          ]
+        },
+        "theming-themeprovider--rtl": {
+          "id": "theming-themeprovider--rtl",
+          "name": "RTL",
+          "snippet": "const RTL = () => (\n    <ThemeProvider theme=\"light\" direction=\"rtl\">\n        <ThemePreview />\n    </ThemeProvider>\n);",
+          "template": [
+            "const RTL = () => (\n    <ThemeProvider theme=\"light\" direction=\"rtl\">\n        <ThemePreview />\n    </ThemeProvider>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

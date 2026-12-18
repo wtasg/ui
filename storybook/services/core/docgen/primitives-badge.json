@@ -1,0 +1,14 @@
+{
+  "components": {
+    "primitives-badge": {
+      "id": "primitives-badge",
+      "path": "./src/packages/ui/src/primitives/Badge.stories.tsx",
+      "name": "Badge",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Badge\" component.\nsrc/packages/ui/src/primitives/Badge.stories.tsx: (5:0)\n> 5 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/Badge.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport componentMeta from \"../component-meta.json\";\nimport { Badge } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/Badge\",\n    component: Badge,\n    parameters: {\n        status: componentMeta.status.Badge,\n        layout: \"centered\",\n    },\n    args: {\n        children: \"Badge\",\n    },\n    argTypes: {\n        variant: {\n            control: \"select\",\n            options: [\"default\", \"secondary\", \"outline\", \"destructive\", \"success\", \"warning\"],\n        },\n        size: {\n            control: \"select\",\n            options: [\"sm\", \"default\", \"lg\"],\n        },\n    },\n} satisfies Meta<typeof Badge>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {};\n\nexport const Variants: Story = {\n    render: () => (\n        <div className=\"flex flex-wrap items-center gap-2\">\n            <Badge>Default</Badge>\n            <Badge variant=\"secondary\">Secondary</Badge>\n            <Badge variant=\"outline\">Outline</Badge>\n            <Badge variant=\"destructive\">Destructive</Badge>\n            <Badge variant=\"success\">Success</Badge>\n            <Badge variant=\"warning\">Warning</Badge>\n        </div>\n    ),\n};\n\nexport const Sizes: Story = {\n    render: () => (\n        <div className=\"flex items-center gap-2\">\n            <Badge variant=\"success\" size=\"sm\">\n                Small\n            </Badge>\n            <Badge variant=\"success\" size=\"default\">\n                Default\n            </Badge>\n            <Badge variant=\"success\" size=\"lg\">\n                Large\n            </Badge>\n        </div>\n    ),\n};\n"
+      }
+    }
+  }
+}

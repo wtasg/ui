@@ -1,0 +1,53 @@
+{
+  "components": {
+    "forms-form-controls": {
+      "id": "forms-form-controls",
+      "name": "FormField",
+      "path": "./src/packages/ui/src/forms/FormControls.stories.tsx",
+      "import": "import {\n  FormActions,\n  FormCheckbox,\n  FormDivider,\n  FormError,\n  FormField,\n  FormHint,\n  FormInput,\n  FormLabel,\n  FormSelect,\n  FormSpinner,\n  FormSuccessMessage,\n  FormTextarea,\n  SubmitButton,\n} from '@wtasnorg/ui';",
+      "stories": {
+        "forms-form-controls--complete-field": {
+          "id": "forms-form-controls--complete-field",
+          "name": "Complete Field",
+          "snippet": "const CompleteField = () => (\n    <div className=\"w-96\">\n        <FormField>\n            <FormLabel htmlFor=\"story-email\">Email address</FormLabel>\n            <FormInput id=\"story-email\" type=\"email\" placeholder=\"you@example.com\" />\n            <FormHint>We only use this for account notifications.</FormHint>\n        </FormField>\n    </div>\n);",
+          "template": [
+            "const CompleteField = () => (\n    <div className=\"w-96\">\n        <FormField>\n            <FormLabel htmlFor=\"story-email\">Email address</FormLabel>\n            <FormInput id=\"story-email\" type=\"email\" placeholder=\"you@example.com\" />\n            <FormHint>We only use this for account notifications.</FormHint>\n        </FormField>\n    </div>\n);"
+          ]
+        },
+        "forms-form-controls--validation-states": {
+          "id": "forms-form-controls--validation-states",
+          "name": "Validation States",
+          "snippet": "const ValidationStates = () => (\n    <div className=\"w-96 space-y-5\">\n        <FormField>\n            <FormLabel htmlFor=\"story-error\">Work email</FormLabel>\n            <FormInput\n                id=\"story-error\"\n                hasError\n                defaultValue=\"not-an-email\"\n                aria-invalid=\"true\"\n            />\n            <FormError>Please enter a valid email address.</FormError>\n        </FormField>\n        <FormField>\n            <FormLabel htmlFor=\"story-textarea\">Message</FormLabel>\n            <FormTextarea\n                id=\"story-textarea\"\n                hasError\n                defaultValue=\"Too short\"\n                aria-invalid=\"true\"\n            />\n            <FormError>Message must be at least 10 characters.</FormError>\n        </FormField>\n        <FormField>\n            <FormLabel htmlFor=\"story-select\">Role</FormLabel>\n            <FormSelect id=\"story-select\" hasError defaultValue=\"member\">\n                <option value=\"admin\">Admin</option>\n                <option value=\"member\">Member</option>\n            </FormSelect>\n            <FormError>Select an available role.</FormError>\n        </FormField>\n    </div>\n);",
+          "template": [
+            "const ValidationStates = () => (\n    <div className=\"w-96 space-y-5\">\n        <FormField>\n            <FormLabel htmlFor=\"story-error\">Work email</FormLabel>\n            <FormInput\n                id=\"story-error\"\n                hasError\n                defaultValue=\"not-an-email\"\n                aria-invalid=\"true\"\n            />\n            <FormError>Please enter a valid email address.</FormError>\n        </FormField>\n        <FormField>\n            <FormLabel htmlFor=\"story-textarea\">Message</FormLabel>\n            <FormTextarea\n                id=\"story-textarea\"\n                hasError\n                defaultValue=\"Too short\"\n                aria-invalid=\"true\"\n            />\n            <FormError>Message must be at least 10 characters.</FormError>\n        </FormField>\n        <FormField>\n            <FormLabel htmlFor=\"story-select\">Role</FormLabel>\n            <FormSelect id=\"story-select\" hasError defaultValue=\"member\">\n                <option value=\"admin\">Admin</option>\n                <option value=\"member\">Member</option>\n            </FormSelect>\n            <FormError>Select an available role.</FormError>\n        </FormField>\n    </div>\n);"
+          ]
+        },
+        "forms-form-controls--checkboxes": {
+          "id": "forms-form-controls--checkboxes",
+          "name": "Checkboxes",
+          "snippet": "const Checkboxes = () => (\n    <div className=\"w-96 space-y-4\">\n        <FormCheckbox id=\"story-newsletter\" name=\"newsletter\" label=\"Send me product updates\" />\n        <FormCheckbox id=\"story-terms\" name=\"terms\" hasError defaultChecked>\n            I agree to the terms and privacy policy\n        </FormCheckbox>\n        <FormCheckbox id=\"story-unlabelled\" name=\"unlabelled\" />\n    </div>\n);",
+          "template": [
+            "const Checkboxes = () => (\n    <div className=\"w-96 space-y-4\">\n        <FormCheckbox id=\"story-newsletter\" name=\"newsletter\" label=\"Send me product updates\" />\n        <FormCheckbox id=\"story-terms\" name=\"terms\" hasError defaultChecked>\n            I agree to the terms and privacy policy\n        </FormCheckbox>\n        <FormCheckbox id=\"story-unlabelled\" name=\"unlabelled\" />\n    </div>\n);"
+          ]
+        },
+        "forms-form-controls--dividers-and-messages": {
+          "id": "forms-form-controls--dividers-and-messages",
+          "name": "Dividers And Messages",
+          "snippet": "const DividersAndMessages = () => (\n    <div className=\"w-96 space-y-4\">\n        <FormDivider>or continue with email</FormDivider>\n        <FormDivider />\n        <FormSuccessMessage>Your changes were saved successfully.</FormSuccessMessage>\n        <div className=\"flex items-center gap-3 text-sm text-neutral-600\">\n            <FormSpinner />\n            Loading form state\n        </div>\n    </div>\n);",
+          "template": [
+            "const DividersAndMessages = () => (\n    <div className=\"w-96 space-y-4\">\n        <FormDivider>or continue with email</FormDivider>\n        <FormDivider />\n        <FormSuccessMessage>Your changes were saved successfully.</FormSuccessMessage>\n        <div className=\"flex items-center gap-3 text-sm text-neutral-600\">\n            <FormSpinner />\n            Loading form state\n        </div>\n    </div>\n);"
+          ]
+        },
+        "forms-form-controls--actions": {
+          "id": "forms-form-controls--actions",
+          "name": "Actions",
+          "snippet": "const Actions = () => (\n    <div className=\"w-96 space-y-4\">\n        <FormActions>\n            <SubmitButton>Save changes</SubmitButton>\n            <SubmitButton priority=\"tertiary\">Cancel</SubmitButton>\n        </FormActions>\n        <FormActions>\n            <SubmitButton loading loadingLabel=\"Saving...\">\n                Save changes\n            </SubmitButton>\n        </FormActions>\n    </div>\n);",
+          "template": [
+            "const Actions = () => (\n    <div className=\"w-96 space-y-4\">\n        <FormActions>\n            <SubmitButton>Save changes</SubmitButton>\n            <SubmitButton priority=\"tertiary\">Cancel</SubmitButton>\n        </FormActions>\n        <FormActions>\n            <SubmitButton loading loadingLabel=\"Saving...\">\n                Save changes\n            </SubmitButton>\n        </FormActions>\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

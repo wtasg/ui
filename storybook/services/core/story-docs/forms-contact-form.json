@@ -1,0 +1,237 @@
+{
+  "components": {
+    "forms-contact-form": {
+      "id": "forms-contact-form",
+      "name": "ContactForm",
+      "path": "./src/packages/ui/src/forms/ContactForm.stories.tsx",
+      "import": "import { ContactForm } from '@wtasnorg/ui';",
+      "stories": {
+        "forms-contact-form--default": {
+          "id": "forms-contact-form--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ContactForm\n    onSubmit={async () => {\n        await new Promise((resolve) => setTimeout(resolve, 400));\n    }}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ContactForm",
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": "\n    onSubmit={async () => {\n        await new Promise((resolve) => setTimeout(resolve, 400));\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSubmit"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "forms-contact-form--prefilled": {
+          "id": "forms-contact-form--prefilled",
+          "name": "Prefilled",
+          "snippet": "const Prefilled = () => (\n  <ContactForm\n    onSubmit={async () => {\n        await new Promise((resolve) => setTimeout(resolve, 400));\n    }}\n    defaultValues={{\n        name: \"Ada Lovelace\",\n        email: \"ada@example.com\",\n        subject: \"Partnership inquiry\",\n        message: \"I would like to learn more about integrating the component library.\",\n        consent: true,\n    }}\n  />\n);",
+          "template": [
+            "const Prefilled = () => (\n  <ContactForm",
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": "\n    onSubmit={async () => {\n        await new Promise((resolve) => setTimeout(resolve, 400));\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValues",
+              "text": "\n    defaultValues={{\n        name: \"Ada Lovelace\",\n        email: \"ada@example.com\",\n        subject: \"Partnership inquiry\",\n        message: \"I would like to learn more about integrating the component library.\",\n        consent: true,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSubmit",
+                "defaultValues"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "forms-contact-form--submitting": {
+          "id": "forms-contact-form--submitting",
+          "name": "Submitting",
+          "snippet": "const Submitting = () => (\n  <ContactForm onSubmit={() => new Promise(() => undefined)} />\n);",
+          "template": [
+            "const Submitting = () => (\n  <ContactForm",
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": " onSubmit={() => new Promise(() => undefined)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSubmit"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "forms-contact-form--interactive": {
+          "id": "forms-contact-form--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => <ContactForm onSubmit={async () => undefined} />;",
+          "template": [
+            "const Interactive = () => <ContactForm",
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": " onSubmit={async () => undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSubmit"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "forms-contact-form--submit-failure": {
+          "id": "forms-contact-form--submit-failure",
+          "name": "Submit Failure",
+          "snippet": "const SubmitFailure = () => (\n  <ContactForm\n    onSubmit={async () => {\n        throw new Error(\"Network unavailable\");\n    }}\n    failureMessage=\"We could not send your message. Please try again.\"\n  />\n);",
+          "template": [
+            "const SubmitFailure = () => (\n  <ContactForm",
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": "\n    onSubmit={async () => {\n        throw new Error(\"Network unavailable\");\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "failureMessage",
+              "text": "\n    failureMessage=\"We could not send your message. Please try again.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSubmit",
+                "failureMessage"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "forms-contact-form--disabled": {
+          "id": "forms-contact-form--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <ContactForm\n    onSubmit={async () => {\n        await new Promise((resolve) => setTimeout(resolve, 400));\n    }}\n    disabled\n    defaultValues={{\n        name: \"Ada Lovelace\",\n        email: \"ada@example.com\",\n    }}\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <ContactForm",
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": "\n    onSubmit={async () => {\n        await new Promise((resolve) => setTimeout(resolve, 400));\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValues",
+              "text": "\n    defaultValues={{\n        name: \"Ada Lovelace\",\n        email: \"ada@example.com\",\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSubmit",
+                "disabled",
+                "defaultValues"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "forms-contact-form--custom-messages": {
+          "id": "forms-contact-form--custom-messages",
+          "name": "Custom Messages",
+          "snippet": "const CustomMessages = () => (\n  <ContactForm\n    onSubmit={async () => {\n        await new Promise((resolve) => setTimeout(resolve, 400));\n    }}\n    submitLabel=\"Request a demo\"\n    submittingLabel=\"Requesting...\"\n    successMessage=\"Thanks! Our team will reach out shortly.\"\n  />\n);",
+          "template": [
+            "const CustomMessages = () => (\n  <ContactForm",
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": "\n    onSubmit={async () => {\n        await new Promise((resolve) => setTimeout(resolve, 400));\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "submitLabel",
+              "text": "\n    submitLabel=\"Request a demo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "submittingLabel",
+              "text": "\n    submittingLabel=\"Requesting...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "successMessage",
+              "text": "\n    successMessage=\"Thanks! Our team will reach out shortly.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSubmit",
+                "submitLabel",
+                "submittingLabel",
+                "successMessage"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,30 @@
+{
+  "components": {
+    "hooks-usedisclosure": {
+      "id": "hooks-usedisclosure",
+      "name": "DisclosureDemo",
+      "path": "./src/packages/ui/src/hooks/useDisclosure.stories.tsx",
+      "import": "import { Button } from '@wtasnorg/ui';",
+      "stories": {
+        "hooks-usedisclosure--default": {
+          "id": "hooks-usedisclosure--default",
+          "name": "Default",
+          "snippet": "const Default = () => <DisclosureDemo />;",
+          "template": [
+            "const Default = () => <DisclosureDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

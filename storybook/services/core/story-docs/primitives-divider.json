@@ -1,0 +1,93 @@
+{
+  "components": {
+    "primitives-divider": {
+      "id": "primitives-divider",
+      "name": "Divider",
+      "path": "./src/packages/ui/src/primitives/Divider.stories.tsx",
+      "import": "import { Divider } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-divider--horizontal": {
+          "id": "primitives-divider--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => <Divider orientation=\"horizontal\" spacing=\"default\" />;",
+          "template": [
+            "const Horizontal = () => <Divider",
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": " orientation=\"horizontal\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "spacing",
+              "text": " spacing=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orientation",
+                "spacing"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "primitives-divider--vertical": {
+          "id": "primitives-divider--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => (\n    <div className=\"flex h-16 items-center gap-4\">\n        <span className=\"text-sm\">Item one</span>\n        <Divider orientation=\"vertical\" spacing=\"default\" className=\"h-8\" />\n        <span className=\"text-sm\">Item two</span>\n        <Divider orientation=\"vertical\" spacing=\"default\" className=\"h-8\" />\n        <span className=\"text-sm\">Item three</span>\n    </div>\n);",
+          "template": [
+            "const Vertical = () => (\n    <div className=\"flex h-16 items-center gap-4\">\n        <span className=\"text-sm\">Item one</span>\n        <Divider orientation=\"vertical\" spacing=\"default\" className=\"h-8\" />\n        <span className=\"text-sm\">Item two</span>\n        <Divider orientation=\"vertical\" spacing=\"default\" className=\"h-8\" />\n        <span className=\"text-sm\">Item three</span>\n    </div>\n);"
+          ]
+        },
+        "primitives-divider--spacings": {
+          "id": "primitives-divider--spacings",
+          "name": "Spacings",
+          "snippet": "const Spacings = () => (\n    <div className=\"w-80\">\n        {([\"sm\", \"default\", \"lg\"] as const).map((spacing) => (\n            <div key={spacing}>\n                <p className=\"text-xs text-neutral-500\">spacing {spacing}</p>\n                <Divider spacing={spacing} />\n            </div>\n        ))}\n    </div>\n);",
+          "template": [
+            "const Spacings = () => (\n    <div className=\"w-80\">\n        {([\"sm\", \"default\", \"lg\"] as const).map((spacing) => (\n            <div key={spacing}>\n                <p className=\"text-xs text-neutral-500\">spacing {spacing}</p>\n                <Divider spacing={spacing} />\n            </div>\n        ))}\n    </div>\n);"
+          ]
+        },
+        "primitives-divider--semantic-separator": {
+          "id": "primitives-divider--semantic-separator",
+          "name": "Semantic Separator",
+          "snippet": "const SemanticSeparator = () => (\n  <Divider decorative={false} orientation=\"horizontal\" />\n);",
+          "template": [
+            "const SemanticSeparator = () => (\n  <Divider",
+            {
+              "kind": "attr",
+              "arg": "decorative",
+              "text": " decorative={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": " orientation=\"horizontal\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "decorative",
+                "orientation"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

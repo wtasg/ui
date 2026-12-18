@@ -1,0 +1,15 @@
+{
+  "components": {
+    "components-date-and-command": {
+      "id": "components-date-and-command",
+      "path": "./src/packages/ui/src/components/DateAndCommand.stories.tsx",
+      "name": "Calendar",
+      "description": "Accessible month calendar for picking a single date.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Calendar\" component.\nsrc/packages/ui/src/components/DateAndCommand.stories.tsx: (5:0)\n> 5 | const meta = {\n    | ^\n\n./src/packages/ui/src/components/DateAndCommand.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport componentMeta from \"../component-meta.json\";\nimport { Calendar, Combobox, CommandPalette, DatePicker } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Components/Date and command\",\n    component: Calendar,\n    parameters: {\n        status: componentMeta.status.Calendar,\n        layout: \"centered\",\n    },\n} satisfies Meta<typeof Calendar>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const CalendarDefault: Story = {\n    args: {\n        defaultValue: new Date(2027, 0, 15),\n        defaultMonth: new Date(2027, 0, 1),\n    },\n};\n\nexport const DatePickerDefault: Story = {\n    render: () => (\n        <div className=\"w-80\">\n            <DatePicker\n                label=\"Due date\"\n                defaultValue={new Date(2027, 0, 15)}\n                minDate={new Date(2027, 0, 1)}\n                maxDate={new Date(2027, 11, 31)}\n            />\n        </div>\n    ),\n};\n\nexport const ComboboxDefault: Story = {\n    render: () => (\n        <div className=\"w-80\">\n            <Combobox\n                allowClear\n                defaultValue=\"design\"\n                placeholder=\"Select a team\"\n                options={[\n                    { value: \"design\", label: \"Design\", description: \"Product and brand design\" },\n                    { value: \"engineering\", label: \"Engineering\", description: \"Platform teams\" },\n                    { value: \"support\", label: \"Support\", description: \"Customer support\" },\n                ]}\n            />\n        </div>\n    ),\n};\n\nexport const CommandPaletteDefault: Story = {\n    render: () => (\n        <CommandPalette\n            defaultOpen\n            items={[\n                {\n                    id: \"docs\",\n                    label: \"Open documentation\",\n                    group: \"Navigate\",\n                    shortcut: \"⌘D\",\n                    keywords: [\"help\", \"guide\"],\n                },\n                {\n                    id: \"new\",\n                    label: \"Create project\",\n                    group: \"Actions\",\n                    shortcut: \"⌘N\",\n                },\n                {\n                    id: \"disabled\",\n                    label: \"Archived workspace\",\n                    group: \"Actions\",\n                    disabled: true,\n                },\n            ]}\n        />\n    ),\n};\n"
+      }
+    }
+  }
+}

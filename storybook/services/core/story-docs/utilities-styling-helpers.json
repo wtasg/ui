@@ -1,0 +1,30 @@
+{
+  "components": {
+    "utilities-styling-helpers": {
+      "id": "utilities-styling-helpers",
+      "name": "StylingHelpersDemo",
+      "path": "./src/packages/ui/src/utils/StylingHelpers.stories.tsx",
+      "import": "import { StylingHelpersDemo } from '@wtasnorg/ui';",
+      "stories": {
+        "utilities-styling-helpers--default": {
+          "id": "utilities-styling-helpers--default",
+          "name": "Default",
+          "snippet": "const Default = () => <StylingHelpersDemo />;",
+          "template": [
+            "const Default = () => <StylingHelpersDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

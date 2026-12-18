@@ -1,0 +1,69 @@
+{
+  "components": {
+    "features-compositions": {
+      "id": "features-compositions",
+      "name": "FeatureSectionHeader",
+      "path": "./src/packages/ui/src/features/Compositions.stories.tsx",
+      "import": "import {\n  BeverageHeroFeature,\n  Button,\n  ContactUsFeature,\n  FeatureChip,\n  FeatureSectionHeader,\n  HorizontalScroller,\n  HorizontalScrollerItem,\n  HorizontalScrollerTrack,\n  ProductSideScrollFeature,\n} from '@wtasnorg/ui';",
+      "stories": {
+        "features-compositions--section-header": {
+          "id": "features-compositions--section-header",
+          "name": "Section Header",
+          "snippet": "const SectionHeader = () => (\n    <div className=\"p-6\">\n        <FeatureSectionHeader\n            heading=\"Section heading\"\n            subtitle=\"A shared header with optional supporting copy and trailing actions.\"\n            actions={<Button size=\"sm\">View all</Button>}\n        />\n    </div>\n);",
+          "template": [
+            "const SectionHeader = () => (\n    <div className=\"p-6\">\n        <FeatureSectionHeader\n            heading=\"Section heading\"\n            subtitle=\"A shared header with optional supporting copy and trailing actions.\"\n            actions={<Button size=\"sm\">View all</Button>}\n        />\n    </div>\n);"
+          ]
+        },
+        "features-compositions--chips": {
+          "id": "features-compositions--chips",
+          "name": "Chips",
+          "snippet": "const Chips = () => (\n    <div className=\"flex flex-wrap gap-2 p-6\">\n        <FeatureChip>All</FeatureChip>\n        <FeatureChip variant=\"active\">Sparkling</FeatureChip>\n        <FeatureChip>Juice</FeatureChip>\n        <FeatureChip>Tea</FeatureChip>\n    </div>\n);",
+          "template": [
+            "const Chips = () => (\n    <div className=\"flex flex-wrap gap-2 p-6\">\n        <FeatureChip>All</FeatureChip>\n        <FeatureChip variant=\"active\">Sparkling</FeatureChip>\n        <FeatureChip>Juice</FeatureChip>\n        <FeatureChip>Tea</FeatureChip>\n    </div>\n);"
+          ]
+        },
+        "features-compositions--horizontal-scrolling": {
+          "id": "features-compositions--horizontal-scrolling",
+          "name": "Horizontal Scrolling",
+          "snippet": "const HorizontalScrolling = () => (\n    <div className=\"p-6\">\n        <HorizontalScroller>\n            <HorizontalScrollerTrack snap=\"mandatory\">\n                {Array.from({ length: 6 }).map((_, index) => (\n                    <HorizontalScrollerItem key={index}>\n                        <div className=\"flex h-40 items-center justify-center rounded-lg border border-neutral-200 bg-white text-sm text-neutral-500\">\n                            Card {index + 1}\n                        </div>\n                    </HorizontalScrollerItem>\n                ))}\n            </HorizontalScrollerTrack>\n        </HorizontalScroller>\n    </div>\n);",
+          "template": [
+            "const HorizontalScrolling = () => (\n    <div className=\"p-6\">\n        <HorizontalScroller>\n            <HorizontalScrollerTrack snap=\"mandatory\">\n                {Array.from({ length: 6 }).map((_, index) => (\n                    <HorizontalScrollerItem key={index}>\n                        <div className=\"flex h-40 items-center justify-center rounded-lg border border-neutral-200 bg-white text-sm text-neutral-500\">\n                            Card {index + 1}\n                        </div>\n                    </HorizontalScrollerItem>\n                ))}\n            </HorizontalScrollerTrack>\n        </HorizontalScroller>\n    </div>\n);"
+          ]
+        },
+        "features-compositions--beverage-hero": {
+          "id": "features-compositions--beverage-hero",
+          "name": "Beverage Hero",
+          "snippet": "const BeverageHero = () => (\n    <BeverageHeroFeature\n        heading=\"Refresh your everyday\"\n        description=\"Bright, low-sugar drinks made with real fruit and nothing artificial.\"\n    />\n);",
+          "template": [
+            "const BeverageHero = () => (\n    <BeverageHeroFeature\n        heading=\"Refresh your everyday\"\n        description=\"Bright, low-sugar drinks made with real fruit and nothing artificial.\"\n    />\n);"
+          ]
+        },
+        "features-compositions--beverage-hero-muted": {
+          "id": "features-compositions--beverage-hero-muted",
+          "name": "Beverage Hero Muted",
+          "snippet": "const BeverageHeroMuted = () => (\n    <BeverageHeroFeature\n        background=\"muted\"\n        eyebrow=\"New flavor\"\n        heading=\"Mango Sunset is here\"\n        description=\"A tropical blend of mango, passion fruit, and a hint of lime.\"\n        primaryActionLabel=\"Shop now\"\n        secondaryActionLabel=\"Learn more\"\n    />\n);",
+          "template": [
+            "const BeverageHeroMuted = () => (\n    <BeverageHeroFeature\n        background=\"muted\"\n        eyebrow=\"New flavor\"\n        heading=\"Mango Sunset is here\"\n        description=\"A tropical blend of mango, passion fruit, and a hint of lime.\"\n        primaryActionLabel=\"Shop now\"\n        secondaryActionLabel=\"Learn more\"\n    />\n);"
+          ]
+        },
+        "features-compositions--product-side-scroll": {
+          "id": "features-compositions--product-side-scroll",
+          "name": "Product Side Scroll",
+          "snippet": "const ProductSideScroll = () => (\n    <ProductSideScrollFeature\n        heading=\"Our popular products\"\n        subtitle=\"Browse the latest flavors in a horizontally scrolling shelf.\"\n        categories={[\"All\", \"Sparkling\", \"Juice\", \"Tea\"]}\n        activeCategory=\"All\"\n        items={products}\n    />\n);",
+          "template": [
+            "const ProductSideScroll = () => (\n    <ProductSideScrollFeature\n        heading=\"Our popular products\"\n        subtitle=\"Browse the latest flavors in a horizontally scrolling shelf.\"\n        categories={[\"All\", \"Sparkling\", \"Juice\", \"Tea\"]}\n        activeCategory=\"All\"\n        items={products}\n    />\n);"
+          ]
+        },
+        "features-compositions--contact-us": {
+          "id": "features-compositions--contact-us",
+          "name": "Contact Us",
+          "snippet": "const ContactUs = () => (\n    <ContactUsFeature\n        heading=\"Contact us\"\n        subtitle=\"Questions about products, partnerships, or support? Send a message.\"\n        onSubmitData={async () => {\n            await new Promise((resolve) => setTimeout(resolve, 400));\n        }}\n    />\n);",
+          "template": [
+            "const ContactUs = () => (\n    <ContactUsFeature\n        heading=\"Contact us\"\n        subtitle=\"Questions about products, partnerships, or support? Send a message.\"\n        onSubmitData={async () => {\n            await new Promise((resolve) => setTimeout(resolve, 400));\n        }}\n    />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

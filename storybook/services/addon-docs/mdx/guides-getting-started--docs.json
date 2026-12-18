@@ -1,0 +1,18 @@
+{
+  "components": {
+    "guides-getting-started--docs": {
+      "id": "guides-getting-started--docs",
+      "name": "guides-getting-started--docs",
+      "docs": {
+        "guides-getting-started--docs": {
+          "id": "guides-getting-started--docs",
+          "name": "Docs",
+          "path": "./src/packages/ui/src/guides/getting-started.mdx",
+          "title": "Guides/Getting started",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Guides/Getting started\" />\n\n# Getting started\n\n`@wtasnorg/ui` is a React component library built with TypeScript, Tailwind CSS v4, and Radix UI. It ships styled primitives, accessible components, form controls and validation, page sections, hooks, and utilities from a single package root.\n\n## Installation\n\nInstall the package and its peer dependencies:\n\n```bash\nnpm install @wtasnorg/ui react react-dom tailwindcss\n```\n\n## Import the stylesheet\n\nImport the package stylesheet once from your application entry point:\n\n```ts\nimport \"@wtasnorg/ui/styles.css\";\n```\n\nThe stylesheet provides the Tailwind CSS v4 theme tokens and animations used by the components. See [Tailwind setup](?path=/docs/guides-tailwind-setup--docs) and [Theming and tokens](?path=/docs/guides-theming-and-tokens--docs) for integration details.\n\n## Render a component\n\nImport components from the package root:\n\n```tsx\nimport { Button, Card, CardContent, CardHeader, CardTitle } from \"@wtasnorg/ui\";\n\nexport function Example() {\n    return (\n        <Card>\n            <CardHeader>\n                <CardTitle>UI Kit</CardTitle>\n            </CardHeader>\n            <CardContent>\n                <Button priority=\"primary\">Click me</Button>\n            </CardContent>\n        </Card>\n    );\n}\n```\n\n## Package entry points\n\n- `@wtasnorg/ui` exports every public component, hook, utility, and TypeScript type.\n- `@wtasnorg/ui/styles.css` exports the Tailwind CSS v4 stylesheet and design tokens.\n\nThe build produces `dist/index.js` (ESM), `dist/index.cjs` (CommonJS), `dist/index.d.ts` (types), and `dist/index.css` (styles).\n\n## TypeScript\n\nAll props and public data types are exported from the package root, for example `ButtonProps`, `CardProps`, `ContactFormData`, and `NavbarProps`.\n\n```tsx\nimport { Button, type ButtonProps } from \"@wtasnorg/ui\";\n\nconst priority: ButtonProps[\"priority\"] = \"primary\";\n\nexport function SaveButton() {\n    return <Button priority={priority}>Save changes</Button>;\n}\n```\n\n## Explore the workbench\n\nRun Storybook locally to browse every component, its controls, accessibility checks, and interactive examples:\n\n```bash\nnpm run storybook\n```\n\nStorybook is the source of truth for component examples and guides. Component statuses (`stable`, `experimental`, and `deprecated`) live in `component-meta.json` and are attached to each story as `parameters.status`.\n\n## Next steps\n\n- Read [Tailwind setup](?path=/docs/guides-tailwind-setup--docs) for Vite and PostCSS configuration.\n- Read [Theming and tokens](?path=/docs/guides-theming-and-tokens--docs) to customize the primary and accent palettes.\n- Read [Accessibility](?path=/docs/guides-accessibility--docs) for keyboard, labeling, and focus guidance.\n- Read [SSR and RSC](?path=/docs/guides-ssr-and-rsc--docs) for server-rendered frameworks.\n- Read [Migration guide](?path=/docs/guides-migration--docs) if you are upgrading from legacy button props.\n",
+          "summary": "# Getting started `@wtasnorg/ui` is a React component library built with TypeScript, Tailw..."
+        }
+      }
+    }
+  }
+}
