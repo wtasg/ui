@@ -36,6 +36,112 @@ function normalizeText(value) {
     return value.replace(/\s+/g, " ").trim();
 }
 
+function getPropertyDeclaration(property) {
+    return property.valueDeclaration ?? property.declarations?.[0] ?? null;
+}
+
+function collectDirectProperties(checker, type) {
+    const properties = new Map();
+
+    for (const property of checker.getPropertiesOfType(type)) {
+        if (!getPropertyDeclaration(property)) {
+            continue;
+        }
+
+        properties.set(property.name, {
+            property,
+            required: !(property.flags & ts.SymbolFlags.Optional),
+        });
+    }
+
+    return properties;
+}
+
+/**
+ * Collect props across union and intersection constituents.
+ *
+ * `getPropertiesOfType` only returns properties shared by every union member.
+ * Recursing into union branches keeps discriminated props such as Accordion's
+ * `collapsible`, while marking props that only exist in some branches as
+ * optional. Common props stay required only when every branch requires them.
+ */
+function collectTypeProperties(checker, type, seen = new Set()) {
+    if (seen.has(type)) {
+        return new Map();
+    }
+    seen.add(type);
+
+    if (type.isUnion()) {
+        const branches = type.types.map((constituent) =>
+            collectTypeProperties(checker, constituent, new Set(seen)),
+        );
+        const commonProperties = new Map(
+            checker.getPropertiesOfType(type).map((property) => [property.name, property]),
+        );
+        const merged = new Map();
+        const names = new Set(branches.flatMap((branch) => [...branch.keys()]));
+
+        for (const name of names) {
+            const occurrences = branches
+                .filter((branch) => branch.has(name))
+                .map((branch) => branch.get(name));
+            const property = commonProperties.get(name) ?? occurrences[0].property;
+            const declaration = getPropertyDeclaration(property);
+            if (!declaration) {
+                continue;
+            }
+
+            merged.set(name, {
+                property,
+                required:
+                    occurrences.length === branches.length &&
+                    occurrences.every((occurrence) => occurrence.required),
+            });
+        }
+
+        return merged;
+    }
+
+    if (type.isIntersection()) {
+        const directProperties = new Map(
+            checker.getPropertiesOfType(type).map((property) => [property.name, property]),
+        );
+        const merged = new Map();
+
+        for (const constituent of type.types) {
+            for (const [name, info] of collectTypeProperties(
+                checker,
+                constituent,
+                new Set(seen),
+            )) {
+                const existing = merged.get(name);
+                const property = directProperties.get(name) ?? info.property;
+                if (!getPropertyDeclaration(property)) {
+                    continue;
+                }
+
+                merged.set(name, {
+                    property,
+                    required: (existing?.required ?? false) || info.required,
+                });
+            }
+        }
+
+        for (const [name, property] of directProperties) {
+            if (!merged.has(name) && getPropertyDeclaration(property)) {
+                merged.set(name, {
+                    property,
+                    required: !(property.flags & ts.SymbolFlags.Optional),
+                });
+            }
+        }
+
+        return merged;
+    }
+
+    return collectDirectProperties(checker, type);
+}
+
 function extractExportProps(checker, exportSymbol, entry) {
     const resolvedSymbol =
         exportSymbol.flags & ts.SymbolFlags.Alias
@@ -62,12 +168,13 @@ function extractExportProps(checker, exportSymbol, entry) {
     const props = [];
     let inheritedDomAttributes = 0;
 
-    for (const property of checker.getPropertiesOfType(propsType)) {
-        if (property.name === "key" || property.name === "ref") {
+    for (const [name, info] of collectTypeProperties(checker, propsType)) {
+        if (name === "key" || name === "ref") {
             continue;
         }
 
-        const propDeclaration = property.valueDeclaration ?? property.declarations?.[0];
+        const property = info.property;
+        const propDeclaration = getPropertyDeclaration(property);
         if (!propDeclaration) {
             continue;
         }
@@ -79,9 +186,8 @@ function extractExportProps(checker, exportSymbol, entry) {
         }
 
         const propertyType = checker.getTypeOfSymbolAtLocation(property, propDeclaration);
-        const optional = Boolean(property.flags & ts.SymbolFlags.Optional);
         let typeText = normalizeText(checker.typeToString(propertyType));
-        if (optional) {
+        if (!info.required) {
             typeText = typeText.replace(/\s*\|\s*undefined$/, "");
         }
         const description = normalizeText(
@@ -89,9 +195,9 @@ function extractExportProps(checker, exportSymbol, entry) {
         );
 
         props.push({
-            name: property.name,
+            name,
             type: typeText,
-            required: !optional,
+            required: info.required,
             description,
         });
     }

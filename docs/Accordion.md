@@ -31,6 +31,7 @@ function Example() {
 | `value` | `string \| string[]` | No | The controlled stateful value of the accordion item whose content is expanded. The controlled stateful value of the accordion items whose contents are expanded. |
 | `defaultValue` | `string \| string[]` | No | The value of the item whose content is expanded when the accordion is initially rendered. Use `defaultValue` if you do not need to control the state of an accordion. The value of the items whose contents are expanded when the accordion is initially rendered. Use `defaultValue` if you do not need to control the state of an accordion. |
 | `onValueChange` | `((value: string) => void) \| ((value: string[]) => void)` | No | The callback that fires when the state of the accordion changes. |
+| `collapsible` | `boolean` | No | Whether an accordion item can be collapsed after it has been opened. |
 | `disabled` | `boolean` | No | Whether or not an accordion is disabled from user interaction. |
 | `orientation` | `Orientation` | No | The layout in which the Accordion operates. |
 | `dir` | `Direction` | No | The language read direction. |

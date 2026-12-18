@@ -1225,6 +1225,12 @@
               "description": "The callback that fires when the state of the accordion changes."
             },
             {
+              "name": "collapsible",
+              "type": "boolean",
+              "required": false,
+              "description": "Whether an accordion item can be collapsed after it has been opened."
+            },
+            {
               "name": "disabled",
               "type": "boolean",
               "required": false,
