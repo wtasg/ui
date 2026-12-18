@@ -13,8 +13,8 @@ the versioning policy and release checklist.
 - Local quality gates: Prettier formatting with `npm run format` / `npm run format:check`, an
   aggregate `npm run check` command, and package validation with `publint`,
   `@arethetypeswrong/cli`, and an `npm pack` smoke test (`npm run validate:package`).
-- Repository contributor documentation, changelog, release checklist, and issue/pull request
-  templates under `.github/` while keeping automation local-only.
+- Repository contributor documentation, changelog, and release checklist while keeping automation
+  local-only. No `.github/` files or GitHub Actions are added.
 - Committed `package-lock.json` for reproducible installs.
 
 ### Changed
