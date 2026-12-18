@@ -4,6 +4,18 @@
 
 Page section wrapper with configurable vertical spacing, backgrounds, and semantic elements.
 
+## Props
+
+### `Section`
+
+| Prop | Type | Required | Description |
+| --- | --- | --- | --- |
+| `as` | `"article" \| "section" \| "div" \| "aside"` | No | — |
+| `spacing` | `"none" \| "default" \| "sm" \| "lg" \| "xl" \| null` | No | — |
+| `background` | `"primary" \| "default" \| "muted" \| "accent" \| "dark" \| null` | No | — |
+
+_Also accepts standard HTML/React DOM attributes for the underlying element._
+
 ## Subcomponents & Utilities
 
 ### `sectionVariants`

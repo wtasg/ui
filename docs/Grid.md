@@ -4,6 +4,17 @@
 
 Responsive CSS grid layout with configurable column counts and gaps.
 
+## Props
+
+### `Grid`
+
+| Prop | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cols` | `6 \| 5 \| 2 \| 4 \| 1 \| 3 \| null` | No | — |
+| `gap` | `"none" \| "default" \| "sm" \| "lg" \| "xl" \| null` | No | — |
+
+_Also accepts standard HTML/React DOM attributes for the underlying element._
+
 ## Subcomponents & Utilities
 
 ### `gridVariants`

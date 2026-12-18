@@ -1,418 +1,796 @@
 import * as React from "react";
-import {
-  Button,
-  ButtonGroup,
-  IconButton,
-  Input,
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  TabsContent,
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-  DialogClose,
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter
-} from "@wtasnorg/ui";
+import catalogJson from "../../../../docs/catalog.json";
 
-import ButtonDocs from "../../../../docs/Button.md?raw";
-import InputDocs from "../../../../docs/Input.md?raw";
-import TabsDocs from "../../../../docs/Tabs.md?raw";
-import DialogDocs from "../../../../docs/Dialog.md?raw";
-import AccordionDocs from "../../../../docs/Accordion.md?raw";
-
-const DOCS_MAP: Record<string, string> = {
-  Button: ButtonDocs,
-  Input: InputDocs,
-  Tabs: TabsDocs,
-  Dialog: DialogDocs,
-  Accordion: AccordionDocs,
+type PropRow = {
+  name: string;
+  type: string;
+  required: boolean;
+  description: string;
 };
 
-const CODE_MAP: Record<string, string> = {
-  Button: `import { Button } from "@wtasnorg/ui";\n\n<Button priority="primary" size="default">Save</Button>`,
-  Input: `import { Input } from "@wtasnorg/ui";\n\n<Input type="text" placeholder="Enter text..." />`,
-  Tabs: `<Tabs defaultValue="preview">\n  <TabsList>\n    <TabsTrigger value="preview">Preview</TabsTrigger>\n    <TabsTrigger value="code">Code</TabsTrigger>\n    <TabsTrigger value="docs">Docs</TabsTrigger>\n  </TabsList>\n  <TabsContent value="preview">Preview content</TabsContent>\n  <TabsContent value="code">&lt;Tabs defaultValue="preview"&gt;</TabsContent>\n  <TabsContent value="docs">Tabs documentation goes here.</TabsContent>\n</Tabs>`,
-  Dialog: `<Dialog>\n  <DialogTrigger asChild>\n    <Button>Open Dialog</Button>\n  </DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>Example Dialog</DialogTitle>\n      <DialogDescription>This is a dialog.</DialogDescription>\n    </DialogHeader>\n    <DialogFooter>\n      <DialogClose asChild>\n        <Button>Cancel</Button>\n      </DialogClose>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>`,
-  Accordion: `<Accordion type="single" collapsible>\n  <AccordionItem value="item-1">\n    <AccordionTrigger>Is it accessible?</AccordionTrigger>\n    <AccordionContent>Yes.</AccordionContent>\n  </AccordionItem>\n</Accordion>`,
+type ComponentPropTable = {
+  name: string;
+  props: PropRow[];
+  inheritsDomAttributes: boolean;
 };
 
-function MarkdownRenderer({ content }: { content: string }) {
-  const lines = content.split("\n");
+type CatalogExport = {
+  name: string;
+  kind: string;
+  description: string | null;
+};
+
+type CatalogType = {
+  name: string;
+  description: string | null;
+};
+
+type CatalogModule = {
+  key: string;
+  docName: string;
+  category: string;
+  status: string;
+  description: string;
+  example: string | null;
+  exports: CatalogExport[];
+  types: CatalogType[];
+  props: ComponentPropTable[];
+  storyTitle: string | null;
+  storyId: string | null;
+  storyFile: string | null;
+};
+
+type CategoryInfo = {
+  id: string;
+  label: string;
+  description: string;
+};
+
+type Catalog = {
+  version: number;
+  categories: CategoryInfo[];
+  modules: CatalogModule[];
+};
+
+type Route =
+  | { page: "home" }
+  | { page: "catalog"; query: string }
+  | { page: "category"; category: string; query: string }
+  | { page: "component"; name: string };
+
+const catalog = catalogJson as Catalog;
+const categoryById = new Map(catalog.categories.map((category) => [category.id, category]));
+const storybookBaseUrl = import.meta.env.DEV
+  ? "http://localhost:6006/"
+  : `${import.meta.env.BASE_URL}storybook/`;
+
+function getStorybookUrl(storyId?: string | null): string {
+  return storyId ? `${storybookBaseUrl}?path=/docs/${storyId}` : storybookBaseUrl;
+}
+
+function getDocsGitHubUrl(docName: string): string {
+  return `https://github.com/wtasg/ui/blob/main/docs/${docName}.md`;
+}
+
+function parseRoute(hash: string): Route {
+  const raw = hash.replace(/^#\/?/, "");
+  const [pathPart = "", queryPart = ""] = raw.split("?");
+  const query = new URLSearchParams(queryPart).get("q") ?? "";
+  const segments = pathPart
+    .split("/")
+    .filter(Boolean)
+    .map((segment) => decodeURIComponent(segment));
+
+  if (segments[0] === "catalog") {
+    return { page: "catalog", query };
+  }
+  if (segments[0] === "category" && segments[1]) {
+    return { page: "category", category: segments[1], query };
+  }
+  if (segments[0] === "component" && segments[1]) {
+    return { page: "component", name: segments[1] };
+  }
+  return { page: "home" };
+}
+
+function useHashRoute(): [Route, (hash: string, options?: { replace?: boolean }) => void] {
+  const [route, setRoute] = React.useState<Route>(() => parseRoute(window.location.hash));
+
+  React.useEffect(() => {
+    const handleHashChange = () => setRoute(parseRoute(window.location.hash));
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  const navigate = React.useCallback((hash: string, options?: { replace?: boolean }) => {
+    if (options?.replace) {
+      window.history.replaceState(null, "", hash);
+    } else {
+      window.location.hash = hash;
+    }
+    setRoute(parseRoute(hash));
+  }, []);
+
+  return [route, navigate];
+}
+
+function matchesQuery(module: CatalogModule, query: string): boolean {
+  const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (tokens.length === 0) {
+    return true;
+  }
+
+  const categoryLabel = categoryById.get(module.category)?.label ?? module.category;
+  const haystack = [
+    module.docName,
+    module.key,
+    module.description,
+    module.category,
+    categoryLabel,
+    module.status,
+    module.storyTitle ?? "",
+    ...module.exports.map((entry) => entry.name),
+    ...module.exports.map((entry) => entry.description ?? ""),
+    ...module.types.map((entry) => entry.name),
+  ]
+    .join(" ")
+    .toLowerCase();
+
+  return tokens.every((token) => haystack.includes(token));
+}
+
+function StatusBadge({ status }: { status: string }) {
+  const tone =
+    status === "stable"
+      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+      : status === "experimental"
+        ? "bg-amber-50 text-amber-700 border-amber-200"
+        : "bg-rose-50 text-rose-700 border-rose-200";
+
   return (
-    <div className="prose max-w-none text-neutral-600 text-sm space-y-3 font-sans leading-relaxed">
-      {lines.map((line, idx) => {
-        if (line.startsWith("# ")) {
-          return <h3 key={idx} className="text-xl font-extrabold text-neutral-900 border-b pb-1 mb-2 mt-4">{line.replace("# ", "")}</h3>;
-        }
-        if (line.startsWith("## ")) {
-          return <h4 key={idx} className="text-base font-bold text-neutral-800 mt-4 mb-1">{line.replace("## ", "")}</h4>;
-        }
-        if (line.startsWith("### ")) {
-          return <h5 key={idx} className="text-sm font-semibold text-neutral-800 mt-3 mb-1">{line.replace("### ", "")}</h5>;
-        }
-        if (line.startsWith("```")) {
-          return null; // Don't render code block markers
-        }
-        if (line.trim() === "") return <div key={idx} className="h-1" />;
-        return <p key={idx}>{line}</p>;
-      })}
+    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${tone}`}>
+      {status}
+    </span>
+  );
+}
+
+function KindBadge({ kind }: { kind: string }) {
+  return (
+    <span className="inline-flex items-center rounded-full border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[11px] font-medium capitalize text-neutral-600">
+      {kind}
+    </span>
+  );
+}
+
+function CopyButton({ text, label }: { text: string; label: string }) {
+  const [copied, setCopied] = React.useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      className="rounded-md border border-neutral-700 bg-neutral-800 px-3 py-1.5 text-xs font-medium text-neutral-100 transition hover:bg-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+      aria-label={copied ? `${label} copied` : `Copy ${label}`}
+    >
+      {copied ? "Copied" : "Copy"}
+    </button>
+  );
+}
+
+function CodeBlock({ code, label }: { code: string; label: string }) {
+  return (
+    <div className="overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 shadow-soft">
+      <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-2">
+        <span className="text-xs font-medium uppercase tracking-wider text-neutral-400">{label}</span>
+        <CopyButton text={code} label={label} />
+      </div>
+      <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-neutral-100">
+        <code>{code}</code>
+      </pre>
     </div>
   );
 }
 
-export default function App() {
-  const [activeComponent, setActiveComponent] = React.useState<string>("Tabs");
-
-
-  const handleExplore = () => {
-    document.getElementById("components")?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const handleViewSource = () => {
-    document.getElementById("interactive-components")?.scrollIntoView({ behavior: "smooth" });
-  };
+function ComponentCard({ module }: { module: CatalogModule }) {
+  const runtimeExports = module.exports.map((entry) => entry.name).slice(0, 4);
 
   return (
-    <div className="flex flex-col min-h-screen bg-neutral-50">
-      {/* Header */}
-      <header className="sticky top-0 z-40 w-full border-b border-neutral-200 bg-white/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-lg bg-gradient-to-tr from-primary-600 to-accent-500 flex items-center justify-center text-white font-bold text-lg shadow-soft">
-              W
-            </div>
-            <span className="font-bold text-lg tracking-tight bg-gradient-to-r from-neutral-900 to-neutral-700 bg-clip-text text-transparent">
-              @wtasnorg/ui
-            </span>
-          </div>
-          <nav aria-label="Main" className="flex items-center gap-6">
-            <a href="#components" className="text-sm font-medium text-neutral-600 hover:text-primary-600 transition">
-              Components
-            </a>
+    <article className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-5 shadow-subtle transition hover:border-primary-200 hover:shadow-soft">
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <div>
+          <a
+            href={`#/component/${encodeURIComponent(module.docName)}`}
+            className="text-lg font-bold text-neutral-900 hover:text-primary-700"
+          >
+            {module.docName}
+          </a>
+          <p className="mt-0.5 text-xs font-medium text-neutral-500">
+            {categoryById.get(module.category)?.label ?? module.category}
+          </p>
+        </div>
+        <StatusBadge status={module.status} />
+      </div>
 
-          </nav>
+      <p className="mb-4 flex-1 text-sm leading-relaxed text-neutral-600">{module.description}</p>
+
+      {runtimeExports.length > 0 && (
+        <div className="mb-4 flex flex-wrap gap-1.5">
+          {runtimeExports.map((name) => (
+            <code key={name} className="rounded bg-neutral-100 px-1.5 py-0.5 text-[11px] text-neutral-700">
+              {name}
+            </code>
+          ))}
+          {module.exports.length > runtimeExports.length && (
+            <span className="px-1 text-[11px] text-neutral-500">
+              +{module.exports.length - runtimeExports.length} more
+            </span>
+          )}
+        </div>
+      )}
+
+      <div className="mt-auto flex flex-wrap items-center gap-3 pt-2 text-sm">
+        <a
+          href={`#/component/${encodeURIComponent(module.docName)}`}
+          className="font-semibold text-primary-700 hover:text-primary-800"
+        >
+          Details
+        </a>
+        {module.storyId && (
+          <a
+            href={getStorybookUrl(module.storyId)}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-neutral-600 hover:text-neutral-900"
+          >
+            Open in Storybook ↗
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function SearchSummary({ query, count }: { query: string; count: number }) {
+  if (!query.trim()) {
+    return <p className="text-sm text-neutral-500">{count} modules</p>;
+  }
+  return (
+    <p className="text-sm text-neutral-500">
+      {count} match{count === 1 ? "" : "es"} for <span className="font-semibold text-neutral-700">“{query}”</span>
+    </p>
+  );
+}
+
+function HomePage() {
+  const componentCount = catalog.modules.filter((module) =>
+    module.exports.some((entry) => entry.kind === "component"),
+  ).length;
+  const hookCount = catalog.modules.filter((module) =>
+    module.exports.some((entry) => entry.kind === "hook"),
+  ).length;
+  const utilityCount = catalog.modules.filter((module) =>
+    module.exports.some((entry) => entry.kind === "utility"),
+  ).length;
+
+  const installCode = "npm install @wtasnorg/ui react react-dom tailwindcss";
+  const usageCode = `import "@wtasnorg/ui/styles.css";
+import { Button } from "@wtasnorg/ui";
+
+export function Example() {
+  return <Button priority="primary">Save</Button>;
+}`;
+
+  return (
+    <div className="space-y-16">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-primary-50 via-white to-neutral-50 px-6 py-16 text-center shadow-subtle ring-1 ring-neutral-200 sm:px-12">
+        <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-primary-700">
+          @wtasnorg/ui documentation
+        </p>
+        <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-neutral-900 sm:text-5xl">
+          A lightweight landing page for a complete React component workbench
+        </h1>
+        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-neutral-600">
+          Storybook is the canonical place for interactive component examples, controls, accessibility checks, and
+          guides. Use this portal to search the catalog, review TypeScript-derived prop tables, and copy code snippets.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={getStorybookUrl()}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-lg bg-primary-600 px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:bg-primary-700"
+          >
+            Open Storybook workbench ↗
+          </a>
+          <a
+            href="#/catalog"
+            className="rounded-lg border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold text-neutral-800 transition hover:border-primary-300 hover:text-primary-700"
+          >
+            Browse component index
+          </a>
+        </div>
+
+        <dl className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
+          {[
+            ["Modules", catalog.modules.length],
+            ["Components", componentCount],
+            ["Hooks", hookCount],
+            ["Utilities", utilityCount],
+          ].map(([label, value]) => (
+            <div key={label} className="rounded-xl border border-neutral-200 bg-white px-4 py-3 shadow-subtle">
+              <dt className="text-xs font-medium uppercase tracking-wider text-neutral-500">{label}</dt>
+              <dd className="mt-1 text-2xl font-extrabold text-neutral-900">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="grid gap-6 lg:grid-cols-2">
+        <div className="space-y-4">
+          <h2 className="text-2xl font-bold tracking-tight text-neutral-900">Quick start</h2>
+          <p className="text-sm leading-relaxed text-neutral-600">
+            Install the package with its peer dependencies, import the shared Tailwind v4 stylesheet once, and start
+            composing from the package root.
+          </p>
+          <CodeBlock code={installCode} label="Install" />
+          <CodeBlock code={usageCode} label="Usage example" />
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-2xl font-bold tracking-tight text-neutral-900">Where documentation lives</h2>
+          <div className="grid gap-4">
+            <a
+              href={getStorybookUrl()}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl border border-neutral-200 bg-white p-5 shadow-subtle transition hover:border-primary-200"
+            >
+              <h3 className="font-bold text-neutral-900">Storybook workbench ↗</h3>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                Canonical interactive examples, prop controls, autodocs, accessibility checks, and long-form guides for
+                every public component, hook, and utility.
+              </p>
+            </a>
+            <div className="rounded-xl border border-neutral-200 bg-white p-5 shadow-subtle">
+              <h3 className="font-bold text-neutral-900">Component catalog</h3>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                Searchable index and category landing pages with status metadata, copyable usage examples, and prop
+                tables generated from the library TypeScript types.
+              </p>
+            </div>
+            <a
+              href="https://github.com/wtasg/ui/tree/main/docs"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl border border-neutral-200 bg-white p-5 shadow-subtle transition hover:border-primary-200"
+            >
+              <h3 className="font-bold text-neutral-900">Generated Markdown docs ↗</h3>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                One Markdown file per public module under <code className="rounded bg-neutral-100 px-1">docs/</code>,
+                including usage examples and TypeScript-derived prop tables.
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="space-y-6">
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight text-neutral-900">Browse by category</h2>
+          <p className="mt-1 text-sm text-neutral-600">Each category has its own landing page in the component index.</p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {catalog.categories.map((category) => {
+            const modules = catalog.modules.filter((module) => module.category === category.id);
+            return (
+              <a
+                key={category.id}
+                href={`#/category/${category.id}`}
+                className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-5 shadow-subtle transition hover:border-primary-200 hover:shadow-soft"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-bold text-neutral-900">{category.label}</h3>
+                  <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-semibold text-neutral-600">
+                    {modules.length}
+                  </span>
+                </div>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600">{category.description}</p>
+                <p className="mt-4 text-xs font-medium text-neutral-500">
+                  {modules
+                    .slice(0, 4)
+                    .map((module) => module.docName)
+                    .join(" · ")}
+                  {modules.length > 4 ? " · …" : ""}
+                </p>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function CatalogPage({
+  title,
+  description,
+  categoryId,
+  query,
+}: {
+  title: string;
+  description: string;
+  categoryId?: string;
+  query: string;
+}) {
+  const category = categoryId ? categoryById.get(categoryId) : null;
+  const scopedModules = categoryId
+    ? catalog.modules.filter((module) => module.category === categoryId)
+    : catalog.modules;
+  const visibleModules = scopedModules.filter((module) => matchesQuery(module, query));
+
+  if (categoryId && !category) {
+    return (
+      <section className="rounded-xl border border-neutral-200 bg-white p-8 text-center shadow-subtle">
+        <h1 className="text-2xl font-bold text-neutral-900">Category not found</h1>
+        <p className="mt-2 text-sm text-neutral-600">The category “{categoryId}” does not exist.</p>
+        <a href="#/catalog" className="mt-4 inline-block text-sm font-semibold text-primary-700 hover:text-primary-800">
+          Back to the component index
+        </a>
+      </section>
+    );
+  }
+
+  return (
+    <div className="space-y-8">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-neutral-500">
+        <a href="#/" className="hover:text-neutral-900">
+          Home
+        </a>
+        <span aria-hidden="true">/</span>
+        {category ? (
+          <a href="#/catalog" className="hover:text-neutral-900">
+            Component index
+          </a>
+        ) : (
+          <span className="text-neutral-900">Component index</span>
+        )}
+        {category && (
+          <>
+            <span aria-hidden="true">/</span>
+            <span className="text-neutral-900">{category.label}</span>
+          </>
+        )}
+      </nav>
+
+      <header className="space-y-2">
+        <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">{category?.label ?? title}</h1>
+        <p className="max-w-3xl text-sm leading-relaxed text-neutral-600">{category?.description ?? description}</p>
+      </header>
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          <a
+            href="#/catalog"
+            className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+              !category
+                ? "border-primary-200 bg-primary-50 text-primary-700"
+                : "border-neutral-200 bg-white text-neutral-600 hover:text-neutral-900"
+            }`}
+          >
+            All categories
+          </a>
+          {catalog.categories.map((item) => (
+            <a
+              key={item.id}
+              href={`#/category/${item.id}`}
+              className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                category?.id === item.id
+                  ? "border-primary-200 bg-primary-50 text-primary-700"
+                  : "border-neutral-200 bg-white text-neutral-600 hover:text-neutral-900"
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+        <SearchSummary query={query} count={visibleModules.length} />
+      </div>
+
+      {visibleModules.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-neutral-300 bg-white p-10 text-center">
+          <p className="font-semibold text-neutral-800">No components found</p>
+          <p className="mt-1 text-sm text-neutral-600">Try a different search term or browse all categories.</p>
+          {query && (
+            <a href={categoryId ? `#/category/${categoryId}` : "#/catalog"} className="mt-4 inline-block text-sm font-semibold text-primary-700">
+              Clear search
+            </a>
+          )}
+        </div>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {visibleModules.map((module) => (
+            <ComponentCard key={module.key} module={module} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PropsSection({ module }: { module: CatalogModule }) {
+  const components = module.props.filter((component) => component.props.length > 0);
+  if (components.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="space-y-5">
+      <div>
+        <h2 className="text-xl font-bold text-neutral-900">Props</h2>
+        <p className="mt-1 text-sm text-neutral-600">Generated from the exported TypeScript component types.</p>
+      </div>
+
+      {components.map((component) => (
+        <div key={component.name} className="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-subtle">
+          <div className="border-b border-neutral-200 bg-neutral-50 px-4 py-3">
+            <h3 className="font-mono text-sm font-bold text-neutral-900">{component.name}</h3>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-neutral-200 text-left text-sm">
+              <thead className="bg-white text-xs uppercase tracking-wider text-neutral-500">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-semibold">Prop</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Type</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Required</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Description</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-neutral-100">
+                {component.props.map((prop) => (
+                  <tr key={prop.name} className="align-top">
+                    <td className="whitespace-nowrap px-4 py-3 font-mono text-xs font-semibold text-neutral-900">
+                      {prop.name}
+                    </td>
+                    <td className="px-4 py-3 font-mono text-xs text-neutral-700">{prop.type}</td>
+                    <td className="px-4 py-3 text-xs text-neutral-600">{prop.required ? "Yes" : "No"}</td>
+                    <td className="px-4 py-3 text-xs leading-relaxed text-neutral-600">{prop.description || "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {component.inheritsDomAttributes && (
+            <p className="border-t border-neutral-100 px-4 py-2.5 text-xs text-neutral-500">
+              Also accepts standard HTML/React DOM attributes for the underlying element.
+            </p>
+          )}
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function ComponentDetailPage({ name }: { name: string }) {
+  const module = catalog.modules.find((entry) => entry.docName === name || entry.key === name);
+
+  if (!module) {
+    return (
+      <section className="rounded-xl border border-neutral-200 bg-white p-8 text-center shadow-subtle">
+        <h1 className="text-2xl font-bold text-neutral-900">Component not found</h1>
+        <p className="mt-2 text-sm text-neutral-600">No catalog entry named “{name}” exists.</p>
+        <a href="#/catalog" className="mt-4 inline-block text-sm font-semibold text-primary-700 hover:text-primary-800">
+          Back to the component index
+        </a>
+      </section>
+    );
+  }
+
+  const category = categoryById.get(module.category);
+
+  return (
+    <article className="space-y-10">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-neutral-500">
+        <a href="#/" className="hover:text-neutral-900">
+          Home
+        </a>
+        <span aria-hidden="true">/</span>
+        <a href="#/catalog" className="hover:text-neutral-900">
+          Component index
+        </a>
+        {category && (
+          <>
+            <span aria-hidden="true">/</span>
+            <a href={`#/category/${category.id}`} className="hover:text-neutral-900">
+              {category.label}
+            </a>
+          </>
+        )}
+        <span aria-hidden="true">/</span>
+        <span className="text-neutral-900">{module.docName}</span>
+      </nav>
+
+      <header className="space-y-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">{module.docName}</h1>
+          <StatusBadge status={module.status} />
+          {category && (
+            <a
+              href={`#/category/${category.id}`}
+              className="text-sm font-medium text-neutral-500 hover:text-neutral-900"
+            >
+              {category.label}
+            </a>
+          )}
+        </div>
+        <p className="max-w-3xl text-base leading-relaxed text-neutral-600">{module.description}</p>
+        <div className="flex flex-wrap gap-3 text-sm">
+          {module.storyId && (
+            <a
+              href={getStorybookUrl(module.storyId)}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-lg bg-primary-600 px-4 py-2 font-semibold text-white transition hover:bg-primary-700"
+            >
+              Open interactive docs in Storybook ↗
+            </a>
+          )}
+          <a
+            href={getDocsGitHubUrl(module.docName)}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-lg border border-neutral-300 bg-white px-4 py-2 font-semibold text-neutral-800 transition hover:border-primary-300 hover:text-primary-700"
+          >
+            View generated Markdown ↗
+          </a>
         </div>
       </header>
 
-      {/* Main Content Area containing landmarks */}
-      <main className="flex-1 flex flex-col">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden py-20 px-6 bg-gradient-to-b from-primary-50/50 via-white to-neutral-50">
-        <div className="max-w-4xl mx-auto text-center space-y-8">
-          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-neutral-900 leading-none">
-            A Beautiful <span className="bg-gradient-to-r from-primary-600 to-accent-500 bg-clip-text text-transparent">Component Library</span>
-          </h1>
-          <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
-            A premium React component library built with Tailwind CSS v4 and Radix UI. Accessible, customizable, and beautifully styled out of the box.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Button priority="primary" size="lg" onClick={handleExplore}>
-              Get Started
-            </Button>
-            <Button priority="secondary" size="lg" onClick={handleExplore}>
-              Explore Components
-            </Button>
-            <Button priority="tertiary" size="lg" onClick={handleViewSource}>
-              View Source
-            </Button>
-            
-            {/* Dialog Trigger for tests/E2E */}
-            <Dialog>
-              <DialogTrigger asChild>
-                <Button priority="primary" size="lg">Open Dialog</Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Example Dialog</DialogTitle>
-                  <DialogDescription>This is a custom Radix-backed dialog overlay.</DialogDescription>
-                </DialogHeader>
-                <div className="py-4 text-sm text-neutral-600">
-                  This modal dialog overlays the entire page and locks scroll focus automatically.
-                </div>
-                <DialogFooter>
-                  <DialogClose asChild>
-                    <Button priority="secondary">Cancel</Button>
-                  </DialogClose>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
+      {module.example && (
+        <section className="space-y-4">
+          <div>
+            <h2 className="text-xl font-bold text-neutral-900">Usage example</h2>
+            <p className="mt-1 text-sm text-neutral-600">Copy a minimal snippet to get started.</p>
           </div>
+          <CodeBlock code={module.example} label={`${module.docName} usage example`} />
+        </section>
+      )}
+
+      <PropsSection module={module} />
+
+      <section className="grid gap-6 lg:grid-cols-2">
+        <div className="rounded-xl border border-neutral-200 bg-white p-5 shadow-subtle">
+          <h2 className="text-lg font-bold text-neutral-900">Runtime exports</h2>
+          <ul className="mt-4 space-y-3">
+            {module.exports.map((entry) => (
+              <li key={entry.name}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-xs font-semibold text-neutral-900">
+                    {entry.name}
+                  </code>
+                  <KindBadge kind={entry.kind} />
+                </div>
+                {entry.description && (
+                  <p className="mt-1 text-sm leading-relaxed text-neutral-600">{entry.description}</p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="rounded-xl border border-neutral-200 bg-white p-5 shadow-subtle">
+          <h2 className="text-lg font-bold text-neutral-900">Type exports</h2>
+          {module.types.length === 0 ? (
+            <p className="mt-4 text-sm text-neutral-600">No exported types for this module.</p>
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {module.types.map((entry) => (
+                <li key={entry.name}>
+                  <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-xs font-semibold text-neutral-900">
+                    {entry.name}
+                  </code>
+                  {entry.description && (
+                    <p className="mt-1 text-sm leading-relaxed text-neutral-600">{entry.description}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
+    </article>
+  );
+}
 
-        {/* Main Interactive Area */}
-        <section id="components" className="max-w-7xl w-full mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {/* Navigation Sidebar */}
-          <aside className="lg:col-span-1">
-            <div className="sticky top-24 space-y-4">
-              <div className="bg-white rounded-xl border border-neutral-200 p-4 shadow-subtle">
-                <h2 className="text-xs font-bold text-neutral-600 uppercase tracking-wider px-3 mb-3">
-                  Components
-                </h2>
-                <nav aria-label="Sidebar" className="space-y-1">
-                {Object.keys(DOCS_MAP).map(comp => (
-                  <button
-                    key={comp}
-                    onClick={() => setActiveComponent(comp)}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition ${
-                      activeComponent === comp
-                        ? "bg-primary-50 text-primary-700 font-semibold"
-                        : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
-                    }`}
-                  >
-                    {comp}
-                  </button>
-                ))}
-              </nav>
+export default function App() {
+  const [route, navigate] = useHashRoute();
+  const query = "query" in route ? route.query : "";
+
+  const handleSearchChange = (value: string) => {
+    const base =
+      route.page === "category"
+        ? `#/category/${encodeURIComponent(route.category)}`
+        : "#/catalog";
+    const nextHash = value ? `${base}?q=${encodeURIComponent(value)}` : base;
+    navigate(nextHash, { replace: true });
+  };
+
+  return (
+    <div className="flex min-h-screen flex-col bg-neutral-50">
+      <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-3 sm:px-6">
+          <a href="#/" className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-tr from-primary-600 to-accent-500 text-lg font-bold text-white shadow-soft">
+              W
             </div>
+            <span className="bg-gradient-to-r from-neutral-900 to-neutral-700 bg-clip-text text-lg font-bold tracking-tight text-transparent">
+              @wtasnorg/ui
+            </span>
+          </a>
+
+          <nav aria-label="Main" className="flex items-center gap-4 text-sm font-medium text-neutral-600">
+            <a href="#/catalog" className="transition hover:text-primary-700">
+              Components
+            </a>
+            <a
+              href={getStorybookUrl()}
+              target="_blank"
+              rel="noreferrer"
+              className="transition hover:text-primary-700"
+            >
+              Storybook ↗
+            </a>
+          </nav>
+
+          <div className="ml-auto w-full sm:w-64">
+            <label htmlFor="component-search" className="sr-only">
+              Search components
+            </label>
+            <input
+              id="component-search"
+              type="search"
+              value={query}
+              onChange={(event) => handleSearchChange(event.target.value)}
+              placeholder="Search components..."
+              className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-200"
+            />
           </div>
-        </aside>
+        </div>
+      </header>
 
-        {/* Content Area */}
-        <section id="interactive-components" className="lg:col-span-3 space-y-8">
-          <Card variant="default" padding="lg">
-            <CardHeader className="border-b border-neutral-100 pb-4 mb-6">
-              <CardTitle className="text-3xl font-extrabold text-neutral-900">
-                {activeComponent} Showcase
-              </CardTitle>
-              <CardDescription>
-                Demonstrating variations and differences between Native HTML and `@wtasnorg/ui`.
-              </CardDescription>
-            </CardHeader>
-
-            <CardContent className="space-y-8">
-              {/* Native vs UI comparison */}
-              <div>
-                <h3 className="text-lg font-bold text-neutral-900 mb-4">Comparison (Native vs UI Component)</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Left Column: Default/Native */}
-                  <div className="border border-neutral-200 rounded-lg p-6 bg-neutral-50/50 flex flex-col justify-between min-h-[160px]">
-                    <div>
-                      <span className="text-xs font-semibold text-neutral-600 uppercase tracking-wider block mb-3">
-                        Default / Native HTML
-                      </span>
-                      <div className="py-4">
-                        {activeComponent === "Button" && (
-                          <button className="px-4 py-2 bg-gray-200 border rounded hover:bg-gray-300">
-                            Native Button
-                          </button>
-                        )}
-                        {activeComponent === "Input" && (
-                          <input
-                            type="text"
-                            placeholder="Native input"
-                            className="border p-2 rounded w-full"
-                          />
-                        )}
-                        {activeComponent === "Tabs" && (
-                          <div className="border p-4 rounded text-sm text-neutral-600">
-                            Native Tabs are not built-in HTML components. They require custom JS/CSS state management.
-                          </div>
-                        )}
-                        {activeComponent === "Dialog" && (
-                          <dialog open className="relative block border p-4 rounded bg-white text-sm">
-                            Native Dialog element
-                          </dialog>
-                        )}
-                        {activeComponent === "Accordion" && (
-                          <details className="border p-3 rounded text-sm">
-                            <summary className="cursor-pointer font-medium">Native Summary</summary>
-                            <p className="mt-2 text-neutral-500">Native accordion details content.</p>
-                          </details>
-                        )}
-                      </div>
-                    </div>
-                    <span className="text-xs text-neutral-600 italic mt-4">Unstyled default styling</span>
-                  </div>
-
-                  {/* Right Column: UI Component */}
-                  <div className="border border-primary-200 rounded-lg p-6 bg-primary-50/10 flex flex-col justify-between min-h-[160px] shadow-soft">
-                    <div>
-                      <span className="text-xs font-semibold text-primary-600 uppercase tracking-wider block mb-3">
-                        @wtasnorg/ui Component
-                      </span>
-                      <div className="py-4">
-                        {activeComponent === "Button" && (
-                          <Button priority="primary" size="default">
-                            UI Button
-                          </Button>
-                        )}
-                        {activeComponent === "Input" && (
-                          <Input type="text" placeholder="UI library input" />
-                        )}
-                        {activeComponent === "Tabs" && (
-                          <Tabs defaultValue="preview">
-                            <TabsList>
-                              <TabsTrigger value="preview">Preview</TabsTrigger>
-                              <TabsTrigger value="disabled" disabled>Disabled</TabsTrigger>
-                            </TabsList>
-                            <TabsContent value="preview">
-                              <span className="text-sm text-neutral-600">Beautiful Tabs component content.</span>
-                            </TabsContent>
-                          </Tabs>
-                        )}
-                        {activeComponent === "Dialog" && (
-                          <Dialog>
-                            <DialogTrigger asChild>
-                              <Button priority="primary">Open Dialog</Button>
-                            </DialogTrigger>
-                            <DialogContent>
-                              <DialogHeader>
-                                <DialogTitle>Example Dialog</DialogTitle>
-                                <DialogDescription>This is a custom Radix-backed dialog overlay.</DialogDescription>
-                              </DialogHeader>
-                              <div className="py-4 text-sm text-neutral-600">
-                                This modal dialog overlays the entire page and locks scroll focus automatically.
-                              </div>
-                              <DialogFooter>
-                                <DialogClose asChild>
-                                  <Button priority="secondary">Cancel</Button>
-                                </DialogClose>
-                              </DialogFooter>
-                            </DialogContent>
-                          </Dialog>
-                        )}
-                        {activeComponent === "Accordion" && (
-                          <Accordion type="single" collapsible className="w-full">
-                            <AccordionItem value="item-1">
-                              <AccordionTrigger>Is it animated?</AccordionTrigger>
-                              <AccordionContent>
-                                Yes. It contains smooth slide-down and slide-up animations.
-                              </AccordionContent>
-                            </AccordionItem>
-                          </Accordion>
-                        )}
-                      </div>
-                    </div>
-                    <span className="text-xs text-primary-600 font-medium mt-4">Premium styled out of the box</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Variations */}
-              <div>
-                <h3 className="text-lg font-bold text-neutral-900 mb-4">Different Variations</h3>
-                <div className="border border-neutral-200 rounded-lg p-6 bg-white space-y-4">
-                  {activeComponent === "Button" && (
-                    <div className="flex flex-wrap gap-3 items-center">
-                      <Button priority="primary">Primary</Button>
-                      <Button priority="secondary">Secondary</Button>
-                      <Button priority="tertiary">Tertiary</Button>
-                      <Button priority="danger" variant="danger">Danger</Button>
-                      <Button priority="primary" loading>Loading</Button>
-                      <Button priority="primary" disabled>Disabled</Button>
-                    </div>
-                  )}
-                  {activeComponent === "Input" && (
-                    <div className="space-y-3 max-w-sm">
-                      <Input type="text" placeholder="Default size" />
-                      <Input type="text" placeholder="Small size" inputSize="sm" />
-                      <Input type="text" placeholder="Large size" inputSize="lg" />
-                      <Input type="text" placeholder="Error state" variant="error" />
-                    </div>
-                  )}
-                  {activeComponent === "Tabs" && (
-                    <div className="space-y-4">
-                      <Tabs defaultValue="tab1">
-                        <TabsList>
-                          <TabsTrigger value="tab1">Tab 1</TabsTrigger>
-                          <TabsTrigger value="tab2">Tab 2</TabsTrigger>
-                        </TabsList>
-                        <TabsContent value="tab1" className="p-4 border rounded bg-neutral-50 text-sm">
-                          Content pane 1
-                        </TabsContent>
-                        <TabsContent value="tab2" className="p-4 border rounded bg-neutral-50 text-sm">
-                          Content pane 2
-                        </TabsContent>
-                      </Tabs>
-                    </div>
-                  )}
-                  {activeComponent === "Dialog" && (
-                    <div className="flex gap-3">
-                      <Dialog>
-                        <DialogTrigger asChild>
-                          <Button priority="secondary">Interactive Dialog Trigger</Button>
-                        </DialogTrigger>
-                        <DialogContent>
-                          <DialogHeader>
-                            <DialogTitle>Example Dialog</DialogTitle>
-                            <DialogDescription>Interactive dialog box</DialogDescription>
-                          </DialogHeader>
-                          <div className="py-2 text-sm">Click cancel below to close.</div>
-                          <DialogFooter>
-                            <DialogClose asChild>
-                              <Button priority="secondary">Cancel</Button>
-                            </DialogClose>
-                          </DialogFooter>
-                        </DialogContent>
-                      </Dialog>
-                    </div>
-                  )}
-                  {activeComponent === "Accordion" && (
-                    <Accordion type="multiple" className="w-full">
-                      <AccordionItem value="acc-1">
-                        <AccordionTrigger>First section</AccordionTrigger>
-                        <AccordionContent>First content</AccordionContent>
-                      </AccordionItem>
-                      <AccordionItem value="acc-2">
-                        <AccordionTrigger>Second section</AccordionTrigger>
-                        <AccordionContent>Second content</AccordionContent>
-                      </AccordionItem>
-                    </Accordion>
-                  )}
-                </div>
-              </div>
-
-              {/* Code & Docs tabs */}
-              <div className="mt-8 pt-6 border-t border-neutral-100">
-                <Tabs defaultValue="preview">
-                  <TabsList className="mb-4">
-                    <TabsTrigger value="preview">Preview</TabsTrigger>
-                    <TabsTrigger value="code">Code</TabsTrigger>
-                    <TabsTrigger value="docs">Docs</TabsTrigger>
-                  </TabsList>
-
-                  <TabsContent value="preview" className="p-4 border rounded-lg bg-neutral-50 text-sm text-neutral-600">
-                    Interact with the showcased components in the preview cards above.
-                  </TabsContent>
-
-                  <TabsContent value="code">
-                    <div className="p-4 border rounded-lg bg-neutral-900 text-neutral-100 font-mono text-xs whitespace-pre overflow-x-auto">
-                      {CODE_MAP[activeComponent]}
-                    </div>
-                  </TabsContent>
-
-                  <TabsContent value="docs" className="p-6 border rounded-lg bg-white overflow-y-auto max-h-[300px]">
-                    <MarkdownRenderer content={DOCS_MAP[activeComponent] || "No documentation found."} />
-                  </TabsContent>
-                </Tabs>
-              </div>
-            </CardContent>
-          </Card>
-        </section>
-      </section>
-
-
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6">
+        {route.page === "home" && <HomePage />}
+        {route.page === "catalog" && (
+          <CatalogPage
+            title="Component index"
+            description="Search every public module, inspect status metadata, and jump to generated prop tables, copyable examples, or the canonical Storybook docs page."
+            query={route.query}
+          />
+        )}
+        {route.page === "category" && (
+          <CatalogPage
+            title="Component category"
+            description="Browse modules in this category."
+            categoryId={route.category}
+            query={route.query}
+          />
+        )}
+        {route.page === "component" && <ComponentDetailPage name={route.name} />}
       </main>
 
-      {/* Footer */}
-      <footer className="bg-white border-t border-neutral-200 py-8">
-        <div className="max-w-7xl mx-auto px-6 text-center text-sm text-neutral-600">
-          © {new Date().getFullYear()} @wtasnorg/ui. All rights reserved.
+      <footer className="border-t border-neutral-200 bg-white py-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 text-sm text-neutral-600 sm:flex-row sm:px-6">
+          <p>© {new Date().getFullYear()} @wtasnorg/ui. All rights reserved.</p>
+          <p>Storybook examples · TypeScript-derived props · Locally built docs</p>
         </div>
       </footer>
     </div>

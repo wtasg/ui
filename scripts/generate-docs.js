@@ -10,8 +10,11 @@ import {
     loadComponentMeta,
     loadPublicModules,
 } from "./lib/public-api.js";
+import { loadComponentProps } from "./lib/props.js";
+import { buildCatalog } from "./lib/catalog.js";
 
 const DOCS_DIR = path.join(ROOT_DIR, "docs");
+const CATALOG_PATH = path.join(DOCS_DIR, "catalog.json");
 
 function capitalize(value) {
     return value.charAt(0).toUpperCase() + value.slice(1);
@@ -26,6 +29,10 @@ function kindLabel(kind) {
     }[kind] ?? "Export";
 }
 
+function escapeTableCell(value) {
+    return String(value).replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
+}
+
 function renderExport(moduleRecord, entry, meta) {
     const description =
         getExportDescription(moduleRecord, entry.name, meta) ||
@@ -34,7 +41,41 @@ function renderExport(moduleRecord, entry, meta) {
     return `### \`${entry.name}\`\n\n_${kindLabel(entry.kind)}_\n\n${description}\n\n`;
 }
 
-function renderModule(moduleRecord, meta) {
+function renderProps(componentProps) {
+    const documented = componentProps.filter((component) => component.props.length > 0);
+    if (documented.length === 0) {
+        return [];
+    }
+
+    const lines = ["## Props", ""];
+
+    for (const component of documented) {
+        lines.push(`### \`${component.name}\``, "");
+        lines.push("| Prop | Type | Required | Description |");
+        lines.push("| --- | --- | --- | --- |");
+
+        for (const prop of component.props) {
+            const description = prop.description || "—";
+            lines.push(
+                `| \`${escapeTableCell(prop.name)}\` | \`${escapeTableCell(prop.type)}\` | ${
+                    prop.required ? "Yes" : "No"
+                } | ${escapeTableCell(description)} |`,
+            );
+        }
+
+        lines.push("");
+        if (component.inheritsDomAttributes) {
+            lines.push(
+                "_Also accepts standard HTML/React DOM attributes for the underlying element._",
+                "",
+            );
+        }
+    }
+
+    return lines;
+}
+
+function renderModule(moduleRecord, meta, componentProps) {
     const docName = getDocName(moduleRecord);
     const status = getModuleStatus(moduleRecord, meta);
     const description = getModuleDescription(moduleRecord, meta);
@@ -57,6 +98,12 @@ function renderModule(moduleRecord, meta) {
     }
 
     lines.push(`**Status:** ${capitalize(status)}`, "", description, "");
+
+    if (example) {
+        lines.push("## Usage Example", "", "```tsx", example, "```", "");
+    }
+
+    lines.push(...renderProps(componentProps));
 
     // Component modules list all secondary exports; utility and validation
     // modules list every runtime export because their title is the module name.
@@ -86,16 +133,14 @@ function renderModule(moduleRecord, meta) {
         lines.push("");
     }
 
-    if (example) {
-        lines.push("## Usage Example", "", "```tsx", example, "```", "");
-    }
-
     return `${lines.join("\n").trim()}\n`;
 }
 
 function generateDocs() {
     const meta = loadComponentMeta();
     const modules = loadPublicModules();
+    const propsByModule = loadComponentProps(modules);
+    const catalog = buildCatalog(modules, meta, propsByModule);
 
     fs.mkdirSync(DOCS_DIR, { recursive: true });
 
@@ -106,10 +151,16 @@ function generateDocs() {
         const docName = getDocName(moduleRecord);
         const fileName = `${docName}.md`;
         const outputPath = path.join(DOCS_DIR, fileName);
-        fs.writeFileSync(outputPath, renderModule(moduleRecord, meta), "utf-8");
+        fs.writeFileSync(
+            outputPath,
+            renderModule(moduleRecord, meta, propsByModule.get(moduleRecord.key) ?? []),
+            "utf-8",
+        );
         generated.push(path.relative(ROOT_DIR, outputPath));
         generatedNames.add(fileName);
     }
+
+    fs.writeFileSync(CATALOG_PATH, `${JSON.stringify(catalog, null, 2)}\n`, "utf-8");
 
     let removed = 0;
     for (const entry of fs.readdirSync(DOCS_DIR, { withFileTypes: true })) {
@@ -123,7 +174,9 @@ function generateDocs() {
     }
 
     const removedSuffix = removed > 0 ? ` Removed ${removed} stale doc${removed === 1 ? "" : "s"}.` : "";
-    console.log(`Generated ${generated.length} component docs from TypeScript source.${removedSuffix}`);
+    console.log(
+        `Generated ${generated.length} component docs and docs/catalog.json from TypeScript source.${removedSuffix}`,
+    );
 }
 
 generateDocs();
