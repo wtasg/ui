@@ -1,27 +1,32 @@
+"use client";
+
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
 
-const cardVariants = cva("rounded-lg border bg-white text-neutral-900", {
-    variants: {
-        variant: {
-            default: "border-neutral-200 shadow-soft",
-            outlined: "border-neutral-300",
-            elevated: "border-transparent shadow-medium",
-            ghost: "border-transparent shadow-none",
+const cardVariants = cva(
+    "rounded-lg border bg-white text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100",
+    {
+        variants: {
+            variant: {
+                default: "border-neutral-200 shadow-soft dark:border-neutral-800",
+                outlined: "border-neutral-300 dark:border-neutral-700",
+                elevated: "border-transparent shadow-medium",
+                ghost: "border-transparent shadow-none",
+            },
+            padding: {
+                none: "",
+                sm: "p-4",
+                default: "p-6",
+                lg: "p-8",
+            },
         },
-        padding: {
-            none: "",
-            sm: "p-4",
-            default: "p-6",
-            lg: "p-8",
+        defaultVariants: {
+            variant: "default",
+            padding: "default",
         },
     },
-    defaultVariants: {
-        variant: "default",
-        padding: "default",
-    },
-});
+);
 
 export interface CardProps
     extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {}
@@ -55,7 +60,11 @@ const CardDescription = React.forwardRef<
     HTMLParagraphElement,
     React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-    <p ref={ref} className={cn("text-sm text-neutral-500", className)} {...props} />
+    <p
+        ref={ref}
+        className={cn("text-sm text-neutral-500 dark:text-neutral-400", className)}
+        {...props}
+    />
 ));
 CardDescription.displayName = "CardDescription";
 

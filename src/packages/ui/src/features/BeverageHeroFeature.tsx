@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
@@ -11,9 +13,9 @@ import { Stack } from "../primitives/Stack";
 const beverageHeroFeatureVariants = cva("relative", {
     variants: {
         background: {
-            default: "bg-white",
-            muted: "bg-neutral-50",
-            primary: "bg-primary-50",
+            default: "bg-white dark:bg-neutral-900",
+            muted: "bg-neutral-50 dark:bg-neutral-900",
+            primary: "bg-primary-50 dark:bg-primary-950",
         },
     },
     defaultVariants: {

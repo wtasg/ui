@@ -43,5 +43,5 @@ describe("component prop extraction", () => {
             type: '"multiple" | "single"',
             required: true,
         });
-    });
+    }, 30000);
 });

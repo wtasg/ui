@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "../utils/cn";
 
@@ -8,15 +10,21 @@ const FormDivider = React.forwardRef<HTMLHRElement, FormDividerProps>(
         if (children) {
             return (
                 <div className={cn("relative flex items-center py-4", className)}>
-                    <div className="flex-grow border-t border-neutral-200" />
-                    <span className="mx-4 flex-shrink text-sm font-medium text-neutral-500">
+                    <div className="flex-grow border-t border-neutral-200 dark:border-neutral-800" />
+                    <span className="mx-4 flex-shrink text-sm font-medium text-neutral-500 dark:text-neutral-400">
                         {children}
                     </span>
-                    <div className="flex-grow border-t border-neutral-200" />
+                    <div className="flex-grow border-t border-neutral-200 dark:border-neutral-800" />
                 </div>
             );
         }
-        return <hr ref={ref} className={cn("border-neutral-200", className)} {...props} />;
+        return (
+            <hr
+                ref={ref}
+                className={cn("border-neutral-200 dark:border-neutral-800", className)}
+                {...props}
+            />
+        );
     },
 );
 

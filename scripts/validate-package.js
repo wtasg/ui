@@ -125,6 +125,29 @@ async function main() {
         }
     }
 
+    for (const entrypoint of ["dist/index.js", "dist/index.cjs"]) {
+        const source = fs.readFileSync(path.join(ROOT_DIR, entrypoint), "utf8");
+        const directives = [];
+        let rest = source.trimStart();
+        while (rest.startsWith('"') || rest.startsWith("'")) {
+            const quote = rest[0];
+            const closingIndex = rest.indexOf(quote, 1);
+            if (closingIndex === -1) {
+                break;
+            }
+            const directive = rest.slice(1, closingIndex);
+            const afterQuote = rest.slice(closingIndex + 1).trimStart();
+            if (!afterQuote.startsWith(";")) {
+                break;
+            }
+            directives.push(directive);
+            rest = afterQuote.slice(1).trimStart();
+        }
+        if (!directives.includes("use client")) {
+            throw new Error(`${entrypoint} is missing the "use client" boundary directive.`);
+        }
+    }
+
     const styles = fs.readFileSync(path.join(ROOT_DIR, "dist/index.css"), "utf8");
     if (!styles.includes("--color-primary-600")) {
         throw new Error("dist/index.css is missing expected design tokens.");

@@ -12,8 +12,11 @@ export default defineConfig({
     sourcemap: true,
     clean: true,
     external: ["react", "react-dom"],
-    treeshake: true,
-    splitting: true,
+    // Rollup-based treeshaking and CJS splitting post-processing strip or relocate
+    // the module-level "use client" directive. esbuild still tree-shakes ESM imports
+    // while bundling, so keep both off to preserve the client boundary in dist.
+    treeshake: false,
+    splitting: false,
     minify: false,
     injectStyle: false, // Don't inject, we want a separate CSS file
     esbuildOptions(options) {

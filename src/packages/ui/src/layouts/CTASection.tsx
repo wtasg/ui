@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
@@ -7,7 +9,8 @@ const ctaSectionVariants = cva("w-full", {
     variants: {
         variant: {
             default: "bg-primary-600 text-white",
-            outline: "border-y border-neutral-200 bg-white text-neutral-900",
+            outline:
+                "border-y border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100",
             dark: "bg-neutral-900 text-white",
             gradient: "bg-gradient-to-r from-primary-600 to-accent-600 text-white",
         },

@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "../utils/cn";
 import { sanitizeLinkHref } from "../utils/url";
@@ -32,7 +34,10 @@ const Footer = React.forwardRef<HTMLElement, FooterProps>(
     ) => (
         <footer
             ref={ref}
-            className={cn("w-full border-t border-neutral-200 bg-white", className)}
+            className={cn(
+                "w-full border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900",
+                className,
+            )}
             {...props}
         >
             <Container>
@@ -42,7 +47,9 @@ const Footer = React.forwardRef<HTMLElement, FooterProps>(
                         <div className="lg:col-span-4">
                             {logo && <div className="mb-4">{logo}</div>}
                             {description && (
-                                <p className="text-sm text-neutral-600">{description}</p>
+                                <p className="text-sm text-neutral-600 dark:text-neutral-300">
+                                    {description}
+                                </p>
                             )}
                             {socialLinks && <div className="mt-4">{socialLinks}</div>}
                         </div>
@@ -52,7 +59,7 @@ const Footer = React.forwardRef<HTMLElement, FooterProps>(
                             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
                                 {columns.map((column, index) => (
                                     <div key={index}>
-                                        <h3 className="mb-3 text-sm font-semibold text-neutral-900">
+                                        <h3 className="mb-3 text-sm font-semibold text-neutral-900 dark:text-neutral-100">
                                             {column.title}
                                         </h3>
                                         <ul className="space-y-2">
@@ -63,7 +70,7 @@ const Footer = React.forwardRef<HTMLElement, FooterProps>(
                                                         {safeHref ? (
                                                             <a
                                                                 href={safeHref}
-                                                                className="text-sm text-neutral-600 transition-colors hover:text-neutral-900"
+                                                                className="text-sm text-neutral-600 dark:text-neutral-300 transition-colors hover:text-neutral-900 dark:hover:text-neutral-100"
                                                             >
                                                                 {link.label}
                                                             </a>
@@ -71,12 +78,12 @@ const Footer = React.forwardRef<HTMLElement, FooterProps>(
                                                             <button
                                                                 type="button"
                                                                 onClick={link.onClick}
-                                                                className="text-sm text-neutral-600 transition-colors hover:text-neutral-900"
+                                                                className="text-sm text-neutral-600 dark:text-neutral-300 transition-colors hover:text-neutral-900 dark:hover:text-neutral-100"
                                                             >
                                                                 {link.label}
                                                             </button>
                                                         ) : (
-                                                            <span className="text-sm text-neutral-600">
+                                                            <span className="text-sm text-neutral-600 dark:text-neutral-300">
                                                                 {link.label}
                                                             </span>
                                                         )}
@@ -93,8 +100,10 @@ const Footer = React.forwardRef<HTMLElement, FooterProps>(
 
                 {/* Bottom bar */}
                 {bottomContent && (
-                    <div className="border-t border-neutral-200 py-6">
-                        <div className="text-center text-sm text-neutral-500">{bottomContent}</div>
+                    <div className="border-t border-neutral-200 dark:border-neutral-800 py-6">
+                        <div className="text-center text-sm text-neutral-500 dark:text-neutral-400">
+                            {bottomContent}
+                        </div>
                     </div>
                 )}
 

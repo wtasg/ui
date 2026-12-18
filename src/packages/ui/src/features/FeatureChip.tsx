@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
@@ -7,7 +9,8 @@ const featureChipVariants = cva(
     {
         variants: {
             variant: {
-                default: "border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-100",
+                default:
+                    "border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800",
                 active: "border-primary-600 bg-primary-600 text-white",
             },
         },

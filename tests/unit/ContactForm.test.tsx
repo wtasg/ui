@@ -161,8 +161,13 @@ describe("ContactForm", () => {
         expect(await screen.findByText("Subject must be 120 characters or fewer.")).toBeTruthy();
 
         const subject = screen.getByLabelText("Subject");
-        expect(subject.getAttribute("aria-describedby")).toBe(
-            "contact-subject-hint contact-subject-error",
+        const describedBy = subject.getAttribute("aria-describedby");
+        expect(describedBy).toMatch(/^contact-.+-subject-hint contact-.+-subject-error$/);
+        expect(document.getElementById(describedBy!.split(" ")[0])?.textContent).toBe(
+            "Optional, up to 120 characters.",
+        );
+        expect(document.getElementById(describedBy!.split(" ")[1])?.textContent).toBe(
+            "Subject must be 120 characters or fewer.",
         );
     });
 

@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Section } from "../primitives/Section";
 import { Container } from "../primitives/Container";

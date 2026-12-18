@@ -43,6 +43,17 @@ export const CATEGORY_INFO = [
             "Composable accessible form primitives, submission controls, the contact form composition, and validation helpers.",
     },
     {
+        id: "theming",
+        label: "Theming",
+        description:
+            "Theme providers, semantic color tokens, dark mode, high-contrast support, and text direction.",
+    },
+    {
+        id: "icons",
+        label: "Icons",
+        description: "Accessible icon wrapper built on the Lucide icon set.",
+    },
+    {
         id: "hooks",
         label: "Hooks",
         description: "Reusable React hooks for disclosure state and responsive media queries.",

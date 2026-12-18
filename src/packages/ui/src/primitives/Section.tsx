@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
@@ -12,10 +14,10 @@ const sectionVariants = cva("w-full", {
             xl: "py-24 md:py-32",
         },
         background: {
-            default: "bg-white",
-            muted: "bg-neutral-50",
-            primary: "bg-primary-50",
-            accent: "bg-accent-50",
+            default: "bg-white dark:bg-neutral-950",
+            muted: "bg-neutral-50 dark:bg-neutral-900",
+            primary: "bg-primary-50 dark:bg-primary-950",
+            accent: "bg-accent-50 dark:bg-accent-950",
             dark: "bg-neutral-900 text-white",
         },
     },

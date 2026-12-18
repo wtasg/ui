@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
@@ -56,12 +58,14 @@ const FeatureSection = React.forwardRef<HTMLElement, FeatureSectionProps>(
                     {(heading || subtitle) && (
                         <div className="mb-12 text-center">
                             {heading && (
-                                <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+                                <h2 className="text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-4xl">
                                     {heading}
                                 </h2>
                             )}
                             {subtitle && (
-                                <p className="mt-4 text-lg text-neutral-600">{subtitle}</p>
+                                <p className="mt-4 text-lg text-neutral-600 dark:text-neutral-300">
+                                    {subtitle}
+                                </p>
                             )}
                         </div>
                     )}
@@ -70,14 +74,16 @@ const FeatureSection = React.forwardRef<HTMLElement, FeatureSectionProps>(
                             {features.map((feature, index) => (
                                 <div key={index} className="flex flex-col items-center text-center">
                                     {feature.icon && (
-                                        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary-100 text-primary-600">
+                                        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary-100 dark:bg-primary-900 text-primary-600 dark:text-primary-400">
                                             {feature.icon}
                                         </div>
                                     )}
-                                    <h3 className="mb-2 text-lg font-semibold text-neutral-900">
+                                    <h3 className="mb-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
                                         {feature.title}
                                     </h3>
-                                    <p className="text-neutral-600">{feature.description}</p>
+                                    <p className="text-neutral-600 dark:text-neutral-300">
+                                        {feature.description}
+                                    </p>
                                 </div>
                             ))}
                         </div>

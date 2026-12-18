@@ -31,12 +31,6 @@ _Also accepts standard HTML/React DOM attributes for the underlying element._
 | --- | --- | --- | --- |
 | `asChild` | `boolean` | No | — |
 | `align` | `"start" \| "center" \| "end"` | No | — |
-| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |
-| `onEscapeKeyDown` | `((event: KeyboardEvent) => void)` | No | — |
-| `onPointerDownOutside` | `((event: PointerDownOutsideEvent) => void)` | No | — |
-| `onFocusOutside` | `((event: FocusOutsideEvent) => void)` | No | — |
-| `onInteractOutside` | `((event: PointerDownOutsideEvent \| FocusOutsideEvent) => void)` | No | — |
-| `onCloseAutoFocus` | `((event: Event) => void)` | No | Event handler called when auto-focusing on close. Can be prevented. |
 | `loop` | `boolean` | No | Whether keyboard navigation should loop around |
 | `side` | `"top" \| "right" \| "bottom" \| "left"` | No | — |
 | `sideOffset` | `number` | No | — |
@@ -48,6 +42,12 @@ _Also accepts standard HTML/React DOM attributes for the underlying element._
 | `sticky` | `Sticky` | No | — |
 | `hideWhenDetached` | `boolean` | No | — |
 | `updatePositionStrategy` | `UpdatePositionStrategy` | No | — |
+| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |
+| `onCloseAutoFocus` | `((event: Event) => void)` | No | Event handler called when auto-focusing on close. Can be prevented. |
+| `onEscapeKeyDown` | `((event: KeyboardEvent) => void)` | No | — |
+| `onPointerDownOutside` | `((event: PointerDownOutsideEvent) => void)` | No | — |
+| `onFocusOutside` | `((event: FocusOutsideEvent) => void)` | No | — |
+| `onInteractOutside` | `((event: PointerDownOutsideEvent \| FocusOutsideEvent) => void)` | No | — |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 
@@ -71,8 +71,8 @@ _Also accepts standard HTML/React DOM attributes for the underlying element._
 | `asChild` | `boolean` | No | — |
 | `onSelect` | `((event: Event) => void)` | No | — |
 | `checked` | `CheckedState` | No | — |
-| `textValue` | `string` | No | — |
 | `onCheckedChange` | `((checked: boolean) => void)` | No | — |
+| `textValue` | `string` | No | — |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 
@@ -136,11 +136,6 @@ _Also accepts standard HTML/React DOM attributes for the underlying element._
 | --- | --- | --- | --- |
 | `asChild` | `boolean` | No | — |
 | `align` | `AlignSubContent` | No | Controls the direction the subcontent appears from its anchor menu item Default: start |
-| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |
-| `onEscapeKeyDown` | `((event: KeyboardEvent) => void)` | No | — |
-| `onPointerDownOutside` | `((event: PointerDownOutsideEvent) => void)` | No | — |
-| `onFocusOutside` | `((event: FocusOutsideEvent) => void)` | No | — |
-| `onInteractOutside` | `((event: PointerDownOutsideEvent \| FocusOutsideEvent) => void)` | No | — |
 | `loop` | `boolean` | No | Whether keyboard navigation should loop around |
 | `sideOffset` | `number` | No | — |
 | `alignOffset` | `number` | No | — |
@@ -151,6 +146,11 @@ _Also accepts standard HTML/React DOM attributes for the underlying element._
 | `sticky` | `Sticky` | No | — |
 | `hideWhenDetached` | `boolean` | No | — |
 | `updatePositionStrategy` | `UpdatePositionStrategy` | No | — |
+| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |
+| `onEscapeKeyDown` | `((event: KeyboardEvent) => void)` | No | — |
+| `onPointerDownOutside` | `((event: PointerDownOutsideEvent) => void)` | No | — |
+| `onFocusOutside` | `((event: FocusOutsideEvent) => void)` | No | — |
+| `onInteractOutside` | `((event: PointerDownOutsideEvent \| FocusOutsideEvent) => void)` | No | — |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 

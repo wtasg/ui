@@ -134,7 +134,11 @@ export const MICROBENCHMARKS = [
         },
         verify(lib) {
             const html = renderToString(React.createElement(lib.ContactForm, null));
-            if (!html.includes("<form") || !html.includes("contact-email")) {
+            if (
+                !html.includes("<form") ||
+                !/id="contact-[^"]*-email"/.test(html) ||
+                !html.includes('name="email"')
+            ) {
                 throw new Error(`ContactForm SSR output was unexpected: ${html.slice(0, 120)}`);
             }
         },

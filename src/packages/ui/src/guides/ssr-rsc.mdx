@@ -4,7 +4,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # SSR and RSC
 
-`@wtasnorg/ui` can be rendered during server-side rendering, but interactive components and browser hooks must be placed inside a client boundary when used with React Server Components.
+`@wtasnorg/ui` can be rendered during server-side rendering and imported into React Server Components. Interactive modules ship `"use client"` boundaries and the package entry is marked as a client entry, so server components can import and render components directly while keeping data fetching, authentication, and other server-only work on the server.
 
 ## Server-side rendering
 
@@ -14,17 +14,35 @@ import { Meta } from "@storybook/addon-docs/blocks";
 import "@wtasnorg/ui/styles.css";
 ```
 
-- Pure presentational primitives such as `Card`, `Heading`, `Text`, `Badge`, and `Button` render without accessing browser globals at module load time.
+- Components do not access `window`, `document`, or other browser globals at module load time, so the initial HTML render is safe during SSR.
 - `cn` and the variant helpers are framework-agnostic and safe to use during rendering.
-- Components use Radix UI and React hooks. Their interactive behavior runs after hydration in the browser.
+- Radix UI behavior, hooks, and event handlers run after hydration in the browser.
+- Components that read media queries return a stable server value and update after hydration. Avoid rendering hydration-sensitive differences from `useMediaQuery` or `ThemeProvider` theme `"system"` when the server and browser color schemes can differ; render a stable placeholder or apply a controlled theme when consistency matters.
 
 ## React Server Components
 
-Under frameworks such as the Next.js App Router, components that use hooks, context, or Radix primitives must be rendered in a client component. Add a `"use client"` boundary in your own module and import the library components there:
+All runtime source modules in `primitives`, `components`, `forms`, `layouts`, `features`, `theming`, and `icons` start with `"use client"`, and `src/packages/ui/src/index.ts` marks the package entry as a client boundary. This keeps client-only features such as hooks, Radix primitives, and event handlers from leaking into server bundles. In Next.js App Router or similar frameworks you can render the components from server components, but interactive behavior and callback props must be defined inside a client component:
+
+```tsx
+// app/page.tsx (Server Component)
+import { Card, CardContent, CardHeader, CardTitle } from "@wtasnorg/ui";
+
+export default function Page() {
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Server-rendered card</CardTitle>
+            </CardHeader>
+            <CardContent>Static content can render from a server component.</CardContent>
+        </Card>
+    );
+}
+```
 
 ```tsx
 "use client";
 
+import { useState } from "react";
 import {
     Button,
     Dialog,
@@ -35,8 +53,10 @@ import {
 } from "@wtasnorg/ui";
 
 export function ClientDialog() {
+    const [open, setOpen] = useState(false);
+
     return (
-        <Dialog>
+        <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
                 <Button>Open dialog</Button>
             </DialogTrigger>
@@ -50,27 +70,36 @@ export function ClientDialog() {
 }
 ```
 
-Keep server components responsible for data fetching and layout, then pass serializable props into client wrappers that render interactive components.
+Keep server components responsible for data fetching and layout, then pass serializable props into client wrappers that own local state and event handlers.
 
-## Hooks in server-rendered apps
+## Hooks and theming in server-rendered apps
 
 - `useDisclosure` uses React state and callbacks and must run in a client component.
 - `useMediaQuery` subscribes to `window.matchMedia` in `useEffect`. During SSR it returns `false`, so expect the first server render to use the non-matching branch and update after hydration.
+- `ThemeProvider` accepts controlled or default `theme`, `contrast`, and `direction`. Its wrapper emits `data-theme`, `data-contrast`, and `dir`; `useTheme` must be called inside a client component below the provider.
+- `useFormAdapter` and the React Hook Form / Zod adapters run inside client components because they create form state and callbacks.
 - Avoid branching on viewport values during the initial render when hydration mismatch would be visible. Prefer CSS responsive utilities or render a stable placeholder until the media query resolves.
 
 ```tsx
 "use client";
 
-import { useMediaQuery } from "@wtasnorg/ui";
+import { useMediaQuery, useTheme } from "@wtasnorg/ui";
 
 export function ViewportLabel() {
     const isDesktop = useMediaQuery("(min-width: 768px)");
-    return <span>{isDesktop ? "Desktop" : "Compact"}</span>;
+    const { resolvedTheme, direction } = useTheme();
+
+    return (
+        <span data-theme={resolvedTheme} dir={direction}>
+            {isDesktop ? "Desktop" : "Compact"}
+        </span>
+    );
 }
 ```
 
 ## Styles and hydration
 
 - Import `@wtasnorg/ui/styles.css` once; do not re-import per component.
-- Apply theme tokens in the application stylesheet rather than mutating `document` during render.
-- Verify hydration in your framework's development build, especially when mixing `useMediaQuery` with server-rendered markup.
+- Apply theme attributes through `ThemeProvider` or application markup rather than mutating `document` during render.
+- Dark mode follows `[data-theme="dark"]` and high contrast follows `[data-contrast="high"]`, so server-rendered attributes and hydrated state agree when using controlled theme values.
+- Verify hydration in your framework's development build, especially when mixing `useMediaQuery` or theme `"system"` with server-rendered markup.

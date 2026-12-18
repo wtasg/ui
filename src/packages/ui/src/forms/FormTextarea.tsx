@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "../utils/cn";
 import { baseInputClasses } from "./FormInput";
@@ -14,7 +16,9 @@ const FormTextarea = React.forwardRef<HTMLTextAreaElement, FormTextareaProps>(
                 className={cn(
                     baseInputClasses,
                     "min-h-30 resize-y py-3",
-                    hasError ? "border-red-500 focus:ring-red-500" : "border-neutral-300",
+                    hasError
+                        ? "border-red-500 focus:ring-red-500"
+                        : "border-neutral-300 dark:border-neutral-700",
                     className,
                 )}
                 {...props}

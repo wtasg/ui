@@ -1,8 +1,10 @@
+"use client";
+
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
 
-const dividerVariants = cva("shrink-0 bg-neutral-200", {
+const dividerVariants = cva("shrink-0 bg-neutral-200 dark:bg-neutral-800", {
     variants: {
         orientation: {
             horizontal: "h-px w-full",

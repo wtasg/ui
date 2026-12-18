@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Section } from "../primitives/Section";
 import { Container } from "../primitives/Container";
@@ -76,7 +78,7 @@ const ProductSideScrollFeature = React.forwardRef<HTMLElement, ProductSideScroll
                                     >
                                         <Card variant="default" className="h-full" padding="none">
                                             <CardHeader className="p-4 pb-0">
-                                                <div className="aspect-square overflow-hidden rounded-md bg-neutral-100">
+                                                <div className="aspect-square overflow-hidden rounded-md bg-neutral-100 dark:bg-neutral-800">
                                                     {safeImageSrc ? (
                                                         <img
                                                             src={safeImageSrc}
@@ -84,7 +86,7 @@ const ProductSideScrollFeature = React.forwardRef<HTMLElement, ProductSideScroll
                                                             className="h-full w-full object-cover"
                                                         />
                                                     ) : (
-                                                        <div className="flex h-full w-full items-center justify-center text-neutral-400">
+                                                        <div className="flex h-full w-full items-center justify-center text-neutral-400 dark:text-neutral-500">
                                                             <Text as="span" color="muted" size="sm">
                                                                 No image
                                                             </Text>

@@ -336,4 +336,39 @@ describe("layout sections", () => {
 
         expect(screen.getByRole("button", { name: "Custom action" })).toBeTruthy();
     });
+
+    it("collapses the sticky header based on scroll position", () => {
+        const onCollapsedChange = vi.fn();
+        Object.defineProperty(window, "scrollY", { value: 0, writable: true, configurable: true });
+        render(
+            <StickyHeader
+                collapseOnScroll
+                scrollThreshold={20}
+                onCollapsedChange={onCollapsedChange}
+            />,
+        );
+        expect(screen.getByText("BRAND")).toBeTruthy();
+
+        window.scrollY = 100;
+        fireEvent.scroll(window);
+        expect(screen.getByText("Brand / Bread / Crumbs")).toBeTruthy();
+        expect(onCollapsedChange).toHaveBeenCalledWith(true);
+
+        window.scrollY = 0;
+        fireEvent.scroll(window);
+        expect(screen.getByText("BRAND")).toBeTruthy();
+        expect(onCollapsedChange).toHaveBeenCalledWith(false);
+    });
+
+    it("respects controlled collapsed state and ignores scroll updates", () => {
+        Object.defineProperty(window, "scrollY", {
+            value: 200,
+            writable: true,
+            configurable: true,
+        });
+        render(<StickyHeader collapsed={false} collapseOnScroll scrollThreshold={10} />);
+        expect(screen.getByText("BRAND")).toBeTruthy();
+        fireEvent.scroll(window);
+        expect(screen.getByText("BRAND")).toBeTruthy();
+    });
 });

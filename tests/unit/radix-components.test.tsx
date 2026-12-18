@@ -153,9 +153,9 @@ describe("Radix component wrappers", () => {
             </DropdownMenu>,
         );
 
-        expect(screen.getByText("Workspace").className).toContain("pl-8");
-        expect(screen.getByText("More options").className).toContain("pl-8");
+        expect(screen.getByText("Workspace").className).toContain("ps-8");
+        expect(screen.getByText("More options").className).toContain("ps-8");
         expect(await screen.findByText("Nested item")).toBeTruthy();
-        expect(screen.getByText("Nested item").className).toContain("pl-8");
+        expect(screen.getByText("Nested item").className).toContain("ps-8");
     });
 });

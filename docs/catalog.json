@@ -27,6 +27,16 @@
       "description": "Composable accessible form primitives, submission controls, the contact form composition, and validation helpers."
     },
     {
+      "id": "theming",
+      "label": "Theming",
+      "description": "Theme providers, semantic color tokens, dark mode, high-contrast support, and text direction."
+    },
+    {
+      "id": "icons",
+      "label": "Icons",
+      "description": "Accessible icon wrapper built on the Lucide icon set."
+    },
+    {
       "id": "hooks",
       "label": "Hooks",
       "description": "Reusable React hooks for disclosure state and responsive media queries."
@@ -38,6 +48,69 @@
     }
   ],
   "modules": [
+    {
+      "key": "Alert",
+      "docName": "Alert",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Inline semantic alert with info, success, warning, and destructive variants plus title and description helpers.",
+      "example": null,
+      "exports": [
+        {
+          "name": "Alert",
+          "kind": "component",
+          "description": "Inline status message with semantic alert styling."
+        },
+        {
+          "name": "AlertDescription",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "AlertTitle",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "alertVariants",
+          "kind": "utility",
+          "description": null
+        }
+      ],
+      "types": [
+        {
+          "name": "AlertProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Alert",
+          "props": [
+            {
+              "name": "variant",
+              "type": "\"success\" | \"warning\" | \"default\" | \"destructive\" | \"info\" | null",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "AlertDescription",
+          "props": [],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "AlertTitle",
+          "props": [],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/Inputs and feedback",
+      "storyId": "primitives-inputs-and-feedback--docs",
+      "storyFile": "primitives/AdditionalPrimitives.stories.tsx"
+    },
     {
       "key": "Avatar",
       "docName": "Avatar",
@@ -678,6 +751,86 @@
       "storyFile": "primitives/Card.stories.tsx"
     },
     {
+      "key": "Checkbox",
+      "docName": "Checkbox",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Accessible checkbox with checked, indeterminate, disabled, and form states plus optional label and description.",
+      "example": "import { Checkbox } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Checkbox\n      label=\"Email notifications\"\n      description=\"Receive updates about your account.\"\n      defaultChecked\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "Checkbox",
+          "kind": "component",
+          "description": "Accessible checkbox with optional label and description."
+        }
+      ],
+      "types": [
+        {
+          "name": "CheckboxProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Checkbox",
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Primary label rendered next to the checkbox."
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Supporting description rendered below the label."
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultChecked",
+              "type": "CheckedState",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "checked",
+              "type": "CheckedState",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onCheckedChange",
+              "type": "((checked: CheckedState) => void)",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/Inputs and feedback",
+      "storyId": "primitives-inputs-and-feedback--docs",
+      "storyFile": "primitives/AdditionalPrimitives.stories.tsx"
+    },
+    {
       "key": "Container",
       "docName": "Container",
       "category": "primitives",
@@ -929,6 +1082,267 @@
       "storyFile": "primitives/Input.stories.tsx"
     },
     {
+      "key": "Label",
+      "docName": "Label",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Accessible form label built on Radix Label with optional required indicator.",
+      "example": null,
+      "exports": [
+        {
+          "name": "Label",
+          "kind": "component",
+          "description": "Accessible form label built on Radix Label with an optional required indicator."
+        }
+      ],
+      "types": [
+        {
+          "name": "LabelProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Label",
+          "props": [
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "description": "Displays a required indicator after the label text."
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/Inputs and feedback",
+      "storyId": "primitives-inputs-and-feedback--docs",
+      "storyFile": "primitives/AdditionalPrimitives.stories.tsx"
+    },
+    {
+      "key": "Progress",
+      "docName": "Progress",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Accessible determinate or indeterminate progress bar with customizable indicator styling.",
+      "example": null,
+      "exports": [
+        {
+          "name": "Progress",
+          "kind": "component",
+          "description": "Accessible determinate progress bar. Omit or pass `null` for an indeterminate bar."
+        }
+      ],
+      "types": [
+        {
+          "name": "ProgressProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Progress",
+          "props": [
+            {
+              "name": "indicatorClassName",
+              "type": "string",
+              "required": false,
+              "description": "Optional class name for the filled progress indicator."
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "number | null",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "getValueLabel",
+              "type": "((value: number, max: number) => string)",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/Inputs and feedback",
+      "storyId": "primitives-inputs-and-feedback--docs",
+      "storyFile": "primitives/AdditionalPrimitives.stories.tsx"
+    },
+    {
+      "key": "RadioGroup",
+      "docName": "RadioGroup",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Mutually exclusive radio group and radio item components with optional labels and descriptions.",
+      "example": null,
+      "exports": [
+        {
+          "name": "RadioGroup",
+          "kind": "component",
+          "description": "Group for mutually exclusive radio options."
+        },
+        {
+          "name": "RadioGroupItem",
+          "kind": "component",
+          "description": "Individual radio option with optional label and description."
+        }
+      ],
+      "types": [
+        {
+          "name": "RadioGroupItemProps",
+          "description": null
+        },
+        {
+          "name": "RadioGroupProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "RadioGroup",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "form",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "string | null",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "dir",
+              "type": "Direction",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "orientation",
+              "type": "Orientation",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "loop",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void)",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "RadioGroupItem",
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "ReactNode",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "checked",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/Inputs and feedback",
+      "storyId": "primitives-inputs-and-feedback--docs",
+      "storyFile": "primitives/AdditionalPrimitives.stories.tsx"
+    },
+    {
       "key": "Section",
       "docName": "Section",
       "category": "primitives",
@@ -982,6 +1396,600 @@
       "storyTitle": "Primitives/Section",
       "storyId": "primitives-section--docs",
       "storyFile": "primitives/Section.stories.tsx"
+    },
+    {
+      "key": "Select",
+      "docName": "Select",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Accessible custom select built on Radix Select with trigger, portal content, groups, labels, items, and separators.",
+      "example": "import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Select defaultValue=\"design\">\n      <SelectTrigger aria-label=\"Team\">\n        <SelectValue placeholder=\"Select a team\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"design\">Design</SelectItem>\n        <SelectItem value=\"engineering\">Engineering</SelectItem>\n      </SelectContent>\n    </Select>\n  );\n}",
+      "exports": [
+        {
+          "name": "Select",
+          "kind": "component",
+          "description": "Accessible custom select built on Radix Select with trigger, portal content, groups, labels, items, and separators."
+        },
+        {
+          "name": "SelectContent",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "SelectGroup",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "SelectItem",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "SelectLabel",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "SelectSeparator",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "SelectTrigger",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "SelectValue",
+          "kind": "component",
+          "description": null
+        }
+      ],
+      "types": [],
+      "props": [
+        {
+          "name": "Select",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "dir",
+              "type": "Direction",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "autoComplete",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "form",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void)",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        },
+        {
+          "name": "SelectContent",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "align",
+              "type": "\"start\" | \"center\" | \"end\"",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "side",
+              "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "sideOffset",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "alignOffset",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "arrowPadding",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "avoidCollisions",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "collisionBoundary",
+              "type": "Boundary | Boundary[]",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "collisionPadding",
+              "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "collisionStrategy",
+              "type": "CollisionStrategy",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "sticky",
+              "type": "Sticky",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "hideWhenDetached",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "updatePositionStrategy",
+              "type": "UpdatePositionStrategy",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "forceMount",
+              "type": "true",
+              "required": false,
+              "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+            },
+            {
+              "name": "onCloseAutoFocus",
+              "type": "((event: Event) => void)",
+              "required": false,
+              "description": "Event handler called when auto-focusing on close. Can be prevented."
+            },
+            {
+              "name": "onEscapeKeyDown",
+              "type": "((event: KeyboardEvent) => void)",
+              "required": false,
+              "description": "Event handler called when the escape key is down. Can be prevented."
+            },
+            {
+              "name": "onPointerDownOutside",
+              "type": "((event: PointerDownOutsideEvent) => void)",
+              "required": false,
+              "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
+            },
+            {
+              "name": "position",
+              "type": "Position",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "SelectGroup",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "SelectItem",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "textValue",
+              "type": "string",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "SelectLabel",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "SelectSeparator",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "SelectTrigger",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "SelectValue",
+          "props": [
+            {
+              "name": "placeholder",
+              "type": "ReactNode",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/Inputs and feedback",
+      "storyId": "primitives-inputs-and-feedback--docs",
+      "storyFile": "primitives/AdditionalPrimitives.stories.tsx"
+    },
+    {
+      "key": "Skeleton",
+      "docName": "Skeleton",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Animated loading placeholder with rectangle, circle, and text shapes.",
+      "example": null,
+      "exports": [
+        {
+          "name": "Skeleton",
+          "kind": "component",
+          "description": "Loading placeholder used while content is being fetched."
+        },
+        {
+          "name": "skeletonVariants",
+          "kind": "utility",
+          "description": null
+        }
+      ],
+      "types": [
+        {
+          "name": "SkeletonProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Skeleton",
+          "props": [
+            {
+              "name": "shape",
+              "type": "\"text\" | \"rectangle\" | \"circle\" | null",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/Inputs and feedback",
+      "storyId": "primitives-inputs-and-feedback--docs",
+      "storyFile": "primitives/AdditionalPrimitives.stories.tsx"
+    },
+    {
+      "key": "Slider",
+      "docName": "Slider",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Accessible single-value or range slider with optional value display and custom formatting.",
+      "example": null,
+      "exports": [
+        {
+          "name": "Slider",
+          "kind": "component",
+          "description": "Accessible single or range slider with optional value display."
+        }
+      ],
+      "types": [
+        {
+          "name": "SliderProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Slider",
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "number[]",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultValue",
+              "type": "number[]",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: number[]) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "showValue",
+              "type": "boolean",
+              "required": false,
+              "description": "Displays the current value next to the slider."
+            },
+            {
+              "name": "formatValue",
+              "type": "((value: number) => string)",
+              "required": false,
+              "description": "Custom formatter for the displayed value."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "form",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "dir",
+              "type": "Direction",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "step",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "min",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "orientation",
+              "type": "Orientation",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "inverted",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "thumbAlignment",
+              "type": "ThumbAlignment",
+              "required": false,
+              "description": "How thumbs are positioned at the slider's edges and how they follow the pointer while dragging. - `'edge-proportional'`: Thumbs stop at the slider's edges, staying within its bounds. The value is proportional to the pointer's position along the whole slider, so pressing 25% of the way along always sets 25% of the range, regardless of thumb size or where a thumb was grabbed. To stay within bounds, a dragged thumb moves slightly less than the pointer. - `'edge'`: Thumbs stop at the slider's edges, staying within its bounds. Pressing the track moves a thumb's center to the pointer, and a dragged thumb keeps the point where it was grabbed under the pointer. - `'center'`: Thumbs are centered on the slider's edges at the minimum and maximum values, extending past them."
+            },
+            {
+              "name": "minStepsBetweenThumbs",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "preserveThumbOrder",
+              "type": "boolean",
+              "required": false,
+              "description": "When `true`, thumbs keep their relative order and won't cross over one another while dragging. Each thumb is constrained to the values of its neighbors instead of swapping positions when dragged past them."
+            },
+            {
+              "name": "onValueCommit",
+              "type": "((value: number[]) => void)",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/Inputs and feedback",
+      "storyId": "primitives-inputs-and-feedback--docs",
+      "storyFile": "primitives/AdditionalPrimitives.stories.tsx"
+    },
+    {
+      "key": "Spinner",
+      "docName": "Spinner",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Accessible loading spinner with size variants and a screen-reader status label.",
+      "example": null,
+      "exports": [
+        {
+          "name": "Spinner",
+          "kind": "component",
+          "description": "Loading spinner with a screen-reader status label."
+        },
+        {
+          "name": "spinnerVariants",
+          "kind": "utility",
+          "description": null
+        }
+      ],
+      "types": [
+        {
+          "name": "SpinnerProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Spinner",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "description": "Accessible status text announced to assistive technology."
+            },
+            {
+              "name": "size",
+              "type": "\"default\" | \"sm\" | \"lg\" | \"xl\" | null",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/Inputs and feedback",
+      "storyId": "primitives-inputs-and-feedback--docs",
+      "storyFile": "primitives/AdditionalPrimitives.stories.tsx"
     },
     {
       "key": "Stack",
@@ -1049,6 +2057,86 @@
       "storyTitle": "Primitives/Stack",
       "storyId": "primitives-stack--docs",
       "storyFile": "primitives/Stack.stories.tsx"
+    },
+    {
+      "key": "Switch",
+      "docName": "Switch",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Accessible on/off switch with optional label, description, and controlled or uncontrolled state.",
+      "example": null,
+      "exports": [
+        {
+          "name": "Switch",
+          "kind": "component",
+          "description": "Accessible on/off switch with optional label and description."
+        }
+      ],
+      "types": [
+        {
+          "name": "SwitchProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Switch",
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "ReactNode",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultChecked",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "checked",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onCheckedChange",
+              "type": "((checked: boolean) => void)",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/Inputs and feedback",
+      "storyId": "primitives-inputs-and-feedback--docs",
+      "storyFile": "primitives/AdditionalPrimitives.stories.tsx"
     },
     {
       "key": "Text",
@@ -1317,6 +2405,559 @@
       "storyFile": "components/Accordion.stories.tsx"
     },
     {
+      "key": "AspectRatio",
+      "docName": "AspectRatio",
+      "category": "components",
+      "status": "stable",
+      "description": "Layout component that constrains children to a fixed width-to-height ratio.",
+      "example": null,
+      "exports": [
+        {
+          "name": "AspectRatio",
+          "kind": "component",
+          "description": "Constrains children to a fixed width-to-height ratio."
+        }
+      ],
+      "types": [
+        {
+          "name": "AspectRatioProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "AspectRatio",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "ratio",
+              "type": "number",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Components/Overlays and disclosure",
+      "storyId": "components-overlays-and-disclosure--docs",
+      "storyFile": "components/Overlays.stories.tsx"
+    },
+    {
+      "key": "Calendar",
+      "docName": "Calendar",
+      "category": "components",
+      "status": "stable",
+      "description": "Accessible month calendar for single date selection with min/max bounds, weekend disabling, and controlled month navigation.",
+      "example": "import { Calendar } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return <Calendar defaultMonth={new Date(2027, 0, 1)} onChange={(date) => console.log(date)} />;\n}",
+      "exports": [
+        {
+          "name": "Calendar",
+          "kind": "component",
+          "description": "Accessible month calendar for picking a single date."
+        }
+      ],
+      "types": [
+        {
+          "name": "CalendarProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Calendar",
+          "props": [
+            {
+              "name": "value",
+              "type": "Date | null",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultValue",
+              "type": "Date | null",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onChange",
+              "type": "((date: Date) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "month",
+              "type": "Date",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultMonth",
+              "type": "Date",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onMonthChange",
+              "type": "((month: Date) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "minDate",
+              "type": "Date",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "maxDate",
+              "type": "Date",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "disableWeekends",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Components/Date and command",
+      "storyId": "components-date-and-command--docs",
+      "storyFile": "components/DateAndCommand.stories.tsx"
+    },
+    {
+      "key": "Collapsible",
+      "docName": "Collapsible",
+      "category": "components",
+      "status": "stable",
+      "description": "Accessible collapsible content region with trigger and animated content helpers.",
+      "example": null,
+      "exports": [
+        {
+          "name": "Collapsible",
+          "kind": "component",
+          "description": "Accessible collapsible content region with trigger and animated content helpers."
+        },
+        {
+          "name": "CollapsibleContent",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "CollapsibleTrigger",
+          "kind": "component",
+          "description": null
+        }
+      ],
+      "types": [],
+      "props": [
+        {
+          "name": "Collapsible",
+          "props": [
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "CollapsibleContent",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "forceMount",
+              "type": "true",
+              "required": false,
+              "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "CollapsibleTrigger",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Components/Overlays and disclosure",
+      "storyId": "components-overlays-and-disclosure--docs",
+      "storyFile": "components/Overlays.stories.tsx"
+    },
+    {
+      "key": "Combobox",
+      "docName": "Combobox",
+      "category": "components",
+      "status": "stable",
+      "description": "Searchable combobox with filtering, keyboard navigation, descriptions, disabled options, and optional clear action.",
+      "example": null,
+      "exports": [
+        {
+          "name": "Combobox",
+          "kind": "component",
+          "description": "Searchable combobox with keyboard navigation, filtering, and optional clear action."
+        }
+      ],
+      "types": [
+        {
+          "name": "ComboboxOption",
+          "description": null
+        },
+        {
+          "name": "ComboboxProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Combobox",
+          "props": [
+            {
+              "name": "options",
+              "type": "ComboboxOption[]",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "string | null",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultValue",
+              "type": "string | null",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onChange",
+              "type": "((value: string | null) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "inputValue",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultInputValue",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onInputChange",
+              "type": "((value: string) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "emptyMessage",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "allowClear",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Components/Date and command",
+      "storyId": "components-date-and-command--docs",
+      "storyFile": "components/DateAndCommand.stories.tsx"
+    },
+    {
+      "key": "CommandPalette",
+      "docName": "CommandPalette",
+      "category": "components",
+      "status": "stable",
+      "description": "Accessible command palette dialog with search filtering, grouping, keyboard navigation, and disabled items.",
+      "example": "import { CommandPalette } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CommandPalette\n      defaultOpen\n      items={[\n        { id: \"docs\", label: \"Open documentation\", onSelect: () => console.log(\"docs\") },\n        { id: \"new\", label: \"Create project\", onSelect: () => console.log(\"new\") },\n      ]}\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "CommandPalette",
+          "kind": "component",
+          "description": "Accessible command palette with search, keyboard navigation, grouping, and disabled item handling."
+        }
+      ],
+      "types": [
+        {
+          "name": "CommandPaletteItem",
+          "description": null
+        },
+        {
+          "name": "CommandPaletteProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "CommandPalette",
+          "props": [
+            {
+              "name": "items",
+              "type": "CommandPaletteItem[]",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultQuery",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onQueryChange",
+              "type": "((query: string) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "emptyMessage",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Components/Date and command",
+      "storyId": "components-date-and-command--docs",
+      "storyFile": "components/DateAndCommand.stories.tsx"
+    },
+    {
+      "key": "DatePicker",
+      "docName": "DatePicker",
+      "category": "components",
+      "status": "stable",
+      "description": "Popover date picker combining Calendar with a formatted trigger, optional label, and clear action.",
+      "example": "import { DatePicker } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [date, setDate] = React.useState<Date | null>(new Date());\n  return <DatePicker label=\"Due date\" value={date} onChange={setDate} />;\n}",
+      "exports": [
+        {
+          "name": "DatePicker",
+          "kind": "component",
+          "description": "Popover date picker built on Calendar with optional label and clear action."
+        }
+      ],
+      "types": [
+        {
+          "name": "DatePickerProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "DatePicker",
+          "props": [
+            {
+              "name": "value",
+              "type": "Date | null",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultValue",
+              "type": "Date | null",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onChange",
+              "type": "((date: Date | null) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "minDate",
+              "type": "Date",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "maxDate",
+              "type": "Date",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "formatDate",
+              "type": "((date: Date) => string)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "ReactNode",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Components/Date and command",
+      "storyId": "components-date-and-command--docs",
+      "storyFile": "components/DateAndCommand.stories.tsx"
+    },
+    {
       "key": "Dialog",
       "docName": "Dialog",
       "category": "components",
@@ -1495,10 +3136,10 @@
               "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
             },
             {
-              "name": "deferPointerDownOutside",
-              "type": "boolean",
+              "name": "onCloseAutoFocus",
+              "type": "((event: Event) => void)",
               "required": false,
-              "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
+              "description": "Event handler called when auto-focusing on close. Can be prevented."
             },
             {
               "name": "onEscapeKeyDown",
@@ -1511,6 +3152,12 @@
               "type": "((event: PointerDownOutsideEvent) => void)",
               "required": false,
               "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
+            },
+            {
+              "name": "deferPointerDownOutside",
+              "type": "boolean",
+              "required": false,
+              "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
             },
             {
               "name": "onFocusOutside",
@@ -1529,12 +3176,6 @@
               "type": "((event: Event) => void)",
               "required": false,
               "description": "Event handler called when auto-focusing on open. Can be prevented."
-            },
-            {
-              "name": "onCloseAutoFocus",
-              "type": "((event: Event) => void)",
-              "required": false,
-              "description": "Event handler called when auto-focusing on close. Can be prevented."
             }
           ],
           "inheritsDomAttributes": true
@@ -1734,42 +3375,6 @@
               "description": ""
             },
             {
-              "name": "forceMount",
-              "type": "true",
-              "required": false,
-              "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
-            },
-            {
-              "name": "onEscapeKeyDown",
-              "type": "((event: KeyboardEvent) => void)",
-              "required": false,
-              "description": ""
-            },
-            {
-              "name": "onPointerDownOutside",
-              "type": "((event: PointerDownOutsideEvent) => void)",
-              "required": false,
-              "description": ""
-            },
-            {
-              "name": "onFocusOutside",
-              "type": "((event: FocusOutsideEvent) => void)",
-              "required": false,
-              "description": ""
-            },
-            {
-              "name": "onInteractOutside",
-              "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
-              "required": false,
-              "description": ""
-            },
-            {
-              "name": "onCloseAutoFocus",
-              "type": "((event: Event) => void)",
-              "required": false,
-              "description": "Event handler called when auto-focusing on close. Can be prevented."
-            },
-            {
               "name": "loop",
               "type": "boolean",
               "required": false,
@@ -1832,6 +3437,42 @@
             {
               "name": "updatePositionStrategy",
               "type": "UpdatePositionStrategy",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "forceMount",
+              "type": "true",
+              "required": false,
+              "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+            },
+            {
+              "name": "onCloseAutoFocus",
+              "type": "((event: Event) => void)",
+              "required": false,
+              "description": "Event handler called when auto-focusing on close. Can be prevented."
+            },
+            {
+              "name": "onEscapeKeyDown",
+              "type": "((event: KeyboardEvent) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onPointerDownOutside",
+              "type": "((event: PointerDownOutsideEvent) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onFocusOutside",
+              "type": "((event: FocusOutsideEvent) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onInteractOutside",
+              "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
               "required": false,
               "description": ""
             }
@@ -1902,14 +3543,14 @@
               "description": ""
             },
             {
-              "name": "textValue",
-              "type": "string",
+              "name": "onCheckedChange",
+              "type": "((checked: boolean) => void)",
               "required": false,
               "description": ""
             },
             {
-              "name": "onCheckedChange",
-              "type": "((checked: boolean) => void)",
+              "name": "textValue",
+              "type": "string",
               "required": false,
               "description": ""
             }
@@ -2069,36 +3710,6 @@
               "description": "Controls the direction the subcontent appears from its anchor menu item Default: start"
             },
             {
-              "name": "forceMount",
-              "type": "true",
-              "required": false,
-              "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
-            },
-            {
-              "name": "onEscapeKeyDown",
-              "type": "((event: KeyboardEvent) => void)",
-              "required": false,
-              "description": ""
-            },
-            {
-              "name": "onPointerDownOutside",
-              "type": "((event: PointerDownOutsideEvent) => void)",
-              "required": false,
-              "description": ""
-            },
-            {
-              "name": "onFocusOutside",
-              "type": "((event: FocusOutsideEvent) => void)",
-              "required": false,
-              "description": ""
-            },
-            {
-              "name": "onInteractOutside",
-              "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
-              "required": false,
-              "description": ""
-            },
-            {
               "name": "loop",
               "type": "boolean",
               "required": false,
@@ -2155,6 +3766,36 @@
             {
               "name": "updatePositionStrategy",
               "type": "UpdatePositionStrategy",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "forceMount",
+              "type": "true",
+              "required": false,
+              "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+            },
+            {
+              "name": "onEscapeKeyDown",
+              "type": "((event: KeyboardEvent) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onPointerDownOutside",
+              "type": "((event: PointerDownOutsideEvent) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onFocusOutside",
+              "type": "((event: FocusOutsideEvent) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onInteractOutside",
+              "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
               "required": false,
               "description": ""
             }
@@ -2219,6 +3860,205 @@
       "storyTitle": "Components/Dropdown menu",
       "storyId": "components-dropdown-menu--docs",
       "storyFile": "components/DropdownMenu.stories.tsx"
+    },
+    {
+      "key": "HoverCard",
+      "docName": "HoverCard",
+      "category": "components",
+      "status": "stable",
+      "description": "Accessible hover and focus card with portal content and configurable alignment.",
+      "example": null,
+      "exports": [
+        {
+          "name": "HoverCard",
+          "kind": "component",
+          "description": "Accessible hover and focus card with portal content and configurable alignment."
+        },
+        {
+          "name": "HoverCardContent",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "HoverCardTrigger",
+          "kind": "component",
+          "description": null
+        }
+      ],
+      "types": [],
+      "props": [
+        {
+          "name": "HoverCard",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "openDelay",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "closeDelay",
+              "type": "number",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        },
+        {
+          "name": "HoverCardContent",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "align",
+              "type": "\"start\" | \"center\" | \"end\"",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "side",
+              "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "sideOffset",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "alignOffset",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "arrowPadding",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "avoidCollisions",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "collisionBoundary",
+              "type": "Boundary | Boundary[]",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "collisionPadding",
+              "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "collisionStrategy",
+              "type": "CollisionStrategy",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "sticky",
+              "type": "Sticky",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "hideWhenDetached",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "updatePositionStrategy",
+              "type": "UpdatePositionStrategy",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "forceMount",
+              "type": "true",
+              "required": false,
+              "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+            },
+            {
+              "name": "onEscapeKeyDown",
+              "type": "((event: KeyboardEvent) => void)",
+              "required": false,
+              "description": "Event handler called when the escape key is down. Can be prevented."
+            },
+            {
+              "name": "onPointerDownOutside",
+              "type": "((event: PointerDownOutsideEvent) => void)",
+              "required": false,
+              "description": "Event handler called when the a `pointerdown` event happens outside of the `HoverCard`. Can be prevented."
+            },
+            {
+              "name": "onFocusOutside",
+              "type": "((event: FocusOutsideEvent) => void)",
+              "required": false,
+              "description": "Event handler called when the focus moves outside of the `HoverCard`. Can be prevented."
+            },
+            {
+              "name": "onInteractOutside",
+              "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+              "required": false,
+              "description": "Event handler called when an interaction happens outside the `HoverCard`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "HoverCardTrigger",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Components/Overlays and disclosure",
+      "storyId": "components-overlays-and-disclosure--docs",
+      "storyFile": "components/Overlays.stories.tsx"
     },
     {
       "key": "NavigationMenu",
@@ -2382,12 +4222,6 @@
               "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
             },
             {
-              "name": "deferPointerDownOutside",
-              "type": "boolean",
-              "required": false,
-              "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
-            },
-            {
               "name": "onEscapeKeyDown",
               "type": "((event: KeyboardEvent) => void)",
               "required": false,
@@ -2398,6 +4232,12 @@
               "type": "((event: PointerDownOutsideEvent) => void)",
               "required": false,
               "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
+            },
+            {
+              "name": "deferPointerDownOutside",
+              "type": "boolean",
+              "required": false,
+              "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
             },
             {
               "name": "onFocusOutside",
@@ -2490,6 +4330,626 @@
       "storyTitle": "Components/Navigation menu",
       "storyId": "components-navigation-menu--docs",
       "storyFile": "components/NavigationMenu.stories.tsx"
+    },
+    {
+      "key": "Popover",
+      "docName": "Popover",
+      "category": "components",
+      "status": "stable",
+      "description": "Accessible anchored popover with portal content, trigger, anchor, and close helpers.",
+      "example": null,
+      "exports": [
+        {
+          "name": "Popover",
+          "kind": "component",
+          "description": "Accessible anchored popover with portal content, trigger, anchor, and close helpers."
+        },
+        {
+          "name": "PopoverAnchor",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "PopoverClose",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "PopoverContent",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "PopoverTrigger",
+          "kind": "component",
+          "description": null
+        }
+      ],
+      "types": [],
+      "props": [
+        {
+          "name": "Popover",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "modal",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        },
+        {
+          "name": "PopoverAnchor",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "virtualRef",
+              "type": "RefObject<Measurable | null>",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "PopoverClose",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "PopoverContent",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "align",
+              "type": "\"start\" | \"center\" | \"end\"",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "side",
+              "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "sideOffset",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "alignOffset",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "arrowPadding",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "avoidCollisions",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "collisionBoundary",
+              "type": "Boundary | Boundary[]",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "collisionPadding",
+              "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "collisionStrategy",
+              "type": "CollisionStrategy",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "sticky",
+              "type": "Sticky",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "hideWhenDetached",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "updatePositionStrategy",
+              "type": "UpdatePositionStrategy",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "forceMount",
+              "type": "true",
+              "required": false,
+              "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+            },
+            {
+              "name": "onCloseAutoFocus",
+              "type": "((event: Event) => void)",
+              "required": false,
+              "description": "Event handler called when auto-focusing on close. Can be prevented."
+            },
+            {
+              "name": "onEscapeKeyDown",
+              "type": "((event: KeyboardEvent) => void)",
+              "required": false,
+              "description": "Event handler called when the escape key is down. Can be prevented."
+            },
+            {
+              "name": "onPointerDownOutside",
+              "type": "((event: PointerDownOutsideEvent) => void)",
+              "required": false,
+              "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
+            },
+            {
+              "name": "deferPointerDownOutside",
+              "type": "boolean",
+              "required": false,
+              "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
+            },
+            {
+              "name": "onFocusOutside",
+              "type": "((event: FocusOutsideEvent) => void)",
+              "required": false,
+              "description": "Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented."
+            },
+            {
+              "name": "onInteractOutside",
+              "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+              "required": false,
+              "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
+            },
+            {
+              "name": "onOpenAutoFocus",
+              "type": "((event: Event) => void)",
+              "required": false,
+              "description": "Event handler called when auto-focusing on open. Can be prevented."
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "PopoverTrigger",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Components/Overlays and disclosure",
+      "storyId": "components-overlays-and-disclosure--docs",
+      "storyFile": "components/Overlays.stories.tsx"
+    },
+    {
+      "key": "ScrollArea",
+      "docName": "ScrollArea",
+      "category": "components",
+      "status": "stable",
+      "description": "Custom scroll container with styled vertical, horizontal, or bidirectional Radix scrollbars.",
+      "example": null,
+      "exports": [
+        {
+          "name": "ScrollArea",
+          "kind": "component",
+          "description": "Custom scroll container with styled Radix scrollbars."
+        },
+        {
+          "name": "ScrollBar",
+          "kind": "component",
+          "description": null
+        }
+      ],
+      "types": [
+        {
+          "name": "ScrollAreaProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "ScrollArea",
+          "props": [
+            {
+              "name": "orientation",
+              "type": "\"both\" | \"horizontal\" | \"vertical\"",
+              "required": false,
+              "description": "Controls which scrollbars are rendered."
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "type",
+              "type": "ScrollAreaType",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "dir",
+              "type": "Direction",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "scrollHideDelay",
+              "type": "number",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "ScrollBar",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "orientation",
+              "type": "Orientation",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "forceMount",
+              "type": "true",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Components/Overlays and disclosure",
+      "storyId": "components-overlays-and-disclosure--docs",
+      "storyFile": "components/Overlays.stories.tsx"
+    },
+    {
+      "key": "Sheet",
+      "docName": "Sheet",
+      "category": "components",
+      "status": "stable",
+      "description": "Accessible drawer/sheet built on Radix Dialog with top, bottom, left, and right sides, header, footer, and close controls.",
+      "example": null,
+      "exports": [
+        {
+          "name": "Sheet",
+          "kind": "component",
+          "description": "Accessible drawer/sheet built on Radix Dialog with top, bottom, left, and right sides, header, footer, and close controls."
+        },
+        {
+          "name": "SheetClose",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "SheetContent",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "SheetDescription",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "SheetFooter",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "SheetHeader",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "SheetOverlay",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "SheetPortal",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "SheetTitle",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "SheetTrigger",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "sheetVariants",
+          "kind": "utility",
+          "description": null
+        }
+      ],
+      "types": [
+        {
+          "name": "SheetContentProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Sheet",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "modal",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        },
+        {
+          "name": "SheetClose",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "SheetContent",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "forceMount",
+              "type": "true",
+              "required": false,
+              "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+            },
+            {
+              "name": "onCloseAutoFocus",
+              "type": "((event: Event) => void)",
+              "required": false,
+              "description": "Event handler called when auto-focusing on close. Can be prevented."
+            },
+            {
+              "name": "onEscapeKeyDown",
+              "type": "((event: KeyboardEvent) => void)",
+              "required": false,
+              "description": "Event handler called when the escape key is down. Can be prevented."
+            },
+            {
+              "name": "onPointerDownOutside",
+              "type": "((event: PointerDownOutsideEvent) => void)",
+              "required": false,
+              "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
+            },
+            {
+              "name": "deferPointerDownOutside",
+              "type": "boolean",
+              "required": false,
+              "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
+            },
+            {
+              "name": "onFocusOutside",
+              "type": "((event: FocusOutsideEvent) => void)",
+              "required": false,
+              "description": "Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented."
+            },
+            {
+              "name": "onInteractOutside",
+              "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+              "required": false,
+              "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
+            },
+            {
+              "name": "onOpenAutoFocus",
+              "type": "((event: Event) => void)",
+              "required": false,
+              "description": "Event handler called when auto-focusing on open. Can be prevented."
+            },
+            {
+              "name": "side",
+              "type": "\"top\" | \"right\" | \"bottom\" | \"left\" | null",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "SheetDescription",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "SheetFooter",
+          "props": [],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "SheetHeader",
+          "props": [],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "SheetOverlay",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "forceMount",
+              "type": "true",
+              "required": false,
+              "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "SheetPortal",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "container",
+              "type": "Element | DocumentFragment | null",
+              "required": false,
+              "description": "Specify a container element to portal the content into."
+            },
+            {
+              "name": "forceMount",
+              "type": "true",
+              "required": false,
+              "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+            }
+          ],
+          "inheritsDomAttributes": false
+        },
+        {
+          "name": "SheetTitle",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "SheetTrigger",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Components/Overlays and disclosure",
+      "storyId": "components-overlays-and-disclosure--docs",
+      "storyFile": "components/Overlays.stories.tsx"
     },
     {
       "key": "Tabs",
@@ -2913,6 +5373,159 @@
       "storyFile": "components/Toast.stories.tsx"
     },
     {
+      "key": "ToggleGroup",
+      "docName": "ToggleGroup",
+      "category": "components",
+      "status": "stable",
+      "description": "Accessible single or multiple toggle group with variant and size-aware toggle items.",
+      "example": null,
+      "exports": [
+        {
+          "name": "ToggleGroup",
+          "kind": "component",
+          "description": "Accessible single or multiple toggle group with variant and size-aware toggle items."
+        },
+        {
+          "name": "ToggleGroupItem",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "toggleGroupItemVariants",
+          "kind": "utility",
+          "description": null
+        },
+        {
+          "name": "toggleGroupVariants",
+          "kind": "utility",
+          "description": null
+        }
+      ],
+      "types": [
+        {
+          "name": "ToggleGroupItemProps",
+          "description": null
+        },
+        {
+          "name": "ToggleGroupProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "ToggleGroup",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "Whether the group is disabled from user interaction."
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "type",
+              "type": "\"multiple\" | \"single\"",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "string | string[]",
+              "required": false,
+              "description": "The controlled stateful value of the item that is pressed. The controlled stateful value of the items that are pressed."
+            },
+            {
+              "name": "defaultValue",
+              "type": "string | string[]",
+              "required": false,
+              "description": "The value of the item that is pressed when initially rendered. Use `defaultValue` if you do not need to control the state of a toggle group. The value of the items that are pressed when initially rendered. Use `defaultValue` if you do not need to control the state of a toggle group."
+            },
+            {
+              "name": "dir",
+              "type": "Direction",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "orientation",
+              "type": "Orientation",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "loop",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void) | ((value: string[]) => void)",
+              "required": false,
+              "description": "The callback that fires when the value of the toggle group changes. The callback that fires when the state of the toggle group changes."
+            },
+            {
+              "name": "rovingFocus",
+              "type": "boolean",
+              "required": false,
+              "description": "Whether the group should maintain roving focus of its buttons."
+            },
+            {
+              "name": "size",
+              "type": "\"default\" | \"sm\" | \"lg\" | null",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "variant",
+              "type": "\"default\" | \"outline\" | null",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "ToggleGroupItem",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "description": "A string value for the toggle group item. All items within a toggle group should use a unique value."
+            },
+            {
+              "name": "size",
+              "type": "\"default\" | \"sm\" | \"lg\" | null",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "variant",
+              "type": "\"default\" | \"outline\" | null",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Components/Overlays and disclosure",
+      "storyId": "components-overlays-and-disclosure--docs",
+      "storyFile": "components/Overlays.stories.tsx"
+    },
+    {
       "key": "Tooltip",
       "docName": "Tooltip",
       "category": "components",
@@ -3019,24 +5632,6 @@
               "description": ""
             },
             {
-              "name": "forceMount",
-              "type": "true",
-              "required": false,
-              "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
-            },
-            {
-              "name": "onEscapeKeyDown",
-              "type": "((event: KeyboardEvent) => void)",
-              "required": false,
-              "description": "Event handler called when the escape key is down. Can be prevented."
-            },
-            {
-              "name": "onPointerDownOutside",
-              "type": "((event: PointerDownOutsideEvent) => void)",
-              "required": false,
-              "description": "Event handler called when the a `pointerdown` event happens outside of the `Tooltip`. Can be prevented."
-            },
-            {
               "name": "side",
               "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
               "required": false,
@@ -3095,6 +5690,24 @@
               "type": "UpdatePositionStrategy",
               "required": false,
               "description": ""
+            },
+            {
+              "name": "forceMount",
+              "type": "true",
+              "required": false,
+              "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+            },
+            {
+              "name": "onEscapeKeyDown",
+              "type": "((event: KeyboardEvent) => void)",
+              "required": false,
+              "description": "Event handler called when the escape key is down. Can be prevented."
+            },
+            {
+              "name": "onPointerDownOutside",
+              "type": "((event: PointerDownOutsideEvent) => void)",
+              "required": false,
+              "description": "Event handler called when the a `pointerdown` event happens outside of the `Tooltip`. Can be prevented."
             }
           ],
           "inheritsDomAttributes": true
@@ -3753,6 +6366,24 @@
               "type": "boolean",
               "required": false,
               "description": "Whether the header sticks to the top of the viewport"
+            },
+            {
+              "name": "collapseOnScroll",
+              "type": "boolean",
+              "required": false,
+              "description": "Collapses automatically after scrolling past the threshold"
+            },
+            {
+              "name": "scrollThreshold",
+              "type": "number",
+              "required": false,
+              "description": "Scroll offset in pixels that triggers automatic collapse"
+            },
+            {
+              "name": "onCollapsedChange",
+              "type": "((collapsed: boolean) => void)",
+              "required": false,
+              "description": "Called when the collapsed state changes"
             }
           ],
           "inheritsDomAttributes": true
@@ -4293,6 +6924,18 @@
               "type": "ReactNode",
               "required": false,
               "description": ""
+            },
+            {
+              "name": "idPrefix",
+              "type": "string",
+              "required": false,
+              "description": "Optional prefix for generated field IDs. Defaults to a unique per-form prefix."
+            },
+            {
+              "name": "validate",
+              "type": "((data: ContactFormData) => void | Partial<Record<keyof ContactFormData, string>> | Promise<void | Partial<Record<keyof ContactFormData, string>>>)",
+              "required": false,
+              "description": "Optional sync or async validation invoked after built-in validation passes."
             }
           ],
           "inheritsDomAttributes": true
@@ -4358,6 +7001,50 @@
       "storyTitle": "Utilities/Form validation",
       "storyId": "utilities-form-validation--docs",
       "storyFile": "forms/Validation.stories.tsx"
+    },
+    {
+      "key": "form.integrations",
+      "docName": "form.integrations",
+      "category": "forms",
+      "status": "stable",
+      "description": "React Hook Form and Zod integration helpers including schema validation, a Zod resolver factory, and the useFormAdapter hook.",
+      "example": "import { contactFormZodSchema, useFormAdapter } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const form = useFormAdapter({ schema: contactFormZodSchema });\n  return <form onSubmit={form.handleSubmit(console.log)} />;\n}",
+      "exports": [
+        {
+          "name": "contactFormZodSchema",
+          "kind": "utility",
+          "description": null
+        },
+        {
+          "name": "createZodResolver",
+          "kind": "utility",
+          "description": "Creates a React Hook Form resolver backed by any Zod schema."
+        },
+        {
+          "name": "useFormAdapter",
+          "kind": "hook",
+          "description": "React Hook Form adapter that wires an optional Zod schema into `useForm`."
+        },
+        {
+          "name": "validateContactFormWithZod",
+          "kind": "utility",
+          "description": "Validate contact form data asynchronously with the shared Zod schema."
+        }
+      ],
+      "types": [
+        {
+          "name": "SchemaIssueLike",
+          "description": null
+        },
+        {
+          "name": "UseFormAdapterOptions",
+          "description": null
+        }
+      ],
+      "props": [],
+      "storyTitle": "Forms/Integrations",
+      "storyId": "forms-integrations--docs",
+      "storyFile": "forms/FormIntegrations.stories.tsx"
     },
     {
       "key": "FormActions",
@@ -4916,6 +7603,193 @@
       "storyTitle": "Forms/Form controls",
       "storyId": "forms-form-controls--docs",
       "storyFile": "forms/FormControls.stories.tsx"
+    },
+    {
+      "key": "ThemeProvider",
+      "docName": "ThemeProvider",
+      "category": "theming",
+      "status": "stable",
+      "description": "Provides theme, resolved dark mode, high-contrast, and text-direction state through semantic design tokens and Radix DirectionProvider.",
+      "example": "import { Button, Card, ThemeProvider } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ThemeProvider theme=\"dark\" contrast=\"high\" direction=\"rtl\">\n      <Card>\n        <Button>Save changes</Button>\n      </Card>\n    </ThemeProvider>\n  );\n}",
+      "exports": [
+        {
+          "name": "ThemeProvider",
+          "kind": "component",
+          "description": "Provides semantic theme, contrast, and text-direction state to descendants. Applies `data-theme`, `data-contrast`, and `dir` to its wrapper element and feeds the Radix direction context used by overlay and navigation primitives."
+        },
+        {
+          "name": "useTheme",
+          "kind": "hook",
+          "description": "Returns the active theme, contrast, direction, and update helpers."
+        }
+      ],
+      "types": [
+        {
+          "name": "Contrast",
+          "description": null
+        },
+        {
+          "name": "Direction",
+          "description": null
+        },
+        {
+          "name": "ResolvedTheme",
+          "description": null
+        },
+        {
+          "name": "Theme",
+          "description": null
+        },
+        {
+          "name": "ThemeContextValue",
+          "description": null
+        },
+        {
+          "name": "ThemeProviderProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "ThemeProvider",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "theme",
+              "type": "Theme",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultTheme",
+              "type": "Theme",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onThemeChange",
+              "type": "((theme: Theme) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "contrast",
+              "type": "Contrast",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultContrast",
+              "type": "Contrast",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onContrastChange",
+              "type": "((contrast: Contrast) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "direction",
+              "type": "Direction",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultDirection",
+              "type": "Direction",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onDirectionChange",
+              "type": "((direction: Direction) => void)",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Theming/ThemeProvider",
+      "storyId": "theming-themeprovider--docs",
+      "storyFile": "theming/ThemeProvider.stories.tsx"
+    },
+    {
+      "key": "Icon",
+      "docName": "Icon",
+      "category": "icons",
+      "status": "stable",
+      "description": "Accessible Lucide icon wrapper that is decorative by default and becomes a labelled image when a label is supplied.",
+      "example": "import { Icon } from \"@wtasnorg/ui\";\nimport { Check } from \"lucide-react\";\n\nfunction Example() {\n  return <Icon icon={Check} label=\"Saved\" className=\"text-green-600\" />;\n}",
+      "exports": [
+        {
+          "name": "Icon",
+          "kind": "component",
+          "description": "Accessible wrapper around a Lucide icon. Icons are decorative by default and become labelled images when a `label` is provided."
+        }
+      ],
+      "types": [
+        {
+          "name": "IconProps",
+          "description": null
+        },
+        {
+          "name": "LucideIcon",
+          "description": null
+        },
+        {
+          "name": "LucideProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Icon",
+          "props": [
+            {
+              "name": "size",
+              "type": "string | number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "icon",
+              "type": "LucideIcon",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "absoluteStrokeWidth",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "nonScalingStroke",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Icons/Icon",
+      "storyId": "icons-icon--docs",
+      "storyFile": "icons/Icon.stories.tsx"
     },
     {
       "key": "useDisclosure",
