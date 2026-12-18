@@ -72,14 +72,22 @@ function getDocsGitHubUrl(docName: string): string {
   return `https://github.com/wtasg/ui/blob/main/docs/${docName}.md`;
 }
 
-function parseRoute(hash: string): Route {
+function safeDecodeSegment(segment: string): string {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+}
+
+export function parseRoute(hash: string): Route {
   const raw = hash.replace(/^#\/?/, "");
   const [pathPart = "", queryPart = ""] = raw.split("?");
   const query = new URLSearchParams(queryPart).get("q") ?? "";
   const segments = pathPart
     .split("/")
     .filter(Boolean)
-    .map((segment) => decodeURIComponent(segment));
+    .map((segment) => safeDecodeSegment(segment));
 
   if (segments[0] === "catalog") {
     return { page: "catalog", query };
