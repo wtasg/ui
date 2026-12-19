@@ -173,13 +173,32 @@ function isEmptySourceMap(map) {
     );
 }
 
+function stripLeadingDirectives(source) {
+    let body = source;
+    for (;;) {
+        const next = body.replace(/^\s*(["'])(?:use client|use strict)\1;?/, "");
+        if (next === body) {
+            return body;
+        }
+        body = next;
+    }
+}
+
+function hasSubstantiveCode(source) {
+    const withoutDirectives = stripLeadingDirectives(source)
+        .replace(/\/\/# sourceMappingURL=.*$/gm, "")
+        .trim();
+
+    return withoutDirectives.length > 0;
+}
+
 /**
- * Restore the client boundary only on emitted modules that originate from a
- * source module declaring `"use client"`. Non-client outputs (utilities, hooks,
+ * Restore the client boundary only on non-empty emitted modules that originate
+ * from a source module declaring `"use client"`. Non-client outputs (utilities,
  * validation helpers, and non-client barrels) stay importable from server
- * components. Shift source maps by the prepended line. Empty facade maps are
- * removed along with their sourceMappingURL comment so tarballs do not ship
- * source maps with no mappings.
+ * components, and directive-only shared stubs are left unmarked. Shift source
+ * maps by the prepended line. Empty facade maps are removed along with their
+ * sourceMappingURL comment so tarballs do not ship source maps with no mappings.
  */
 async function restoreUseClientDirective() {
     for (const filePath of collectOutputModules(outDir)) {
@@ -196,7 +215,9 @@ async function restoreUseClientDirective() {
             }
         }
 
-        const shouldMarkClient = clientBoundaryOutputs.get(path.resolve(filePath)) === true;
+        const shouldMarkClient =
+            clientBoundaryOutputs.get(path.resolve(filePath)) === true &&
+            hasSubstantiveCode(source);
         const hasDirective = hasUseClientDirective(source);
         if (!shouldMarkClient && hasDirective) {
             throw new Error(`${filePath} unexpectedly retained a client boundary directive.`);

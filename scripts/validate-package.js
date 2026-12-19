@@ -219,6 +219,8 @@ async function main() {
     for (const [specifier, exportName] of [
         ["@wtasnorg/ui/utils/cn", "cn"],
         ["@wtasnorg/ui/forms/form.validation", "validateEmail"],
+        ["@wtasnorg/ui/hooks/useDisclosure", "useDisclosure"],
+        ["@wtasnorg/ui/hooks/useMediaQuery", "useMediaQuery"],
     ]) {
         const esmModule = await import(specifier);
         const cjsModule = loadCommonJs(specifier);

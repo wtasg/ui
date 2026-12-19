@@ -346,7 +346,7 @@
         "zod": "^4.6.7"
     },
     "engines": {
-        "node": ">=20"
+        "node": ">=22.22.2"
     },
     "allowScripts": {
         "esbuild": true

@@ -14,7 +14,7 @@ A React component library for building accessible, responsive product interfaces
 - **Accessible components** - Radix UI wrappers for overlays, dialogs, sheets, popovers, hover cards, dropdown menus, navigation menus, tabs, accordions, tooltips, toasts, toggle groups, scroll areas, collapsibles, aspect ratios, command palette, calendar, date picker, and combobox.
 - **Forms and validation** - a ready-to-use `ContactForm`, accessible form field primitives, submit states, client-side validation helpers, async validation, and React Hook Form + Zod adapters.
 - **Theming, icons, and internationalization** - semantic design tokens with light, dark, high-contrast, and RTL scopes through `ThemeProvider`, plus an accessible `Icon` wrapper for Lucide icons.
-- **React Server Components** - `"use client"` boundaries on interactive modules and the package entry, while utilities, hooks, and validation helpers stay unmarked with SSR-safe imports and hydration notes in the SSR/RSC guide.
+- **React Server Components** - `"use client"` boundaries on interactive modules, hooks, and the package entry, while utilities and validation helpers stay unmarked with SSR-safe imports and hydration notes in the SSR/RSC guide.
 - **Page sections and layouts** - hero, feature, card grid, testimonial, blog, CTA, navbar, sticky header, footer, and responsive preview components.
 - **Feature compositions** - prebuilt product, beverage hero, contact, chip, and horizontal scroller patterns.
 - **Hooks and utilities** - disclosure state, media queries, and a Tailwind-aware `cn` class merge helper.
@@ -26,7 +26,7 @@ A React component library for building accessible, responsive product interfaces
 
 ## Installation
 
-Requires Node.js 20 or newer for development.
+Requires Node.js 22.22.2 or newer for development.
 
 ```bash
 npm install @wtasnorg/ui
@@ -254,7 +254,7 @@ export function ContactPage() {
 - `dist/<category>/*.{js,cjs}` - Category barrels and per-component modules with shared chunks, mapped by the `exports` field (including `./primitives/*`, `./components/*`, and the other category patterns)
 - `dist/**/*.{d.ts,d.cts}` - Type declarations for every entry and subpath
 - `dist/index.css` - Tailwind CSS v4 stylesheet and design tokens, exported as `@wtasnorg/ui/styles.css`
-- Outputs originating from a client-boundary source module—the package entry, interactive component subpaths, and shared chunks containing client code—start with a `"use client"` directive to preserve the React client boundary. Modules without a client-boundary source, such as `utils/cn`, `hooks/*`, `forms/form.validation`, and category barrels, remain unmarked so server components can import framework-agnostic helpers like `cn` and `validateContactForm` directly; hooks and interactive components must still be used from client components.
+- Outputs originating from a client-boundary source module—the package entry, interactive component subpaths, hook subpaths and barrel, and shared chunks containing client code—start with a `"use client"` directive to preserve the React client boundary. Modules without a client-boundary source, such as `utils/cn`, `forms/form.validation`, and non-client category barrels, remain unmarked so server components can import framework-agnostic helpers like `cn` and `validateContactForm` directly; hooks and interactive components must still be used from client components.
 
 ## Project Structure
 

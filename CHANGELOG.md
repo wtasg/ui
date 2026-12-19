@@ -27,6 +27,9 @@ the versioning policy and release checklist.
 
 - Package exports now expose separate ESM and CommonJS type declarations
   (`dist/index.d.ts` and `dist/index.d.cts`) so both module systems resolve types correctly.
+- Hook modules (`useMediaQuery`, `useDisclosure`, and the `./hooks` barrel) now ship `"use client"`
+  boundaries for direct subpath imports from React Server Components.
+- Development requires Node.js 22.22.2 or newer to match the installed tooling dependencies.
 
 ## [0.0.3] - 2026-12-16
 

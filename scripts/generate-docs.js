@@ -163,23 +163,28 @@ export function generateDocs({
     }
     const catalogContents = `${JSON.stringify(catalog, null, 2)}\n`;
     const expectedFiles = new Map([...generated.entries(), ["catalog.json", catalogContents]]);
-    const relativeDocsDir = path.relative(ROOT_DIR, docsDir) || ".";
+    const outputPathFor = (fileName) =>
+        fileName === "catalog.json" ? catalogPath : path.join(docsDir, fileName);
+    const formatProjectPath = (filePath) => path.relative(ROOT_DIR, filePath) || filePath;
 
     if (check) {
         const differences = [];
         for (const [fileName, contents] of expectedFiles) {
-            const outputPath = path.join(docsDir, fileName);
+            const outputPath = outputPathFor(fileName);
+            const displayPath = formatProjectPath(outputPath);
             if (!fs.existsSync(outputPath)) {
-                differences.push(`${relativeDocsDir}/${fileName} is missing`);
+                differences.push(`${displayPath} is missing`);
             } else if (fs.readFileSync(outputPath, "utf-8") !== contents) {
-                differences.push(`${relativeDocsDir}/${fileName} is out of date`);
+                differences.push(`${displayPath} is out of date`);
             }
         }
 
         if (fs.existsSync(docsDir)) {
             for (const entry of fs.readdirSync(docsDir, { withFileTypes: true })) {
                 if (entry.isFile() && entry.name.endsWith(".md") && !generated.has(entry.name)) {
-                    differences.push(`${relativeDocsDir}/${entry.name} is stale`);
+                    differences.push(
+                        `${formatProjectPath(path.join(docsDir, entry.name))} is stale`,
+                    );
                 }
             }
         }
@@ -195,8 +200,7 @@ export function generateDocs({
     fs.mkdirSync(path.dirname(catalogPath), { recursive: true });
 
     for (const [fileName, contents] of expectedFiles) {
-        const outputPath = fileName === "catalog.json" ? catalogPath : path.join(docsDir, fileName);
-        fs.writeFileSync(outputPath, contents, "utf-8");
+        fs.writeFileSync(outputPathFor(fileName), contents, "utf-8");
     }
 
     let removed = 0;

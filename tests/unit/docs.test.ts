@@ -127,6 +127,33 @@ describe("documentation generator", () => {
         expect(fs.existsSync(path.join(docsDirectory, "Stale.md"))).toBe(true);
     }, 30000);
 
+    it("respects custom catalog paths in write and check modes", () => {
+        const customCatalogPath = path.join(docsDirectory, "meta", "custom-catalog.json");
+
+        const written = generateDocs({ docsDir: docsDirectory, catalogPath: customCatalogPath });
+        expect(written.generated).toBeGreaterThan(20);
+        expect(fs.existsSync(customCatalogPath)).toBe(true);
+        expect(
+            generateDocs({
+                docsDir: docsDirectory,
+                catalogPath: customCatalogPath,
+                check: true,
+            }).differences,
+        ).toEqual([]);
+
+        fs.appendFileSync(customCatalogPath, "edited by hand\n", "utf8");
+
+        const result = generateDocs({
+            docsDir: docsDirectory,
+            catalogPath: customCatalogPath,
+            check: true,
+        });
+        const differences = result.differences.join("\n");
+
+        expect(result.differences).toHaveLength(1);
+        expect(differences).toMatch(/meta[\\/]custom-catalog\.json is out of date/);
+    }, 30000);
+
     it("keeps committed documentation in sync with source metadata and types", () => {
         const result = generateDocs({ docsDir: DOCS_DIR, check: true });
 

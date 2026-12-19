@@ -5,7 +5,7 @@ workflows are intentionally not used.
 
 ## Requirements
 
-- Node.js 20 or newer
+- Node.js 22.22.2 or newer
 - npm (the repository commits `package-lock.json`, so prefer `npm ci` for a clean install)
 - Chromium via `npx playwright install chromium` for browser tests and browser performance checks
 
