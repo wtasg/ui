@@ -66,15 +66,29 @@ Form errors in `FormError` render with `role="alert"` and `aria-live="polite"`. 
 React Hook Form and Zod adapters are available from the package root:
 
 ```tsx
-import { contactFormZodSchema, useFormAdapter } from "@wtasnorg/ui";
+"use client";
+
+import { useEffect, useState } from "react";
+import {
+    createContactFormZodSchema,
+    useFormAdapter,
+    type ContactFormData,
+    type SchemaLike,
+} from "@wtasnorg/ui";
 
 export function Form() {
-    const form = useFormAdapter({ schema: contactFormZodSchema });
+    const [schema, setSchema] = useState<SchemaLike<ContactFormData> | null>(null);
+
+    useEffect(() => {
+        void createContactFormZodSchema().then(setSchema);
+    }, []);
+
+    const form = useFormAdapter({ schema: schema ?? undefined });
     return <form onSubmit={form.handleSubmit(console.log)} />;
 }
 ```
 
-`validateContactFormWithZod` provides an async validation helper, `createZodResolver` builds a resolver for any Zod schema, and `useFormAdapter` wires an optional schema into `useForm`.
+`createContactFormZodSchema` loads Zod lazily so schema creation does not run at module scope, `validateContactFormWithZod` provides an async validation helper, `createZodResolver` builds a resolver for any Zod-compatible schema, and `useFormAdapter` wires an optional schema into `useForm`. `zod` is an optional peer dependency; install it when using the schema creation or async validation helpers. Component imports can use the root barrel or per-component subpaths such as `@wtasnorg/ui/forms/form.integrations`.
 
 ## Theming and direction
 

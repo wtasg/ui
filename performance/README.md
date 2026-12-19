@@ -20,7 +20,7 @@ npm run perf:test
 
 ## Files
 
-- `performance/budgets.json` — committed thresholds for package/showcase bundle sizes, microbenchmarks, and browser scenes.
+- `performance/budgets.json` — committed thresholds for package/showcase/consumer bundle sizes, microbenchmarks, and browser scenes.
 - `performance/baseline.json` — committed baseline measurements used for informational delta comparisons.
 - `performance-report/latest.json` — generated, gitignored versioned JSON report.
 - `performance-report/report.md` — generated, gitignored Markdown report.
@@ -29,13 +29,20 @@ npm run perf:test
 
 ### Bundles
 
-Each entry under `bundles` accepts either a `path` or a `glob` and configurable limits:
+Each entry under `bundles` accepts configurable limits:
 
 - `maxRawBytes`
 - `maxGzipBytes`
 - `maxBrotliBytes`
 
-Sizes are measured from the build output in `dist/` and `io/`.
+Package and showcase entries measure build output with either a `path` or a recursive `glob` (for example `dist/**/*.js` and `dist/**/*.cjs`) in `dist/` and `io/`.
+
+Consumer entries also define:
+
+- `entry` — a fixture module bundled with Vite as a production consumer app. React and React DOM stay external so the measurement focuses on the library payload plus its runtime dependencies.
+- `forbiddenImports` — package names that must not appear in the consumer bundle module graph. The built-in fixtures fail if `zod` or `react-hook-form` leaks into `Button` or `ContactForm` imports.
+
+The consumer fixtures under `scripts/perf/fixtures/` cover `Button` from the package root, `Button` from the `@wtasnorg/ui/primitives/Button` subpath, and `ContactForm` from the package root.
 
 ### Microbenchmarks
 

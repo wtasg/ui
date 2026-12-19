@@ -17,9 +17,19 @@ const REQUIRED_PACKED_FILES = [
     "dist/index.d.ts",
     "dist/index.d.cts",
     "dist/index.css",
+    "dist/forms/form.integrations.js",
+    "dist/forms/form.integrations.cjs",
+    "dist/primitives/Button.js",
+    "dist/primitives/Button.cjs",
+    "dist/primitives/Button.d.ts",
+    "dist/primitives/Button.d.cts",
 ];
 
 const FORBIDDEN_PACKED_PREFIXES = [".github/", "node_modules/", "scripts/", "src/", "tests/"];
+
+function escapeRegExp(value) {
+    return value.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
+}
 
 function collectExportTargets(value, targets = []) {
     if (typeof value === "string") {
@@ -34,6 +44,19 @@ function collectExportTargets(value, targets = []) {
     }
 
     return targets;
+}
+
+function exportTargetExists(target, packedFiles) {
+    if (!target.includes("*")) {
+        return packedFiles.has(target);
+    }
+
+    const matcher = new RegExp(`^${target.split("*").map(escapeRegExp).join(".*")}$`);
+    return [...packedFiles].some((file) => matcher.test(file));
+}
+
+function hasUseClientDirective(source) {
+    return /^(["'])use client\1;?\s*(?:\r?\n|$)/.test(source);
 }
 
 function packDryRun() {
@@ -95,18 +118,20 @@ async function main() {
         throw new Error("package.json does not declare any exports.");
     }
 
-    const missingTargets = exportTargets.filter((target) => !packedFiles.has(target));
+    const missingTargets = exportTargets.filter(
+        (target) => !exportTargetExists(target, packedFiles),
+    );
     if (missingTargets.length > 0) {
         throw new Error(
             `package.json exports point to files missing from the tarball: ${missingTargets.join(", ")}`,
         );
     }
 
-    const esmModule = await import(pathToFileURL(path.join(ROOT_DIR, "dist/index.js")).href);
+    const esmRoot = await import(pathToFileURL(path.join(ROOT_DIR, "dist/index.js")).href);
     const loadCommonJs = createRequire(import.meta.url);
-    const cjsModule = loadCommonJs(path.join(ROOT_DIR, "dist/index.cjs"));
+    const cjsRoot = loadCommonJs(path.join(ROOT_DIR, "dist/index.cjs"));
 
-    const expectedExports = [
+    const expectedRootExports = [
         ["Button", "object"],
         ["cn", "function"],
         ["useDisclosure", "function"],
@@ -114,10 +139,10 @@ async function main() {
         ["validateContactForm", "function"],
     ];
 
-    for (const [exportName, expectedType] of expectedExports) {
+    for (const [exportName, expectedType] of expectedRootExports) {
         for (const [format, moduleExports] of [
-            ["ESM", esmModule],
-            ["CJS", cjsModule],
+            ["ESM", esmRoot],
+            ["CJS", cjsRoot],
         ]) {
             if (typeof moduleExports[exportName] !== expectedType) {
                 throw new Error(`${format} entrypoint is missing ${exportName} (${expectedType}).`);
@@ -125,25 +150,21 @@ async function main() {
         }
     }
 
-    for (const entrypoint of ["dist/index.js", "dist/index.cjs"]) {
-        const source = fs.readFileSync(path.join(ROOT_DIR, entrypoint), "utf8");
-        const directives = [];
-        let rest = source.trimStart();
-        while (rest.startsWith('"') || rest.startsWith("'")) {
-            const quote = rest[0];
-            const closingIndex = rest.indexOf(quote, 1);
-            if (closingIndex === -1) {
-                break;
-            }
-            const directive = rest.slice(1, closingIndex);
-            const afterQuote = rest.slice(closingIndex + 1).trimStart();
-            if (!afterQuote.startsWith(";")) {
-                break;
-            }
-            directives.push(directive);
-            rest = afterQuote.slice(1).trimStart();
+    const esmButton = await import("@wtasnorg/ui/primitives/Button");
+    const cjsButton = loadCommonJs("@wtasnorg/ui/primitives/Button");
+    for (const [format, moduleExports] of [
+        ["ESM", esmButton],
+        ["CJS", cjsButton],
+    ]) {
+        if (typeof moduleExports.Button !== "object") {
+            throw new Error(`${format} primitives/Button subpath is missing Button.`);
         }
-        if (!directives.includes("use client")) {
+    }
+
+    const clientModules = [...packedFiles].filter((file) => /^dist\/.*\.(js|cjs)$/.test(file));
+    for (const entrypoint of clientModules) {
+        const source = fs.readFileSync(path.join(ROOT_DIR, entrypoint), "utf8");
+        if (!hasUseClientDirective(source)) {
             throw new Error(`${entrypoint} is missing the "use client" boundary directive.`);
         }
     }
@@ -154,7 +175,7 @@ async function main() {
     }
 
     console.log(
-        `Package smoke check passed: ${packResult.files.length} packed files, ${exportTargets.length} export targets, ESM/CJS entrypoints, and styles verified.`,
+        `Package smoke check passed: ${packResult.files.length} packed files, ${exportTargets.length} export targets, ${clientModules.length} client modules, ESM/CJS entrypoints, and styles verified.`,
     );
 }
 

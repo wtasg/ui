@@ -3435,6 +3435,12 @@
               "description": ""
             },
             {
+              "name": "collisionStrategy",
+              "type": "CollisionStrategy",
+              "required": false,
+              "description": ""
+            },
+            {
               "name": "sticky",
               "type": "Sticky",
               "required": false,
@@ -3760,6 +3766,12 @@
             {
               "name": "collisionPadding",
               "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "collisionStrategy",
+              "type": "CollisionStrategy",
               "required": false,
               "description": ""
             },
@@ -5686,6 +5698,12 @@
               "description": ""
             },
             {
+              "name": "collisionStrategy",
+              "type": "CollisionStrategy",
+              "required": false,
+              "description": ""
+            },
+            {
               "name": "sticky",
               "type": "Sticky",
               "required": false,
@@ -7019,23 +7037,23 @@
       "docName": "form.integrations",
       "category": "forms",
       "status": "stable",
-      "description": "React Hook Form and Zod integration helpers including schema validation, a Zod resolver factory, and the useFormAdapter hook.",
-      "example": "import { contactFormZodSchema, useFormAdapter } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const form = useFormAdapter({ schema: contactFormZodSchema });\n  return <form onSubmit={form.handleSubmit(console.log)} />;\n}",
+      "description": "Lazy React Hook Form and Zod integration helpers including on-demand schema validation, a resolver factory, and the useFormAdapter hook.",
+      "example": "import { createContactFormZodSchema, useFormAdapter } from \"@wtasnorg/ui\";\n\nasync function Example() {\n  const schema = await createContactFormZodSchema();\n  const form = useFormAdapter({ schema });\n  return <form onSubmit={form.handleSubmit(console.log)} />;\n}",
       "exports": [
         {
-          "name": "contactFormZodSchema",
+          "name": "createContactFormZodSchema",
           "kind": "utility",
-          "description": null
+          "description": "Lazily creates the shared contact form Zod schema. Zod is loaded on demand so importing the package root never initializes a schema or pulls Zod into consumer bundles that only use components."
         },
         {
           "name": "createZodResolver",
           "kind": "utility",
-          "description": "Creates a React Hook Form resolver backed by any Zod schema."
+          "description": "Creates a React Hook Form resolver backed by any Zod-compatible schema."
         },
         {
           "name": "useFormAdapter",
           "kind": "hook",
-          "description": "React Hook Form adapter that wires an optional Zod schema into `useForm`."
+          "description": "React Hook Form adapter that wires an optional Zod-compatible schema into `useForm`."
         },
         {
           "name": "validateContactFormWithZod",
@@ -7047,6 +7065,10 @@
         {
           "name": "SchemaIssueLike",
           "description": null
+        },
+        {
+          "name": "SchemaLike",
+          "description": "Minimal structural contract shared by Zod schemas and compatible validators. Keeping this structural avoids pulling Zod's runtime or types into consumers that do not use the form integration helpers."
         },
         {
           "name": "UseFormAdapterOptions",

@@ -9,7 +9,6 @@ import {
     type UseFormProps,
     type UseFormReturn,
 } from "react-hook-form";
-import { z } from "zod";
 import type { ContactFormData, ContactFormErrors } from "./form.types";
 
 export interface SchemaIssueLike {
@@ -17,28 +16,56 @@ export interface SchemaIssueLike {
     message: string;
 }
 
-export const contactFormZodSchema = z.object({
-    name: z
-        .string()
-        .trim()
-        .min(1, "Name is required.")
-        .min(2, "Name must be at least 2 characters."),
-    email: z
-        .string()
-        .trim()
-        .min(1, "Email is required.")
-        .email("Please enter a valid email address."),
-    subject: z.string().trim().max(120, "Subject must be 120 characters or fewer."),
-    message: z
-        .string()
-        .trim()
-        .min(1, "Message is required.")
-        .min(10, "Message must be at least 10 characters.")
-        .max(2000, "Message must be 2000 characters or fewer."),
-    consent: z
-        .boolean()
-        .refine((value) => value, { message: "Consent is required before submitting." }),
-});
+/**
+ * Minimal structural contract shared by Zod schemas and compatible validators.
+ * Keeping this structural avoids pulling Zod's runtime or types into consumers
+ * that do not use the form integration helpers.
+ */
+export interface SchemaLike<T> {
+    safeParse(
+        data: unknown,
+    ):
+        | { success: true; data: T }
+        | { success: false; error: { issues: ReadonlyArray<SchemaIssueLike> } };
+}
+
+/**
+ * Lazily creates the shared contact form Zod schema. Zod is loaded on demand
+ * so importing the package root never initializes a schema or pulls Zod into
+ * consumer bundles that only use components.
+ */
+export async function createContactFormZodSchema(): Promise<SchemaLike<ContactFormData>> {
+    const { z } = await import("zod");
+    return z.object({
+        name: z
+            .string()
+            .trim()
+            .min(1, "Name is required.")
+            .min(2, "Name must be at least 2 characters."),
+        email: z
+            .string()
+            .trim()
+            .min(1, "Email is required.")
+            .email("Please enter a valid email address."),
+        subject: z.string().trim().max(120, "Subject must be 120 characters or fewer."),
+        message: z
+            .string()
+            .trim()
+            .min(1, "Message is required.")
+            .min(10, "Message must be at least 10 characters.")
+            .max(2000, "Message must be 2000 characters or fewer."),
+        consent: z
+            .boolean()
+            .refine((value) => value, { message: "Consent is required before submitting." }),
+    });
+}
+
+let contactFormZodSchemaPromise: Promise<SchemaLike<ContactFormData>> | undefined;
+
+function loadContactFormZodSchema(): Promise<SchemaLike<ContactFormData>> {
+    contactFormZodSchemaPromise ??= createContactFormZodSchema();
+    return contactFormZodSchemaPromise;
+}
 
 function issuesToFieldErrors(issues: ReadonlyArray<SchemaIssueLike>): Record<string, string> {
     const errors: Record<string, string> = {};
@@ -57,7 +84,8 @@ function issuesToFieldErrors(issues: ReadonlyArray<SchemaIssueLike>): Record<str
 export async function validateContactFormWithZod(
     data: ContactFormData,
 ): Promise<ContactFormErrors> {
-    const result = contactFormZodSchema.safeParse(data);
+    const schema = await loadContactFormZodSchema();
+    const result = schema.safeParse(data);
     if (result.success) {
         return {};
     }
@@ -65,10 +93,10 @@ export async function validateContactFormWithZod(
 }
 
 /**
- * Creates a React Hook Form resolver backed by any Zod schema.
+ * Creates a React Hook Form resolver backed by any Zod-compatible schema.
  */
 export function createZodResolver<TFieldValues extends FieldValues>(
-    schema: z.ZodType<TFieldValues>,
+    schema: SchemaLike<TFieldValues>,
 ): Resolver<TFieldValues> {
     return async (values) => {
         const result = schema.safeParse(values);
@@ -91,14 +119,15 @@ export type UseFormAdapterOptions<TFieldValues extends FieldValues> = Omit<
     UseFormProps<TFieldValues>,
     "resolver"
 > & {
-    /** Optional Zod schema used to build the form resolver. */
-    schema?: z.ZodType<TFieldValues>;
+    /** Optional Zod-compatible schema used to build the form resolver. */
+    schema?: SchemaLike<TFieldValues>;
     /** Optional custom resolver that takes precedence over `schema`. */
     resolver?: Resolver<TFieldValues>;
 };
 
 /**
- * React Hook Form adapter that wires an optional Zod schema into `useForm`.
+ * React Hook Form adapter that wires an optional Zod-compatible schema into
+ * `useForm`.
  */
 export function useFormAdapter<TFieldValues extends FieldValues>(
     options: UseFormAdapterOptions<TFieldValues> = {},

@@ -47,6 +47,22 @@ export function loadBudgets(budgetsPath = DEFAULT_BUDGETS_PATH) {
 
     for (const [id, spec] of Object.entries(budgets.bundles)) {
         assertBudgetSpec("bundles", id, spec, BUNDLE_LIMITS);
+
+        if (spec.entry !== undefined && (typeof spec.entry !== "string" || !spec.entry.trim())) {
+            throw new Error(
+                `performance/budgets.json bundles.${id}.entry must be a non-empty string`,
+            );
+        }
+
+        if (
+            spec.forbiddenImports !== undefined &&
+            (!Array.isArray(spec.forbiddenImports) ||
+                spec.forbiddenImports.some((name) => typeof name !== "string" || !name.trim()))
+        ) {
+            throw new Error(
+                `performance/budgets.json bundles.${id}.forbiddenImports must be an array of package names`,
+            );
+        }
     }
 
     for (const [id, spec] of Object.entries(budgets.microbenchmarks)) {

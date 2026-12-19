@@ -38,6 +38,12 @@ Install the peer dependencies in your application:
 npm install react react-dom tailwindcss
 ```
 
+`zod` is an optional peer dependency. Install it only when you use the Zod contact-form helpers (`createContactFormZodSchema` or `validateContactFormWithZod`):
+
+```bash
+npm install zod
+```
+
 ## Quick Start
 
 Import the package stylesheet once in your application entry:
@@ -64,6 +70,20 @@ export function Example() {
     );
 }
 ```
+
+### Subpath imports and tree-shaking
+
+The package builds tree-shakeable ESM and CommonJS modules with a subpath export for every category and public component module:
+
+```tsx
+import { Button } from "@wtasnorg/ui/primitives/Button";
+import { Dialog } from "@wtasnorg/ui/components/Dialog";
+import { ContactForm } from "@wtasnorg/ui/forms/ContactForm";
+```
+
+Category barrels are also available at `@wtasnorg/ui/primitives`, `@wtasnorg/ui/components`, `@wtasnorg/ui/layouts`, `@wtasnorg/ui/features`, `@wtasnorg/ui/forms`, `@wtasnorg/ui/theming`, `@wtasnorg/ui/icons`, `@wtasnorg/ui/hooks`, and `@wtasnorg/ui/utils`. Root imports remain supported and are tree-shaken by modern ESM bundlers; per-component subpaths keep targeted ESM and CommonJS imports minimal.
+
+The Zod schema is created lazily when `createContactFormZodSchema()` or `validateContactFormWithZod()` is called, so nothing runs at module scope. Component subpaths and tree-shaken ESM root imports do not pull Zod or React Hook Form into consumer bundles.
 
 ## Tailwind Setup
 
@@ -147,7 +167,7 @@ These components wrap Radix UI primitives and inherit their accessibility behavi
 | [Form primitives](https://wtasg.github.io/ui/storybook/?path=/docs/forms-form-controls--docs)  | `FormField`, `FormLabel`, `FormInput`, `FormTextarea`, `FormSelect`, `FormCheckbox`, `FormHint`, `FormError`, `FormActions`, `FormDivider`, `FormSpinner`, `FormSuccessMessage` | Composable form layout and input components with error styling, accessible hints, checkbox labels, select labels, spinners, and status messages.               |
 | [Submit button](https://wtasg.github.io/ui/storybook/?path=/docs/forms-form-controls--docs)    | `SubmitButton`                                                                                                                                                                  | Submit button with `loading` and `loadingLabel` support, built on `Button`.                                                                                    |
 | [Validation](https://wtasg.github.io/ui/storybook/?path=/docs/utilities-form-validation--docs) | `validateContactForm`, `validateContactFormField`, `hasContactFormErrors`                                                                                                       | Framework-agnostic validation helpers for contact form data and individual fields.                                                                             |
-| [Integrations](https://wtasg.github.io/ui/storybook/?path=/docs/forms-integrations--docs)      | `useFormAdapter`, `createZodResolver`, `validateContactFormWithZod`, `contactFormZodSchema`                                                                                     | React Hook Form and Zod adapters plus async validation for contact form data.                                                                                  |
+| [Integrations](https://wtasg.github.io/ui/storybook/?path=/docs/forms-integrations--docs)      | `useFormAdapter`, `createZodResolver`, `validateContactFormWithZod`, `createContactFormZodSchema`                                                                               | Lazy React Hook Form and Zod adapters plus async validation for contact form data.                                                                             |
 | [Types](https://wtasg.github.io/ui/storybook/?path=/docs/forms-contact-form--docs)             | `ContactFormData`, `ContactFormErrors`, `ContactFormFieldName`                                                                                                                  | Shared form data and error types.                                                                                                                              |
 
 ### Theming and Icons
@@ -230,10 +250,11 @@ export function ContactPage() {
 
 ## Package Outputs
 
-- `dist/index.js` - ESM bundle
-- `dist/index.cjs` - CommonJS bundle
-- `dist/index.d.ts` - Type declarations
+- `dist/index.js` and `dist/index.cjs` - ESM and CommonJS package entries
+- `dist/<category>/*.{js,cjs}` - Category barrels and per-component modules with shared chunks, mapped by the `exports` field (including `./primitives/*`, `./components/*`, and the other category patterns)
+- `dist/**/*.{d.ts,d.cts}` - Type declarations for every entry and subpath
 - `dist/index.css` - Tailwind CSS v4 stylesheet and design tokens, exported as `@wtasnorg/ui/styles.css`
+- Every emitted JavaScript module starts with a `"use client"` directive to preserve the React client boundary across subpaths.
 
 ## Project Structure
 
@@ -336,7 +357,8 @@ decision. Client-side form validation is not a security boundary—validate and 
 
 Performance budgets, benchmarks, and reporting run locally alongside the existing test suite. The full suite builds the package, showcase, and Storybook, then verifies:
 
-- Raw, gzip, and brotli sizes for `dist/index.js`, `dist/index.cjs`, `dist/index.css`, and the showcase JS/CSS assets against `performance/budgets.json`.
+- Raw, gzip, and brotli sizes for all `dist/**/*.js` ESM and `dist/**/*.cjs` CJS modules, `dist/index.css`, and the showcase JS/CSS assets against `performance/budgets.json`.
+- Consumer bundle budgets built with Vite from representative fixtures: `Button` from the package root, `Button` from `@wtasnorg/ui/primitives/Button`, and `ContactForm` from the package root. These builds fail if they include `zod` or `react-hook-form`.
 - Microbenchmarks for `cn`, contact-form validation, button class generation, and SSR rendering of representative components.
 - Playwright browser metrics for representative Storybook stories (Button, ContactForm, marketing hero, and an interactive Dialog), including story mount time, paint/navigation timings, DOM node counts, and interaction latency.
 

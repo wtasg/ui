@@ -130,6 +130,7 @@ Makefile
 *.log
 test_output.txt
 storybook-static/
+.storybook/storybook.lock
 plans/
 states/
 examples/

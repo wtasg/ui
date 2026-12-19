@@ -21,7 +21,7 @@ import "@wtasnorg/ui/styles.css";
 
 ## React Server Components
 
-All runtime source modules in `primitives`, `components`, `forms`, `layouts`, `features`, `theming`, and `icons` start with `"use client"`, and `src/packages/ui/src/index.ts` marks the package entry as a client boundary. This keeps client-only features such as hooks, Radix primitives, and event handlers from leaking into server bundles. In Next.js App Router or similar frameworks you can render the components from server components, but interactive behavior and callback props must be defined inside a client component:
+All runtime source modules in `primitives`, `components`, `forms`, `layouts`, `features`, `theming`, and `icons` start with `"use client"`, and every emitted JavaScript module—including the package entry, category barrels, and per-component subpaths—keeps that directive as its first statement. This keeps client-only features such as hooks, Radix primitives, and event handlers from leaking into server bundles. In Next.js App Router or similar frameworks you can render the components from server components, but interactive behavior and callback props must be defined inside a client component:
 
 ```tsx
 // app/page.tsx (Server Component)

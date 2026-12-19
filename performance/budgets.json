@@ -2,18 +2,18 @@
     "version": 1,
     "bundles": {
         "package-esm": {
-            "label": "dist/index.js (ESM)",
-            "path": "dist/index.js",
-            "maxRawBytes": 200000,
-            "maxGzipBytes": 36000,
-            "maxBrotliBytes": 30000
+            "label": "dist/**/*.js (ESM)",
+            "glob": "dist/**/*.js",
+            "maxRawBytes": 260000,
+            "maxGzipBytes": 105000,
+            "maxBrotliBytes": 90000
         },
         "package-cjs": {
-            "label": "dist/index.cjs (CJS)",
-            "path": "dist/index.cjs",
-            "maxRawBytes": 225000,
-            "maxGzipBytes": 39000,
-            "maxBrotliBytes": 32000
+            "label": "dist/**/*.cjs (CJS)",
+            "glob": "dist/**/*.cjs",
+            "maxRawBytes": 420000,
+            "maxGzipBytes": 140000,
+            "maxBrotliBytes": 120000
         },
         "package-css": {
             "label": "dist/index.css",
@@ -21,6 +21,30 @@
             "maxRawBytes": 6000,
             "maxGzipBytes": 2000,
             "maxBrotliBytes": 1800
+        },
+        "consumer-button-root": {
+            "label": "Consumer bundle: Button from package root",
+            "entry": "scripts/perf/fixtures/consumer-button-root.js",
+            "forbiddenImports": ["zod", "react-hook-form"],
+            "maxRawBytes": 50000,
+            "maxGzipBytes": 16000,
+            "maxBrotliBytes": 14000
+        },
+        "consumer-button-subpath": {
+            "label": "Consumer bundle: Button from primitives subpath",
+            "entry": "scripts/perf/fixtures/consumer-button-subpath.js",
+            "forbiddenImports": ["zod", "react-hook-form"],
+            "maxRawBytes": 50000,
+            "maxGzipBytes": 16000,
+            "maxBrotliBytes": 14000
+        },
+        "consumer-contact-form-root": {
+            "label": "Consumer bundle: ContactForm from package root",
+            "entry": "scripts/perf/fixtures/consumer-contact-form-root.js",
+            "forbiddenImports": ["zod", "react-hook-form"],
+            "maxRawBytes": 60000,
+            "maxGzipBytes": 19000,
+            "maxBrotliBytes": 17000
         },
         "showcase-js": {
             "label": "io/assets/*.js",

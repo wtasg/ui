@@ -14,6 +14,12 @@ Install the package and its peer dependencies:
 npm install @wtasnorg/ui react react-dom tailwindcss
 ```
 
+`zod` is an optional peer dependency and is only required when calling `createContactFormZodSchema` or `validateContactFormWithZod`:
+
+```bash
+npm install zod
+```
+
 ## Import the stylesheet
 
 Import the package stylesheet once from your application entry point:
@@ -47,10 +53,17 @@ export function Example() {
 
 ## Package entry points
 
-- `@wtasnorg/ui` exports every public component, hook, utility, and TypeScript type.
+- `@wtasnorg/ui` exports every public component, hook, utility, and TypeScript type and is tree-shakeable in modern ESM bundlers.
+- `@wtasnorg/ui/<category>` exports a category barrel such as `@wtasnorg/ui/primitives` or `@wtasnorg/ui/forms`.
+- `@wtasnorg/ui/<category>/<Module>` exports one public module for minimal ESM and CommonJS imports, for example `@wtasnorg/ui/primitives/Button` or `@wtasnorg/ui/forms/ContactForm`.
 - `@wtasnorg/ui/styles.css` exports the Tailwind CSS v4 stylesheet and design tokens.
 
-The build produces `dist/index.js` (ESM), `dist/index.cjs` (CommonJS), `dist/index.d.ts` (types), and `dist/index.css` (styles).
+```tsx
+import { Button } from "@wtasnorg/ui/primitives/Button";
+import { ContactForm } from "@wtasnorg/ui/forms/ContactForm";
+```
+
+The build emits ESM (`.js`), CommonJS (`.cjs`), ESM types (`.d.ts`), CommonJS types (`.d.cts`), source maps, shared chunks, and `dist/index.css`. Every emitted JavaScript module starts with a `"use client"` directive so the client boundary is preserved across the root and subpath entry points. The Zod schema is created lazily when an integration helper is called, so component imports do not initialize or bundle Zod.
 
 ## TypeScript
 
