@@ -11,6 +11,8 @@ npm run storybook:build    # alias for build-storybook
 npm run storybook:preview  # serve the built storybook-static/ output
 npm run typecheck:storybook
 npm run check:stories      # verify exported components, hooks, and utilities have stories
+npm run test:storybook     # run story play interactions in Chromium via Vitest browser mode
+npm run test:e2e           # run Playwright behavior, a11y, and visual tests
 ```
 
 Use a different dev port with `npx storybook dev -p 6007`.
@@ -18,9 +20,10 @@ Use a different preview port with `PORT=7007 npm run storybook:preview`.
 
 ## Configuration
 
-- `main.ts` discovers stories, guides (`*.mdx`), registers addons, serves `imgs/` at the root, and adds the Tailwind Vite plugin plus the `@repo/ui` alias.
+- `main.ts` discovers stories, guides (`*.mdx`), registers `@storybook/addon-docs`, `@storybook/addon-a11y`, and `@storybook/addon-vitest`, serves `imgs/` at the root, and adds the Tailwind Vite plugin plus the `@repo/ui` alias.
 - `preview.ts` imports `src/packages/ui/src/styles/globals.css` and enables autodocs globally.
-- `tsconfig.storybook.json` type-checks this directory and the co-located `*.stories.tsx` files.
+- `../vitest.storybook.config.ts` runs story `play` functions in Chromium through `@vitest/browser-playwright` and `npm run test:storybook`.
+- `tsconfig.storybook.json` type-checks this directory, the Vitest Storybook config, and the co-located `*.stories.tsx` files.
 - `src/packages/ui/src/component-meta.json` is the metadata source for module status (`stable`, `experimental`, `deprecated`), descriptions, and usage examples. Story metas expose the status as `parameters.status`.
 
 ## Guides

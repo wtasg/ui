@@ -63,7 +63,7 @@ import { Button } from "@wtasnorg/ui/primitives/Button";
 import { ContactForm } from "@wtasnorg/ui/forms/ContactForm";
 ```
 
-The build emits ESM (`.js`), CommonJS (`.cjs`), ESM types (`.d.ts`), CommonJS types (`.d.cts`), source maps, shared chunks, and `dist/index.css`. Emitted modules derived from a client-boundary source—the package entry, interactive component subpaths, and shared chunks containing client code—start with a `"use client"` directive. Modules without a client-boundary source, such as `utils/cn`, `hooks/*`, `forms/form.validation`, and category barrels, remain unmarked so server components can import framework-agnostic helpers like `cn` and `validateContactForm` directly; hooks and interactive components must still be used from client components. The Zod schema is created lazily when an integration helper is called, so component imports do not initialize or bundle Zod.
+The build emits ESM (`.js`), CommonJS (`.cjs`), ESM types (`.d.ts`), CommonJS types (`.d.cts`), source maps, shared chunks, and `dist/index.css`. Emitted modules derived from a client-boundary source—the package entry, interactive component subpaths, hook subpaths and barrel, and shared chunks containing client code—start with a `"use client"` directive. Modules without a client-boundary source, such as `utils/cn`, `forms/form.validation`, and non-client category barrels, remain unmarked so server components can import framework-agnostic helpers like `cn` and `validateContactForm` directly; hooks and interactive components must still be used from client components. The Zod schema is created lazily when an integration helper is called, so component imports do not initialize or bundle Zod.
 
 ## TypeScript
 

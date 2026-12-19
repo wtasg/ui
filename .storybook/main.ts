@@ -11,7 +11,7 @@ const config: StorybookConfig = {
         "../src/packages/ui/src/**/*.mdx",
         "../src/packages/ui/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
     ],
-    addons: ["@storybook/addon-docs", "@storybook/addon-a11y"],
+    addons: ["@storybook/addon-docs", "@storybook/addon-a11y", "@storybook/addon-vitest"],
     staticDirs: ["../imgs"],
     framework: {
         name: "@storybook/react-vite",

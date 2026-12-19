@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
     ROOT_DIR,
     getDocName,
@@ -14,8 +15,9 @@ import { loadComponentProps } from "./lib/props.js";
 import { buildCatalog } from "./lib/catalog.js";
 import { escapeMarkdownText, escapeTableCell, formatCodeSpan } from "./lib/markdown.js";
 
-const DOCS_DIR = path.join(ROOT_DIR, "docs");
+export const DOCS_DIR = path.join(ROOT_DIR, "docs");
 const CATALOG_PATH = path.join(DOCS_DIR, "catalog.json");
+const ENTRY_PATH = fileURLToPath(import.meta.url);
 
 function capitalize(value) {
     return value.charAt(0).toUpperCase() + value.slice(1);
@@ -75,7 +77,7 @@ function renderProps(componentProps) {
     return lines;
 }
 
-function renderModule(moduleRecord, meta, componentProps) {
+export function renderModule(moduleRecord, meta, componentProps) {
     const docName = getDocName(moduleRecord);
     const status = getModuleStatus(moduleRecord, meta);
     const description = getModuleDescription(moduleRecord, meta);
@@ -135,48 +137,119 @@ function renderModule(moduleRecord, meta, componentProps) {
     return `${lines.join("\n").trim()}\n`;
 }
 
-function generateDocs() {
+/**
+ * Build the generated docs and catalog in memory or write/check them on disk.
+ * The generated files are deterministic so `check: true` can guard committed
+ * documentation against drifting from component metadata and TypeScript types.
+ */
+export function generateDocs({
+    docsDir = DOCS_DIR,
+    catalogPath = path.join(docsDir, "catalog.json"),
+    check = false,
+} = {}) {
     const meta = loadComponentMeta();
     const modules = loadPublicModules();
     const propsByModule = loadComponentProps(modules);
     const catalog = buildCatalog(modules, meta, propsByModule);
 
-    fs.mkdirSync(DOCS_DIR, { recursive: true });
-
-    const generated = [];
-    const generatedNames = new Set();
-
+    const generated = new Map();
     for (const moduleRecord of modules.values()) {
         const docName = getDocName(moduleRecord);
         const fileName = `${docName}.md`;
-        const outputPath = path.join(DOCS_DIR, fileName);
-        fs.writeFileSync(
-            outputPath,
+        generated.set(
+            fileName,
             renderModule(moduleRecord, meta, propsByModule.get(moduleRecord.key) ?? []),
-            "utf-8",
         );
-        generated.push(path.relative(ROOT_DIR, outputPath));
-        generatedNames.add(fileName);
+    }
+    const catalogContents = `${JSON.stringify(catalog, null, 2)}\n`;
+    const expectedFiles = new Map([...generated.entries(), ["catalog.json", catalogContents]]);
+    const outputPathFor = (fileName) =>
+        fileName === "catalog.json" ? catalogPath : path.join(docsDir, fileName);
+    const formatProjectPath = (filePath) => path.relative(ROOT_DIR, filePath) || filePath;
+
+    if (check) {
+        const differences = [];
+        for (const [fileName, contents] of expectedFiles) {
+            const outputPath = outputPathFor(fileName);
+            const displayPath = formatProjectPath(outputPath);
+            if (!fs.existsSync(outputPath)) {
+                differences.push(`${displayPath} is missing`);
+            } else if (fs.readFileSync(outputPath, "utf-8") !== contents) {
+                differences.push(`${displayPath} is out of date`);
+            }
+        }
+
+        if (fs.existsSync(docsDir)) {
+            for (const entry of fs.readdirSync(docsDir, { withFileTypes: true })) {
+                if (entry.isFile() && entry.name.endsWith(".md") && !generated.has(entry.name)) {
+                    differences.push(
+                        `${formatProjectPath(path.join(docsDir, entry.name))} is stale`,
+                    );
+                }
+            }
+        }
+
+        return {
+            generated: generated.size,
+            removed: 0,
+            differences,
+        };
     }
 
-    fs.writeFileSync(CATALOG_PATH, `${JSON.stringify(catalog, null, 2)}\n`, "utf-8");
+    fs.mkdirSync(docsDir, { recursive: true });
+    fs.mkdirSync(path.dirname(catalogPath), { recursive: true });
+
+    for (const [fileName, contents] of expectedFiles) {
+        fs.writeFileSync(outputPathFor(fileName), contents, "utf-8");
+    }
 
     let removed = 0;
-    for (const entry of fs.readdirSync(DOCS_DIR, { withFileTypes: true })) {
+    for (const entry of fs.readdirSync(docsDir, { withFileTypes: true })) {
         if (!entry.isFile() || !entry.name.endsWith(".md")) {
             continue;
         }
-        if (!generatedNames.has(entry.name)) {
-            fs.rmSync(path.join(DOCS_DIR, entry.name), { force: true });
+        if (!generated.has(entry.name)) {
+            fs.rmSync(path.join(docsDir, entry.name), { force: true });
             removed += 1;
         }
     }
 
+    return {
+        generated: generated.size,
+        removed,
+        differences: [],
+    };
+}
+
+function main() {
+    const check = process.argv.includes("--check");
+    const result = generateDocs({ catalogPath: CATALOG_PATH, check });
+
+    if (check) {
+        if (result.differences.length > 0) {
+            console.error("Generated docs are out of date:");
+            for (const difference of result.differences) {
+                console.error(`- ${difference}`);
+            }
+            console.error("Run `npm run build:docs` to regenerate them.");
+            process.exitCode = 1;
+            return;
+        }
+        console.log(
+            `Checked ${result.generated} component docs and docs/catalog.json; everything is up to date.`,
+        );
+        return;
+    }
+
     const removedSuffix =
-        removed > 0 ? ` Removed ${removed} stale doc${removed === 1 ? "" : "s"}.` : "";
+        result.removed > 0
+            ? ` Removed ${result.removed} stale doc${result.removed === 1 ? "" : "s"}.`
+            : "";
     console.log(
-        `Generated ${generated.length} component docs and docs/catalog.json from TypeScript source.${removedSuffix}`,
+        `Generated ${result.generated} component docs and docs/catalog.json from TypeScript source.${removedSuffix}`,
     );
 }
 
-generateDocs();
+if (process.argv[1] && path.resolve(process.argv[1]) === ENTRY_PATH) {
+    main();
+}
