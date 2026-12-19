@@ -242,7 +242,7 @@ export default defineConfig({
     },
     sourcemap: true,
     clean: true,
-    external: ["react", "react-dom", "react-hook-form", "zod"],
+    external: ["lucide-react", "react", "react-dom", "react-hook-form", "zod"],
     esbuildPlugins: [collectClientBoundaryOutputs()],
     // Rollup tree-shaking plus multi-entry chunking keeps every component as an
     // importable module so consumers only pay for what they import. The plugins
