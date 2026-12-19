@@ -26,7 +26,7 @@ A React component library for building accessible, responsive product interfaces
 
 ## Installation
 
-Requires Node.js 22.22.2 or newer for development.
+Requires Node.js 22.22.2 or newer for development. See [Compatibility](#compatibility) for supported React, Tailwind, Node, and optional peer versions.
 
 ```bash
 npm install @wtasnorg/ui
@@ -43,6 +43,17 @@ npm install react react-dom tailwindcss
 ```bash
 npm install zod
 ```
+
+## Compatibility
+
+| Dependency          | Supported                               | Notes                                                                                                                                                          |
+| ------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| React and React DOM | 18.2+ and 19.x (`^18.2.0 \|\| ^19.0.0`) | Peer dependencies. Local development and the test suite run React 19.3.1.                                                                                      |
+| Tailwind CSS        | 4.x (`^4.0.0`)                          | Uses Tailwind v4 CSS-first `@theme` tokens and `@import "@wtasnorg/ui/styles.css"`. Tailwind v3 is not supported; the repository tests against Tailwind 4.3.5. |
+| Node.js             | 22.22.2 or newer                        | Required for local build, documentation, Storybook, and test tooling and declared in `engines.node`. Node 20 and earlier are unsupported.                      |
+| Zod                 | 4.x (`^4.0.0`), optional                | Only needed for `createContactFormZodSchema` and `validateContactFormWithZod`; component and root imports stay Zod-free.                                       |
+| npm                 | Lockfile-compatible npm                 | The repository commits `package-lock.json`; prefer `npm ci` for reproducible installs.                                                                         |
+| Browsers            | Modern evergreen browsers               | Storybook, Playwright, and the Vite showcase target current Chromium/Firefox/WebKit-compatible evergreen engines.                                              |
 
 ## Quick Start
 
@@ -81,7 +92,15 @@ import { Dialog } from "@wtasnorg/ui/components/Dialog";
 import { ContactForm } from "@wtasnorg/ui/forms/ContactForm";
 ```
 
-Category barrels are also available at `@wtasnorg/ui/primitives`, `@wtasnorg/ui/components`, `@wtasnorg/ui/layouts`, `@wtasnorg/ui/features`, `@wtasnorg/ui/forms`, `@wtasnorg/ui/theming`, `@wtasnorg/ui/icons`, `@wtasnorg/ui/hooks`, and `@wtasnorg/ui/utils`. Root imports remain supported and are tree-shaken by modern ESM bundlers; per-component subpaths keep targeted ESM and CommonJS imports minimal.
+Package exports cover:
+
+- `@wtasnorg/ui` — the root ESM/CommonJS entry and every public component, hook, utility, and type.
+- `@wtasnorg/ui/<category>` — category barrels at `@wtasnorg/ui/primitives`, `@wtasnorg/ui/components`, `@wtasnorg/ui/layouts`, `@wtasnorg/ui/features`, `@wtasnorg/ui/forms`, `@wtasnorg/ui/theming`, `@wtasnorg/ui/icons`, `@wtasnorg/ui/hooks`, and `@wtasnorg/ui/utils`.
+- `@wtasnorg/ui/<category>/<Module>` — per-module subpaths such as `@wtasnorg/ui/primitives/Button` or `@wtasnorg/ui/forms/form.validation`.
+- `@wtasnorg/ui/styles.css` — the compiled Tailwind CSS v4 stylesheet and design tokens.
+- `@wtasnorg/ui/package.json` — package metadata for tooling.
+
+Root imports remain supported and are tree-shaken by modern ESM bundlers. Choose per-component subpaths for minimal CommonJS or single-module ESM imports, or when a bundler does not tree-shake category barrels; category barrels and the root entry remain convenient for application code.
 
 The Zod schema is created lazily when `createContactFormZodSchema()` or `validateContactFormWithZod()` is called, so nothing runs at module scope. Component subpaths and tree-shaken ESM root imports do not pull Zod or React Hook Form into consumer bundles.
 
@@ -310,6 +329,7 @@ Available scripts:
 - `npm run check` - run format check, lint, typecheck, tests, coverage, story coverage, package/docs/showcase build, Storybook build, and package validation
 - `npm run validate:package` - build the library, validate package output with `publint` and `@arethetypeswrong/cli`, and run the `npm pack` smoke test
 - `npm run validate:package:built` - run package validation against the existing `dist/` output
+- `npm run release:provenance` - pack the validated package and write a local provenance manifest with tarball checksums, git commit/tag, and tool versions to `release/provenance.json`
 - `npm run storybook` - start Storybook on port 6006
 - `npm run build-storybook` - build a static Storybook into `storybook-static/`
 - `npm run storybook:build` - alias for `npm run build-storybook`
@@ -338,7 +358,7 @@ Available scripts:
 
 The documentation generator uses the TypeScript compiler API to enumerate every public export, reads status descriptions and examples from `src/packages/ui/src/component-meta.json`, extracts component prop tables from the TypeScript types, and writes one Markdown file per public module into `docs/`. It also writes `docs/catalog.json`, which drives the showcase's component index, search, category landing pages, copyable examples, prop tables, and Storybook links.
 
-`npm run test` runs each unit test file in its own Vitest isolation context so DOM and `window.matchMedia` mocks cannot leak between files. The unit suite includes docs-generation, preview-server, tsup build, package-export, and `useMediaQuery` SSR/hydration tests. `npm run test:coverage` enforces both the aggregate 95% thresholds and the per-file floors in `vitest.config.ts` so a regression in a single module cannot hide behind the total.
+`npm run test` runs each unit test file in its own Vitest isolation context so DOM and `window.matchMedia` mocks cannot leak between files. Test files that do not need DOM APIs opt into Vitest's `node` environment with `// @vitest-environment node`, so jsdom is created only for tests that render components or inspect browser globals. The unit suite includes docs-generation, preview-server, tsup build, package-export, release-provenance, and `useMediaQuery` SSR/hydration tests. `npm run test:coverage` enforces both the aggregate 95% thresholds and the per-file floors in `vitest.config.ts` so a regression in a single module cannot hide behind the total.
 
 Storybook is the canonical interactive component browser and source of truth for examples, controls, accessibility checks, and long-form guides under `src/packages/ui/src/guides/`. The Vite showcase is intentionally a thin documentation portal: it no longer duplicates the five-component live demo browser, and instead links each catalog entry to its Storybook docs page while providing searchable metadata, copyable snippets, and generated prop tables.
 

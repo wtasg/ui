@@ -1,3 +1,4 @@
+// @vitest-environment node
 /* eslint-disable no-script-url -- test fixtures intentionally contain unsafe URL schemes */
 import { describe, expect, it } from "vitest";
 import {

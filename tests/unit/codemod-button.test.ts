@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 // @ts-expect-error - codemod tooling is plain ESM JavaScript
 import { transformButtonProps } from "../../scripts/codemod-button-props.js";

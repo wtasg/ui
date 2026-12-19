@@ -1,3 +1,4 @@
+// @vitest-environment node
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -16,6 +17,7 @@ interface ExportConditions {
 
 interface PackageJson {
     exports: Record<string, string | ExportConditions>;
+    peerDependencies: Record<string, string>;
 }
 
 const packageJson = JSON.parse(
@@ -171,6 +173,26 @@ describe("tsup library build and package exports", () => {
                 expect(fs.existsSync(resolveTargetPath(target)), target).toBe(true);
             }
         }
+    });
+
+    it("exposes package metadata, styles, and root/subpath entry points", () => {
+        expect(packageJson.exports["./styles.css"]).toBe("./dist/index.css");
+        expect(packageJson.exports["./package.json"]).toBe("./package.json");
+        expect(requireFromRoot.resolve("@wtasnorg/ui/package.json")).toBe(
+            path.join(ROOT_DIRECTORY, "package.json"),
+        );
+        expect(requireFromRoot.resolve("@wtasnorg/ui/styles.css")).toBe(
+            path.join(DIST_DIRECTORY, "index.css"),
+        );
+        expect(packageJson.exports["."]).toMatchObject({
+            import: { default: "./dist/index.js", types: "./dist/index.d.ts" },
+            require: { default: "./dist/index.cjs", types: "./dist/index.d.cts" },
+        });
+        expect(packageJson.peerDependencies).toMatchObject({
+            react: "^18.2.0 || ^19.0.0",
+            "react-dom": "^18.2.0 || ^19.0.0",
+            tailwindcss: "^4.0.0",
+        });
     });
 
     it("loads root entries and subpaths in both ESM and CJS formats", async () => {
