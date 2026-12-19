@@ -39,6 +39,7 @@ _Also accepts standard HTML/React DOM attributes for the underlying element._
 | `avoidCollisions` | `boolean` | No | — |
 | `collisionBoundary` | `Boundary \| Boundary[]` | No | — |
 | `collisionPadding` | `number \| Partial<Record<"top" \| "right" \| "bottom" \| "left", number>>` | No | — |
+| `collisionStrategy` | `CollisionStrategy` | No | — |
 | `sticky` | `Sticky` | No | — |
 | `hideWhenDetached` | `boolean` | No | — |
 | `updatePositionStrategy` | `UpdatePositionStrategy` | No | — |

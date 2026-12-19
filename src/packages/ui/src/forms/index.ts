@@ -19,10 +19,11 @@ export {
     validateContactFormField,
 } from "./form.validation";
 export {
-    contactFormZodSchema,
+    createContactFormZodSchema,
     createZodResolver,
     useFormAdapter,
     validateContactFormWithZod,
     type SchemaIssueLike,
+    type SchemaLike,
     type UseFormAdapterOptions,
 } from "./form.integrations";

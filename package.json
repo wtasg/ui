@@ -1,6 +1,6 @@
 {
     "name": "@wtasnorg/ui",
-    "version": "0.0.4",
+    "version": "0.0.5",
     "private": false,
     "description": "A premium React component library built with Tailwind CSS v4 and Radix UI.",
     "author": "wtasnorg",
@@ -42,7 +42,188 @@
                 "default": "./dist/index.cjs"
             }
         },
-        "./styles.css": "./dist/index.css"
+        "./primitives": {
+            "import": {
+                "types": "./dist/primitives/index.d.ts",
+                "default": "./dist/primitives/index.js"
+            },
+            "require": {
+                "types": "./dist/primitives/index.d.cts",
+                "default": "./dist/primitives/index.cjs"
+            }
+        },
+        "./primitives/*": {
+            "import": {
+                "types": "./dist/primitives/*.d.ts",
+                "default": "./dist/primitives/*.js"
+            },
+            "require": {
+                "types": "./dist/primitives/*.d.cts",
+                "default": "./dist/primitives/*.cjs"
+            }
+        },
+        "./components": {
+            "import": {
+                "types": "./dist/components/index.d.ts",
+                "default": "./dist/components/index.js"
+            },
+            "require": {
+                "types": "./dist/components/index.d.cts",
+                "default": "./dist/components/index.cjs"
+            }
+        },
+        "./components/*": {
+            "import": {
+                "types": "./dist/components/*.d.ts",
+                "default": "./dist/components/*.js"
+            },
+            "require": {
+                "types": "./dist/components/*.d.cts",
+                "default": "./dist/components/*.cjs"
+            }
+        },
+        "./layouts": {
+            "import": {
+                "types": "./dist/layouts/index.d.ts",
+                "default": "./dist/layouts/index.js"
+            },
+            "require": {
+                "types": "./dist/layouts/index.d.cts",
+                "default": "./dist/layouts/index.cjs"
+            }
+        },
+        "./layouts/*": {
+            "import": {
+                "types": "./dist/layouts/*.d.ts",
+                "default": "./dist/layouts/*.js"
+            },
+            "require": {
+                "types": "./dist/layouts/*.d.cts",
+                "default": "./dist/layouts/*.cjs"
+            }
+        },
+        "./features": {
+            "import": {
+                "types": "./dist/features/index.d.ts",
+                "default": "./dist/features/index.js"
+            },
+            "require": {
+                "types": "./dist/features/index.d.cts",
+                "default": "./dist/features/index.cjs"
+            }
+        },
+        "./features/*": {
+            "import": {
+                "types": "./dist/features/*.d.ts",
+                "default": "./dist/features/*.js"
+            },
+            "require": {
+                "types": "./dist/features/*.d.cts",
+                "default": "./dist/features/*.cjs"
+            }
+        },
+        "./forms": {
+            "import": {
+                "types": "./dist/forms/index.d.ts",
+                "default": "./dist/forms/index.js"
+            },
+            "require": {
+                "types": "./dist/forms/index.d.cts",
+                "default": "./dist/forms/index.cjs"
+            }
+        },
+        "./forms/*": {
+            "import": {
+                "types": "./dist/forms/*.d.ts",
+                "default": "./dist/forms/*.js"
+            },
+            "require": {
+                "types": "./dist/forms/*.d.cts",
+                "default": "./dist/forms/*.cjs"
+            }
+        },
+        "./theming": {
+            "import": {
+                "types": "./dist/theming/index.d.ts",
+                "default": "./dist/theming/index.js"
+            },
+            "require": {
+                "types": "./dist/theming/index.d.cts",
+                "default": "./dist/theming/index.cjs"
+            }
+        },
+        "./theming/*": {
+            "import": {
+                "types": "./dist/theming/*.d.ts",
+                "default": "./dist/theming/*.js"
+            },
+            "require": {
+                "types": "./dist/theming/*.d.cts",
+                "default": "./dist/theming/*.cjs"
+            }
+        },
+        "./icons": {
+            "import": {
+                "types": "./dist/icons/index.d.ts",
+                "default": "./dist/icons/index.js"
+            },
+            "require": {
+                "types": "./dist/icons/index.d.cts",
+                "default": "./dist/icons/index.cjs"
+            }
+        },
+        "./icons/*": {
+            "import": {
+                "types": "./dist/icons/*.d.ts",
+                "default": "./dist/icons/*.js"
+            },
+            "require": {
+                "types": "./dist/icons/*.d.cts",
+                "default": "./dist/icons/*.cjs"
+            }
+        },
+        "./hooks": {
+            "import": {
+                "types": "./dist/hooks/index.d.ts",
+                "default": "./dist/hooks/index.js"
+            },
+            "require": {
+                "types": "./dist/hooks/index.d.cts",
+                "default": "./dist/hooks/index.cjs"
+            }
+        },
+        "./hooks/*": {
+            "import": {
+                "types": "./dist/hooks/*.d.ts",
+                "default": "./dist/hooks/*.js"
+            },
+            "require": {
+                "types": "./dist/hooks/*.d.cts",
+                "default": "./dist/hooks/*.cjs"
+            }
+        },
+        "./utils": {
+            "import": {
+                "types": "./dist/utils/index.d.ts",
+                "default": "./dist/utils/index.js"
+            },
+            "require": {
+                "types": "./dist/utils/index.d.cts",
+                "default": "./dist/utils/index.cjs"
+            }
+        },
+        "./utils/*": {
+            "import": {
+                "types": "./dist/utils/*.d.ts",
+                "default": "./dist/utils/*.js"
+            },
+            "require": {
+                "types": "./dist/utils/*.d.cts",
+                "default": "./dist/utils/*.cjs"
+            }
+        },
+        "./styles.css": "./dist/index.css",
+        "./package.json": "./package.json"
     },
     "files": [
         "dist",
@@ -69,7 +250,7 @@
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "validate:package": "npm run build:lib && npm run validate:package:built",
-        "validate:package:built": "publint && attw --pack . --exclude-entrypoints styles.css && node scripts/validate-package.js",
+        "validate:package:built": "publint && attw --pack . --exclude-entrypoints styles.css --profile node16 && node scripts/validate-package.js",
         "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run test:coverage && npm run check:stories && npm run build && npm run build-storybook && npm run validate:package",
         "test": "vitest run",
         "test:unit": "vitest run --config vitest.config.ts",
@@ -86,16 +267,16 @@
         "prepublishOnly": "npm run lint && npm run typecheck && npm run test && npm run build"
     },
     "dependencies": {
-        "@radix-ui/react-accordion": "^1.3.4",
+        "@radix-ui/react-accordion": "^1.3.6",
         "@radix-ui/react-aspect-ratio": "^1.2.4",
         "@radix-ui/react-checkbox": "^1.4.6",
         "@radix-ui/react-collapsible": "^1.2.6",
-        "@radix-ui/react-dialog": "^1.3.4",
+        "@radix-ui/react-dialog": "^1.3.6",
         "@radix-ui/react-direction": "^1.2.2",
-        "@radix-ui/react-dropdown-menu": "^2.2.4",
+        "@radix-ui/react-dropdown-menu": "^2.3.1",
         "@radix-ui/react-hover-card": "^1.3.1",
         "@radix-ui/react-label": "^2.1.21",
-        "@radix-ui/react-navigation-menu": "^1.4.4",
+        "@radix-ui/react-navigation-menu": "^1.4.6",
         "@radix-ui/react-popover": "^1.4.1",
         "@radix-ui/react-progress": "^1.2.5",
         "@radix-ui/react-radio-group": "^1.5.6",
@@ -104,29 +285,34 @@
         "@radix-ui/react-slider": "^1.7.1",
         "@radix-ui/react-slot": "^1.2.4",
         "@radix-ui/react-switch": "^1.4.6",
-        "@radix-ui/react-tabs": "^1.2.4",
-        "@radix-ui/react-toast": "^1.3.4",
+        "@radix-ui/react-tabs": "^1.2.6",
+        "@radix-ui/react-toast": "^1.3.6",
         "@radix-ui/react-toggle-group": "^1.2.6",
-        "@radix-ui/react-tooltip": "^1.4.4",
+        "@radix-ui/react-tooltip": "^1.5.1",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "lucide-react": "^1.94.0",
         "react-hook-form": "^7.93.0",
-        "tailwind-merge": "^3.7.3",
-        "zod": "^4.6.7"
+        "tailwind-merge": "^3.7.3"
     },
     "peerDependencies": {
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "tailwindcss": ">=4.0.0"
+        "tailwindcss": ">=4.0.0",
+        "zod": "^4.0.0"
+    },
+    "peerDependenciesMeta": {
+        "zod": {
+            "optional": true
+        }
     },
     "devDependencies": {
         "@arethetypeswrong/cli": "^0.18.6",
         "@eslint/js": "^9.39.5",
-        "@playwright/test": "^1.66.0",
-        "@storybook/addon-a11y": "^11.0.6",
-        "@storybook/addon-docs": "^11.0.6",
-        "@storybook/react-vite": "^11.0.6",
+        "@playwright/test": "^1.66.1",
+        "@storybook/addon-a11y": "^11.0.7",
+        "@storybook/addon-docs": "^11.0.7",
+        "@storybook/react-vite": "^11.0.7",
         "@tailwindcss/postcss": "^4.3.5",
         "@tailwindcss/vite": "^4.3.5",
         "@testing-library/react": "^16.3.3",
@@ -145,13 +331,14 @@
         "postcss": "^8.5.35",
         "prettier": "^3.10.3",
         "publint": "^0.3.25",
-        "storybook": "^11.0.6",
+        "storybook": "^11.0.7",
         "tailwindcss": "^4.1.4",
         "tsup": "^9.0.0",
         "typescript": "^5.9.3",
         "typescript-eslint": "^8.76.0",
         "vite": "^8.4.4",
-        "vitest": "^5.1.2"
+        "vitest": "^5.1.2",
+        "zod": "^4.6.7"
     },
     "engines": {
         "node": ">=20"

@@ -1,12 +1,13 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import {
     ContactForm,
-    contactFormZodSchema,
+    createContactFormZodSchema,
     createZodResolver,
     useFormAdapter,
     validateContactFormWithZod,
     type ContactFormData,
+    type SchemaLike,
 } from "@repo/ui";
 
 const validData: ContactFormData = {
@@ -16,6 +17,12 @@ const validData: ContactFormData = {
     message: "This message is long enough to pass validation.",
     consent: true,
 };
+
+let contactFormZodSchema: SchemaLike<ContactFormData>;
+
+beforeAll(async () => {
+    contactFormZodSchema = await createContactFormZodSchema();
+});
 
 describe("form integrations", () => {
     it("validates contact data with the shared Zod schema", async () => {

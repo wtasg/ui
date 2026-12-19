@@ -1,17 +1,33 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import componentMeta from "../component-meta.json";
 import {
-    contactFormZodSchema,
+    createContactFormZodSchema,
     createZodResolver,
     useFormAdapter,
     validateContactFormWithZod,
     type ContactFormData,
+    type SchemaLike,
 } from "@repo/ui";
 
 function FormIntegrationsDemo() {
+    const [schema, setSchema] = useState<SchemaLike<ContactFormData> | null>(null);
+    const [validationSummary, setValidationSummary] = useState<string>("");
+
+    useEffect(() => {
+        let active = true;
+        void createContactFormZodSchema().then((createdSchema) => {
+            if (active) {
+                setSchema(createdSchema);
+            }
+        });
+        return () => {
+            active = false;
+        };
+    }, []);
+
     const form = useFormAdapter<ContactFormData>({
-        schema: contactFormZodSchema,
+        schema: schema ?? undefined,
         defaultValues: {
             name: "",
             email: "",
@@ -21,9 +37,8 @@ function FormIntegrationsDemo() {
         },
     });
     const resolverForm = useFormAdapter<ContactFormData>({
-        resolver: createZodResolver(contactFormZodSchema),
+        resolver: schema ? createZodResolver(schema) : undefined,
     });
-    const [validationSummary, setValidationSummary] = useState<string>("");
 
     const runAsyncValidation = async () => {
         const errors = await validateContactFormWithZod({

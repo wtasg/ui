@@ -14,7 +14,7 @@ A React component library for building accessible, responsive product interfaces
 - **Accessible components** - Radix UI wrappers for overlays, dialogs, sheets, popovers, hover cards, dropdown menus, navigation menus, tabs, accordions, tooltips, toasts, toggle groups, scroll areas, collapsibles, aspect ratios, command palette, calendar, date picker, and combobox.
 - **Forms and validation** - a ready-to-use `ContactForm`, accessible form field primitives, submit states, client-side validation helpers, async validation, and React Hook Form + Zod adapters.
 - **Theming, icons, and internationalization** - semantic design tokens with light, dark, high-contrast, and RTL scopes through `ThemeProvider`, plus an accessible `Icon` wrapper for Lucide icons.
-- **React Server Components** - `"use client"` boundaries on interactive modules and the package entry, with SSR-safe initial renders and hydration notes in the SSR/RSC guide.
+- **React Server Components** - `"use client"` boundaries on interactive modules and the package entry, while utilities, hooks, and validation helpers stay unmarked with SSR-safe imports and hydration notes in the SSR/RSC guide.
 - **Page sections and layouts** - hero, feature, card grid, testimonial, blog, CTA, navbar, sticky header, footer, and responsive preview components.
 - **Feature compositions** - prebuilt product, beverage hero, contact, chip, and horizontal scroller patterns.
 - **Hooks and utilities** - disclosure state, media queries, and a Tailwind-aware `cn` class merge helper.
@@ -36,6 +36,12 @@ Install the peer dependencies in your application:
 
 ```bash
 npm install react react-dom tailwindcss
+```
+
+`zod` is an optional peer dependency. Install it only when you use the Zod contact-form helpers (`createContactFormZodSchema` or `validateContactFormWithZod`):
+
+```bash
+npm install zod
 ```
 
 ## Quick Start
@@ -64,6 +70,20 @@ export function Example() {
     );
 }
 ```
+
+### Subpath imports and tree-shaking
+
+The package builds tree-shakeable ESM and CommonJS modules with a subpath export for every category and public component module:
+
+```tsx
+import { Button } from "@wtasnorg/ui/primitives/Button";
+import { Dialog } from "@wtasnorg/ui/components/Dialog";
+import { ContactForm } from "@wtasnorg/ui/forms/ContactForm";
+```
+
+Category barrels are also available at `@wtasnorg/ui/primitives`, `@wtasnorg/ui/components`, `@wtasnorg/ui/layouts`, `@wtasnorg/ui/features`, `@wtasnorg/ui/forms`, `@wtasnorg/ui/theming`, `@wtasnorg/ui/icons`, `@wtasnorg/ui/hooks`, and `@wtasnorg/ui/utils`. Root imports remain supported and are tree-shaken by modern ESM bundlers; per-component subpaths keep targeted ESM and CommonJS imports minimal.
+
+The Zod schema is created lazily when `createContactFormZodSchema()` or `validateContactFormWithZod()` is called, so nothing runs at module scope. Component subpaths and tree-shaken ESM root imports do not pull Zod or React Hook Form into consumer bundles.
 
 ## Tailwind Setup
 
@@ -147,7 +167,7 @@ These components wrap Radix UI primitives and inherit their accessibility behavi
 | [Form primitives](https://wtasg.github.io/ui/storybook/?path=/docs/forms-form-controls--docs)  | `FormField`, `FormLabel`, `FormInput`, `FormTextarea`, `FormSelect`, `FormCheckbox`, `FormHint`, `FormError`, `FormActions`, `FormDivider`, `FormSpinner`, `FormSuccessMessage` | Composable form layout and input components with error styling, accessible hints, checkbox labels, select labels, spinners, and status messages.               |
 | [Submit button](https://wtasg.github.io/ui/storybook/?path=/docs/forms-form-controls--docs)    | `SubmitButton`                                                                                                                                                                  | Submit button with `loading` and `loadingLabel` support, built on `Button`.                                                                                    |
 | [Validation](https://wtasg.github.io/ui/storybook/?path=/docs/utilities-form-validation--docs) | `validateContactForm`, `validateContactFormField`, `hasContactFormErrors`                                                                                                       | Framework-agnostic validation helpers for contact form data and individual fields.                                                                             |
-| [Integrations](https://wtasg.github.io/ui/storybook/?path=/docs/forms-integrations--docs)      | `useFormAdapter`, `createZodResolver`, `validateContactFormWithZod`, `contactFormZodSchema`                                                                                     | React Hook Form and Zod adapters plus async validation for contact form data.                                                                                  |
+| [Integrations](https://wtasg.github.io/ui/storybook/?path=/docs/forms-integrations--docs)      | `useFormAdapter`, `createZodResolver`, `validateContactFormWithZod`, `createContactFormZodSchema`                                                                               | Lazy React Hook Form and Zod adapters plus async validation for contact form data.                                                                             |
 | [Types](https://wtasg.github.io/ui/storybook/?path=/docs/forms-contact-form--docs)             | `ContactFormData`, `ContactFormErrors`, `ContactFormFieldName`                                                                                                                  | Shared form data and error types.                                                                                                                              |
 
 ### Theming and Icons
@@ -230,10 +250,11 @@ export function ContactPage() {
 
 ## Package Outputs
 
-- `dist/index.js` - ESM bundle
-- `dist/index.cjs` - CommonJS bundle
-- `dist/index.d.ts` - Type declarations
+- `dist/index.js` and `dist/index.cjs` - ESM and CommonJS package entries
+- `dist/<category>/*.{js,cjs}` - Category barrels and per-component modules with shared chunks, mapped by the `exports` field (including `./primitives/*`, `./components/*`, and the other category patterns)
+- `dist/**/*.{d.ts,d.cts}` - Type declarations for every entry and subpath
 - `dist/index.css` - Tailwind CSS v4 stylesheet and design tokens, exported as `@wtasnorg/ui/styles.css`
+- Outputs originating from a client-boundary source module—the package entry, interactive component subpaths, and shared chunks containing client code—start with a `"use client"` directive to preserve the React client boundary. Modules without a client-boundary source, such as `utils/cn`, `hooks/*`, `forms/form.validation`, and category barrels, remain unmarked so server components can import framework-agnostic helpers like `cn` and `validateContactForm` directly; hooks and interactive components must still be used from client components.
 
 ## Project Structure
 
@@ -336,7 +357,8 @@ decision. Client-side form validation is not a security boundary—validate and 
 
 Performance budgets, benchmarks, and reporting run locally alongside the existing test suite. The full suite builds the package, showcase, and Storybook, then verifies:
 
-- Raw, gzip, and brotli sizes for `dist/index.js`, `dist/index.cjs`, `dist/index.css`, and the showcase JS/CSS assets against `performance/budgets.json`.
+- Raw, gzip, and brotli sizes for all `dist/**/*.js` ESM and `dist/**/*.cjs` CJS modules, `dist/index.css`, and the showcase JS/CSS assets against `performance/budgets.json`.
+- Consumer bundle budgets built with Vite from representative fixtures: `Button` from the package root, `Button` from `@wtasnorg/ui/primitives/Button`, and `ContactForm` from the package root. These builds fail if they include `zod` or `react-hook-form`.
 - Microbenchmarks for `cn`, contact-form validation, button class generation, and SSR rendering of representative components.
 - Playwright browser metrics for representative Storybook stories (Button, ContactForm, marketing hero, and an interactive Dialog), including story mount time, paint/navigation timings, DOM node counts, and interaction latency.
 

@@ -160,7 +160,7 @@
         "AspectRatio": "Layout component that constrains children to a fixed width-to-height ratio.",
         "ThemeProvider": "Provides theme, resolved dark mode, high-contrast, and text-direction state through semantic design tokens and Radix DirectionProvider.",
         "Icon": "Accessible Lucide icon wrapper that is decorative by default and becomes a labelled image when a label is supplied.",
-        "form.integrations": "React Hook Form and Zod integration helpers including schema validation, a Zod resolver factory, and the useFormAdapter hook."
+        "form.integrations": "Lazy React Hook Form and Zod integration helpers including on-demand schema validation, a resolver factory, and the useFormAdapter hook."
     },
     "examples": {
         "Button": "import { Button, ButtonGroup, ButtonLink, IconButton } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ButtonGroup>\n      <Button priority=\"primary\" size=\"default\">Save</Button>\n      <Button priority=\"secondary\" size=\"default\">Cancel</Button>\n      <ButtonLink href=\"/docs\" priority=\"tertiary\">Docs</ButtonLink>\n      <IconButton ariaLabel=\"Add item\" icon={<span aria-hidden=\"true\">+</span>} />\n    </ButtonGroup>\n  );\n}",
@@ -179,6 +179,6 @@
         "Calendar": "import { Calendar } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return <Calendar defaultMonth={new Date(2027, 0, 1)} onChange={(date) => console.log(date)} />;\n}",
         "ThemeProvider": "import { Button, Card, ThemeProvider } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ThemeProvider theme=\"dark\" contrast=\"high\" direction=\"rtl\">\n      <Card>\n        <Button>Save changes</Button>\n      </Card>\n    </ThemeProvider>\n  );\n}",
         "Icon": "import { Icon } from \"@wtasnorg/ui\";\nimport { Check } from \"lucide-react\";\n\nfunction Example() {\n  return <Icon icon={Check} label=\"Saved\" className=\"text-green-600\" />;\n}",
-        "form.integrations": "import { contactFormZodSchema, useFormAdapter } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const form = useFormAdapter({ schema: contactFormZodSchema });\n  return <form onSubmit={form.handleSubmit(console.log)} />;\n}"
+        "form.integrations": "import { useEffect, useState } from \"react\";\nimport {\n  createContactFormZodSchema,\n  useFormAdapter,\n  type ContactFormData,\n  type SchemaLike,\n} from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [schema, setSchema] = useState<SchemaLike<ContactFormData> | null>(null);\n\n  useEffect(() => {\n    let active = true;\n    void createContactFormZodSchema().then((createdSchema) => {\n      if (active) {\n        setSchema(createdSchema);\n      }\n    });\n    return () => {\n      active = false;\n    };\n  }, []);\n\n  const form = useFormAdapter<ContactFormData>({ schema: schema ?? undefined });\n  return <form onSubmit={form.handleSubmit(console.log)} />;\n}"
     }
 }

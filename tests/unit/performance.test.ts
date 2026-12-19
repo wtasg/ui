@@ -3,7 +3,12 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error - performance tooling is plain ESM JavaScript
-import { formatBytes, measureFile, median } from "../../scripts/perf/lib/metrics.js";
+import {
+    formatBytes,
+    measureBundles,
+    measureFile,
+    median,
+} from "../../scripts/perf/lib/metrics.js";
 // @ts-expect-error - performance tooling is plain ESM JavaScript
 import {
     evaluateBrowserBudget,
@@ -117,9 +122,25 @@ describe("performance tooling", () => {
         }
     });
 
+    it("rejects consumer bundles that leak forbidden packages", async () => {
+        await expect(
+            measureBundles({
+                "button-with-leak": {
+                    entry: "scripts/perf/fixtures/consumer-button-root.js",
+                    forbiddenImports: ["clsx"],
+                },
+            }),
+        ).rejects.toThrow(/unexpectedly includes: clsx/);
+    });
+
     it("loads budgets and evaluates bundle, microbenchmark, and browser budgets", () => {
         const budgets = loadBudgets();
+        expect(budgets.bundles["package-esm"].glob).toBe("dist/**/*.js");
         expect(budgets.bundles["package-esm"].maxGzipBytes).toBeGreaterThan(0);
+        expect(budgets.bundles["consumer-button-root"]).toMatchObject({
+            entry: "scripts/perf/fixtures/consumer-button-root.js",
+            forbiddenImports: ["zod", "react-hook-form"],
+        });
         expect(budgets.microbenchmarks["cn-merge"].maxMedianMs).toBeGreaterThan(0);
 
         const testBudgets = makeBudgets();
@@ -184,6 +205,22 @@ describe("performance tooling", () => {
                 }),
             );
             expect(() => loadBudgets(budgetsPath)).toThrow(/bundles\.package-esm.*at least one/);
+
+            writeFileSync(
+                budgetsPath,
+                JSON.stringify({
+                    bundles: {
+                        "consumer-button-root": {
+                            maxRawBytes: 1000,
+                            forbiddenImports: "zod",
+                        },
+                    },
+                    microbenchmarks: { "cn-merge": { maxMedianMs: 5 } },
+                }),
+            );
+            expect(() => loadBudgets(budgetsPath)).toThrow(
+                /bundles\.consumer-button-root\.forbiddenImports.*array/,
+            );
 
             writeFileSync(
                 budgetsPath,

@@ -81,7 +81,7 @@ async function main() {
         microbenchmarkIds: MICROBENCHMARKS.map((benchmark) => benchmark.id),
     });
 
-    const bundles = measureBundles(budgets.bundles);
+    const bundles = await measureBundles(budgets.bundles);
     const microbenchmarks = await runMicrobenchmarks();
 
     let browser = null;
