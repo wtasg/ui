@@ -113,6 +113,14 @@ The package ships Tailwind CSS v4 styles and design tokens through `@wtasnorg/ui
 @source "../node_modules/@wtasnorg/ui/dist/**/*.{js,cjs}";
 ```
 
+To minimize your CSS bundle when using only a subset of components, scope `@source` to the categories you use (or to every module you import **including** its transitive `@wtasnorg/ui` dependencies, since Tailwind does not follow JavaScript imports):
+
+```css
+@import "@wtasnorg/ui/styles.css";
+@source "../node_modules/@wtasnorg/ui/dist/primitives/**/*.{js,cjs}";
+@source "../node_modules/@wtasnorg/ui/dist/components/**/*.{js,cjs}";
+```
+
 The stylesheet defines CSS-first `@theme` tokens for primary and accent palettes, shadows, animations, and keyframes. Utility classes produced by the library rely on these tokens, so keep the stylesheet import enabled.
 
 ## Component Catalog
