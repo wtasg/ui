@@ -185,6 +185,8 @@ function PanelFrame({
     const [mounted, setMounted] = React.useState(false);
     const frameRef = React.useRef<HTMLDivElement>(null);
     const dragOffsetRef = React.useRef<{ x: number; y: number } | null>(null);
+    const latestPositionRef = React.useRef(state.position);
+    latestPositionRef.current = state.position;
     const bodyId = React.useId();
     const panelId = React.useId();
     const [errorNotice, setErrorNotice] = React.useState<PanelErrorNotice | null>(null);
@@ -342,16 +344,22 @@ function PanelFrame({
         return () => window.removeEventListener("keydown", onKeyDown);
     }, [anyFlagEnabled, invokeCallback, state]);
 
-    // Clamp floating panel coordinates if the viewport shrinks.
+    // Clamp floating panel coordinates on mount/placement change and viewport resize.
     React.useEffect(() => {
         if (!anyFlagEnabled || state.placement !== "floating" || state.maximized) return;
-        const onResize = () => {
-            const width = frameRef.current?.offsetWidth ?? 320;
-            state.setPosition(clampPanelPosition(state.position, width));
+        const clampIfNeeded = () => {
+            const width = frameRef.current?.offsetWidth || 320;
+            const current = latestPositionRef.current;
+            const clamped = clampPanelPosition(current, width);
+            if (clamped.x !== current.x || clamped.y !== current.y) {
+                latestPositionRef.current = clamped;
+                state.setPosition(clamped);
+            }
         };
-        window.addEventListener("resize", onResize);
-        return () => window.removeEventListener("resize", onResize);
-    }, [anyFlagEnabled, state]);
+        clampIfNeeded();
+        window.addEventListener("resize", clampIfNeeded);
+        return () => window.removeEventListener("resize", clampIfNeeded);
+    }, [anyFlagEnabled, state.placement, state.maximized, state.setPosition]);
 
     // Fast path: zero extra DOM or wrapper chrome when no flags are set.
     if (!anyFlagEnabled) {
@@ -402,7 +410,7 @@ function PanelFrame({
 
     const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
         if (!canDrag || !dragOffsetRef.current) return;
-        const width = frameRef.current?.offsetWidth ?? 320;
+        const width = frameRef.current?.offsetWidth || 320;
         const nextPos = clampPanelPosition(
             {
                 x: event.clientX - dragOffsetRef.current.x,
@@ -410,6 +418,7 @@ function PanelFrame({
             },
             width,
         );
+        latestPositionRef.current = nextPos;
         state.setPosition(nextPos);
     };
 
@@ -421,7 +430,7 @@ function PanelFrame({
         }
         const cb = callbacksRef.current?.onPanelMove;
         if (cb) {
-            const finalPos = state.position;
+            const finalPos = latestPositionRef.current;
             invokeCallback("move", () => cb(finalPos));
         }
     };
@@ -469,7 +478,15 @@ function PanelFrame({
                     <div className="min-w-0 truncate text-xs font-medium text-neutral-600 dark:text-neutral-300">
                         {title}
                     </div>
-                    <div className="flex shrink-0 items-center gap-0.5">
+                    <div
+                        role="toolbar"
+                        aria-label={
+                            typeof title === "string" && title.trim()
+                                ? `${title} panel controls`
+                                : "Panel controls"
+                        }
+                        className="flex shrink-0 items-center gap-0.5"
+                    >
                         {floatable ? (
                             <IconButton
                                 type="button"

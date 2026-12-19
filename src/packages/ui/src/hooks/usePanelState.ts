@@ -186,30 +186,51 @@ export function usePanelState(options: PanelStateOptions = {}) {
         persistenceKey,
     } = options;
 
-    const initialPersisted = React.useMemo(
-        () => readPersistedState(persistenceKey),
-        // Only read initial snapshot once per key.
-        [persistenceKey],
-    );
-
     const resolvedDefaultPlacement: PanelPlacement =
         defaultPlacement ?? (fixed === "left" || fixed === "right" ? fixed : "normal");
 
-    const [uncontrolledPlacement, setUncontrolledPlacement] = React.useState<PanelPlacement>(
-        initialPersisted?.placement ?? resolvedDefaultPlacement,
-    );
-    const [uncontrolledMaximized, setUncontrolledMaximized] = React.useState<boolean>(
-        initialPersisted?.maximized ?? defaultMaximized,
-    );
-    const [uncontrolledMinimized, setUncontrolledMinimized] = React.useState<boolean>(
-        initialPersisted?.minimized ?? defaultMinimized,
-    );
-    const [uncontrolledClosed, setUncontrolledClosed] = React.useState<boolean>(
-        initialPersisted?.closed ?? defaultClosed,
-    );
-    const [position, setPositionState] = React.useState<PanelPosition>(
-        initialPersisted?.position ?? defaultPosition,
-    );
+    const [uncontrolledPlacement, setUncontrolledPlacement] =
+        React.useState<PanelPlacement>(resolvedDefaultPlacement);
+    const [uncontrolledMaximized, setUncontrolledMaximized] =
+        React.useState<boolean>(defaultMaximized);
+    const [uncontrolledMinimized, setUncontrolledMinimized] =
+        React.useState<boolean>(defaultMinimized);
+    const [uncontrolledClosed, setUncontrolledClosed] = React.useState<boolean>(defaultClosed);
+    const [position, setPositionState] = React.useState<PanelPosition>(defaultPosition);
+    const [rehydratedKey, setRehydratedKey] = React.useState<string | undefined>(undefined);
+
+    // Rehydrate persisted state after mount to avoid SSR/client hydration mismatches.
+    React.useEffect(() => {
+        if (!persistenceKey) {
+            setRehydratedKey(undefined);
+            return;
+        }
+        const persisted = readPersistedState(persistenceKey);
+        if (persisted) {
+            if (persisted.placement !== undefined && controlledPlacement === undefined) {
+                setUncontrolledPlacement(persisted.placement);
+            }
+            if (persisted.maximized !== undefined && controlledMaximized === undefined) {
+                setUncontrolledMaximized(persisted.maximized);
+            }
+            if (persisted.minimized !== undefined && controlledMinimized === undefined) {
+                setUncontrolledMinimized(persisted.minimized);
+            }
+            if (persisted.closed !== undefined && controlledClosed === undefined) {
+                setUncontrolledClosed(persisted.closed);
+            }
+            if (persisted.position !== undefined) {
+                setPositionState(persisted.position);
+            }
+        }
+        setRehydratedKey(persistenceKey);
+    }, [
+        persistenceKey,
+        controlledPlacement,
+        controlledMaximized,
+        controlledMinimized,
+        controlledClosed,
+    ]);
 
     const placement = controlledPlacement ?? uncontrolledPlacement;
     const maximized = controlledMaximized ?? uncontrolledMaximized;
@@ -219,7 +240,7 @@ export function usePanelState(options: PanelStateOptions = {}) {
     const previousPlacementRef = React.useRef<PanelPlacement>(placement);
 
     React.useEffect(() => {
-        if (!persistenceKey) return;
+        if (!persistenceKey || rehydratedKey !== persistenceKey) return;
         writePersistedState(persistenceKey, {
             placement,
             maximized,
@@ -227,7 +248,7 @@ export function usePanelState(options: PanelStateOptions = {}) {
             closed,
             position,
         });
-    }, [persistenceKey, placement, maximized, minimized, closed, position]);
+    }, [persistenceKey, rehydratedKey, placement, maximized, minimized, closed, position]);
 
     const setPlacement = React.useCallback(
         (next: PanelPlacement) => {
@@ -244,6 +265,12 @@ export function usePanelState(options: PanelStateOptions = {}) {
             if (next && !maximized) {
                 previousPlacementRef.current = placement;
             }
+            if (next && minimized) {
+                if (controlledMinimized === undefined) {
+                    setUncontrolledMinimized(false);
+                }
+                onMinimizedChange?.(false);
+            }
             if (controlledMaximized === undefined) {
                 setUncontrolledMaximized(next);
             }
@@ -252,17 +279,43 @@ export function usePanelState(options: PanelStateOptions = {}) {
                 setPlacement(previousPlacementRef.current);
             }
         },
-        [controlledMaximized, maximized, onMaximizedChange, placement, setPlacement],
+        [
+            controlledMaximized,
+            controlledMinimized,
+            maximized,
+            minimized,
+            onMaximizedChange,
+            onMinimizedChange,
+            placement,
+            setPlacement,
+        ],
     );
 
     const setMinimized = React.useCallback(
         (next: boolean) => {
+            if (next && maximized) {
+                if (controlledMaximized === undefined) {
+                    setUncontrolledMaximized(false);
+                }
+                onMaximizedChange?.(false);
+                if (placement !== previousPlacementRef.current) {
+                    setPlacement(previousPlacementRef.current);
+                }
+            }
             if (controlledMinimized === undefined) {
                 setUncontrolledMinimized(next);
             }
             onMinimizedChange?.(next);
         },
-        [controlledMinimized, onMinimizedChange],
+        [
+            controlledMaximized,
+            controlledMinimized,
+            maximized,
+            onMaximizedChange,
+            onMinimizedChange,
+            placement,
+            setPlacement,
+        ],
     );
 
     const setClosed = React.useCallback(

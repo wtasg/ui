@@ -99,7 +99,7 @@ function DockGroupDrawer({
                     className="shrink-0 whitespace-nowrap"
                     ariaLabel={`${groupLabel} panels (${entries.length})`}
                 >
-                    {groupLabel} ({entries.length})
+                    {groupLabel} panels ({entries.length})
                 </Button>
             </PopoverTrigger>
             <PopoverContent

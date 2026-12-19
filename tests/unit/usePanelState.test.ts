@@ -104,6 +104,35 @@ describe("usePanelState", () => {
         expect(result.current.closed).toBe(false);
     });
 
+    it("keeps maximize and minimize mutually exclusive and notifies callbacks", () => {
+        const onMaximizedChange = vi.fn();
+        const onMinimizedChange = vi.fn();
+        const { result } = renderHook(() =>
+            usePanelState({
+                defaultPlacement: "floating",
+                onMaximizedChange,
+                onMinimizedChange,
+            }),
+        );
+
+        act(() => result.current.toggleMinimize());
+        expect(result.current.minimized).toBe(true);
+        expect(result.current.maximized).toBe(false);
+
+        act(() => result.current.toggleMaximize());
+        expect(result.current.maximized).toBe(true);
+        expect(result.current.minimized).toBe(false);
+        expect(onMinimizedChange).toHaveBeenLastCalledWith(false);
+        expect(onMaximizedChange).toHaveBeenLastCalledWith(true);
+
+        act(() => result.current.toggleMinimize());
+        expect(result.current.minimized).toBe(true);
+        expect(result.current.maximized).toBe(false);
+        expect(result.current.placement).toBe("floating");
+        expect(onMaximizedChange).toHaveBeenLastCalledWith(false);
+        expect(onMinimizedChange).toHaveBeenLastCalledWith(true);
+    });
+
     it("persists state when persistenceKey is provided", () => {
         const key = "test-panel-state";
         const { result, unmount } = renderHook(() => usePanelState({ persistenceKey: key }));

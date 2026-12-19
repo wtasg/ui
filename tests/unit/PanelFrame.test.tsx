@@ -227,6 +227,30 @@ describe("PanelFrame", () => {
         expect(screen.getByRole("button", { name: "Close panel" })).toBeTruthy();
     });
 
+    it("renders panel controls with toolbar semantics and clamps off-screen defaultPosition on mount", () => {
+        Object.defineProperty(window, "innerWidth", { value: 800, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 600, configurable: true });
+
+        render(
+            <PanelFrame
+                title="Floating Inspector"
+                floatable
+                defaultPlacement="floating"
+                defaultPosition={{ x: 2000, y: 2000 }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        expect(
+            screen.getByRole("toolbar", { name: "Floating Inspector panel controls" }),
+        ).toBeTruthy();
+
+        const frame = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+        expect(frame.style.left).toBe("480px");
+        expect(frame.style.top).toBe("560px");
+    });
+
     it("invokes panel event callbacks for float, dock, minimize, maximize, restore, and close", () => {
         const callbacks = {
             onPanelFloat: vi.fn(),
