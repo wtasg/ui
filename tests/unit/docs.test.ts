@@ -1,4 +1,9 @@
-import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+// @ts-expect-error - docs tooling is plain ESM JavaScript
+import { DOCS_DIR, generateDocs } from "../../scripts/generate-docs.js";
 // @ts-expect-error - docs tooling is plain ESM JavaScript
 import { loadPublicModules } from "../../scripts/lib/public-api.js";
 // @ts-expect-error - docs tooling is plain ESM JavaScript
@@ -43,5 +48,89 @@ describe("component prop extraction", () => {
             type: '"multiple" | "single"',
             required: true,
         });
+    }, 30000);
+});
+
+describe("documentation generator", () => {
+    let docsDirectory: string;
+
+    beforeEach(() => {
+        docsDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "wtasg-docs-"));
+    });
+
+    afterEach(() => {
+        fs.rmSync(docsDirectory, { recursive: true, force: true });
+    });
+
+    it("writes deterministic module docs and the catalog", () => {
+        const first = generateDocs({ docsDir: docsDirectory });
+
+        expect(first.generated).toBeGreaterThan(20);
+        expect(first.removed).toBe(0);
+        expect(first.differences).toEqual([]);
+
+        const catalogPath = path.join(docsDirectory, "catalog.json");
+        const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+        expect(catalog.version).toBe(1);
+        expect(Array.isArray(catalog.modules)).toBe(true);
+        expect(catalog.modules.length).toBe(first.generated);
+
+        const buttonDoc = fs.readFileSync(path.join(docsDirectory, "Button.md"), "utf8");
+        expect(buttonDoc).toContain("# Button Component");
+        expect(buttonDoc).toContain("## Usage Example");
+        expect(buttonDoc).toContain("## Props");
+        expect(buttonDoc).toContain("| `priority` |");
+
+        const hookDoc = fs.readFileSync(path.join(docsDirectory, "useMediaQuery.md"), "utf8");
+        expect(hookDoc).toContain("# useMediaQuery Hook");
+
+        const snapshot = new Map(
+            fs
+                .readdirSync(docsDirectory)
+                .map((file) => [file, fs.readFileSync(path.join(docsDirectory, file), "utf8")]),
+        );
+        const second = generateDocs({ docsDir: docsDirectory });
+
+        expect(second.generated).toBe(first.generated);
+        expect(second.removed).toBe(0);
+        for (const [file, contents] of snapshot) {
+            expect(fs.readFileSync(path.join(docsDirectory, file), "utf8")).toBe(contents);
+        }
+    }, 30000);
+
+    it("removes stale markdown docs but leaves unrelated files alone", () => {
+        generateDocs({ docsDir: docsDirectory });
+        fs.writeFileSync(path.join(docsDirectory, "Stale.md"), "outdated\n", "utf8");
+        fs.writeFileSync(path.join(docsDirectory, "notes.txt"), "keep\n", "utf8");
+
+        const result = generateDocs({ docsDir: docsDirectory });
+
+        expect(result.removed).toBe(1);
+        expect(fs.existsSync(path.join(docsDirectory, "Stale.md"))).toBe(false);
+        expect(fs.readFileSync(path.join(docsDirectory, "notes.txt"), "utf8")).toBe("keep\n");
+    }, 30000);
+
+    it("reports missing, stale, and out-of-date files in check mode without writing", () => {
+        generateDocs({ docsDir: docsDirectory });
+        fs.appendFileSync(path.join(docsDirectory, "Button.md"), "edited by hand\n", "utf8");
+        fs.writeFileSync(path.join(docsDirectory, "Stale.md"), "stale\n", "utf8");
+        fs.rmSync(path.join(docsDirectory, "catalog.json"));
+
+        const result = generateDocs({ docsDir: docsDirectory, check: true });
+        const differences = result.differences.join("\n");
+
+        expect(result.removed).toBe(0);
+        expect(differences).toContain("catalog.json is missing");
+        expect(differences).toContain("Button.md is out of date");
+        expect(differences).toContain("Stale.md is stale");
+        expect(fs.existsSync(path.join(docsDirectory, "catalog.json"))).toBe(false);
+        expect(fs.existsSync(path.join(docsDirectory, "Stale.md"))).toBe(true);
+    }, 30000);
+
+    it("keeps committed documentation in sync with source metadata and types", () => {
+        const result = generateDocs({ docsDir: DOCS_DIR, check: true });
+
+        expect(result.differences).toEqual([]);
+        expect(result.generated).toBeGreaterThan(20);
     }, 30000);
 });

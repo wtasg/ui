@@ -8,9 +8,12 @@ const rootDirectory = fileURLToPath(new URL(".", import.meta.url));
 export default defineConfig({
     plugins: [react()],
     test: {
-        isolate: false,
+        // Keep Vitest's default per-file isolation: several unit tests mutate
+        // window.matchMedia and DOM globals, so sharing module state between
+        // files can hide order-dependent leaks.
         environment: "jsdom",
         globals: true,
+        globalSetup: ["./tests/global-setup.ts"],
         setupFiles: ["./tests/setup.ts"],
         include: ["tests/unit/**/*.test.ts", "tests/unit/**/*.test.tsx"],
         coverage: {
@@ -24,6 +27,14 @@ export default defineConfig({
                 branches: 95,
                 functions: 95,
                 lines: 95,
+                // The aggregate target hides regressions in a single file;
+                // also enforce a floor for every source module.
+                perFile: {
+                    statements: 85,
+                    branches: 55,
+                    functions: 85,
+                    lines: 85,
+                },
             },
         },
     },

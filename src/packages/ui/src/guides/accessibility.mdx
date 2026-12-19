@@ -30,11 +30,18 @@ Accessible behavior is part of the public contract for `@wtasnorg/ui`. Interacti
 ## Verify with Storybook
 
 - Open a story's **Accessibility** panel from `@storybook/addon-a11y` to check contrast, labeling, and ARIA issues.
-- Stories with `play` functions exercise keyboard and pointer interactions; failures appear in the Interactions panel.
-- Run the browser test suite locally before merging behavior changes:
+- Stories with `play` functions exercise keyboard and pointer interactions; run all story interactions locally with:
+
+```bash
+npm run test:storybook
+```
+
+- Run the browser suite locally before merging behavior, style, or token changes:
 
 ```bash
 npm run test:e2e
 ```
 
-Accessibility regressions should be covered by a unit test, a `play` function, or a Storybook interaction test depending on whether the behavior lives in component logic or in the browser.
+`npm run test:e2e` runs the Playwright interaction specs plus `tests/e2e/accessibility.spec.ts`, which audits representative interactive and layout stories with axe-core WCAG 2 A/AA rules, and `tests/e2e/visual.spec.ts`, which compares key story screenshots against committed baselines.
+
+Accessibility regressions should be covered by a unit test, a `play` function, a Storybook interaction test, an accessibility-spec story, or a visual snapshot depending on whether the behavior lives in component logic, browser interaction, ARIA/contrast, or layout.

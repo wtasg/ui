@@ -16,6 +16,12 @@ the versioning policy and release checklist.
 - Repository contributor documentation, changelog, release checklist, and issue/pull request
   templates under `.github/` while keeping automation local-only.
 - Committed `package-lock.json` for reproducible installs.
+- Automated accessibility audits with `@axe-core/playwright` (axe-core WCAG 2 A/AA),
+  Playwright visual regression snapshots for representative stories, and local Storybook
+  interaction tests through `@storybook/addon-vitest` and Vitest browser mode.
+- Unit and integration coverage for documentation generation, the Storybook preview server,
+  the tsup library build, package exports, and `useMediaQuery` SSR/hydration behavior, with
+  per-file coverage floors and default per-file Vitest isolation.
 
 ### Changed
 

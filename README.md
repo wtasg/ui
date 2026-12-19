@@ -21,7 +21,7 @@ A React component library for building accessible, responsive product interfaces
 - **Documentation portal and showcase** - a lightweight Vite landing page with a searchable component index, category pages, copyable examples, and TypeScript-derived prop tables; it links to Storybook instead of duplicating live component examples.
 - **Storybook workbench** - the canonical source of truth for interactive component stories, guides, status metadata, and story coverage, with autodocs, controls, and accessibility checks for every component category.
 - **Performance tooling** - local bundle-size budgets, microbenchmarks, browser performance scenes, and JSON/Markdown reports with baseline comparisons.
-- **Local quality gates** - ESLint, Prettier, an aggregate `npm run check`, and package validation with `publint`, `@arethetypeswrong/cli`, and an `npm pack` smoke test.
+- **Local quality gates** - ESLint, Prettier, an aggregate `npm run check`, per-file coverage floors, Playwright accessibility and visual regression checks, Storybook interaction tests, and package validation with `publint`, `@arethetypeswrong/cli`, and an `npm pack` smoke test.
 - **Security and safety** - React escaping by default, validated link/image URLs, new-tab `rel` hardening, local lint rules for unsafe DOM/URL patterns, and a documented [security policy](./SECURITY.md).
 
 ## Installation
@@ -326,9 +326,10 @@ Available scripts:
 - `npm run test` - run the full Vitest suite
 - `npm run test:unit` - run unit tests
 - `npm run test:unit:watch` - run unit tests in watch mode
-- `npm run test:coverage` - run unit tests with a V8 coverage report and thresholds
-- `npm run test:e2e` - build Storybook and run Playwright browser tests
+- `npm run test:coverage` - run unit tests with V8 coverage, aggregate thresholds, and per-file floors
+- `npm run test:e2e` - build Storybook and run Playwright interaction, accessibility, and visual regression tests
 - `npm run test:e2e:ui` - open the Playwright UI mode for browser tests
+- `npm run test:storybook` - run Storybook `play` interaction tests in Chromium through Vitest browser mode
 - `npm run perf:test` - build everything and run bundle, microbenchmark, and Playwright browser performance checks
 - `npm run perf:test:node` - build the package/showcase and run the Node-only performance checks without Playwright or Storybook
 - `npm run perf:report` - render `performance-report/report.md` from the latest JSON performance report
@@ -336,6 +337,8 @@ Available scripts:
 - `npm run deploy` - build the package/docs/showcase and Storybook, copy Storybook to `io/storybook/`, and publish `io/` to GitHub Pages
 
 The documentation generator uses the TypeScript compiler API to enumerate every public export, reads status descriptions and examples from `src/packages/ui/src/component-meta.json`, extracts component prop tables from the TypeScript types, and writes one Markdown file per public module into `docs/`. It also writes `docs/catalog.json`, which drives the showcase's component index, search, category landing pages, copyable examples, prop tables, and Storybook links.
+
+`npm run test` runs each unit test file in its own Vitest isolation context so DOM and `window.matchMedia` mocks cannot leak between files. The unit suite includes docs-generation, preview-server, tsup build, package-export, and `useMediaQuery` SSR/hydration tests. `npm run test:coverage` enforces both the aggregate 95% thresholds and the per-file floors in `vitest.config.ts` so a regression in a single module cannot hide behind the total.
 
 Storybook is the canonical interactive component browser and source of truth for examples, controls, accessibility checks, and long-form guides under `src/packages/ui/src/guides/`. The Vite showcase is intentionally a thin documentation portal: it no longer duplicates the five-component live demo browser, and instead links each catalog entry to its Storybook docs page while providing searchable metadata, copyable snippets, and generated prop tables.
 
@@ -382,6 +385,15 @@ npm run test:e2e:ui
 ```
 
 `npm run test:e2e` builds `storybook-static/` and serves it on port 6106 (override with `PLAYWRIGHT_PORT`) for the test run. Artifacts go to `test-results/` and `playwright-report/`, which are gitignored.
+
+The Playwright suite also guards accessibility and visual regressions:
+
+- `tests/e2e/accessibility.spec.ts` runs axe-core WCAG 2 A/AA checks across representative interactive stories (dialog, dropdown menu, tabs, accordion, tooltip, toast, contact form) and layout/theming stories (hero, navbar, footer, dark, high-contrast, RTL). One rule is explicitly disabled for the open Radix dropdown menu because Radix marks the background `aria-hidden` while focus is trapped in the portalled menu.
+- `tests/e2e/visual.spec.ts` compares screenshots for key button, card, dialog, tabs, contact form, hero, navbar, and dark-theme stories. Baselines live under `tests/e2e/visual.spec.ts-snapshots/`; refresh them intentionally after approved visual changes and review the PNG diff before committing:
+
+```bash
+npx playwright test tests/e2e/visual.spec.ts --update-snapshots
+```
 
 Tests stay short by using a small page-object hierarchy:
 
@@ -436,7 +448,7 @@ npx storybook dev -p 6007
 - Read the six MDX guides under `Guides`: getting started, Tailwind setup, theming and tokens (including dark, high-contrast, and RTL usage), accessibility, SSR and RSC, and migration.
 - Use the **Accessibility** panel from `@storybook/addon-a11y` to catch contrast, labeling, and ARIA issues.
 - Use the viewport toolbar to inspect responsive layouts. `ResponsiveWrapper` also has an interactive preview story.
-- Stories with `play` functions exercise real interactions such as opening dialogs, switching tabs, expanding accordions, submitting forms, and hovering tooltips.
+- Stories with `play` functions exercise real interactions such as opening dialogs, switching tabs, expanding accordions, submitting forms, and hovering tooltips. Run them locally with `npm run test:storybook`.
 - Story URLs can be shared directly, for example `http://localhost:6006/?path=/story/primitives-button--primary`.
 
 ### Add or update stories
@@ -520,6 +532,16 @@ npm run storybook:preview
 ```
 
 Open http://localhost:6006. Use `PORT=7007 npm run storybook:preview` to choose another port. The preview command expects `storybook-static/` to exist; rebuild after changing stories or configuration.
+
+### Interaction tests
+
+Run every Storybook story with its `play` interactions in headless Chromium:
+
+```bash
+npm run test:storybook
+```
+
+This uses `vitest.storybook.config.ts` with `@storybook/addon-vitest`, `@vitest/browser`, and `@vitest/browser-playwright`. It is separate from the fast jsdom unit suite (`npm run test`) and the static Storybook Playwright suite (`npm run test:e2e`). Interaction failures identify the failing story and assertion; fix the component or story before merging.
 
 ### Update Storybook configuration
 

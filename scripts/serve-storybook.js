@@ -1,11 +1,11 @@
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { resolveStaticRequestPath } from "./lib/static-request-path.js";
 
-const rootDirectory = resolve(process.cwd(), "storybook-static");
-const port = Number(process.env.PORT ?? 6006);
-const host = process.env.HOST ?? "localhost";
+const DEFAULT_ROOT_DIRECTORY = resolve(process.cwd(), "storybook-static");
+const ENTRY_PATH = pathToFileURL(process.argv[1] ?? "").href;
 
 const contentTypes = {
     ".css": "text/css; charset=utf-8",
@@ -25,73 +25,102 @@ const contentTypes = {
     ".woff2": "font/woff2",
 };
 
-const send = (response, statusCode, body, contentType = "text/plain; charset=utf-8") => {
+function send(response, statusCode, body, contentType = "text/plain; charset=utf-8") {
     response.writeHead(statusCode, {
         "Content-Type": contentType,
         "X-Content-Type-Options": "nosniff",
         "Referrer-Policy": "no-referrer",
     });
     response.end(body);
-};
-
-const resolveRequestPath = (requestUrl) =>
-    resolveStaticRequestPath(requestUrl, { rootDirectory, host, port });
-
-try {
-    const buildStats = await stat(join(rootDirectory, "index.html"));
-
-    if (!buildStats.isFile()) {
-        throw new Error("index.html is not a file");
-    }
-} catch {
-    console.error("Storybook has not been built yet.");
-    console.error("Run `npm run build-storybook` before starting the preview server.");
-    process.exit(1);
 }
 
-const server = createServer(async (request, response) => {
-    const filePath = resolveRequestPath(request.url ?? "/");
+export function createStorybookPreviewServer({
+    rootDirectory = DEFAULT_ROOT_DIRECTORY,
+    host = "localhost",
+    port = 6006,
+} = {}) {
+    const resolveRequestPath = (requestUrl) =>
+        resolveStaticRequestPath(requestUrl, { rootDirectory, host, port });
 
-    if (!filePath) {
-        send(response, 403, "Forbidden");
-        return;
-    }
+    return createServer(async (request, response) => {
+        const filePath = resolveRequestPath(request.url ?? "/");
 
-    try {
-        const fileStats = await stat(filePath);
+        if (!filePath) {
+            send(response, 403, "Forbidden");
+            return;
+        }
 
-        if (fileStats.isDirectory()) {
-            const indexFile = join(filePath, "index.html");
-            const indexStats = await stat(indexFile);
+        try {
+            const fileStats = await stat(filePath);
 
-            if (indexStats.isFile()) {
-                send(response, 200, await readFile(indexFile), contentTypes[".html"]);
+            if (fileStats.isDirectory()) {
+                const indexFile = join(filePath, "index.html");
+                const indexStats = await stat(indexFile);
+
+                if (indexStats.isFile()) {
+                    send(response, 200, await readFile(indexFile), contentTypes[".html"]);
+                    return;
+                }
+            }
+
+            if (!fileStats.isFile()) {
+                send(response, 404, "Not found");
                 return;
             }
-        }
 
-        if (!fileStats.isFile()) {
-            send(response, 404, "Not found");
-            return;
-        }
+            send(
+                response,
+                200,
+                await readFile(filePath),
+                contentTypes[extname(filePath).toLowerCase()] ?? "application/octet-stream",
+            );
+        } catch (error) {
+            if (error?.code === "ENOENT") {
+                send(response, 404, "Not found");
+                return;
+            }
 
-        send(
-            response,
-            200,
-            await readFile(filePath),
-            contentTypes[extname(filePath).toLowerCase()] ?? "application/octet-stream",
-        );
-    } catch (error) {
-        if (error?.code === "ENOENT") {
-            send(response, 404, "Not found");
-            return;
+            console.error(error);
+            send(response, 500, "Internal server error");
         }
+    });
+}
 
-        console.error(error);
-        send(response, 500, "Internal server error");
+export async function startStorybookPreviewServer(options = {}) {
+    const host = options.host ?? "localhost";
+    const port = options.port ?? 6006;
+    const server = createStorybookPreviewServer({ ...options, host, port });
+
+    await new Promise((resolvePromise, reject) => {
+        server.once("error", reject);
+        server.listen(port, host, () => {
+            server.off("error", reject);
+            resolvePromise();
+        });
+    });
+
+    return server;
+}
+
+async function main() {
+    try {
+        const buildStats = await stat(join(DEFAULT_ROOT_DIRECTORY, "index.html"));
+
+        if (!buildStats.isFile()) {
+            throw new Error("index.html is not a file");
+        }
+    } catch {
+        console.error("Storybook has not been built yet.");
+        console.error("Run `npm run build-storybook` before starting the preview server.");
+        process.exit(1);
     }
-});
 
-server.listen(port, host, () => {
+    const host = process.env.HOST ?? "localhost";
+    const port = Number(process.env.PORT ?? 6006);
+    await startStorybookPreviewServer({ rootDirectory: DEFAULT_ROOT_DIRECTORY, host, port });
     console.log(`Serving storybook-static at http://${host}:${port}`);
-});
+}
+
+if (import.meta.url === ENTRY_PATH) {
+    await main();
+}

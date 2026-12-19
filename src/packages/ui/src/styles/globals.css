@@ -18,7 +18,7 @@
     --ui-surface: #ffffff;
     --ui-surface-muted: #f5f5f5;
     --ui-border: #e5e5e5;
-    --ui-muted-foreground: #737373;
+    --ui-muted-foreground: #6b6b6b;
 }
 
 [data-theme="dark"] {

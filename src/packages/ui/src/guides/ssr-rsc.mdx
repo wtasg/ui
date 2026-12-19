@@ -75,7 +75,7 @@ Keep server components responsible for data fetching and layout, then pass seria
 ## Hooks and theming in server-rendered apps
 
 - `useDisclosure` uses React state and callbacks and must run in a client component.
-- `useMediaQuery` subscribes to `window.matchMedia` in `useEffect`. During SSR it returns `false`, so expect the first server render to use the non-matching branch and update after hydration.
+- `useMediaQuery` subscribes to `window.matchMedia` in `useEffect`. During SSR it returns `false` without touching browser globals, so expect the first server render to use the non-matching branch and update after hydration. The hook's server rendering, hydration transition, and listener cleanup are covered by unit tests.
 - `ThemeProvider` accepts controlled or default `theme`, `contrast`, and `direction`. Its wrapper emits `data-theme`, `data-contrast`, and `dir`; `useTheme` must be called inside a client component below the provider.
 - `useFormAdapter` and the React Hook Form / Zod adapters run inside client components because they create form state and callbacks.
 - Avoid branching on viewport values during the initial render when hydration mismatch would be visible. Prefer CSS responsive utilities or render a stable placeholder until the media query resolves.

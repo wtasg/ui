@@ -8,6 +8,10 @@
             "@repo/ui/*": ["src/packages/ui/src/*"]
         }
     },
-    "include": ["src/packages/ui/src/**/*.stories.tsx", ".storybook/**/*.ts"],
+    "include": [
+        "src/packages/ui/src/**/*.stories.tsx",
+        ".storybook/**/*.ts",
+        "vitest.storybook.config.ts"
+    ],
     "exclude": ["node_modules", "storybook-static"]
 }
