@@ -89,3 +89,28 @@ export const Padding: Story = {
         </div>
     ),
 };
+
+export const WithPanelFlags: Story = {
+    render: () => (
+        <Card
+            panel={{
+                title: "Dockable Card",
+                floatable: true,
+                maximizable: true,
+                minimizable: true,
+                closeable: true,
+            }}
+            className="w-80 border-0 shadow-none"
+        >
+            <CardHeader>
+                <CardTitle>Interactive Card</CardTitle>
+                <CardDescription>Controlled independently via the panel prop.</CardDescription>
+            </CardHeader>
+            <CardContent className="pt-4">
+                <p className="text-sm text-neutral-600 dark:text-neutral-300">
+                    Try floating, maximizing, minimizing, or closing this card.
+                </p>
+            </CardContent>
+        </Card>
+    ),
+};

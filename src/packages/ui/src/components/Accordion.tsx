@@ -3,12 +3,24 @@
 import * as React from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { cn } from "../utils/cn";
+import { wrapWithPanelFrame, type PanelFrameConfig } from "./PanelFrame";
+
+export type AccordionProps = React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Root> & {
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
+};
 
 /**
  * Accordion component for displaying collapsible content panels.
  * Built on top of Radix UI Accordion Root.
  */
-const Accordion = AccordionPrimitive.Root;
+const Accordion = React.forwardRef<
+    React.ComponentRef<typeof AccordionPrimitive.Root>,
+    AccordionProps
+>(({ panel, ...props }, ref) =>
+    wrapWithPanelFrame(panel, <AccordionPrimitive.Root ref={ref} {...props} />),
+);
+Accordion.displayName = "Accordion";
 
 /**
  * AccordionItem represents a single collapsible section item in the accordion.

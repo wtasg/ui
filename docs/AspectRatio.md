@@ -10,6 +10,7 @@ Layout component that constrains children to a fixed width-to-height ratio.
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 | `asChild` | `boolean` | No | — |
 | `ratio` | `number` | No | — |
 

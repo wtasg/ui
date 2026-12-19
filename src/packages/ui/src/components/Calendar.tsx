@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "../utils/cn";
+import { wrapWithPanelFrame, type PanelFrameConfig } from "./PanelFrame";
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
@@ -75,6 +76,8 @@ export interface CalendarProps extends Omit<
     maxDate?: Date;
     disabled?: boolean;
     disableWeekends?: boolean;
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
 }
 
 /**
@@ -93,6 +96,7 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
             maxDate,
             disabled = false,
             disableWeekends = false,
+            panel,
             className,
             ...props
         },
@@ -128,7 +132,8 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
             onChange?.(date);
         };
 
-        return (
+        return wrapWithPanelFrame(
+            panel,
             <div
                 ref={ref}
                 className={cn(
@@ -201,7 +206,7 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
                         );
                     })}
                 </div>
-            </div>
+            </div>,
         );
     },
 );

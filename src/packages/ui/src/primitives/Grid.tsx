@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
+import { wrapWithPanelFrame, type PanelFrameConfig } from "../components/PanelFrame";
 
 const gridVariants = cva("grid", {
     variants: {
@@ -29,12 +30,17 @@ const gridVariants = cva("grid", {
 });
 
 export interface GridProps
-    extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof gridVariants> {}
+    extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof gridVariants> {
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
+}
 
 const Grid = React.forwardRef<HTMLDivElement, GridProps>(
-    ({ className, cols, gap, ...props }, ref) => (
-        <div ref={ref} className={cn(gridVariants({ cols, gap, className }))} {...props} />
-    ),
+    ({ className, cols, gap, panel, ...props }, ref) =>
+        wrapWithPanelFrame(
+            panel,
+            <div ref={ref} className={cn(gridVariants({ cols, gap, className }))} {...props} />,
+        ),
 );
 Grid.displayName = "Grid";
 

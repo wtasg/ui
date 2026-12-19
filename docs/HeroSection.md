@@ -14,6 +14,7 @@ Page hero section with heading, subtitle, actions, optional background, height, 
 | `subtitle` | `ReactNode` | No | Subtitle or description |
 | `actions` | `ReactNode` | No | Call-to-action buttons or elements |
 | `backgroundElement` | `ReactNode` | No | Background element (image, gradient, etc.) |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 | `align` | `"center" \| "right" \| "left" \| null` | No | — |
 | `height` | `"default" \| "sm" \| "lg" \| "full" \| null` | No | — |
 

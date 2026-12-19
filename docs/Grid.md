@@ -10,6 +10,7 @@ Responsive CSS grid layout with configurable column counts and gaps.
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 | `cols` | `6 \| 5 \| 2 \| 4 \| 1 \| 3 \| null` | No | — |
 | `gap` | `"none" \| "default" \| "sm" \| "lg" \| "xl" \| null` | No | — |
 

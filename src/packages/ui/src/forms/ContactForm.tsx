@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cn } from "../utils/cn";
 import { Button } from "../primitives/Button";
+import { wrapWithPanelFrame, type PanelFrameConfig } from "../components/PanelFrame";
 import { FormActions } from "./FormActions";
 import { FormCheckbox } from "./FormCheckbox";
 import { FormError } from "./FormError";
@@ -47,6 +48,8 @@ export interface ContactFormProps extends Omit<
     validate?: (
         data: ContactFormData,
     ) => Promise<ContactFormErrors | void> | ContactFormErrors | void;
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
 }
 
 function getDescribedByIds(hintId?: string, errorId?: string) {
@@ -66,6 +69,7 @@ const ContactForm = React.forwardRef<HTMLFormElement, ContactFormProps>(
             failureMessage = "Failed to send message. Please try again.",
             idPrefix,
             validate,
+            panel,
             className,
             disabled,
             ...props
@@ -189,7 +193,8 @@ const ContactForm = React.forwardRef<HTMLFormElement, ContactFormProps>(
             ],
         );
 
-        return (
+        return wrapWithPanelFrame(
+            panel,
             <form
                 ref={ref}
                 className={cn("mx-auto flex w-full max-w-md flex-col gap-4", className)}
@@ -338,7 +343,7 @@ const ContactForm = React.forwardRef<HTMLFormElement, ContactFormProps>(
                         {submitLabel}
                     </SubmitButton>
                 </FormActions>
-            </form>
+            </form>,
         );
     },
 );

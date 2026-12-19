@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
+import { wrapWithPanelFrame, type PanelFrameConfig } from "../components/PanelFrame";
 
 const containerVariants = cva("mx-auto w-full px-4 sm:px-6 lg:px-8", {
     variants: {
@@ -21,12 +22,17 @@ const containerVariants = cva("mx-auto w-full px-4 sm:px-6 lg:px-8", {
 });
 
 export interface ContainerProps
-    extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof containerVariants> {}
+    extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof containerVariants> {
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
+}
 
 const Container = React.forwardRef<HTMLDivElement, ContainerProps>(
-    ({ className, size, ...props }, ref) => (
-        <div ref={ref} className={cn(containerVariants({ size, className }))} {...props} />
-    ),
+    ({ className, size, panel, ...props }, ref) =>
+        wrapWithPanelFrame(
+            panel,
+            <div ref={ref} className={cn(containerVariants({ size, className }))} {...props} />,
+        ),
 );
 Container.displayName = "Container";
 

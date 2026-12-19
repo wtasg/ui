@@ -9,6 +9,7 @@ import { Button } from "../primitives/Button";
 import { Heading } from "../primitives/Heading";
 import { Text } from "../primitives/Text";
 import { Stack } from "../primitives/Stack";
+import type { PanelFrameConfig } from "../components/PanelFrame";
 
 const beverageHeroFeatureVariants = cva("relative", {
     variants: {
@@ -32,6 +33,8 @@ export interface BeverageHeroFeatureProps
     secondaryActionLabel?: string;
     onPrimaryAction?: () => void;
     onSecondaryAction?: () => void;
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
 }
 
 const BeverageHeroFeature = React.forwardRef<HTMLElement, BeverageHeroFeatureProps>(

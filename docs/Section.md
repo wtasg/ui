@@ -11,6 +11,7 @@ Page section wrapper with configurable vertical spacing, backgrounds, and semant
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
 | `as` | `"article" \| "section" \| "div" \| "aside"` | No | — |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 | `spacing` | `"none" \| "default" \| "sm" \| "lg" \| "xl" \| null` | No | — |
 | `background` | `"primary" \| "default" \| "muted" \| "accent" \| "dark" \| null` | No | — |
 

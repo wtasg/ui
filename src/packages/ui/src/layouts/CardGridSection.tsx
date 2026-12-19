@@ -4,6 +4,7 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
 import { Container } from "../primitives/Container";
+import { wrapWithPanelFrame, type PanelFrameConfig } from "../components/PanelFrame";
 
 const cardGridSectionVariants = cva("w-full", {
     variants: {
@@ -30,17 +31,20 @@ export interface CardGridSectionProps
     heading?: React.ReactNode;
     /** Section subtitle */
     subtitle?: React.ReactNode;
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
 }
 
 const CardGridSection = React.forwardRef<HTMLElement, CardGridSectionProps>(
-    ({ className, heading, subtitle, columns, spacing, children, ...props }, ref) => {
+    ({ className, heading, subtitle, columns, spacing, panel, children, ...props }, ref) => {
         const gridCols = {
             2: "sm:grid-cols-2",
             3: "sm:grid-cols-2 lg:grid-cols-3",
             4: "sm:grid-cols-2 lg:grid-cols-4",
         };
 
-        return (
+        return wrapWithPanelFrame(
+            panel,
             <section
                 ref={ref}
                 className={cn(cardGridSectionVariants({ spacing, columns, className }))}
@@ -65,7 +69,7 @@ const CardGridSection = React.forwardRef<HTMLElement, CardGridSectionProps>(
                         {children}
                     </div>
                 </Container>
-            </section>
+            </section>,
         );
     },
 );

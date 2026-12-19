@@ -98,3 +98,20 @@ export { Combobox, type ComboboxOption, type ComboboxProps } from "./Combobox";
 export { ScrollArea, ScrollBar, type ScrollAreaProps } from "./ScrollArea";
 export { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./Collapsible";
 export { AspectRatio, type AspectRatioProps } from "./AspectRatio";
+export {
+    PanelFrame,
+    panelFrameVariants,
+    resolvePanelConfig,
+    wrapWithPanelFrame,
+    type PanelFrameConfig,
+    type PanelFrameProps,
+} from "./PanelFrame";
+export {
+    PanelDockProvider,
+    PanelDockTray,
+    usePanelDock,
+    type DockedPanelEntry,
+    type PanelDockContextValue,
+    type PanelDockProviderProps,
+    type PanelDockTrayProps,
+} from "./PanelDock";

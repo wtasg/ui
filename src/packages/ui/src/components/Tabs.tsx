@@ -3,12 +3,22 @@
 import * as React from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import { cn } from "../utils/cn";
+import { wrapWithPanelFrame, type PanelFrameConfig } from "./PanelFrame";
+
+export type TabsProps = React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root> & {
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
+};
 
 /**
  * Tabs root component that manages the active state of tab contents.
  * Built on top of Radix UI Tabs Root.
  */
-const Tabs = TabsPrimitive.Root;
+const Tabs = React.forwardRef<React.ComponentRef<typeof TabsPrimitive.Root>, TabsProps>(
+    ({ panel, ...props }, ref) =>
+        wrapWithPanelFrame(panel, <TabsPrimitive.Root ref={ref} {...props} />),
+);
+Tabs.displayName = "Tabs";
 
 /**
  * TabsList acts as the container for trigger buttons.

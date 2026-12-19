@@ -1,0 +1,96 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Panels & Docking" />
+
+# Panels & Docking
+
+Container and block-level components in `@wtasnorg/ui` support an opt-in `panel` prop that adds window-like controls **per component instance** with zero extra DOM or runtime overhead when omitted.
+
+## Supported Capabilities
+
+| Flag                       | Effect                                                                                            |
+| -------------------------- | ------------------------------------------------------------------------------------------------- |
+| `floatable`                | Detaches into a fixed-position, header-draggable floating panel (clamped to viewport bounds).     |
+| `fixed: "left" \| "right"` | Pins the panel as a viewport edge rail with configurable `dockWidth` (default: `"20rem"`).        |
+| `maximizable`              | Expands to fill the viewport (`Escape` restores the prior placement).                             |
+| `minimizable`              | Collapses the panel to its topbar height (`h-auto self-start`) while keeping child state mounted. |
+| `closeable`                | Hides (`return null`) the panel cleanly.                                                          |
+
+Passing `panel={true}` enables `floatable`, `maximizable`, `minimizable`, and `closeable` with default settings. Passing `panel={false}` or omitting it renders the component normally.
+
+## Components With Built-In `panel` Prop
+
+- **Primitives:** `Card`, `Section`, `Container`, `Grid`, `Stack`, `Alert`
+- **Blocks:** `AspectRatio`, `ScrollArea`, `Calendar`, `Accordion`, `Tabs`
+- **Layouts:** `HeroSection`, `FeatureSection`, `CardGridSection`, `BlogGridSection`, `TestimonialSection`, `CTASection`
+- **Features & Forms:** `BeverageHeroFeature`, `ProductSideScrollFeature`, `ContactUsFeature`, `ContactForm`
+
+For custom markup, wrap children directly in `<PanelFrame>`.
+
+```tsx
+import { Card, CardHeader, CardTitle, PanelDockProvider } from "@wtasnorg/ui";
+
+export function Dashboard() {
+    return (
+        <PanelDockProvider>
+            <Card
+                panel={{
+                    title: "Revenue",
+                    floatable: true,
+                    fixed: "right",
+                    maximizable: true,
+                    minimizable: true,
+                    closeable: true,
+                }}
+            >
+                <CardHeader>
+                    <CardTitle>$48,290</CardTitle>
+                </CardHeader>
+            </Card>
+        </PanelDockProvider>
+    );
+}
+```
+
+## Floating Footer Dock (`PanelDockProvider` & `PanelDockTray`)
+
+Wrap any area in `<PanelDockProvider>` to collect minimized and closed panels into a floating footer menu:
+
+- Hidden automatically when no panels are minimized or closed.
+- Displays direct restore buttons when a status group has fewer than `groupThreshold` items (default: `2`).
+- When **2 or more** panels are minimized or closed, collapses that group into an expandable upward drawer (`Minimized (N)` / `Closed (N)`) built on `Popover`.
+
+## Event Callbacks & Error Notifications
+
+Pass a `callbacks` object inside `panel` (or on `PanelFrame`) to hook into user actions. Callbacks may return a `Promise` (e.g. persisting state to a server). If any callback throws synchronously or rejects asynchronously, `PanelFrame` displays a destructive library `Toast` notification—even after `onPanelClose` hides the panel.
+
+```tsx
+<Card
+    panel={{
+        title: "Revenue",
+        minimizable: true,
+        closeable: true,
+        errorToastTitle: "Could not save panel state",
+        callbacks: {
+            onPanelMinimize: async () => {
+                await api.savePanel({ id: "revenue", minimized: true });
+            },
+            onPanelMaximize: async () => {
+                await api.savePanel({ id: "revenue", maximized: true });
+            },
+            onPanelRestore: (from) => console.log("Restored from", from),
+            onPanelClose: async () => {
+                await api.savePanel({ id: "revenue", closed: true });
+            },
+            onPanelFloat: () => {},
+            onPanelDockLeft: () => {},
+            onPanelDockRight: () => {},
+            onPanelDockInline: () => {},
+            onPanelMove: (pos) => console.log("Moved to", pos),
+            onPanelError: (err, event) => console.error(event, err),
+        },
+    }}
+>
+    ...
+</Card>
+```

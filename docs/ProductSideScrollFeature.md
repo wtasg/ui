@@ -17,6 +17,7 @@ Product carousel feature with optional category filters, product cards, and view
 | `onCategoryChange` | `((category: string) => void)` | No | — |
 | `items` | `ProductSideScrollItem[]` | Yes | — |
 | `onViewDetails` | `((item: ProductSideScrollItem) => void)` | No | — |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 
