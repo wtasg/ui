@@ -41,11 +41,17 @@ npm run release:provenance
 - source git commit, short commit, branch, exact tag, and clean/dirty status
 - Node.js and npm versions plus build platform and architecture
 
-After publishing, compare the manifest with the registry:
+After publishing, compare the registry integrity with the manifest's
+`package.integrity` value:
 
 ```bash
-npm view @wtasnorg/ui@<version> dist.integrity dist.shasum
+npm view @wtasnorg/ui@<version> dist.integrity
 ```
+
+The registry `dist.integrity` is a `sha512-...` value and must match the manifest's
+`package.integrity` exactly. (The manifest also records a SHA-256 digest of the tarball for
+tooling that prefers SHA-256; npm's registry does not expose a SHA-256 field, and its legacy
+`dist.shasum` is SHA-1, so neither is comparable to the manifest's SHA-256.)
 
 Attach `release/provenance.json` to the matching GitHub release so consumers can verify the tarball
 and source commit. If CI publishing is adopted later, publish with `npm publish --access public
@@ -104,7 +110,7 @@ and source commit. If CI publishing is adopted later, publish with `npm publish 
 
     `prepublishOnly` runs the local lint, typecheck, test, and build gates. Use
     `npm publish --access public --tag next` for pre-releases. Compare the published integrity
-    from `npm view @wtasnorg/ui@X.Y.Z dist.integrity dist.shasum` with
+    from `npm view @wtasnorg/ui@X.Y.Z dist.integrity` with `package.integrity` in
     `release/provenance.json`.
 
 8. Verify the published version in a temporary consumer project by installing it, importing the

@@ -191,7 +191,7 @@ describe("tsup library build and package exports", () => {
         expect(packageJson.peerDependencies).toMatchObject({
             react: "^18.2.0 || ^19.0.0",
             "react-dom": "^18.2.0 || ^19.0.0",
-            tailwindcss: ">=4.0.0",
+            tailwindcss: "^4.0.0",
         });
     });
 

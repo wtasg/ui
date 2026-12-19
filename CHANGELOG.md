@@ -36,7 +36,8 @@ the versioning policy and release checklist.
   boundaries for direct subpath imports from React Server Components.
 - Development requires Node.js 22.22.2 or newer to match the installed tooling dependencies.
 - React and React DOM peer ranges now accept 18.2+ and 19.x, while local tests continue to run
-  against React 19.3.1.
+  against React 19.3.1. The Tailwind CSS peer range is now `^4.0.0`, matching the documented
+  v4-only support so an unsupported future major cannot install without a peer conflict.
 - Unit tests that do not touch the DOM now opt into Vitest's `node` environment with
   `// @vitest-environment node`, so jsdom is only created for files that need browser globals
   while keeping default per-file isolation.
