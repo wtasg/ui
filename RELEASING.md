@@ -18,6 +18,39 @@ gate must pass locally before publishing.
 - Pre-release identifiers (for example `1.0.0-beta.1`) may be used for preview releases and must be
   published under the `next` dist-tag until promoted to `latest`.
 
+## Provenance and integrity
+
+`@wtasnorg/ui` is published from a local checkout, so the repository does not add GitHub Actions or
+other CI workflows. npm registry provenance (`npm publish --provenance`) requires a supported CI
+provider's OIDC identity, so local publishes cannot create registry provenance attestations. Do not
+claim registry provenance for local releases unless publishing is later moved to a supported CI
+workflow with `--provenance` enabled.
+
+Instead, each release records local provenance before publishing:
+
+```bash
+npm run validate:package
+npm run release:provenance
+```
+
+`npm run release:provenance` packs the publishable package into a temporary directory and writes
+`release/provenance.json` (gitignored) with:
+
+- package name, version, tarball filename, file count, and unpacked size
+- tarball SHA-256 digest and npm-compatible `sha512-...` integrity value
+- source git commit, short commit, branch, exact tag, and clean/dirty status
+- Node.js and npm versions plus build platform and architecture
+
+After publishing, compare the manifest with the registry:
+
+```bash
+npm view @wtasnorg/ui@<version> dist.integrity dist.shasum
+```
+
+Attach `release/provenance.json` to the matching GitHub release so consumers can verify the tarball
+and source commit. If CI publishing is adopted later, publish with `npm publish --access public
+--provenance` from the tagged commit and verify the attestation with `npm audit signatures`.
+
 ## Release checklist
 
 1. Start from an up-to-date default branch with a clean working tree.
@@ -50,28 +83,34 @@ gate must pass locally before publishing.
     Confirm the tarball contains `package.json`, `README.md`, `SECURITY.md`, `LICENSE`, and the
     expected `dist/` outputs, and does not include source, tests, scripts, or stories.
 
-6. Commit the release metadata and tag it:
+6. Commit the release metadata and tag it, then verify the tagged tree is clean:
 
     ```bash
     git add package.json package-lock.json CHANGELOG.md
     git commit -m "chore(release): vX.Y.Z"
     git tag vX.Y.Z
+    git status --short
     git push origin HEAD --tags
     ```
 
-7. Publish from the tagged commit after confirming npm authentication and the `latest` or `next`
-   dist-tag:
+7. Generate the local provenance manifest from the tagged commit, confirm npm authentication and
+   the `latest` or `next` dist-tag, then publish:
 
     ```bash
+    npm run validate:package
+    npm run release:provenance
     npm publish --access public
     ```
 
     `prepublishOnly` runs the local lint, typecheck, test, and build gates. Use
-    `npm publish --access public --tag next` for pre-releases.
+    `npm publish --access public --tag next` for pre-releases. Compare the published integrity
+    from `npm view @wtasnorg/ui@X.Y.Z dist.integrity dist.shasum` with
+    `release/provenance.json`.
 
 8. Verify the published version in a temporary consumer project by installing it, importing the
    ESM and CommonJS entrypoints, and importing `@wtasnorg/ui/styles.css`.
-9. Create the matching GitHub release from the tag and link the changelog section.
+9. Create the matching GitHub release from the tag, link the changelog section, and attach
+   `release/provenance.json`.
 
 ## Hotfix releases
 

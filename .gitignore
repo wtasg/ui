@@ -26,6 +26,9 @@ coverage.txt
 ## Performance Reports (generated locally; performance/baseline.json and budgets.json are tracked)
 performance-report/
 
+## Release provenance manifest (generated locally; attach to GitHub releases)
+release/
+
 ## Playwright
 test-results/
 playwright-report/

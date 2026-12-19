@@ -1,3 +1,4 @@
+// @vitest-environment node
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { resolveStaticRequestPath, safeDecodePath } from "../../scripts/lib/static-request-path.js";

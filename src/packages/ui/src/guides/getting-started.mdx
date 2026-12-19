@@ -20,6 +20,15 @@ npm install @wtasnorg/ui react react-dom tailwindcss
 npm install zod
 ```
 
+## Compatibility
+
+| Dependency          | Supported                               | Notes                                                                 |
+| ------------------- | --------------------------------------- | --------------------------------------------------------------------- |
+| React and React DOM | 18.2+ and 19.x (`^18.2.0 \|\| ^19.0.0`) | Peer dependencies; local development and tests use React 19.3.1.      |
+| Tailwind CSS        | 4.x (`>=4.0.0`)                         | Tailwind v4 CSS-first tokens; Tailwind v3 is not supported.           |
+| Node.js             | 22.22.2 or newer                        | Required for local build, documentation, Storybook, and test tooling. |
+| Zod                 | 4.x (`^4.0.0`), optional                | Only needed for schema creation and async validation helpers.         |
+
 ## Import the stylesheet
 
 Import the package stylesheet once from your application entry point:
@@ -57,11 +66,14 @@ export function Example() {
 - `@wtasnorg/ui/<category>` exports a category barrel such as `@wtasnorg/ui/primitives` or `@wtasnorg/ui/forms`.
 - `@wtasnorg/ui/<category>/<Module>` exports one public module for minimal ESM and CommonJS imports, for example `@wtasnorg/ui/primitives/Button` or `@wtasnorg/ui/forms/ContactForm`.
 - `@wtasnorg/ui/styles.css` exports the Tailwind CSS v4 stylesheet and design tokens.
+- `@wtasnorg/ui/package.json` exports package metadata for tooling.
 
 ```tsx
 import { Button } from "@wtasnorg/ui/primitives/Button";
 import { ContactForm } from "@wtasnorg/ui/forms/ContactForm";
 ```
+
+Root imports remain supported and are tree-shaken by modern ESM bundlers. Prefer per-component subpaths for minimal CommonJS or single-module ESM imports, or when a bundler does not tree-shake category barrels.
 
 The build emits ESM (`.js`), CommonJS (`.cjs`), ESM types (`.d.ts`), CommonJS types (`.d.cts`), source maps, shared chunks, and `dist/index.css`. Emitted modules derived from a client-boundary source—the package entry, interactive component subpaths, hook subpaths and barrel, and shared chunks containing client code—start with a `"use client"` directive. Modules without a client-boundary source, such as `utils/cn`, `forms/form.validation`, and non-client category barrels, remain unmarked so server components can import framework-agnostic helpers like `cn` and `validateContactForm` directly; hooks and interactive components must still be used from client components. The Zod schema is created lazily when an integration helper is called, so component imports do not initialize or bundle Zod.
 

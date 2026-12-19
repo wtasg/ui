@@ -186,6 +186,16 @@ async function main() {
     const loadCommonJs = createRequire(import.meta.url);
     const cjsRoot = loadCommonJs(path.join(ROOT_DIR, "dist/index.cjs"));
 
+    for (const [specifier, expectedPath] of [
+        ["@wtasnorg/ui/package.json", packageJsonPath],
+        ["@wtasnorg/ui/styles.css", path.join(ROOT_DIR, "dist/index.css")],
+    ]) {
+        const resolvedPath = loadCommonJs.resolve(specifier);
+        if (resolvedPath !== expectedPath) {
+            throw new Error(`${specifier} resolved to ${resolvedPath} instead of ${expectedPath}.`);
+        }
+    }
+
     const expectedRootExports = [
         ["Button", "object"],
         ["cn", "function"],
@@ -260,7 +270,7 @@ async function main() {
     }
 
     console.log(
-        `Package smoke check passed: ${packResult.files.length} packed files, ${exportTargets.length} export targets, ${clientModules.length} client-boundary modules, ${unmarkedModules.length} unmarked modules, ESM/CJS entrypoints, and styles verified.`,
+        `Package smoke check passed: ${packResult.files.length} packed files, ${exportTargets.length} export targets, ${clientModules.length} client-boundary modules, ${unmarkedModules.length} unmarked modules, ESM/CJS entrypoints, package metadata, and styles verified.`,
     );
 }
 

@@ -10,7 +10,9 @@ export default defineConfig({
     test: {
         // Keep Vitest's default per-file isolation: several unit tests mutate
         // window.matchMedia and DOM globals, so sharing module state between
-        // files can hide order-dependent leaks.
+        // files can hide order-dependent leaks. Tests that do not use DOM APIs
+        // opt into the node environment with `// @vitest-environment node` to
+        // skip jsdom startup; tests/setup.ts guards its DOM mocks accordingly.
         environment: "jsdom",
         globals: true,
         globalSetup: ["./tests/global-setup.ts"],
