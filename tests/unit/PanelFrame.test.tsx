@@ -1,0 +1,520 @@
+import * as React from "react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import {
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger,
+    Alert,
+    AspectRatio,
+    BeverageHeroFeature,
+    BlogGridSection,
+    Calendar,
+    Card,
+    CardGridSection,
+    ContactForm,
+    ContactUsFeature,
+    Container,
+    CTASection,
+    FeatureSection,
+    Grid,
+    HeroSection,
+    PanelFrame,
+    ProductSideScrollFeature,
+    ScrollArea,
+    Section,
+    Stack,
+    Tabs,
+    TabsContent,
+    TabsList,
+    TabsTrigger,
+    TestimonialSection,
+} from "@repo/ui";
+
+describe("PanelFrame", () => {
+    it("renders children directly with no extra chrome when no flags are set", () => {
+        const { container } = render(
+            <PanelFrame>
+                <div data-testid="raw-child">Plain content</div>
+            </PanelFrame>,
+        );
+
+        expect(container.querySelector("[data-panel-header]")).toBeNull();
+        expect(container.firstElementChild?.getAttribute("data-testid")).toBe("raw-child");
+    });
+
+    it("supports minimize while preserving mounted child state", () => {
+        function Counter() {
+            const [count, setCount] = React.useState(0);
+            return (
+                <button type="button" onClick={() => setCount((c) => c + 1)}>
+                    Count: {count}
+                </button>
+            );
+        }
+
+        render(
+            <PanelFrame title="Metrics" minimizable>
+                <Counter />
+            </PanelFrame>,
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Count: 0" }));
+        expect(screen.getByRole("button", { name: "Count: 1" })).toBeTruthy();
+
+        fireEvent.click(screen.getByRole("button", { name: "Minimize panel" }));
+        expect(screen.getByRole("button", { name: "Restore panel" })).toBeTruthy();
+
+        const frame = document.querySelector("[data-panel-minimized='true']") as HTMLElement;
+        expect(frame.className).toContain("h-auto");
+        expect(frame.className).toContain("self-start");
+
+        const body = document.querySelector("[hidden]");
+        expect(body).not.toBeNull();
+
+        fireEvent.click(screen.getByRole("button", { name: "Restore panel" }));
+        expect(screen.getByRole("button", { name: "Count: 1" })).toBeTruthy();
+    });
+
+    it("hides the panel when closed and fires onClosedChange", () => {
+        const onClosedChange = vi.fn();
+
+        const { container } = render(
+            <PanelFrame title="Closable" closeable onClosedChange={onClosedChange}>
+                <div>Secret content</div>
+            </PanelFrame>,
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Close panel" }));
+        expect(onClosedChange).toHaveBeenCalledWith(true);
+        expect(container.innerHTML).toBe("");
+    });
+
+    it("toggles floating and left/right fixed modes via toolbar controls", () => {
+        render(
+            <PanelFrame title="Inspector" floatable fixed="right">
+                <div>Inspector body</div>
+            </PanelFrame>,
+        );
+
+        // Starts pinned to right when fixed="right"
+        const initialFrame = document.querySelector("[data-panel-mode='right']");
+        expect(initialFrame).not.toBeNull();
+
+        fireEvent.click(screen.getByRole("button", { name: "Unpin from right" }));
+        expect(document.querySelector("[data-panel-mode='normal']")).not.toBeNull();
+
+        fireEvent.click(screen.getByRole("button", { name: "Float panel" }));
+        expect(document.querySelector("[data-panel-mode='floating']")).not.toBeNull();
+
+        fireEvent.click(screen.getByRole("button", { name: "Dock panel inline" }));
+        expect(document.querySelector("[data-panel-mode='normal']")).not.toBeNull();
+    });
+
+    it("maximizes and exits maximized mode with Escape", () => {
+        render(
+            <PanelFrame title="Workspace" maximizable>
+                <div>Main area</div>
+            </PanelFrame>,
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Maximize panel" }));
+        expect(document.querySelector("[data-panel-mode='maximized']")).not.toBeNull();
+
+        fireEvent.keyDown(window, { key: "Escape" });
+        expect(document.querySelector("[data-panel-mode='normal']")).not.toBeNull();
+    });
+
+    it("drags floating panel via header pointer events and clamps to viewport", () => {
+        Object.defineProperty(window, "innerWidth", { value: 800, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 600, configurable: true });
+
+        render(
+            <PanelFrame
+                title="Draggable"
+                floatable
+                defaultPlacement="floating"
+                defaultPosition={{ x: 50, y: 60 }}
+            >
+                <div>Drag me</div>
+            </PanelFrame>,
+        );
+
+        const header = document.querySelector("[data-panel-header]") as HTMLElement;
+        const frame = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+        expect(frame.style.left).toBe("50px");
+        expect(frame.style.top).toBe("60px");
+
+        fireEvent.pointerDown(header, { button: 0, clientX: 60, clientY: 70, pointerId: 1 });
+        fireEvent.pointerMove(header, { clientX: 200, clientY: 180, pointerId: 1 });
+        fireEvent.pointerUp(header, { pointerId: 1 });
+
+        expect(frame.style.left).toBe("190px");
+        expect(frame.style.top).toBe("170px");
+
+        // Dragging past viewport bounds should clamp
+        fireEvent.pointerDown(header, { button: 0, clientX: 200, clientY: 180, pointerId: 1 });
+        fireEvent.pointerMove(header, { clientX: -500, clientY: 9999, pointerId: 1 });
+        fireEvent.pointerUp(header, { pointerId: 1 });
+
+        expect(frame.style.left).toBe("0px");
+        expect(frame.style.top).toBe("560px");
+    });
+
+    it("ignores pointer drag when clicking a control button in the header", () => {
+        render(
+            <PanelFrame
+                title="No button drag"
+                floatable
+                minimizable
+                defaultPlacement="floating"
+                defaultPosition={{ x: 40, y: 40 }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        const frame = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+        const minimizeBtn = screen.getByRole("button", { name: "Minimize panel" });
+
+        fireEvent.pointerDown(minimizeBtn, { button: 0, clientX: 50, clientY: 50, pointerId: 1 });
+        fireEvent.pointerMove(minimizeBtn, { clientX: 200, clientY: 200, pointerId: 1 });
+        fireEvent.pointerUp(minimizeBtn, { pointerId: 1 });
+
+        expect(frame.style.left).toBe("40px");
+        expect(frame.style.top).toBe("40px");
+    });
+
+    it("supports custom dockWidth, showControls: false, and defaultClosed", () => {
+        const { rerender, container } = render(
+            <PanelFrame title="Rail" fixed="left" dockWidth={280} showControls={false}>
+                <div>Docked content</div>
+            </PanelFrame>,
+        );
+
+        const frame = document.querySelector("[data-panel-mode='left']") as HTMLElement;
+        expect(frame).not.toBeNull();
+        expect(frame.style.width).toBe("280px");
+        expect(document.querySelector("[data-panel-header]")).toBeNull();
+
+        rerender(
+            <PanelFrame key="closed" title="Hidden" closeable defaultClosed>
+                <div>Hidden content</div>
+            </PanelFrame>,
+        );
+
+        expect(container.innerHTML).toBe("");
+    });
+
+    it("supports panel={true} shorthand and panel={false} fast path on primitives", () => {
+        const { container, rerender } = render(
+            <Card data-testid="plain-card" panel={false}>
+                Plain
+            </Card>,
+        );
+        expect(container.firstElementChild?.getAttribute("data-testid")).toBe("plain-card");
+        expect(container.querySelector("[data-panel-header]")).toBeNull();
+
+        rerender(
+            <Card data-testid="panel-card" panel>
+                Enabled
+            </Card>,
+        );
+        expect(screen.getByRole("button", { name: "Float panel" })).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Maximize panel" })).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Minimize panel" })).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Close panel" })).toBeTruthy();
+    });
+
+    it("renders panel controls with toolbar semantics and clamps off-screen defaultPosition on mount", () => {
+        Object.defineProperty(window, "innerWidth", { value: 800, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 600, configurable: true });
+
+        render(
+            <PanelFrame
+                title="Floating Inspector"
+                floatable
+                defaultPlacement="floating"
+                defaultPosition={{ x: 2000, y: 2000 }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        expect(
+            screen.getByRole("toolbar", { name: "Floating Inspector panel controls" }),
+        ).toBeTruthy();
+
+        const frame = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+        expect(frame.style.left).toBe("480px");
+        expect(frame.style.top).toBe("560px");
+    });
+
+    it("invokes panel event callbacks for float, dock, minimize, maximize, restore, and close", () => {
+        const callbacks = {
+            onPanelFloat: vi.fn(),
+            onPanelDockInline: vi.fn(),
+            onPanelDockRight: vi.fn(),
+            onPanelMinimize: vi.fn(),
+            onPanelMaximize: vi.fn(),
+            onPanelRestore: vi.fn(),
+            onPanelClose: vi.fn(),
+        };
+
+        render(
+            <PanelFrame
+                title="Events"
+                floatable
+                fixed="right"
+                defaultPlacement="normal"
+                minimizable
+                maximizable
+                closeable
+                callbacks={callbacks}
+            >
+                <div>Event body</div>
+            </PanelFrame>,
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Float panel" }));
+        expect(callbacks.onPanelFloat).toHaveBeenCalledTimes(1);
+
+        fireEvent.click(screen.getByRole("button", { name: "Dock panel inline" }));
+        expect(callbacks.onPanelDockInline).toHaveBeenCalledTimes(1);
+
+        fireEvent.click(screen.getByRole("button", { name: "Pin to right" }));
+        expect(callbacks.onPanelDockRight).toHaveBeenCalledTimes(1);
+
+        fireEvent.click(screen.getByRole("button", { name: "Minimize panel" }));
+        expect(callbacks.onPanelMinimize).toHaveBeenCalledTimes(1);
+
+        fireEvent.click(screen.getByRole("button", { name: "Restore panel" }));
+        expect(callbacks.onPanelRestore).toHaveBeenCalledWith("minimized");
+
+        fireEvent.click(screen.getByRole("button", { name: "Maximize panel" }));
+        expect(callbacks.onPanelMaximize).toHaveBeenCalledTimes(1);
+
+        fireEvent.click(screen.getByRole("button", { name: "Restore panel size" }));
+        expect(callbacks.onPanelRestore).toHaveBeenCalledWith("maximized");
+
+        fireEvent.click(screen.getByRole("button", { name: "Close panel" }));
+        expect(callbacks.onPanelClose).toHaveBeenCalledTimes(1);
+    });
+
+    it("shows a destructive Toast notification when a sync callback throws", async () => {
+        const onPanelError = vi.fn();
+
+        render(
+            <PanelFrame
+                title="Sync fail"
+                minimizable
+                callbacks={{
+                    onPanelMinimize: () => {
+                        throw new Error("Local validation error");
+                    },
+                    onPanelError,
+                }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Minimize panel" }));
+
+        expect(await screen.findByText("Panel action failed")).toBeTruthy();
+        expect(screen.getByText("Local validation error")).toBeTruthy();
+        expect(onPanelError).toHaveBeenCalledTimes(1);
+        expect(onPanelError.mock.calls[0]?.[1]).toBe("minimize");
+    });
+
+    it("shows a destructive Toast notification when an async onPanelClose callback rejects", async () => {
+        const onPanelError = vi.fn();
+
+        render(
+            <PanelFrame
+                title="Async close fail"
+                closeable
+                errorToastTitle="Sync error"
+                callbacks={{
+                    onPanelClose: async () => {
+                        throw new Error("Server returned 500");
+                    },
+                    onPanelError,
+                }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Close panel" }));
+
+        expect(await screen.findByText("Sync error")).toBeTruthy();
+        expect(screen.getByText("Server returned 500")).toBeTruthy();
+        expect(onPanelError).toHaveBeenCalledTimes(1);
+        expect(onPanelError.mock.calls[0]?.[1]).toBe("close");
+    });
+});
+
+describe("Tier 1 primitives with panel prop", () => {
+    it("renders zero extra DOM when panel prop is omitted", () => {
+        const { container } = render(<Card data-testid="card">Hello</Card>);
+        expect(container.firstElementChild?.getAttribute("data-testid")).toBe("card");
+        expect(container.querySelector("[data-panel-header]")).toBeNull();
+    });
+
+    it.each([
+        [
+            "Card",
+            <Card key="card" panel={{ minimizable: true, closeable: true }}>
+                Card
+            </Card>,
+        ],
+        [
+            "Section",
+            <Section key="section" panel={{ minimizable: true, closeable: true }}>
+                Section
+            </Section>,
+        ],
+        [
+            "Container",
+            <Container key="container" panel={{ minimizable: true, closeable: true }}>
+                Container
+            </Container>,
+        ],
+        [
+            "Grid",
+            <Grid key="grid" panel={{ minimizable: true, closeable: true }}>
+                Grid
+            </Grid>,
+        ],
+        [
+            "Stack",
+            <Stack key="stack" panel={{ minimizable: true, closeable: true }}>
+                Stack
+            </Stack>,
+        ],
+        [
+            "Alert",
+            <Alert key="alert" panel={{ minimizable: true, closeable: true }}>
+                Alert
+            </Alert>,
+        ],
+    ])("%s supports the opt-in panel prop", (_name, element) => {
+        render(element);
+        expect(screen.getByRole("button", { name: "Minimize panel" })).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Close panel" })).toBeTruthy();
+    });
+});
+
+describe("Tier 2 & Tier 3 components with panel prop", () => {
+    it.each([
+        [
+            "AspectRatio",
+            <AspectRatio key="ar" panel={{ minimizable: true, closeable: true }}>
+                <div>Media</div>
+            </AspectRatio>,
+        ],
+        [
+            "ScrollArea",
+            <ScrollArea key="sa" panel={{ minimizable: true, closeable: true }}>
+                <div>Scroll content</div>
+            </ScrollArea>,
+        ],
+        ["Calendar", <Calendar key="cal" panel={{ minimizable: true, closeable: true }} />],
+        [
+            "Accordion",
+            <Accordion
+                key="acc"
+                type="single"
+                collapsible
+                panel={{ minimizable: true, closeable: true }}
+            >
+                <AccordionItem value="a">
+                    <AccordionTrigger>Item</AccordionTrigger>
+                    <AccordionContent>Content</AccordionContent>
+                </AccordionItem>
+            </Accordion>,
+        ],
+        [
+            "Tabs",
+            <Tabs key="tabs" defaultValue="t1" panel={{ minimizable: true, closeable: true }}>
+                <TabsList>
+                    <TabsTrigger value="t1">Tab 1</TabsTrigger>
+                </TabsList>
+                <TabsContent value="t1">Tab body</TabsContent>
+            </Tabs>,
+        ],
+        [
+            "HeroSection",
+            <HeroSection
+                key="hero"
+                heading="Hero"
+                panel={{ minimizable: true, closeable: true }}
+            />,
+        ],
+        [
+            "FeatureSection",
+            <FeatureSection
+                key="feat"
+                heading="Features"
+                panel={{ minimizable: true, closeable: true }}
+            />,
+        ],
+        [
+            "CardGridSection",
+            <CardGridSection
+                key="cgrid"
+                heading="Cards"
+                panel={{ minimizable: true, closeable: true }}
+            >
+                <div>Item</div>
+            </CardGridSection>,
+        ],
+        [
+            "BlogGridSection",
+            <BlogGridSection
+                key="bgrid"
+                heading="Blog"
+                panel={{ minimizable: true, closeable: true }}
+            />,
+        ],
+        [
+            "TestimonialSection",
+            <TestimonialSection
+                key="testim"
+                heading="Testimonials"
+                panel={{ minimizable: true, closeable: true }}
+            />,
+        ],
+        [
+            "CTASection",
+            <CTASection key="cta" heading="CTA" panel={{ minimizable: true, closeable: true }} />,
+        ],
+        [
+            "BeverageHeroFeature",
+            <BeverageHeroFeature
+                key="bhero"
+                heading="Beverage"
+                panel={{ minimizable: true, closeable: true }}
+            />,
+        ],
+        [
+            "ProductSideScrollFeature",
+            <ProductSideScrollFeature
+                key="psscroll"
+                items={[]}
+                panel={{ minimizable: true, closeable: true }}
+            />,
+        ],
+        [
+            "ContactUsFeature",
+            <ContactUsFeature key="cu" panel={{ minimizable: true, closeable: true }} />,
+        ],
+        ["ContactForm", <ContactForm key="cf" panel={{ minimizable: true, closeable: true }} />],
+    ])("%s supports the opt-in panel prop", (_name, element) => {
+        render(element);
+        expect(screen.getByRole("button", { name: "Minimize panel" })).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Close panel" })).toBeTruthy();
+    });
+});

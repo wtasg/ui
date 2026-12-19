@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
+import { wrapWithPanelFrame, type PanelFrameConfig } from "../components/PanelFrame";
 
 const sectionVariants = cva("w-full", {
     variants: {
@@ -30,16 +31,20 @@ const sectionVariants = cva("w-full", {
 export interface SectionProps
     extends React.HTMLAttributes<HTMLElement>, VariantProps<typeof sectionVariants> {
     as?: "section" | "div" | "article" | "aside";
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
 }
 
 const Section = React.forwardRef<HTMLElement, SectionProps>(
-    ({ className, spacing, background, as: Tag = "section", ...props }, ref) => (
-        <Tag
-            ref={ref as React.Ref<never>}
-            className={cn(sectionVariants({ spacing, background, className }))}
-            {...props}
-        />
-    ),
+    ({ className, spacing, background, as: Tag = "section", panel, ...props }, ref) =>
+        wrapWithPanelFrame(
+            panel,
+            <Tag
+                ref={ref as React.Ref<never>}
+                className={cn(sectionVariants({ spacing, background, className }))}
+                {...props}
+            />,
+        ),
 );
 Section.displayName = "Section";
 

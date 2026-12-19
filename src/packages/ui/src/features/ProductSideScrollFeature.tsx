@@ -9,6 +9,7 @@ import { Button } from "../primitives/Button";
 import { FeatureSectionHeader } from "./FeatureSectionHeader";
 import { FeatureChip } from "./FeatureChip";
 import { sanitizeImageSrc } from "../utils/url";
+import type { PanelFrameConfig } from "../components/PanelFrame";
 import {
     HorizontalScroller,
     HorizontalScrollerItem,
@@ -31,6 +32,8 @@ export interface ProductSideScrollFeatureProps extends React.HTMLAttributes<HTML
     onCategoryChange?: (category: string) => void;
     items: ProductSideScrollItem[];
     onViewDetails?: (item: ProductSideScrollItem) => void;
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
 }
 
 const ProductSideScrollFeature = React.forwardRef<HTMLElement, ProductSideScrollFeatureProps>(

@@ -3,12 +3,15 @@
 import * as React from "react";
 import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
 import { cn } from "../utils/cn";
+import { wrapWithPanelFrame, type PanelFrameConfig } from "./PanelFrame";
 
 export interface ScrollAreaProps extends React.ComponentPropsWithoutRef<
     typeof ScrollAreaPrimitive.Root
 > {
     /** Controls which scrollbars are rendered. */
     orientation?: "vertical" | "horizontal" | "both";
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
 }
 
 const ScrollBar = React.forwardRef<
@@ -37,20 +40,23 @@ ScrollBar.displayName = ScrollAreaPrimitive.ScrollAreaScrollbar.displayName;
 const ScrollArea = React.forwardRef<
     React.ComponentRef<typeof ScrollAreaPrimitive.Root>,
     ScrollAreaProps
->(({ className, children, orientation = "vertical", ...props }, ref) => (
-    <ScrollAreaPrimitive.Root
-        ref={ref}
-        className={cn("relative overflow-hidden", className)}
-        {...props}
-    >
-        <ScrollAreaPrimitive.Viewport className="h-full w-full rounded-[inherit]">
-            {children}
-        </ScrollAreaPrimitive.Viewport>
-        {orientation !== "horizontal" ? <ScrollBar orientation="vertical" /> : null}
-        {orientation !== "vertical" ? <ScrollBar orientation="horizontal" /> : null}
-        <ScrollAreaPrimitive.Corner />
-    </ScrollAreaPrimitive.Root>
-));
+>(({ className, children, orientation = "vertical", panel, ...props }, ref) =>
+    wrapWithPanelFrame(
+        panel,
+        <ScrollAreaPrimitive.Root
+            ref={ref}
+            className={cn("relative overflow-hidden", className)}
+            {...props}
+        >
+            <ScrollAreaPrimitive.Viewport className="h-full w-full rounded-[inherit]">
+                {children}
+            </ScrollAreaPrimitive.Viewport>
+            {orientation !== "horizontal" ? <ScrollBar orientation="vertical" /> : null}
+            {orientation !== "vertical" ? <ScrollBar orientation="horizontal" /> : null}
+            <ScrollAreaPrimitive.Corner />
+        </ScrollAreaPrimitive.Root>,
+    ),
+);
 ScrollArea.displayName = ScrollAreaPrimitive.Root.displayName;
 
 export { ScrollArea, ScrollBar };

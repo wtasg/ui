@@ -17,6 +17,7 @@ Beverage hero composition with eyebrow, heading, description, actions, and backg
 | `secondaryActionLabel` | `string` | No | — |
 | `onPrimaryAction` | `(() => void)` | No | — |
 | `onSecondaryAction` | `(() => void)` | No | — |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 | `background` | `"primary" \| "default" \| "muted" \| null` | No | — |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._

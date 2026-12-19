@@ -10,6 +10,7 @@ Flexbox layout primitive for arranging items vertically or horizontally with con
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 | `gap` | `"none" \| "default" \| "xs" \| "sm" \| "lg" \| "xl" \| "2xl" \| null` | No | — |
 | `direction` | `"horizontal" \| "vertical" \| null` | No | — |
 | `align` | `"start" \| "center" \| "end" \| "stretch" \| "baseline" \| null` | No | — |

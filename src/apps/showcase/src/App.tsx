@@ -1,6 +1,8 @@
 import * as React from "react";
 import catalogJson from "../../../../docs/catalog.json";
 
+const PanelsDemoPage = React.lazy(() => import("./PanelsDemoPage"));
+
 type PropRow = {
     name: string;
     type: string;
@@ -56,7 +58,8 @@ type Route =
     | { page: "home" }
     | { page: "catalog"; query: string }
     | { page: "category"; category: string; query: string }
-    | { page: "component"; name: string };
+    | { page: "component"; name: string }
+    | { page: "panels" };
 
 const catalog = catalogJson as Catalog;
 const categoryById = new Map(catalog.categories.map((category) => [category.id, category]));
@@ -93,6 +96,9 @@ export function parseRoute(hash: string): Route {
 
     if (segments[0] === "catalog") {
         return { page: "catalog", query };
+    }
+    if (segments[0] === "panels") {
+        return { page: "panels" };
     }
     if (segments[0] === "category" && segments[1]) {
         return { page: "category", category: segments[1], query };
@@ -338,6 +344,12 @@ export function Example() {
                         className="rounded-lg border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold text-neutral-800 transition hover:border-primary-300 hover:text-primary-700"
                     >
                         Browse component index
+                    </a>
+                    <a
+                        href="#/panels"
+                        className="rounded-lg border border-primary-200 bg-primary-50 px-5 py-2.5 text-sm font-semibold text-primary-700 transition hover:bg-primary-100"
+                    >
+                        Try panel flags demo
                     </a>
                 </div>
 
@@ -855,6 +867,9 @@ export default function App() {
                         <a href="#/catalog" className="transition hover:text-primary-700">
                             Components
                         </a>
+                        <a href="#/panels" className="transition hover:text-primary-700">
+                            Panels demo
+                        </a>
                         <a
                             href={getStorybookUrl()}
                             target="_blank"
@@ -899,6 +914,21 @@ export default function App() {
                     />
                 )}
                 {route.page === "component" && <ComponentDetailPage name={route.name} />}
+                {route.page === "panels" && (
+                    <React.Suspense
+                        fallback={
+                            <div className="py-12 text-center text-sm text-neutral-500">
+                                Loading panels demo...
+                            </div>
+                        }
+                    >
+                        <PanelsDemoPage
+                            renderCodeBlock={(code, label) => (
+                                <CodeBlock code={code} label={label} />
+                            )}
+                        />
+                    </React.Suspense>
+                )}
             </main>
 
             <footer className="border-t border-neutral-200 bg-white py-8">

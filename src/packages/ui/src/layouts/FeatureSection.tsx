@@ -4,6 +4,7 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
 import { Container } from "../primitives/Container";
+import { wrapWithPanelFrame, type PanelFrameConfig } from "../components/PanelFrame";
 
 const featureSectionVariants = cva("w-full", {
     variants: {
@@ -38,17 +39,23 @@ export interface FeatureSectionProps
     subtitle?: React.ReactNode;
     /** Array of feature items */
     features?: FeatureItem[];
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
 }
 
 const FeatureSection = React.forwardRef<HTMLElement, FeatureSectionProps>(
-    ({ className, heading, subtitle, features, columns, spacing, children, ...props }, ref) => {
+    (
+        { className, heading, subtitle, features, columns, spacing, panel, children, ...props },
+        ref,
+    ) => {
         const gridCols = {
             2: "sm:grid-cols-2",
             3: "sm:grid-cols-2 lg:grid-cols-3",
             4: "sm:grid-cols-2 lg:grid-cols-4",
         };
 
-        return (
+        return wrapWithPanelFrame(
+            panel,
             <section
                 ref={ref}
                 className={cn(featureSectionVariants({ spacing, columns, className }))}
@@ -90,7 +97,7 @@ const FeatureSection = React.forwardRef<HTMLElement, FeatureSectionProps>(
                     )}
                     {children}
                 </Container>
-            </section>
+            </section>,
         );
     },
 );

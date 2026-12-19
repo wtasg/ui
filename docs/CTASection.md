@@ -13,6 +13,7 @@ Call-to-action banner with default, outline, dark, and gradient variants.
 | `heading` | `ReactNode` | No | CTA heading |
 | `description` | `ReactNode` | No | CTA description |
 | `actions` | `ReactNode` | No | Action buttons |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 | `variant` | `"default" \| "outline" \| "gradient" \| "dark" \| null` | No | — |
 | `spacing` | `"default" \| "sm" \| "lg" \| null` | No | — |
 

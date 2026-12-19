@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
+import { wrapWithPanelFrame, type PanelFrameConfig } from "../components/PanelFrame";
 
 const alertVariants = cva(
     "relative w-full rounded-lg border p-4 text-sm [&>svg]:absolute [&>svg]:start-4 [&>svg]:top-4 [&>svg]:h-4 [&>svg]:w-4 [&>svg~*]:ps-7",
@@ -26,20 +27,25 @@ const alertVariants = cva(
 );
 
 export interface AlertProps
-    extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof alertVariants> {}
+    extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof alertVariants> {
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
+}
 
 /**
  * Inline status message with semantic alert styling.
  */
 const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
-    ({ className, variant, ...props }, ref) => (
-        <div
-            ref={ref}
-            role="alert"
-            className={cn(alertVariants({ variant }), className)}
-            {...props}
-        />
-    ),
+    ({ className, variant, panel, ...props }, ref) =>
+        wrapWithPanelFrame(
+            panel,
+            <div
+                ref={ref}
+                role="alert"
+                className={cn(alertVariants({ variant }), className)}
+                {...props}
+            />,
+        ),
 );
 Alert.displayName = "Alert";
 

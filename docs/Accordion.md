@@ -27,15 +27,16 @@ function Example() {
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
+| `disabled` | `boolean` | No | Whether or not an accordion is disabled from user interaction. |
+| `asChild` | `boolean` | No | — |
 | `type` | `"multiple" \| "single"` | Yes | — |
 | `value` | `string \| string[]` | No | The controlled stateful value of the accordion item whose content is expanded. The controlled stateful value of the accordion items whose contents are expanded. |
 | `defaultValue` | `string \| string[]` | No | The value of the item whose content is expanded when the accordion is initially rendered. Use \`defaultValue\` if you do not need to control the state of an accordion. The value of the items whose contents are expanded when the accordion is initially rendered. Use \`defaultValue\` if you do not need to control the state of an accordion. |
+| `dir` | `Direction` | No | The language read direction. |
+| `orientation` | `Orientation` | No | The layout in which the Accordion operates. |
 | `onValueChange` | `((value: string) => void) \| ((value: string[]) => void)` | No | The callback that fires when the state of the accordion changes. |
 | `collapsible` | `boolean` | No | Whether an accordion item can be collapsed after it has been opened. |
-| `disabled` | `boolean` | No | Whether or not an accordion is disabled from user interaction. |
-| `orientation` | `Orientation` | No | The layout in which the Accordion operates. |
-| `dir` | `Direction` | No | The language read direction. |
-| `asChild` | `boolean` | No | — |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 

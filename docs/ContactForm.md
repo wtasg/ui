@@ -39,6 +39,7 @@ function Example() {
 | `failureMessage` | `ReactNode` | No | — |
 | `idPrefix` | `string` | No | Optional prefix for generated field IDs. Defaults to a unique per-form prefix. |
 | `validate` | `((data: ContactFormData) => void \| Partial<Record<keyof ContactFormData, string>> \| Promise<void \| Partial<Record<keyof ContactFormData, string>>>)` | No | Optional sync or async validation invoked after built-in validation passes. |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 

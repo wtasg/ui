@@ -10,6 +10,7 @@ Responsive centered container with configurable maximum widths and horizontal pa
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 | `size` | `"sm" \| "md" \| "lg" \| "xl" \| "full" \| "2xl" \| null` | No | — |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._

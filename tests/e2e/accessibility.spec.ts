@@ -22,6 +22,8 @@ const STORIES: StoryAudit[] = [
     },
     { id: "components-navigation-menu--default", name: "Navigation menu / Default" },
     { id: "components-tabs--default", name: "Tabs / Default" },
+    { id: "components-panelframe--default", name: "PanelFrame / Default" },
+    { id: "components-paneldock--default", name: "PanelDock / Default" },
     { id: "components-toast--with-action", name: "Toast / With action" },
     { id: "components-tooltip--default", name: "Tooltip / Default" },
     { id: "forms-contact-form--default", name: "Contact form / Default" },

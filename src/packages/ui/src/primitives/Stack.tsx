@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
+import { wrapWithPanelFrame, type PanelFrameConfig } from "../components/PanelFrame";
 
 const stackVariants = cva("flex", {
     variants: {
@@ -47,16 +48,21 @@ const stackVariants = cva("flex", {
 });
 
 export interface StackProps
-    extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof stackVariants> {}
+    extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof stackVariants> {
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
+}
 
 const Stack = React.forwardRef<HTMLDivElement, StackProps>(
-    ({ className, direction, align, justify, gap, wrap, ...props }, ref) => (
-        <div
-            ref={ref}
-            className={cn(stackVariants({ direction, align, justify, gap, wrap, className }))}
-            {...props}
-        />
-    ),
+    ({ className, direction, align, justify, gap, wrap, panel, ...props }, ref) =>
+        wrapWithPanelFrame(
+            panel,
+            <div
+                ref={ref}
+                className={cn(stackVariants({ direction, align, justify, gap, wrap, className }))}
+                {...props}
+            />,
+        ),
 );
 Stack.displayName = "Stack";
 

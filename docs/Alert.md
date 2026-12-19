@@ -10,6 +10,7 @@ Inline semantic alert with info, success, warning, and destructive variants plus
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 | `variant` | `"success" \| "warning" \| "default" \| "destructive" \| "info" \| null` | No | — |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._

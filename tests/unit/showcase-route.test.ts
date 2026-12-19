@@ -35,4 +35,8 @@ describe("showcase hash routing", () => {
         expect(parseRoute("#/unknown")).toEqual({ page: "home" });
         expect(parseRoute("")).toEqual({ page: "home" });
     });
+
+    it("parses the panels demo route", () => {
+        expect(parseRoute("#/panels")).toEqual({ page: "panels" });
+    });
 });

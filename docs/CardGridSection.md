@@ -12,6 +12,7 @@ Section wrapper with a heading, subtitle, and responsive card grid.
 | --- | --- | --- | --- |
 | `heading` | `ReactNode` | No | Section heading |
 | `subtitle` | `ReactNode` | No | Section subtitle |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 | `spacing` | `"default" \| "sm" \| "lg" \| null` | No | — |
 | `columns` | `2 \| 4 \| 3 \| null` | No | — |
 

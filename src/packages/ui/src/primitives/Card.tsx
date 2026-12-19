@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
+import { wrapWithPanelFrame, type PanelFrameConfig } from "../components/PanelFrame";
 
 const cardVariants = cva(
     "rounded-lg border bg-white text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100",
@@ -29,12 +30,21 @@ const cardVariants = cva(
 );
 
 export interface CardProps
-    extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {}
+    extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
+}
 
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
-    ({ className, variant, padding, ...props }, ref) => (
-        <div ref={ref} className={cn(cardVariants({ variant, padding, className }))} {...props} />
-    ),
+    ({ className, variant, padding, panel, ...props }, ref) =>
+        wrapWithPanelFrame(
+            panel,
+            <div
+                ref={ref}
+                className={cn(cardVariants({ variant, padding, className }))}
+                {...props}
+            />,
+        ),
 );
 Card.displayName = "Card";
 

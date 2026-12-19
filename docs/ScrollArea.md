@@ -11,6 +11,7 @@ Custom scroll container with styled vertical, horizontal, or bidirectional Radix
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
 | `orientation` | `"both" \| "horizontal" \| "vertical"` | No | Controls which scrollbars are rendered. |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 | `asChild` | `boolean` | No | — |
 | `type` | `ScrollAreaType` | No | — |
 | `dir` | `Direction` | No | — |

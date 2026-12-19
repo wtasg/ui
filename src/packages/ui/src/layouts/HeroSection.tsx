@@ -4,6 +4,7 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
 import { Container } from "../primitives/Container";
+import { wrapWithPanelFrame, type PanelFrameConfig } from "../components/PanelFrame";
 
 const heroVariants = cva("relative flex items-center", {
     variants: {
@@ -35,6 +36,8 @@ export interface HeroSectionProps
     actions?: React.ReactNode;
     /** Background element (image, gradient, etc.) */
     backgroundElement?: React.ReactNode;
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
 }
 
 const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
@@ -47,40 +50,47 @@ const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
             backgroundElement,
             height,
             align,
+            panel,
             children,
             ...props
         },
         ref,
-    ) => (
-        <section ref={ref} className={cn(heroVariants({ height, align, className }))} {...props}>
-            {backgroundElement && (
-                <div className="absolute inset-0 overflow-hidden">{backgroundElement}</div>
-            )}
-            <Container className="relative z-10">
-                <div
-                    className={cn(
-                        "mx-auto flex max-w-3xl flex-col gap-6",
-                        align === "center" && "items-center",
-                        align === "right" && "items-end",
-                        align === "left" && "items-start",
-                    )}
-                >
-                    {heading && (
-                        <h1 className="text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-5xl md:text-6xl">
-                            {heading}
-                        </h1>
-                    )}
-                    {subtitle && (
-                        <p className="max-w-2xl text-lg text-neutral-600 dark:text-neutral-300 sm:text-xl">
-                            {subtitle}
-                        </p>
-                    )}
-                    {actions && <div className="flex flex-wrap gap-4">{actions}</div>}
-                    {children}
-                </div>
-            </Container>
-        </section>
-    ),
+    ) =>
+        wrapWithPanelFrame(
+            panel,
+            <section
+                ref={ref}
+                className={cn(heroVariants({ height, align, className }))}
+                {...props}
+            >
+                {backgroundElement && (
+                    <div className="absolute inset-0 overflow-hidden">{backgroundElement}</div>
+                )}
+                <Container className="relative z-10">
+                    <div
+                        className={cn(
+                            "mx-auto flex max-w-3xl flex-col gap-6",
+                            align === "center" && "items-center",
+                            align === "right" && "items-end",
+                            align === "left" && "items-start",
+                        )}
+                    >
+                        {heading && (
+                            <h1 className="text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-5xl md:text-6xl">
+                                {heading}
+                            </h1>
+                        )}
+                        {subtitle && (
+                            <p className="max-w-2xl text-lg text-neutral-600 dark:text-neutral-300 sm:text-xl">
+                                {subtitle}
+                            </p>
+                        )}
+                        {actions && <div className="flex flex-wrap gap-4">{actions}</div>}
+                        {children}
+                    </div>
+                </Container>
+            </section>,
+        ),
 );
 HeroSection.displayName = "HeroSection";
 

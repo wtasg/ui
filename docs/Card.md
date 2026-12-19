@@ -10,6 +10,7 @@ Card component for grouping related content with header, title, description, con
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 | `variant` | `"ghost" \| "default" \| "elevated" \| "outlined" \| null` | No | — |
 | `padding` | `"none" \| "default" \| "sm" \| "lg" \| null` | No | — |
 

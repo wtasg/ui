@@ -29,13 +29,14 @@ function Example() {
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
+| `asChild` | `boolean` | No | — |
 | `value` | `string` | No | The value for the selected tab, if controlled |
 | `defaultValue` | `string` | No | The value of the tab to select by default, if uncontrolled |
-| `onValueChange` | `((value: string) => void)` | No | A function called when a new tab is selected |
-| `orientation` | `Orientation` | No | The orientation the tabs are layed out. Mainly so arrow navigation is done accordingly (left &amp; right vs. up &amp; down) |
 | `dir` | `Direction` | No | The direction of navigation between toolbar items. |
+| `orientation` | `Orientation` | No | The orientation the tabs are layed out. Mainly so arrow navigation is done accordingly (left &amp; right vs. up &amp; down) |
+| `onValueChange` | `((value: string) => void)` | No | A function called when a new tab is selected |
 | `activationMode` | `ActivationMode` | No | Whether a tab is activated automatically or manually. |
-| `asChild` | `boolean` | No | — |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 

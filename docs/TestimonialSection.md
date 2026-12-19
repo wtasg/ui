@@ -13,6 +13,7 @@ Testimonial grid with quotes, authors, roles, and optional avatars.
 | `heading` | `ReactNode` | No | Section heading |
 | `subtitle` | `ReactNode` | No | Section subtitle |
 | `testimonials` | `Testimonial[]` | No | Array of testimonials |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 

@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "../primitives/Card";
 import { Text } from "../primitives/Text";
 import { FeatureSectionHeader } from "./FeatureSectionHeader";
 import { ContactForm, type ContactFormData } from "../forms";
+import type { PanelFrameConfig } from "../components/PanelFrame";
 
 export interface ContactUsFeatureProps extends React.HTMLAttributes<HTMLElement> {
     heading?: React.ReactNode;
@@ -14,6 +15,8 @@ export interface ContactUsFeatureProps extends React.HTMLAttributes<HTMLElement>
     submitLabel?: string;
     onFormSubmit?: (event: React.FormEvent<HTMLFormElement>) => void;
     onSubmitData?: (data: ContactFormData) => Promise<void> | void;
+    /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
+    panel?: PanelFrameConfig | boolean;
 }
 
 const ContactUsFeature = React.forwardRef<HTMLElement, ContactUsFeatureProps>(

@@ -30,6 +30,7 @@ function Example() {
 | `maxDate` | `Date` | No | — |
 | `disabled` | `boolean` | No | — |
 | `disableWeekends` | `boolean` | No | — |
+| `panel` | `boolean \| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 

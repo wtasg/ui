@@ -88,6 +88,12 @@
           "name": "Alert",
           "props": [
             {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+            },
+            {
               "name": "variant",
               "type": "\"success\" | \"warning\" | \"default\" | \"destructive\" | \"info\" | null",
               "required": false,
@@ -706,6 +712,12 @@
           "name": "Card",
           "props": [
             {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+            },
+            {
               "name": "variant",
               "type": "\"ghost\" | \"default\" | \"elevated\" | \"outlined\" | null",
               "required": false,
@@ -860,6 +872,12 @@
           "name": "Container",
           "props": [
             {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+            },
+            {
               "name": "size",
               "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xl\" | null",
               "required": false,
@@ -957,6 +975,12 @@
         {
           "name": "Grid",
           "props": [
+            {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+            },
             {
               "name": "cols",
               "type": "6 | 5 | 2 | 4 | 1 | 3 | null",
@@ -1376,6 +1400,12 @@
               "type": "\"article\" | \"section\" | \"div\" | \"aside\"",
               "required": false,
               "description": ""
+            },
+            {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
             },
             {
               "name": "spacing",
@@ -2021,6 +2051,12 @@
           "name": "Stack",
           "props": [
             {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+            },
+            {
               "name": "gap",
               "type": "\"none\" | \"default\" | \"xs\" | \"sm\" | \"lg\" | \"xl\" | \"2xl\" | null",
               "required": false,
@@ -2289,6 +2325,18 @@
           "name": "Accordion",
           "props": [
             {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "Whether or not an accordion is disabled from user interaction."
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
               "name": "type",
               "type": "\"multiple\" | \"single\"",
               "required": true,
@@ -2307,6 +2355,18 @@
               "description": "The value of the item whose content is expanded when the accordion is initially rendered. Use `defaultValue` if you do not need to control the state of an accordion. The value of the items whose contents are expanded when the accordion is initially rendered. Use `defaultValue` if you do not need to control the state of an accordion."
             },
             {
+              "name": "dir",
+              "type": "Direction",
+              "required": false,
+              "description": "The language read direction."
+            },
+            {
+              "name": "orientation",
+              "type": "Orientation",
+              "required": false,
+              "description": "The layout in which the Accordion operates."
+            },
+            {
               "name": "onValueChange",
               "type": "((value: string) => void) | ((value: string[]) => void)",
               "required": false,
@@ -2319,28 +2379,10 @@
               "description": "Whether an accordion item can be collapsed after it has been opened."
             },
             {
-              "name": "disabled",
-              "type": "boolean",
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
               "required": false,
-              "description": "Whether or not an accordion is disabled from user interaction."
-            },
-            {
-              "name": "orientation",
-              "type": "Orientation",
-              "required": false,
-              "description": "The layout in which the Accordion operates."
-            },
-            {
-              "name": "dir",
-              "type": "Direction",
-              "required": false,
-              "description": "The language read direction."
-            },
-            {
-              "name": "asChild",
-              "type": "boolean",
-              "required": false,
-              "description": ""
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
             }
           ],
           "inheritsDomAttributes": true
@@ -2428,6 +2470,12 @@
         {
           "name": "AspectRatio",
           "props": [
+            {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+            },
             {
               "name": "asChild",
               "type": "boolean",
@@ -2531,6 +2579,12 @@
               "type": "boolean",
               "required": false,
               "description": ""
+            },
+            {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
             }
           ],
           "inheritsDomAttributes": true
@@ -4356,6 +4410,327 @@
       "storyFile": "components/NavigationMenu.stories.tsx"
     },
     {
+      "key": "PanelDock",
+      "docName": "PanelDock",
+      "category": "components",
+      "status": "stable",
+      "description": "Shared dock provider and floating footer tray that collects restore triggers for minimized or closed panels and groups status buckets of 2+ items into expandable drawers.",
+      "example": "import { Card, CardHeader, CardTitle, PanelDockProvider } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PanelDockProvider>\n      <Card panel={{ title: \"Metrics\", minimizable: true, defaultMinimized: true }}>\n        <CardHeader>\n          <CardTitle>Weekly summary</CardTitle>\n        </CardHeader>\n      </Card>\n      <Card panel={{ title: \"Activity\", minimizable: true, defaultMinimized: true }}>\n        <CardHeader>\n          <CardTitle>Recent activity</CardTitle>\n        </CardHeader>\n      </Card>\n    </PanelDockProvider>\n  );\n}",
+      "exports": [
+        {
+          "name": "PanelDockProvider",
+          "kind": "component",
+          "description": "Provides a shared dock registry for PanelFrame instances so minimized and closed panels appear as restore triggers in a floating footer menu."
+        },
+        {
+          "name": "PanelDockTray",
+          "kind": "component",
+          "description": "Floating footer menu that displays restore triggers for any minimized or closed panels registered with the enclosing PanelDockProvider. When a status group reaches `groupThreshold` items (default: 2), its triggers collapse into a drawer inside the dock. Renders nothing when no panels are minimized or closed."
+        },
+        {
+          "name": "usePanelDock",
+          "kind": "hook",
+          "description": "Returns the nearest PanelDock context, or null when used standalone."
+        }
+      ],
+      "types": [
+        {
+          "name": "DockedPanelEntry",
+          "description": null
+        },
+        {
+          "name": "PanelDockContextValue",
+          "description": null
+        },
+        {
+          "name": "PanelDockProviderProps",
+          "description": null
+        },
+        {
+          "name": "PanelDockTrayProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "PanelDockProvider",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "showTray",
+              "type": "boolean",
+              "required": false,
+              "description": "Automatically render the floating footer tray (default: true)."
+            },
+            {
+              "name": "trayProps",
+              "type": "PanelDockTrayProps",
+              "required": false,
+              "description": "Props forwarded to the automatically rendered PanelDockTray."
+            }
+          ],
+          "inheritsDomAttributes": false
+        },
+        {
+          "name": "PanelDockTray",
+          "props": [
+            {
+              "name": "zIndex",
+              "type": "number",
+              "required": false,
+              "description": "z-index layer for the floating footer dock (default: 60)."
+            },
+            {
+              "name": "groupThreshold",
+              "type": "number",
+              "required": false,
+              "description": "Minimum items per status group before collapsing into a drawer (default: 2)."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Components/PanelDock",
+      "storyId": "components-paneldock--docs",
+      "storyFile": "components/PanelDock.stories.tsx"
+    },
+    {
+      "key": "PanelFrame",
+      "docName": "PanelFrame",
+      "category": "components",
+      "status": "stable",
+      "description": "Composable panel chrome wrapper adding opt-in floatable, left/right fixed, maximizable, minimizable, and closeable controls via code flags, with sync/async event callbacks and built-in Toast error notifications.",
+      "example": "import { Card, CardContent, CardHeader, CardTitle, PanelDockProvider, PanelFrame } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PanelDockProvider>\n      {/* Wrap any custom block */}\n      <PanelFrame\n        title=\"Inspector\"\n        floatable\n        fixed=\"right\"\n        maximizable\n        minimizable\n        closeable\n        callbacks={{\n          onPanelMinimize: async () => {\n            await fetch(\"/api/panel\", { method: \"POST\" });\n          },\n        }}\n      >\n        <div className=\"p-4\">Detachable panel content</div>\n      </PanelFrame>\n\n      {/* Or enable per-instance via the panel prop */}\n      <Card panel={{ title: \"Metrics\", floatable: true, minimizable: true, closeable: true }}>\n        <CardHeader>\n          <CardTitle>Weekly summary</CardTitle>\n        </CardHeader>\n        <CardContent>Independent panel state per component instance.</CardContent>\n      </Card>\n    </PanelDockProvider>\n  );\n}",
+      "exports": [
+        {
+          "name": "PanelFrame",
+          "kind": "component",
+          "description": "Composable panel chrome wrapper adding opt-in floatable, left/right fixed, maximizable, minimizable, and closeable capabilities via code flags. When no flags are enabled, renders `children` directly with zero extra DOM."
+        },
+        {
+          "name": "panelFrameVariants",
+          "kind": "utility",
+          "description": null
+        },
+        {
+          "name": "resolvePanelConfig",
+          "kind": "utility",
+          "description": null
+        },
+        {
+          "name": "wrapWithPanelFrame",
+          "kind": "utility",
+          "description": "Helper to wrap an element in PanelFrame only when panel flags are enabled."
+        }
+      ],
+      "types": [
+        {
+          "name": "PanelFrameConfig",
+          "description": null
+        },
+        {
+          "name": "PanelFrameProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "PanelFrame",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "title",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional title displayed in the control bar."
+            },
+            {
+              "name": "showControls",
+              "type": "boolean",
+              "required": false,
+              "description": "Force-show or hide the control bar even when flags are set."
+            },
+            {
+              "name": "dockWidth",
+              "type": "string | number",
+              "required": false,
+              "description": "Fixed rail width when docked left or right (default: \"20rem\")."
+            },
+            {
+              "name": "zIndex",
+              "type": "number",
+              "required": false,
+              "description": "z-index used when floating, docked, or maximized (default: 50)."
+            },
+            {
+              "name": "frameClassName",
+              "type": "string",
+              "required": false,
+              "description": "Extra className applied to the outer frame element."
+            },
+            {
+              "name": "headerClassName",
+              "type": "string",
+              "required": false,
+              "description": "Extra className applied to the control header bar."
+            },
+            {
+              "name": "bodyClassName",
+              "type": "string",
+              "required": false,
+              "description": "Extra className applied to the content body wrapper."
+            },
+            {
+              "name": "callbacks",
+              "type": "PanelCallbacks",
+              "required": false,
+              "description": "Optional sync/async event callbacks (errors surface via a library Toast)."
+            },
+            {
+              "name": "errorToastTitle",
+              "type": "string",
+              "required": false,
+              "description": "Title shown in the error Toast when a panel callback fails."
+            },
+            {
+              "name": "placement",
+              "type": "PanelPlacement",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultPlacement",
+              "type": "PanelPlacement",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onPlacementChange",
+              "type": "((placement: PanelPlacement) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "maximized",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultMaximized",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onMaximizedChange",
+              "type": "((maximized: boolean) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "minimized",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultMinimized",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onMinimizedChange",
+              "type": "((minimized: boolean) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "closed",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultClosed",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onClosedChange",
+              "type": "((closed: boolean) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "defaultPosition",
+              "type": "PanelPosition",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "persistenceKey",
+              "type": "string",
+              "required": false,
+              "description": "Optional localStorage key to persist panel state across reloads."
+            },
+            {
+              "name": "floatable",
+              "type": "boolean",
+              "required": false,
+              "description": "Allow detaching into a fixed-position draggable floating panel."
+            },
+            {
+              "name": "fixed",
+              "type": "false | \"right\" | \"left\"",
+              "required": false,
+              "description": "Pin to the left or right viewport edge (also enables dock toggle)."
+            },
+            {
+              "name": "maximizable",
+              "type": "boolean",
+              "required": false,
+              "description": "Allow expanding to fill the viewport, restoring prior placement on exit."
+            },
+            {
+              "name": "minimizable",
+              "type": "boolean",
+              "required": false,
+              "description": "Allow collapsing the content body while keeping the header bar visible."
+            },
+            {
+              "name": "closeable",
+              "type": "boolean",
+              "required": false,
+              "description": "Allow closing (hiding) the component."
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Components/PanelFrame",
+      "storyId": "components-panelframe--docs",
+      "storyFile": "components/PanelFrame.stories.tsx"
+    },
+    {
       "key": "Popover",
       "docName": "Popover",
       "category": "components",
@@ -4640,6 +5015,12 @@
               "type": "\"both\" | \"horizontal\" | \"vertical\"",
               "required": false,
               "description": "Controls which scrollbars are rendered."
+            },
+            {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
             },
             {
               "name": "asChild",
@@ -5010,6 +5391,12 @@
           "name": "Tabs",
           "props": [
             {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
               "name": "value",
               "type": "string",
               "required": false,
@@ -5022,10 +5409,10 @@
               "description": "The value of the tab to select by default, if uncontrolled"
             },
             {
-              "name": "onValueChange",
-              "type": "((value: string) => void)",
+              "name": "dir",
+              "type": "Direction",
               "required": false,
-              "description": "A function called when a new tab is selected"
+              "description": "The direction of navigation between toolbar items."
             },
             {
               "name": "orientation",
@@ -5034,10 +5421,10 @@
               "description": "The orientation the tabs are layed out. Mainly so arrow navigation is done accordingly (left & right vs. up & down)"
             },
             {
-              "name": "dir",
-              "type": "Direction",
+              "name": "onValueChange",
+              "type": "((value: string) => void)",
               "required": false,
-              "description": "The direction of navigation between toolbar items."
+              "description": "A function called when a new tab is selected"
             },
             {
               "name": "activationMode",
@@ -5046,10 +5433,10 @@
               "description": "Whether a tab is activated automatically or manually."
             },
             {
-              "name": "asChild",
-              "type": "boolean",
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
               "required": false,
-              "description": ""
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
             }
           ],
           "inheritsDomAttributes": true
@@ -5828,6 +6215,12 @@
               "type": "((post: BlogPost, index: number) => ReactNode)",
               "required": false,
               "description": "Render function for custom card rendering"
+            },
+            {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
             }
           ],
           "inheritsDomAttributes": true
@@ -5877,6 +6270,12 @@
               "type": "ReactNode",
               "required": false,
               "description": "Section subtitle"
+            },
+            {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
             },
             {
               "name": "spacing",
@@ -5944,6 +6343,12 @@
               "type": "ReactNode",
               "required": false,
               "description": "Action buttons"
+            },
+            {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
             },
             {
               "name": "variant",
@@ -6015,6 +6420,12 @@
               "type": "FeatureItem[]",
               "required": false,
               "description": "Array of feature items"
+            },
+            {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
             },
             {
               "name": "spacing",
@@ -6154,6 +6565,12 @@
               "type": "ReactNode",
               "required": false,
               "description": "Background element (image, gradient, etc.)"
+            },
+            {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
             },
             {
               "name": "align",
@@ -6468,6 +6885,12 @@
               "type": "Testimonial[]",
               "required": false,
               "description": "Array of testimonials"
+            },
+            {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
             }
           ],
           "inheritsDomAttributes": true
@@ -6549,6 +6972,12 @@
               "description": ""
             },
             {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+            },
+            {
               "name": "background",
               "type": "\"primary\" | \"default\" | \"muted\" | null",
               "required": false,
@@ -6615,6 +7044,12 @@
               "type": "((data: ContactFormData) => void | Promise<void>)",
               "required": false,
               "description": ""
+            },
+            {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
             }
           ],
           "inheritsDomAttributes": true
@@ -6868,6 +7303,12 @@
               "type": "((item: ProductSideScrollItem) => void)",
               "required": false,
               "description": ""
+            },
+            {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
             }
           ],
           "inheritsDomAttributes": true
@@ -6966,6 +7407,12 @@
               "type": "((data: ContactFormData) => void | Partial<Record<keyof ContactFormData, string>> | Promise<void | Partial<Record<keyof ContactFormData, string>>>)",
               "required": false,
               "description": "Optional sync or async validation invoked after built-in validation passes."
+            },
+            {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
             }
           ],
           "inheritsDomAttributes": true
@@ -7864,6 +8311,65 @@
       "storyTitle": "Hooks/useMediaQuery",
       "storyId": "hooks-usemediaquery--docs",
       "storyFile": "hooks/useMediaQuery.stories.tsx"
+    },
+    {
+      "key": "usePanelState",
+      "docName": "usePanelState",
+      "category": "hooks",
+      "status": "stable",
+      "description": "Hook for managing floatable, left/right fixed, maximizable, minimizable, and closeable panel state.",
+      "example": "import { usePanelState } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const panel = usePanelState({\n    floatable: true,\n    fixed: \"right\",\n    maximizable: true,\n    minimizable: true,\n    closeable: true,\n  });\n  if (panel.closed) return <button onClick={panel.restore}>Restore</button>;\n  return (\n    <div>\n      <button onClick={panel.toggleFloat}>Float</button>\n      <button onClick={() => panel.dock(\"right\")}>Dock Right</button>\n      <button onClick={panel.toggleMaximize}>Maximize</button>\n      <button onClick={panel.toggleMinimize}>Minimize</button>\n      <button onClick={panel.close}>Close</button>\n    </div>\n  );\n}",
+      "exports": [
+        {
+          "name": "usePanelState",
+          "kind": "hook",
+          "description": "Hook to manage floatable, left/right docked, maximizable, minimizable, and closeable panel state with both controlled and uncontrolled support."
+        },
+        {
+          "name": "clampPanelPosition",
+          "kind": "utility",
+          "description": "Clamp floating panel coordinates so its header stays reachable in the viewport."
+        },
+        {
+          "name": "hasAnyPanelFlag",
+          "kind": "utility",
+          "description": null
+        }
+      ],
+      "types": [
+        {
+          "name": "PanelCallbacks",
+          "description": null
+        },
+        {
+          "name": "PanelEventName",
+          "description": null
+        },
+        {
+          "name": "PanelFlags",
+          "description": null
+        },
+        {
+          "name": "PanelPlacement",
+          "description": null
+        },
+        {
+          "name": "PanelPosition",
+          "description": null
+        },
+        {
+          "name": "PanelRestoreSource",
+          "description": null
+        },
+        {
+          "name": "PanelStateOptions",
+          "description": null
+        }
+      ],
+      "props": [],
+      "storyTitle": "Hooks/usePanelState",
+      "storyId": "hooks-usepanelstate--docs",
+      "storyFile": "hooks/usePanelState.stories.tsx"
     },
     {
       "key": "cn",

@@ -8,6 +8,30 @@ the versioning policy and release checklist.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-19
+
+### Added
+
+- Opt-in **panel flags** (`panel?: PanelFrameConfig | boolean`) across 21 container and block-level
+  components (Tier 1 primitives: `Card`, `Section`, `Container`, `Grid`, `Stack`, `Alert`; Tier 2
+  blocks: `AspectRatio`, `ScrollArea`, `Calendar`, `Accordion`, `Tabs`; Tier 3 layouts/features/forms:
+  `HeroSection`, `FeatureSection`, `CardGridSection`, `BlogGridSection`, `TestimonialSection`,
+  `CTASection`, `BeverageHeroFeature`, `ProductSideScrollFeature`, `ContactUsFeature`, `ContactForm`)
+  with zero extra DOM overhead when omitted.
+- `PanelFrame` wrapper and `usePanelState` hook supporting per-instance floatable (draggable with
+  viewport clamping), left/right fixed pinning, maximizable (`Escape` to restore), minimizable
+  (collapses to topbar height while keeping body mounted), and closeable (hides) modes, plus
+  controlled/uncontrolled state and optional `localStorage` persistence.
+- `PanelDockProvider`, `PanelDockTray`, and `usePanelDock` floating footer menu for restoring
+  minimized and closed panels, automatically collapsing status groups of 2+ items into upward
+  `Popover` drawers (configurable via `groupThreshold`).
+- Sync and async `PanelCallbacks` (`onPanelMinimize`, `onPanelMaximize`, `onPanelRestore`,
+  `onPanelClose`, `onPanelFloat`, `onPanelDockLeft`, `onPanelDockRight`, `onPanelDockInline`,
+  `onPanelMove`, `onPanelError`) with automatic destructive `Toast` notifications on callback errors.
+- Storybook stories, `play` interaction tests (`PanelFrame`, `PanelDock`, `usePanelState`), the
+  `Guides/Panels & Docking` MDX guide, Playwright E2E and axe accessibility checks
+  (`tests/e2e/panel-frame.spec.ts`), and a code-split live `#/panels` playground in the Vite showcase.
+
 ### Added
 
 - Local quality gates: Prettier formatting with `npm run format` / `npm run format:check`, an
