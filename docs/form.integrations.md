@@ -7,11 +7,30 @@ Lazy React Hook Form and Zod integration helpers including on-demand schema vali
 ## Usage Example
 
 ```tsx
-import { createContactFormZodSchema, useFormAdapter } from "@wtasnorg/ui";
+import { useEffect, useState } from "react";
+import {
+  createContactFormZodSchema,
+  useFormAdapter,
+  type ContactFormData,
+  type SchemaLike,
+} from "@wtasnorg/ui";
 
-async function Example() {
-  const schema = await createContactFormZodSchema();
-  const form = useFormAdapter({ schema });
+function Example() {
+  const [schema, setSchema] = useState<SchemaLike<ContactFormData> | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void createContactFormZodSchema().then((createdSchema) => {
+      if (active) {
+        setSchema(createdSchema);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const form = useFormAdapter<ContactFormData>({ schema: schema ?? undefined });
   return <form onSubmit={form.handleSubmit(console.log)} />;
 }
 ```

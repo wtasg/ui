@@ -69,10 +69,23 @@ function collectEntries() {
     return entries;
 }
 
+function hasUseClientDirective(source) {
+    return /^\s*(["'])use client\1;?/.test(source);
+}
+
+function sourceHasUseClientDirective(filePath) {
+    if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+        return false;
+    }
+
+    return hasUseClientDirective(fs.readFileSync(filePath, "utf8"));
+}
+
 /**
  * Rollup warns about and strips module-level "use client" directives during
  * tree-shaking. Blank the directive out before Rollup runs (keeping line
- * numbers stable) and restore it after all formats are written.
+ * numbers stable); client-boundary outputs are marked again after all formats
+ * are written.
  */
 function stripUseClientDirective() {
     return {
@@ -90,6 +103,48 @@ function stripUseClientDirective() {
             return {
                 code: " ".repeat(match[0].length) + code.slice(match[0].length),
             };
+        },
+    };
+}
+
+const clientBoundaryOutputs = new Map();
+
+/**
+ * Track which emitted files originate from a source module that declares the
+ * client boundary. Facades expose their entryPoint in the esbuild metafile;
+ * shared chunks list their contributing inputs. Only outputs that depend on a
+ * source module with `"use client"` should receive the directive.
+ */
+function collectClientBoundaryOutputs() {
+    return {
+        name: "collect-client-boundary-outputs",
+        setup(build) {
+            build.onEnd((result) => {
+                if (!result.metafile) {
+                    return;
+                }
+
+                for (const [outputPath, output] of Object.entries(result.metafile.outputs)) {
+                    if (!/\.(cjs|js|mjs)$/.test(outputPath)) {
+                        continue;
+                    }
+
+                    const sourceInputs = [
+                        ...Object.keys(output.inputs),
+                        ...(output.entryPoint ? [output.entryPoint] : []),
+                    ];
+                    const isClientBoundary = sourceInputs.some((sourcePath) => {
+                        const absoluteSource = path.resolve(sourcePath);
+                        if (!absoluteSource.startsWith(`${srcRoot}${path.sep}`)) {
+                            return false;
+                        }
+
+                        return sourceHasUseClientDirective(absoluteSource);
+                    });
+
+                    clientBoundaryOutputs.set(path.resolve(outputPath), isClientBoundary);
+                }
+            });
         },
     };
 }
@@ -119,8 +174,10 @@ function isEmptySourceMap(map) {
 }
 
 /**
- * Restore the client boundary as the first statement of every emitted JS
- * module and shift source maps by the prepended line. Empty facade maps are
+ * Restore the client boundary only on emitted modules that originate from a
+ * source module declaring `"use client"`. Non-client outputs (utilities, hooks,
+ * validation helpers, and non-client barrels) stay importable from server
+ * components. Shift source maps by the prepended line. Empty facade maps are
  * removed along with their sourceMappingURL comment so tarballs do not ship
  * source maps with no mappings.
  */
@@ -139,12 +196,17 @@ async function restoreUseClientDirective() {
             }
         }
 
-        const hasDirective = /^(["'])use client\1;?/.test(source);
-        const code = hasDirective ? source : `"use client";\n${source}`;
+        const shouldMarkClient = clientBoundaryOutputs.get(path.resolve(filePath)) === true;
+        const hasDirective = hasUseClientDirective(source);
+        if (!shouldMarkClient && hasDirective) {
+            throw new Error(`${filePath} unexpectedly retained a client boundary directive.`);
+        }
+
+        const code = shouldMarkClient && !hasDirective ? `"use client";\n${source}` : source;
 
         fs.writeFileSync(filePath, code, "utf8");
 
-        if (map && !hasDirective) {
+        if (map && shouldMarkClient && !hasDirective) {
             map.mappings = `;${map.mappings}`;
             fs.writeFileSync(mapPath, JSON.stringify(map), "utf8");
         }
@@ -160,9 +222,10 @@ export default defineConfig({
     sourcemap: true,
     clean: true,
     external: ["react", "react-dom", "react-hook-form", "zod"],
+    esbuildPlugins: [collectClientBoundaryOutputs()],
     // Rollup tree-shaking plus multi-entry chunking keeps every component as an
-    // importable module so consumers only pay for what they import. The plugin
-    // strips directives before Rollup and onSuccess restores them afterwards.
+    // importable module so consumers only pay for what they import. The plugins
+    // strip directives before Rollup and restore client-boundary ones afterwards.
     treeshake: true,
     splitting: true,
     minify: false,

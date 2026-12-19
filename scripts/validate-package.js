@@ -55,8 +55,63 @@ function exportTargetExists(target, packedFiles) {
     return [...packedFiles].some((file) => matcher.test(file));
 }
 
+const REFERENCE_DIR = path.join(ROOT_DIR, "src/packages/ui/src");
+
 function hasUseClientDirective(source) {
     return /^(["'])use client\1;?\s*(?:\r?\n|$)/.test(source);
+}
+
+function isClientBoundarySource(filePath) {
+    return (
+        filePath.startsWith(`${REFERENCE_DIR}${path.sep}`) &&
+        fs.existsSync(filePath) &&
+        fs.statSync(filePath).isFile() &&
+        hasUseClientDirective(fs.readFileSync(filePath, "utf8"))
+    );
+}
+
+function resolveEntrySource(entrypoint) {
+    const base = entrypoint.replace(/^dist\//, "").replace(/\.(cjs|js)$/, "");
+    const candidates = [
+        path.join(REFERENCE_DIR, `${base}.ts`),
+        path.join(REFERENCE_DIR, `${base}.tsx`),
+    ];
+    return candidates.find((candidate) => fs.existsSync(candidate)) ?? null;
+}
+
+function mapHasClientBoundarySource(entrypoint) {
+    const mapPath = path.join(ROOT_DIR, `${entrypoint}.map`);
+    if (!fs.existsSync(mapPath)) {
+        return null;
+    }
+
+    const map = JSON.parse(fs.readFileSync(mapPath, "utf8"));
+    const sources = Array.isArray(map.sources) ? map.sources : [];
+    const mapDirectory = path.dirname(path.join(ROOT_DIR, entrypoint));
+
+    return sources.some((source) => isClientBoundarySource(path.resolve(mapDirectory, source)));
+}
+
+function shouldHaveUseClientDirective(entrypoint) {
+    const entrySource = resolveEntrySource(entrypoint);
+    if (entrySource) {
+        return isClientBoundarySource(entrySource);
+    }
+
+    const mapResult = mapHasClientBoundarySource(entrypoint);
+    if (mapResult !== null) {
+        return mapResult;
+    }
+
+    const source = fs
+        .readFileSync(path.join(ROOT_DIR, entrypoint), "utf8")
+        .replace(/^["']use strict["'];?/, "")
+        .trim();
+    if (source) {
+        throw new Error(`Could not determine the client boundary origin for ${entrypoint}.`);
+    }
+
+    return false;
 }
 
 function packDryRun() {
@@ -161,12 +216,40 @@ async function main() {
         }
     }
 
-    const clientModules = [...packedFiles].filter((file) => /^dist\/.*\.(js|cjs)$/.test(file));
-    for (const entrypoint of clientModules) {
+    for (const [specifier, exportName] of [
+        ["@wtasnorg/ui/utils/cn", "cn"],
+        ["@wtasnorg/ui/forms/form.validation", "validateEmail"],
+    ]) {
+        const esmModule = await import(specifier);
+        const cjsModule = loadCommonJs(specifier);
+        for (const [format, moduleExports] of [
+            ["ESM", esmModule],
+            ["CJS", cjsModule],
+        ]) {
+            if (typeof moduleExports[exportName] !== "function") {
+                throw new Error(`${format} ${specifier} subpath is missing ${exportName}.`);
+            }
+        }
+    }
+
+    const jsModules = [...packedFiles].filter((file) => /^dist\/.*\.(js|cjs)$/.test(file));
+    const clientModules = [];
+    const unmarkedModules = [];
+    for (const entrypoint of jsModules) {
         const source = fs.readFileSync(path.join(ROOT_DIR, entrypoint), "utf8");
-        if (!hasUseClientDirective(source)) {
+        const expectsClientDirective = shouldHaveUseClientDirective(entrypoint);
+        const hasDirective = hasUseClientDirective(source);
+
+        if (expectsClientDirective && !hasDirective) {
             throw new Error(`${entrypoint} is missing the "use client" boundary directive.`);
         }
+        if (!expectsClientDirective && hasDirective) {
+            throw new Error(
+                `${entrypoint} does not originate from a client-boundary source but incorrectly starts with "use client".`,
+            );
+        }
+
+        (expectsClientDirective ? clientModules : unmarkedModules).push(entrypoint);
     }
 
     const styles = fs.readFileSync(path.join(ROOT_DIR, "dist/index.css"), "utf8");
@@ -175,7 +258,7 @@ async function main() {
     }
 
     console.log(
-        `Package smoke check passed: ${packResult.files.length} packed files, ${exportTargets.length} export targets, ${clientModules.length} client modules, ESM/CJS entrypoints, and styles verified.`,
+        `Package smoke check passed: ${packResult.files.length} packed files, ${exportTargets.length} export targets, ${clientModules.length} client-boundary modules, ${unmarkedModules.length} unmarked modules, ESM/CJS entrypoints, and styles verified.`,
     );
 }
 

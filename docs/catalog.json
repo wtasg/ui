@@ -7038,7 +7038,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Lazy React Hook Form and Zod integration helpers including on-demand schema validation, a resolver factory, and the useFormAdapter hook.",
-      "example": "import { createContactFormZodSchema, useFormAdapter } from \"@wtasnorg/ui\";\n\nasync function Example() {\n  const schema = await createContactFormZodSchema();\n  const form = useFormAdapter({ schema });\n  return <form onSubmit={form.handleSubmit(console.log)} />;\n}",
+      "example": "import { useEffect, useState } from \"react\";\nimport {\n  createContactFormZodSchema,\n  useFormAdapter,\n  type ContactFormData,\n  type SchemaLike,\n} from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [schema, setSchema] = useState<SchemaLike<ContactFormData> | null>(null);\n\n  useEffect(() => {\n    let active = true;\n    void createContactFormZodSchema().then((createdSchema) => {\n      if (active) {\n        setSchema(createdSchema);\n      }\n    });\n    return () => {\n      active = false;\n    };\n  }, []);\n\n  const form = useFormAdapter<ContactFormData>({ schema: schema ?? undefined });\n  return <form onSubmit={form.handleSubmit(console.log)} />;\n}",
       "exports": [
         {
           "name": "createContactFormZodSchema",

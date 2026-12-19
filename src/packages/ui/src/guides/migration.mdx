@@ -80,10 +80,18 @@ export function Form() {
     const [schema, setSchema] = useState<SchemaLike<ContactFormData> | null>(null);
 
     useEffect(() => {
-        void createContactFormZodSchema().then(setSchema);
+        let active = true;
+        void createContactFormZodSchema().then((createdSchema) => {
+            if (active) {
+                setSchema(createdSchema);
+            }
+        });
+        return () => {
+            active = false;
+        };
     }, []);
 
-    const form = useFormAdapter({ schema: schema ?? undefined });
+    const form = useFormAdapter<ContactFormData>({ schema: schema ?? undefined });
     return <form onSubmit={form.handleSubmit(console.log)} />;
 }
 ```
