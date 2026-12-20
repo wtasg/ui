@@ -54,23 +54,26 @@ export const Default: Story = {
     play: async ({ canvasElement }) => {
         const canvas = within(canvasElement);
 
-        await expect(
-            canvasElement.querySelector('[data-layer-id="overview"]'),
-        ).toHaveAttribute("data-layer-active", "true");
+        await expect(canvasElement.querySelector('[data-layer-id="overview"]')).toHaveAttribute(
+            "data-layer-active",
+            "true",
+        );
 
         await userEvent.click(canvas.getByRole("button", { name: "Next layer" }));
-        await expect(
-            canvasElement.querySelector('[data-layer-id="details"]'),
-        ).toHaveAttribute("data-layer-active", "true");
+        await expect(canvasElement.querySelector('[data-layer-id="details"]')).toHaveAttribute(
+            "data-layer-active",
+            "true",
+        );
 
         await userEvent.click(canvas.getByRole("button", { name: "Toggle layer drawer" }));
         const drawer = canvasElement.querySelector("[data-layer-drawer]");
         await expect(drawer).not.toBeNull();
 
         await userEvent.click(canvas.getByRole("button", { name: /Metrics/i }));
-        await expect(
-            canvasElement.querySelector('[data-layer-id="metrics"]'),
-        ).toHaveAttribute("data-layer-active", "true");
+        await expect(canvasElement.querySelector('[data-layer-id="metrics"]')).toHaveAttribute(
+            "data-layer-active",
+            "true",
+        );
     },
 };
 
@@ -130,22 +133,14 @@ export const WithPanel: Story = {
                                 Layer controls live in the center of the unified PanelFrame top bar.
                             </p>
                         </LayerItem>
-                        <LayerItem
-                            layerId="inspector"
-                            label="Inspector"
-                            className="bg-rose-50 p-6"
-                        >
+                        <LayerItem layerId="inspector" label="Inspector" className="bg-rose-50 p-6">
                             <h3 className="text-base font-semibold text-rose-900">Inspector</h3>
                             <p className="mt-2 text-sm text-rose-800">
                                 Float, minimize, maximize, dock, or close while preserving the
                                 active layer.
                             </p>
                         </LayerItem>
-                        <LayerItem
-                            layerId="history"
-                            label="History"
-                            className="bg-teal-50 p-6"
-                        >
+                        <LayerItem layerId="history" label="History" className="bg-teal-50 p-6">
                             <h3 className="text-base font-semibold text-teal-900">History</h3>
                             <p className="mt-2 text-sm text-teal-800">
                                 Press Escape while the drawer is open inside a maximized panel to
@@ -167,16 +162,18 @@ export const WithPanel: Story = {
 
         // Cycle layer, minimize, restore -> active layer preserved
         await userEvent.click(canvas.getByRole("button", { name: "Next layer" }));
-        await expect(
-            canvasElement.querySelector('[data-layer-id="inspector"]'),
-        ).toHaveAttribute("data-layer-active", "true");
+        await expect(canvasElement.querySelector('[data-layer-id="inspector"]')).toHaveAttribute(
+            "data-layer-active",
+            "true",
+        );
 
         await userEvent.click(canvas.getByRole("button", { name: "Minimize panel" }));
         await expect(canvasElement.querySelector("[data-panel-minimized='true']")).not.toBeNull();
 
         await userEvent.click(canvas.getByRole("button", { name: "Restore panel" }));
-        await expect(
-            canvasElement.querySelector('[data-layer-id="inspector"]'),
-        ).toHaveAttribute("data-layer-active", "true");
+        await expect(canvasElement.querySelector('[data-layer-id="inspector"]')).toHaveAttribute(
+            "data-layer-active",
+            "true",
+        );
     },
 };

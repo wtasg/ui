@@ -2,7 +2,7 @@
 
 **Status:** Stable
 
-Component-scoped layered container with centered Previous, Drawer, and Next controls in its top bar. Compatible with PanelFrame via the \`panel\` prop.
+Component-scoped layered container with centered Previous, Drawer, and Next controls in its top bar. Compatible with PanelFrame via the \`panel\` prop. Layer children are absolutely positioned and overlap, so the frame or stack needs an explicit height (for example via \`className="h-64"\`).
 
 ## Props
 
@@ -54,7 +54,7 @@ _Also accepts standard HTML/React DOM attributes for the underlying element._
 
 _Component_
 
-Isolated stacking context container where LayerItem subcontainers overlap and are ordered via z-index. Also renders the LayerDrawer overlay when open.
+Isolated stacking context container where LayerItem subcontainers overlap and are ordered via z-index. Also renders the LayerDrawer overlay when open. Requires an explicit height on this stack or its LayerFrame parent.
 
 
 ### `LayerItem`

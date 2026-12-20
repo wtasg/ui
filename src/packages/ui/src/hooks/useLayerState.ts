@@ -64,9 +64,13 @@ export function computeLayerZIndex(
     activeIndex: number,
     count: number,
     baseZIndex = 1,
+    maxInactiveZIndex?: number,
 ): number {
     if (index === activeIndex) {
-        return baseZIndex + count + 1;
+        const baseActiveZIndex = baseZIndex + count + 1;
+        return maxInactiveZIndex === undefined
+            ? baseActiveZIndex
+            : Math.max(baseActiveZIndex, maxInactiveZIndex + 1);
     }
     return baseZIndex + index;
 }
@@ -112,11 +116,21 @@ export function useLayerState(layerIds: readonly string[], options: LayerStateOp
     const drawerOpen =
         controlledDrawerOpen !== undefined ? controlledDrawerOpen : uncontrolledDrawerOpen;
 
-    // Persist activeId when uncontrolled and persistenceKey is set.
+    // Keep uncontrolled state aligned when the active id falls back (e.g. a
+    // persisted or default layer is removed, or layers register asynchronously).
     React.useEffect(() => {
+        if (controlledActiveId !== undefined || !activeId) return;
+        if (uncontrolledActiveId !== activeId) {
+            setUncontrolledActiveId(activeId);
+        }
+    }, [activeId, controlledActiveId, uncontrolledActiveId]);
+
+    // Persist activeId only when uncontrolled and persistenceKey is set.
+    React.useEffect(() => {
+        if (controlledActiveId !== undefined) return;
         if (!persistenceKey || !activeId) return;
         writePersistedState(persistenceKey, { activeId });
-    }, [persistenceKey, activeId]);
+    }, [activeId, controlledActiveId, persistenceKey]);
 
     const selectByIndex = React.useCallback(
         (targetIndex: number, reason: "select" | "next" | "prev" = "select") => {

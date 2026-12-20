@@ -218,7 +218,11 @@ export default function PanelsDemoPage({ renderCodeBlock }: PanelsDemoPageProps)
                         className="h-56"
                     >
                         <LayerStack>
-                            <LayerItem layerId="overview" label="Overview" className="bg-sky-50 p-5">
+                            <LayerItem
+                                layerId="overview"
+                                label="Overview"
+                                className="bg-sky-50 p-5"
+                            >
                                 <p className="text-sm font-semibold text-sky-900">Overview</p>
                                 <p className="mt-1 text-xs text-sky-800">
                                     Base layer inside the unified PanelFrame header.

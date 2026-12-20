@@ -47,13 +47,7 @@ export const Sizes: Story = {
 export const WithPanel: Story = {
     render: () => (
         <Container size="md" className="py-8">
-            <PanelFrame
-                title="Container Panel"
-                floatable
-                maximizable
-                minimizable
-                closeable
-            >
+            <PanelFrame title="Container Panel" floatable maximizable minimizable closeable>
                 <div className="p-6 text-sm text-neutral-600">
                     Container wrapped in PanelFrame for float, dock, maximize, minimize, and close.
                 </div>

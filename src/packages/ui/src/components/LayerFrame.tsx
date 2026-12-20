@@ -4,11 +4,7 @@ import * as React from "react";
 import { ChevronLeft, ChevronRight, Layers } from "lucide-react";
 import { cn } from "../utils/cn";
 import { IconButton } from "../primitives/Button";
-import {
-    computeLayerZIndex,
-    useLayerState,
-    type LayerStateOptions,
-} from "../hooks/useLayerState";
+import { computeLayerZIndex, useLayerState, type LayerStateOptions } from "../hooks/useLayerState";
 import { PanelFrame, resolvePanelConfig, type PanelFrameConfig } from "./PanelFrame";
 import { hasAnyPanelFlag } from "../hooks/usePanelState";
 
@@ -24,6 +20,8 @@ interface LayerContextValue {
     activeIndex: number;
     drawerOpen: boolean;
     baseZIndex: number;
+    activeZIndex: number;
+    drawerZIndex: number;
     inactivePointerEvents: "none" | "auto";
     drawerId: string;
     registerLayer: (entry: LayerEntry) => void;
@@ -70,6 +68,9 @@ export interface LayerFrameProps extends LayerStateOptions {
 /**
  * Component-scoped layered container with centered Previous, Drawer, and Next
  * controls in its top bar. Compatible with PanelFrame via the `panel` prop.
+ *
+ * Layer children are absolutely positioned and overlap, so the frame or stack
+ * needs an explicit height (for example via `className="h-64"`).
  */
 function LayerFrame({
     children,
@@ -131,12 +132,82 @@ function LayerFrame({
         callbacks,
     });
 
-    // Close drawer with Escape before bubbling to an enclosing maximized PanelFrame.
+    const previousFocusRef = React.useRef<HTMLElement | null>(null);
+
+    const maxInactiveZIndex = React.useMemo(() => {
+        let max = Number.NEGATIVE_INFINITY;
+        layers.forEach((layer, index) => {
+            if (layer.id === state.activeId) return;
+            max = Math.max(max, layer.zIndex ?? baseZIndex + index);
+        });
+        return max;
+    }, [baseZIndex, layers, state.activeId]);
+
+    const activeZIndex = React.useMemo(
+        () =>
+            computeLayerZIndex(
+                state.activeIndex,
+                state.activeIndex,
+                layers.length,
+                baseZIndex,
+                Number.isFinite(maxInactiveZIndex) ? maxInactiveZIndex : undefined,
+            ),
+        [baseZIndex, layers.length, maxInactiveZIndex, state.activeIndex],
+    );
+    const drawerZIndex = Math.max(
+        baseZIndex + layers.length + 10,
+        activeZIndex + 10,
+        Number.isFinite(maxInactiveZIndex) ? maxInactiveZIndex + 10 : Number.NEGATIVE_INFINITY,
+    );
+
+    const panelConfig = resolvePanelConfig(panel);
+    const usePanel = Boolean(panelConfig && hasAnyPanelFlag(panelConfig));
+
+    // Close the drawer with Escape before it can reach an enclosing PanelFrame.
+    React.useEffect(() => {
+        if (!state.drawerOpen || typeof document === "undefined") return;
+        const onDocumentKeyDown = (event: KeyboardEvent) => {
+            if (event.key !== "Escape") return;
+            event.preventDefault();
+            event.stopPropagation();
+            state.setDrawerOpen(false);
+        };
+        document.addEventListener("keydown", onDocumentKeyDown, true);
+        return () => document.removeEventListener("keydown", onDocumentKeyDown, true);
+    }, [state.drawerOpen, state.setDrawerOpen]);
+
+    // Move focus into the drawer while open and restore it when closed.
+    React.useEffect(() => {
+        if (typeof document === "undefined") return;
+        if (state.drawerOpen) {
+            previousFocusRef.current =
+                document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            const drawer = document.getElementById(drawerId);
+            const focusTarget =
+                drawer?.querySelector<HTMLElement>('[aria-current="true"]') ??
+                drawer?.querySelector<HTMLElement>("button") ??
+                drawer;
+            focusTarget?.focus();
+            return;
+        }
+        const previousFocus = previousFocusRef.current;
+        previousFocusRef.current = null;
+        if (previousFocus?.isConnected) {
+            previousFocus.focus();
+        }
+    }, [drawerId, state.drawerOpen]);
+
     const handleKeyDown = React.useCallback(
-        (event: React.KeyboardEvent<HTMLDivElement>) => {
-            if (event.key === "Escape" && state.drawerOpen) {
-                event.stopPropagation();
-                state.setDrawerOpen(false);
+        (event: React.KeyboardEvent<HTMLElement>) => {
+            if (event.defaultPrevented) return;
+            if (event.altKey || event.ctrlKey || event.metaKey) return;
+            const target = event.target as HTMLElement | null;
+            if (
+                target?.tagName === "INPUT" ||
+                target?.tagName === "TEXTAREA" ||
+                target?.tagName === "SELECT" ||
+                target?.isContentEditable
+            ) {
                 return;
             }
             if (event.key === "ArrowLeft") {
@@ -157,6 +228,8 @@ function LayerFrame({
             activeIndex: state.activeIndex,
             drawerOpen: state.drawerOpen,
             baseZIndex,
+            activeZIndex,
+            drawerZIndex,
             inactivePointerEvents,
             drawerId,
             registerLayer,
@@ -182,6 +255,8 @@ function LayerFrame({
             state.canPrev,
             state.canNext,
             baseZIndex,
+            activeZIndex,
+            drawerZIndex,
             inactivePointerEvents,
             drawerId,
             registerLayer,
@@ -197,7 +272,7 @@ function LayerFrame({
                     ? `${title} layer controls`
                     : "Layer controls"
             }
-            onKeyDown={handleKeyDown}
+            onKeyDown={usePanel ? handleKeyDown : undefined}
             className="flex items-center justify-center gap-0.5"
         >
             <IconButton
@@ -232,8 +307,6 @@ function LayerFrame({
         </div>
     );
 
-    const panelConfig = resolvePanelConfig(panel);
-    const usePanel = Boolean(panelConfig && hasAnyPanelFlag(panelConfig));
     const resolvedAriaLabel =
         ariaLabel ?? (typeof title === "string" && title.trim() ? title : "Layered container");
 
@@ -302,10 +375,11 @@ export interface LayerStackProps extends React.HTMLAttributes<HTMLDivElement> {
 /**
  * Isolated stacking context container where LayerItem subcontainers overlap
  * and are ordered via z-index. Also renders the LayerDrawer overlay when open.
+ * Requires an explicit height on this stack or its LayerFrame parent.
  */
 function LayerStack({ children, className, style, ...props }: LayerStackProps) {
     const ctx = useLayerContext();
-    const drawerZIndex = ctx.baseZIndex + ctx.layers.length + 10;
+    const drawerZIndex = ctx.drawerZIndex;
 
     return (
         <div
@@ -320,22 +394,24 @@ function LayerStack({ children, className, style, ...props }: LayerStackProps) {
                     id={ctx.drawerId}
                     role="region"
                     aria-label="Layer list"
+                    tabIndex={-1}
                     data-layer-drawer=""
                     style={{ zIndex: drawerZIndex }}
-                    className="absolute inset-x-0 top-0 max-h-full overflow-y-auto border-b border-neutral-200 bg-white/95 p-2 shadow-medium backdrop-blur-sm dark:border-neutral-800 dark:bg-neutral-900/95"
+                    className="absolute inset-x-0 top-0 max-h-full overflow-y-auto border-b border-neutral-200 bg-white/95 p-2 shadow-medium outline-none backdrop-blur-sm dark:border-neutral-800 dark:bg-neutral-900/95"
                 >
                     <ul className="flex flex-col gap-1">
                         {ctx.layers.map((layer, index) => {
                             const isActive = layer.id === ctx.activeId;
-                            const zIndex =
-                                layer.zIndex !== undefined && !isActive
-                                    ? layer.zIndex
-                                    : computeLayerZIndex(
-                                          index,
-                                          ctx.activeIndex,
-                                          ctx.layers.length,
-                                          ctx.baseZIndex,
-                                      );
+                            const zIndex = isActive
+                                ? ctx.activeZIndex
+                                : layer.zIndex !== undefined
+                                  ? layer.zIndex
+                                  : computeLayerZIndex(
+                                        index,
+                                        ctx.activeIndex,
+                                        ctx.layers.length,
+                                        ctx.baseZIndex,
+                                    );
                             return (
                                 <li key={layer.id}>
                                     <button
@@ -391,6 +467,7 @@ function LayerItem({
         layers,
         activeId,
         activeIndex,
+        activeZIndex,
         baseZIndex,
         inactivePointerEvents,
         registerLayer,
@@ -408,28 +485,49 @@ function LayerItem({
     }, [layerId, unregisterLayer]);
 
     const index = layers.findIndex((item) => item.id === layerId);
+    const isPending = layers.length === 0;
     const isActive = activeId === layerId;
-    const computedZIndex =
-        customZIndex !== undefined && !isActive
-            ? customZIndex
-            : computeLayerZIndex(
-                  index === -1 ? 0 : index,
-                  activeIndex,
-                  layers.length,
-                  baseZIndex,
-              );
+    const isInactive = !isPending && !isActive;
+    const itemRef = React.useRef<HTMLDivElement>(null);
+
+    React.useEffect(() => {
+        const node = itemRef.current;
+        if (!node) return;
+        if (isInactive) {
+            node.setAttribute("inert", "");
+        } else {
+            node.removeAttribute("inert");
+        }
+    }, [isInactive]);
+
+    let computedZIndex: number;
+    if (isActive) {
+        computedZIndex = activeZIndex;
+    } else if (customZIndex !== undefined) {
+        computedZIndex = customZIndex;
+    } else if (isPending) {
+        computedZIndex = baseZIndex;
+    } else {
+        computedZIndex = computeLayerZIndex(
+            index === -1 ? 0 : index,
+            activeIndex,
+            layers.length,
+            baseZIndex,
+        );
+    }
 
     return (
         <div
+            ref={itemRef}
             data-layer-id={layerId}
             data-layer-index={index >= 0 ? index : 0}
             data-layer-active={isActive ? "true" : "false"}
             data-layer-z-index={computedZIndex}
-            aria-hidden={!isActive}
+            aria-hidden={isInactive ? true : undefined}
             style={{ zIndex: computedZIndex, ...style }}
             className={cn(
                 "absolute inset-0 h-full w-full overflow-auto",
-                !isActive && inactivePointerEvents === "none" && "pointer-events-none",
+                isInactive && inactivePointerEvents === "none" && "pointer-events-none",
                 className,
             )}
             {...props}

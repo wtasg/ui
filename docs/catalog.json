@@ -4143,18 +4143,18 @@
       "docName": "LayerFrame",
       "category": "components",
       "status": "stable",
-      "description": "Component-scoped layered container with centered Previous, Drawer, and Next controls in its top bar. Compatible with PanelFrame via the `panel` prop.",
+      "description": "Component-scoped layered container with centered Previous, Drawer, and Next controls in its top bar. Compatible with PanelFrame via the `panel` prop. Layer children are absolutely positioned and overlap, so the frame or stack needs an explicit height (for example via `className=\"h-64\"`).",
       "example": null,
       "exports": [
         {
           "name": "LayerFrame",
           "kind": "component",
-          "description": "Component-scoped layered container with centered Previous, Drawer, and Next controls in its top bar. Compatible with PanelFrame via the `panel` prop."
+          "description": "Component-scoped layered container with centered Previous, Drawer, and Next controls in its top bar. Compatible with PanelFrame via the `panel` prop. Layer children are absolutely positioned and overlap, so the frame or stack needs an explicit height (for example via `className=\"h-64\"`)."
         },
         {
           "name": "LayerStack",
           "kind": "component",
-          "description": "Isolated stacking context container where LayerItem subcontainers overlap and are ordered via z-index. Also renders the LayerDrawer overlay when open."
+          "description": "Isolated stacking context container where LayerItem subcontainers overlap and are ordered via z-index. Also renders the LayerDrawer overlay when open. Requires an explicit height on this stack or its LayerFrame parent."
         },
         {
           "name": "LayerItem",

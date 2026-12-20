@@ -400,9 +400,9 @@ describe("Tier 1 primitives with panel prop", () => {
                 Alert
             </Alert>,
         ],
-    ])("%s supports the opt-in panel prop", async (_name, element) => {
+    ])("%s supports the opt-in panel prop", (_name, element) => {
         render(element);
-        expect(await screen.findByRole("button", { name: "Minimize panel" })).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Minimize panel" })).toBeTruthy();
         expect(screen.getByRole("button", { name: "Close panel" })).toBeTruthy();
     });
 });
@@ -512,9 +512,9 @@ describe("Tier 2 & Tier 3 components with panel prop", () => {
             <ContactUsFeature key="cu" panel={{ minimizable: true, closeable: true }} />,
         ],
         ["ContactForm", <ContactForm key="cf" panel={{ minimizable: true, closeable: true }} />],
-    ])("%s supports the opt-in panel prop", async (_name, element) => {
+    ])("%s supports the opt-in panel prop", (_name, element) => {
         render(element);
-        expect(await screen.findByRole("button", { name: "Minimize panel" })).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Minimize panel" })).toBeTruthy();
         expect(screen.getByRole("button", { name: "Close panel" })).toBeTruthy();
     });
 });

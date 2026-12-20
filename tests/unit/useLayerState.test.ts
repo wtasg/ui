@@ -11,6 +11,11 @@ describe("computeLayerZIndex", () => {
         expect(computeLayerZIndex(1, 0, count)).toBe(2);
         expect(computeLayerZIndex(2, 0, count)).toBe(3);
     });
+
+    it("promotes the active layer above custom inactive z-index values", () => {
+        expect(computeLayerZIndex(0, 0, 3, 1, 100)).toBe(101);
+        expect(computeLayerZIndex(0, 0, 3, 1, 2)).toBe(5);
+    });
 });
 
 describe("useLayerState", () => {
@@ -109,6 +114,17 @@ describe("useLayerState", () => {
             useLayerState(LAYER_IDS, { persistenceKey: "test-layer-key" }),
         );
         expect(second.result.current.activeId).toBe("c");
+    });
+
+    it("does not persist while activeId is controlled", () => {
+        renderHook(() =>
+            useLayerState(LAYER_IDS, {
+                activeId: "b",
+                persistenceKey: "controlled-layer-key",
+            }),
+        );
+
+        expect(window.localStorage.getItem("controlled-layer-key")).toBeNull();
     });
 
     it("falls back to first layer if active layer is removed", () => {
