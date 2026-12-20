@@ -159,6 +159,38 @@ describe("LayerFrame", () => {
         ).toBe("true");
     });
 
+    it("allows nested interactive controls to handle arrow keys", () => {
+        const onInnerKeyDown = vi.fn();
+        const { container } = render(
+            <LayerFrame title="Nested controls">
+                <LayerStack>
+                    <LayerItem layerId="l1" label="One">
+                        <button type="button" onKeyDown={onInnerKeyDown}>
+                            Inner control
+                        </button>
+                        <div role="slider" tabIndex={0} aria-label="Volume" />
+                    </LayerItem>
+                    <LayerItem layerId="l2" label="Two">
+                        <div>Two</div>
+                    </LayerItem>
+                </LayerStack>
+            </LayerFrame>,
+        );
+
+        const innerButton = screen.getByRole("button", { name: "Inner control" });
+        fireEvent.keyDown(innerButton, { key: "ArrowRight" });
+        expect(onInnerKeyDown).toHaveBeenCalledTimes(1);
+        expect(onInnerKeyDown.mock.calls[0]?.[0]?.defaultPrevented).toBe(false);
+        expect(
+            container.querySelector('[data-layer-id="l1"]')?.getAttribute("data-layer-active"),
+        ).toBe("true");
+
+        fireEvent.keyDown(screen.getByRole("slider", { name: "Volume" }), { key: "ArrowLeft" });
+        expect(
+            container.querySelector('[data-layer-id="l1"]')?.getAttribute("data-layer-active"),
+        ).toBe("true");
+    });
+
     it("keeps toolbar keyboard cycling to a single callback invocation", () => {
         const onActiveIdChange = vi.fn();
         const onLayerNext = vi.fn();
@@ -207,6 +239,54 @@ describe("LayerFrame", () => {
         fireEvent.click(screen.getByRole("button", { name: "Toggle layer drawer" }));
         const drawer = container.querySelector("[data-layer-drawer]") as HTMLElement;
         expect(Number(drawer.style.zIndex)).toBeGreaterThan(customInactiveZ);
+    });
+
+    it("keeps inactive layers interactive when inactivePointerEvents is auto", () => {
+        const onInactiveClick = vi.fn();
+        const { container } = render(
+            <LayerFrame title="Interactive inactive" inactivePointerEvents="auto">
+                <LayerStack>
+                    <LayerItem layerId="l1" label="One">
+                        <div>One</div>
+                    </LayerItem>
+                    <LayerItem layerId="l2" label="Two">
+                        <button type="button" onClick={onInactiveClick}>
+                            Inactive action
+                        </button>
+                    </LayerItem>
+                </LayerStack>
+            </LayerFrame>,
+        );
+
+        const layer2 = container.querySelector('[data-layer-id="l2"]') as HTMLElement;
+        expect(layer2.hasAttribute("inert")).toBe(false);
+        expect(layer2.getAttribute("aria-hidden")).toBeNull();
+        expect(layer2.className).not.toContain("pointer-events-none");
+
+        fireEvent.click(screen.getByRole("button", { name: "Inactive action" }));
+        expect(onInactiveClick).toHaveBeenCalledTimes(1);
+    });
+
+    it("keeps computed z-index above inline style zIndex overrides", () => {
+        const { container } = render(
+            <LayerFrame title="Inline styles">
+                <LayerStack>
+                    <LayerItem layerId="l1" label="One" style={{ zIndex: 999, color: "red" }}>
+                        <div>One</div>
+                    </LayerItem>
+                    <LayerItem layerId="l2" label="Two" style={{ zIndex: 1000 }}>
+                        <div>Two</div>
+                    </LayerItem>
+                </LayerStack>
+            </LayerFrame>,
+        );
+
+        const layer1 = container.querySelector('[data-layer-id="l1"]') as HTMLElement;
+        const layer2 = container.querySelector('[data-layer-id="l2"]') as HTMLElement;
+        expect(Number(layer1.style.zIndex)).toBeGreaterThan(Number(layer2.style.zIndex));
+        expect(layer1.style.zIndex).toBe(layer1.getAttribute("data-layer-z-index"));
+        expect(layer2.style.zIndex).toBe(layer2.getAttribute("data-layer-z-index"));
+        expect(layer1.style.color).toBe("red");
     });
 
     it("marks inactive layers inert and leaves server-rendered layers accessible", () => {

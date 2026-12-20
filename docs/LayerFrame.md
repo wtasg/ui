@@ -14,7 +14,7 @@ Component-scoped layered container with centered Previous, Drawer, and Next cont
 | `title` | `ReactNode` | No | Optional title shown on the left side of the component top bar. |
 | `showControls` | `boolean` | No | Show or hide the component top bar (default: true). |
 | `baseZIndex` | `number` | No | Starting z-index inside the isolated layer stack (default: 1). |
-| `inactivePointerEvents` | `"none" \| "auto"` | No | Pointer events behavior for inactive layers (default: "none"). |
+| `inactivePointerEvents` | `"none" \| "auto"` | No | Pointer events behavior for inactive layers (default: "none"). "auto" leaves inactive layers interactive and accessible. |
 | `panel` | `boolean \| PanelFrameConfig` | No | Optional PanelFrame integration. When enabled, layer controls mount in PanelFrame's unified top bar. |
 | `className` | `string` | No | Extra className on the outer frame element. |
 | `headerClassName` | `string` | No | Extra className on the component top bar. |

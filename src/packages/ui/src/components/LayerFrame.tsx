@@ -53,7 +53,7 @@ export interface LayerFrameProps extends LayerStateOptions {
     showControls?: boolean;
     /** Starting z-index inside the isolated layer stack (default: 1). */
     baseZIndex?: number;
-    /** Pointer events behavior for inactive layers (default: "none"). */
+    /** Pointer events behavior for inactive layers (default: "none"). "auto" leaves inactive layers interactive and accessible. */
     inactivePointerEvents?: "none" | "auto";
     /** Optional PanelFrame integration. When enabled, layer controls mount in PanelFrame's unified top bar. */
     panel?: PanelFrameConfig | boolean;
@@ -201,13 +201,21 @@ function LayerFrame({
         (event: React.KeyboardEvent<HTMLElement>) => {
             if (event.defaultPrevented) return;
             if (event.altKey || event.ctrlKey || event.metaKey) return;
-            const target = event.target as HTMLElement | null;
+            const targetNode = event.target;
+            const target = targetNode instanceof HTMLElement ? targetNode : null;
             if (
                 target?.tagName === "INPUT" ||
                 target?.tagName === "TEXTAREA" ||
                 target?.tagName === "SELECT" ||
                 target?.isContentEditable
             ) {
+                return;
+            }
+            const isToolbarHandler = event.currentTarget.hasAttribute("data-layer-toolbar");
+            const isToolbarTarget =
+                targetNode instanceof Element &&
+                targetNode.closest("[data-layer-toolbar]") !== null;
+            if (!isToolbarHandler && targetNode !== event.currentTarget && !isToolbarTarget) {
                 return;
             }
             if (event.key === "ArrowLeft") {
@@ -267,6 +275,7 @@ function LayerFrame({
     const controlsElement = (
         <div
             role="toolbar"
+            data-layer-toolbar=""
             aria-label={
                 typeof title === "string" && title.trim()
                     ? `${title} layer controls`
@@ -488,17 +497,18 @@ function LayerItem({
     const isPending = layers.length === 0;
     const isActive = activeId === layerId;
     const isInactive = !isPending && !isActive;
+    const blockInactiveInteraction = isInactive && inactivePointerEvents === "none";
     const itemRef = React.useRef<HTMLDivElement>(null);
 
     React.useEffect(() => {
         const node = itemRef.current;
         if (!node) return;
-        if (isInactive) {
+        if (blockInactiveInteraction) {
             node.setAttribute("inert", "");
         } else {
             node.removeAttribute("inert");
         }
-    }, [isInactive]);
+    }, [blockInactiveInteraction]);
 
     let computedZIndex: number;
     if (isActive) {
@@ -523,11 +533,11 @@ function LayerItem({
             data-layer-index={index >= 0 ? index : 0}
             data-layer-active={isActive ? "true" : "false"}
             data-layer-z-index={computedZIndex}
-            aria-hidden={isInactive ? true : undefined}
-            style={{ zIndex: computedZIndex, ...style }}
+            aria-hidden={blockInactiveInteraction ? true : undefined}
+            style={{ ...style, zIndex: computedZIndex }}
             className={cn(
                 "absolute inset-0 h-full w-full overflow-auto",
-                isInactive && inactivePointerEvents === "none" && "pointer-events-none",
+                blockInactiveInteraction && "pointer-events-none",
                 className,
             )}
             {...props}

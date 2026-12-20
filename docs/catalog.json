@@ -4217,7 +4217,7 @@
               "name": "inactivePointerEvents",
               "type": "\"none\" | \"auto\"",
               "required": false,
-              "description": "Pointer events behavior for inactive layers (default: \"none\")."
+              "description": "Pointer events behavior for inactive layers (default: \"none\"). \"auto\" leaves inactive layers interactive and accessible."
             },
             {
               "name": "panel",
