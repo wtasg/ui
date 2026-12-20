@@ -9,6 +9,9 @@ import {
     CardFooter,
     CardHeader,
     CardTitle,
+    LayerFrame,
+    LayerItem,
+    LayerStack,
 } from "@repo/ui";
 
 const meta = {
@@ -112,5 +115,36 @@ export const WithPanelFlags: Story = {
                 </p>
             </CardContent>
         </Card>
+    ),
+};
+
+export const WithLayers: Story = {
+    render: () => (
+        <LayerFrame title="Layered Card" className="h-56 w-80">
+            <LayerStack>
+                <LayerItem layerId="summary" label="Summary" className="bg-white p-4">
+                    <CardHeader className="p-0">
+                        <CardTitle>Summary</CardTitle>
+                        <CardDescription>First card layer.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="p-0 pt-3">
+                        <p className="text-sm text-neutral-600">
+                            Use the centered Previous, Drawer, and Next buttons in the top bar.
+                        </p>
+                    </CardContent>
+                </LayerItem>
+                <LayerItem layerId="activity" label="Activity" className="bg-neutral-50 p-4">
+                    <CardHeader className="p-0">
+                        <CardTitle>Activity</CardTitle>
+                        <CardDescription>Second card layer.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="p-0 pt-3">
+                        <p className="text-sm text-neutral-600">
+                            Promoted above siblings via z-index when active.
+                        </p>
+                    </CardContent>
+                </LayerItem>
+            </LayerStack>
+        </LayerFrame>
     ),
 };

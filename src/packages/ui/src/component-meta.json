@@ -55,6 +55,7 @@
         "useDisclosure": "stable",
         "useMediaQuery": "stable",
         "usePanelState": "stable",
+        "useLayerState": "stable",
         "cn": "stable",
         "StylingHelpers": "stable",
         "Label": "stable",
@@ -80,6 +81,7 @@
         "AspectRatio": "stable",
         "PanelFrame": "stable",
         "PanelDock": "stable",
+        "LayerFrame": "stable",
         "ThemeProvider": "stable",
         "Icon": "stable",
         "form.integrations": "stable"

@@ -18,14 +18,6 @@ import { IconButton } from "../primitives/Button";
 import { useThemePortalContainer } from "../theming/PortalContainer";
 import { usePanelDock } from "./PanelDock";
 import {
-    Toast,
-    ToastClose,
-    ToastDescription,
-    ToastProvider,
-    ToastTitle,
-    ToastViewport,
-} from "./Toast";
-import {
     clampPanelPosition,
     hasAnyPanelFlag,
     usePanelState,
@@ -35,9 +27,47 @@ import {
     type PanelStateOptions,
 } from "../hooks/usePanelState";
 
+const LazyPanelErrorToast = React.lazy(async () => {
+    const mod = await import("./Toast");
+    function PanelErrorToast({
+        id,
+        title,
+        message,
+        onClose,
+    }: {
+        id: number;
+        title: string;
+        message: string;
+        onClose: () => void;
+    }) {
+        return (
+            <mod.ToastProvider swipeDirection="right">
+                <mod.Toast
+                    key={id}
+                    variant="destructive"
+                    open
+                    onOpenChange={(open) => {
+                        if (!open) onClose();
+                    }}
+                >
+                    <div className="grid gap-1">
+                        <mod.ToastTitle>{title}</mod.ToastTitle>
+                        <mod.ToastDescription>{message}</mod.ToastDescription>
+                    </div>
+                    <mod.ToastClose />
+                </mod.Toast>
+                <mod.ToastViewport />
+            </mod.ToastProvider>
+        );
+    }
+    return { default: PanelErrorToast };
+});
+
 export interface PanelFrameConfig extends PanelStateOptions {
     /** Optional title displayed in the control bar. */
     title?: React.ReactNode;
+    /** Optional centered slot inside the control bar (e.g. LayerFrame controls). */
+    headerCenter?: React.ReactNode;
     /** Force-show or hide the control bar even when flags are set. */
     showControls?: boolean;
     /** Fixed rail width when docked left or right (default: "20rem"). */
@@ -125,6 +155,7 @@ function PanelFrame({
     headerClassName,
     bodyClassName,
     title,
+    headerCenter,
     showControls,
     dockWidth = "20rem",
     zIndex = 50,
@@ -367,23 +398,14 @@ function PanelFrame({
     }
 
     const errorToastElement = errorNotice ? (
-        <ToastProvider swipeDirection="right">
-            <Toast
-                key={errorNotice.id}
-                variant="destructive"
-                open
-                onOpenChange={(open) => {
-                    if (!open) setErrorNotice(null);
-                }}
-            >
-                <div className="grid gap-1">
-                    <ToastTitle>{errorToastTitle}</ToastTitle>
-                    <ToastDescription>{errorNotice.message}</ToastDescription>
-                </div>
-                <ToastClose />
-            </Toast>
-            <ToastViewport />
-        </ToastProvider>
+        <React.Suspense fallback={null}>
+            <LazyPanelErrorToast
+                id={errorNotice.id}
+                title={errorToastTitle}
+                message={errorNotice.message}
+                onClose={() => setErrorNotice(null)}
+            />
+        </React.Suspense>
     ) : null;
 
     if (state.closed) {
@@ -469,7 +491,9 @@ function PanelFrame({
                     onPointerUp={handlePointerUp}
                     onPointerCancel={handlePointerUp}
                     className={cn(
-                        "flex items-center justify-between gap-2 border-b border-neutral-200 px-3 py-1.5 dark:border-neutral-800",
+                        headerCenter
+                            ? "grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-neutral-200 px-3 py-1.5 dark:border-neutral-800"
+                            : "flex items-center justify-between gap-2 border-b border-neutral-200 px-3 py-1.5 dark:border-neutral-800",
                         canDrag && "cursor-move select-none touch-none",
                         state.minimized && "border-b-0",
                         headerClassName,
@@ -478,6 +502,11 @@ function PanelFrame({
                     <div className="min-w-0 truncate text-xs font-medium text-neutral-600 dark:text-neutral-300">
                         {title}
                     </div>
+                    {headerCenter ? (
+                        <div className="flex shrink-0 items-center justify-center">
+                            {headerCenter}
+                        </div>
+                    ) : null}
                     <div
                         role="toolbar"
                         aria-label={
@@ -485,7 +514,10 @@ function PanelFrame({
                                 ? `${title} panel controls`
                                 : "Panel controls"
                         }
-                        className="flex shrink-0 items-center gap-0.5"
+                        className={cn(
+                            "flex shrink-0 items-center gap-0.5",
+                            headerCenter && "justify-self-end",
+                        )}
                     >
                         {floatable ? (
                             <IconButton

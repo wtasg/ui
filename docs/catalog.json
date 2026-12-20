@@ -4139,6 +4139,215 @@
       "storyFile": "components/Overlays.stories.tsx"
     },
     {
+      "key": "LayerFrame",
+      "docName": "LayerFrame",
+      "category": "components",
+      "status": "stable",
+      "description": "Component-scoped layered container with centered Previous, Drawer, and Next controls in its top bar. Compatible with PanelFrame via the `panel` prop. Layer children are absolutely positioned and overlap, so the frame or stack needs an explicit height (for example via `className=\"h-64\"`).",
+      "example": null,
+      "exports": [
+        {
+          "name": "LayerFrame",
+          "kind": "component",
+          "description": "Component-scoped layered container with centered Previous, Drawer, and Next controls in its top bar. Compatible with PanelFrame via the `panel` prop. Layer children are absolutely positioned and overlap, so the frame or stack needs an explicit height (for example via `className=\"h-64\"`)."
+        },
+        {
+          "name": "LayerStack",
+          "kind": "component",
+          "description": "Isolated stacking context container where LayerItem subcontainers overlap and are ordered via z-index. Also renders the LayerDrawer overlay when open. Requires an explicit height on this stack or its LayerFrame parent."
+        },
+        {
+          "name": "LayerItem",
+          "kind": "component",
+          "description": "A single layered subcontainer positioned inside a LayerStack."
+        },
+        {
+          "name": "useLayerContext",
+          "kind": "hook",
+          "description": null
+        }
+      ],
+      "types": [
+        {
+          "name": "LayerEntry",
+          "description": null
+        },
+        {
+          "name": "LayerFrameProps",
+          "description": null
+        },
+        {
+          "name": "LayerStackProps",
+          "description": null
+        },
+        {
+          "name": "LayerItemProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "LayerFrame",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "title",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional title shown on the left side of the component top bar."
+            },
+            {
+              "name": "showControls",
+              "type": "boolean",
+              "required": false,
+              "description": "Show or hide the component top bar (default: true)."
+            },
+            {
+              "name": "baseZIndex",
+              "type": "number",
+              "required": false,
+              "description": "Starting z-index inside the isolated layer stack (default: 1)."
+            },
+            {
+              "name": "inactivePointerEvents",
+              "type": "\"none\" | \"auto\"",
+              "required": false,
+              "description": "Pointer events behavior for inactive layers (default: \"none\"). \"auto\" leaves inactive layers interactive and accessible."
+            },
+            {
+              "name": "panel",
+              "type": "boolean | PanelFrameConfig",
+              "required": false,
+              "description": "Optional PanelFrame integration. When enabled, layer controls mount in PanelFrame's unified top bar."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": "Extra className on the outer frame element."
+            },
+            {
+              "name": "headerClassName",
+              "type": "string",
+              "required": false,
+              "description": "Extra className on the component top bar."
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Aria label for the layer region."
+            },
+            {
+              "name": "activeId",
+              "type": "string",
+              "required": false,
+              "description": "Controlled active layer id."
+            },
+            {
+              "name": "defaultActiveId",
+              "type": "string",
+              "required": false,
+              "description": "Initial active layer id when uncontrolled."
+            },
+            {
+              "name": "onActiveIdChange",
+              "type": "((id: string) => void)",
+              "required": false,
+              "description": "Called whenever the active layer changes."
+            },
+            {
+              "name": "drawerOpen",
+              "type": "boolean",
+              "required": false,
+              "description": "Controlled drawer open state."
+            },
+            {
+              "name": "defaultDrawerOpen",
+              "type": "boolean",
+              "required": false,
+              "description": "Initial drawer open state when uncontrolled (default: false)."
+            },
+            {
+              "name": "onDrawerOpenChange",
+              "type": "((open: boolean) => void)",
+              "required": false,
+              "description": "Called whenever the drawer open state changes."
+            },
+            {
+              "name": "loop",
+              "type": "boolean",
+              "required": false,
+              "description": "Wrap around when cycling past the first or last layer (default: true)."
+            },
+            {
+              "name": "persistenceKey",
+              "type": "string",
+              "required": false,
+              "description": "Optional localStorage key to persist active layer id."
+            },
+            {
+              "name": "callbacks",
+              "type": "LayerCallbacks",
+              "required": false,
+              "description": "Optional lifecycle callbacks."
+            }
+          ],
+          "inheritsDomAttributes": false
+        },
+        {
+          "name": "LayerStack",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "LayerItem",
+          "props": [
+            {
+              "name": "layerId",
+              "type": "string",
+              "required": true,
+              "description": "Unique identifier for this layer."
+            },
+            {
+              "name": "label",
+              "type": "ReactNode",
+              "required": true,
+              "description": "Label displayed in the LayerDrawer."
+            },
+            {
+              "name": "zIndex",
+              "type": "number",
+              "required": false,
+              "description": "Optional base z-index override when inactive."
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Components/LayerFrame",
+      "storyId": "components-layerframe--docs",
+      "storyFile": "components/LayerFrame.stories.tsx"
+    },
+    {
       "key": "NavigationMenu",
       "docName": "NavigationMenu",
       "category": "components",
@@ -4559,6 +4768,12 @@
               "type": "ReactNode",
               "required": false,
               "description": "Optional title displayed in the control bar."
+            },
+            {
+              "name": "headerCenter",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional centered slot inside the control bar (e.g. LayerFrame controls)."
             },
             {
               "name": "showControls",
@@ -8291,6 +8506,40 @@
       "storyTitle": "Hooks/useDisclosure",
       "storyId": "hooks-usedisclosure--docs",
       "storyFile": "hooks/useDisclosure.stories.tsx"
+    },
+    {
+      "key": "useLayerState",
+      "docName": "useLayerState",
+      "category": "hooks",
+      "status": "stable",
+      "description": "useLayerState is exported from the hooks category.",
+      "example": null,
+      "exports": [
+        {
+          "name": "useLayerState",
+          "kind": "hook",
+          "description": null
+        },
+        {
+          "name": "computeLayerZIndex",
+          "kind": "utility",
+          "description": "Pure helper to compute z-index for a layer item inside an isolated stack."
+        }
+      ],
+      "types": [
+        {
+          "name": "LayerCallbacks",
+          "description": null
+        },
+        {
+          "name": "LayerStateOptions",
+          "description": null
+        }
+      ],
+      "props": [],
+      "storyTitle": "Components/LayerFrame",
+      "storyId": "components-layerframe--docs",
+      "storyFile": "components/LayerFrame.stories.tsx"
     },
     {
       "key": "useMediaQuery",

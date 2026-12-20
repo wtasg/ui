@@ -14,3 +14,9 @@ export {
     type PanelRestoreSource,
     type PanelStateOptions,
 } from "./usePanelState";
+export {
+    useLayerState,
+    computeLayerZIndex,
+    type LayerCallbacks,
+    type LayerStateOptions,
+} from "./useLayerState";

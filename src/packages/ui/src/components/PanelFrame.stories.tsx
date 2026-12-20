@@ -14,6 +14,9 @@ import {
     CardHeader,
     CardTitle,
     Grid,
+    LayerFrame,
+    LayerItem,
+    LayerStack,
     PanelDockProvider,
     PanelFrame,
     panelFrameVariants,
@@ -273,4 +276,38 @@ export const WithCallbacksAndErrorToast: Story = {
             body.getByText("Server returned 503 while saving minimized state.", { exact: true }),
         ).toBeVisible();
     },
+};
+
+export const WithLayers: Story = {
+    render: () => (
+        <PanelDockProvider>
+            <LayerFrame
+                title="Layered Panel"
+                panel={{
+                    floatable: true,
+                    fixed: "right",
+                    defaultPlacement: "normal",
+                    minimizable: true,
+                    maximizable: true,
+                    closeable: true,
+                }}
+                className="h-64 max-w-xl"
+            >
+                <LayerStack>
+                    <LayerItem layerId="layer-1" label="Overview" className="bg-sky-50 p-5">
+                        <p className="text-sm font-semibold text-sky-900">Overview</p>
+                        <p className="mt-1 text-xs text-sky-800">
+                            Layer controls share the center of the PanelFrame top bar.
+                        </p>
+                    </LayerItem>
+                    <LayerItem layerId="layer-2" label="Details" className="bg-amber-50 p-5">
+                        <p className="text-sm font-semibold text-amber-900">Details</p>
+                        <p className="mt-1 text-xs text-amber-800">
+                            Cycle layers with Next/Previous or jump directly from the Drawer.
+                        </p>
+                    </LayerItem>
+                </LayerStack>
+            </LayerFrame>
+        </PanelDockProvider>
+    ),
 };

@@ -115,3 +115,13 @@ export {
     type PanelDockProviderProps,
     type PanelDockTrayProps,
 } from "./PanelDock";
+export {
+    LayerFrame,
+    LayerStack,
+    LayerItem,
+    useLayerContext,
+    type LayerEntry,
+    type LayerFrameProps,
+    type LayerStackProps,
+    type LayerItemProps,
+} from "./LayerFrame";
