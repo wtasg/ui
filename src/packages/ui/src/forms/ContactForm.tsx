@@ -3,7 +3,8 @@
 import * as React from "react";
 import { cn } from "../utils/cn";
 import { Button } from "../primitives/Button";
-import { wrapWithPanelFrame, type PanelFrameConfig } from "../components/PanelFrame";
+import { wrapWithPanelFrame } from "../components/panel-helpers";
+import type { PanelFrameConfig } from "../components/PanelFrame";
 import { FormActions } from "./FormActions";
 import { FormCheckbox } from "./FormCheckbox";
 import { FormError } from "./FormError";

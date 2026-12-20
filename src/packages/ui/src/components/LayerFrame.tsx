@@ -1,0 +1,443 @@
+"use client";
+
+import * as React from "react";
+import { ChevronLeft, ChevronRight, Layers } from "lucide-react";
+import { cn } from "../utils/cn";
+import { IconButton } from "../primitives/Button";
+import {
+    computeLayerZIndex,
+    useLayerState,
+    type LayerStateOptions,
+} from "../hooks/useLayerState";
+import { PanelFrame, resolvePanelConfig, type PanelFrameConfig } from "./PanelFrame";
+import { hasAnyPanelFlag } from "../hooks/usePanelState";
+
+export interface LayerEntry {
+    id: string;
+    label: React.ReactNode;
+    zIndex?: number;
+}
+
+interface LayerContextValue {
+    layers: LayerEntry[];
+    activeId: string | undefined;
+    activeIndex: number;
+    drawerOpen: boolean;
+    baseZIndex: number;
+    inactivePointerEvents: "none" | "auto";
+    drawerId: string;
+    registerLayer: (entry: LayerEntry) => void;
+    unregisterLayer: (id: string) => void;
+    select: (idOrIndex: string | number) => void;
+    next: () => void;
+    prev: () => void;
+    setDrawerOpen: (open: boolean) => void;
+    toggleDrawer: () => void;
+    canPrev: boolean;
+    canNext: boolean;
+}
+
+const LayerContext = React.createContext<LayerContextValue | null>(null);
+
+export function useLayerContext(): LayerContextValue {
+    const ctx = React.useContext(LayerContext);
+    if (!ctx) {
+        throw new Error("Layer subcomponents must be used inside a <LayerFrame>.");
+    }
+    return ctx;
+}
+
+export interface LayerFrameProps extends LayerStateOptions {
+    children: React.ReactNode;
+    /** Optional title shown on the left side of the component top bar. */
+    title?: React.ReactNode;
+    /** Show or hide the component top bar (default: true). */
+    showControls?: boolean;
+    /** Starting z-index inside the isolated layer stack (default: 1). */
+    baseZIndex?: number;
+    /** Pointer events behavior for inactive layers (default: "none"). */
+    inactivePointerEvents?: "none" | "auto";
+    /** Optional PanelFrame integration. When enabled, layer controls mount in PanelFrame's unified top bar. */
+    panel?: PanelFrameConfig | boolean;
+    /** Extra className on the outer frame element. */
+    className?: string;
+    /** Extra className on the component top bar. */
+    headerClassName?: string;
+    /** Aria label for the layer region. */
+    ariaLabel?: string;
+}
+
+/**
+ * Component-scoped layered container with centered Previous, Drawer, and Next
+ * controls in its top bar. Compatible with PanelFrame via the `panel` prop.
+ */
+function LayerFrame({
+    children,
+    title,
+    showControls = true,
+    baseZIndex = 1,
+    inactivePointerEvents = "none",
+    panel,
+    className,
+    headerClassName,
+    ariaLabel,
+    activeId,
+    defaultActiveId,
+    onActiveIdChange,
+    drawerOpen,
+    defaultDrawerOpen,
+    onDrawerOpenChange,
+    loop = true,
+    persistenceKey,
+    callbacks,
+}: LayerFrameProps) {
+    const [layers, setLayers] = React.useState<LayerEntry[]>([]);
+    const drawerId = React.useId();
+
+    const registerLayer = React.useCallback((entry: LayerEntry) => {
+        setLayers((prev) => {
+            const idx = prev.findIndex((item) => item.id === entry.id);
+            if (idx === -1) {
+                return [...prev, entry];
+            }
+            const existing = prev[idx];
+            if (existing && existing.label === entry.label && existing.zIndex === entry.zIndex) {
+                return prev;
+            }
+            const copy = prev.slice();
+            copy[idx] = entry;
+            return copy;
+        });
+    }, []);
+
+    const unregisterLayer = React.useCallback((id: string) => {
+        setLayers((prev) => {
+            if (!prev.some((item) => item.id === id)) return prev;
+            return prev.filter((item) => item.id !== id);
+        });
+    }, []);
+
+    const layerIds = React.useMemo(() => layers.map((l) => l.id), [layers]);
+
+    const state = useLayerState(layerIds, {
+        activeId,
+        defaultActiveId,
+        onActiveIdChange,
+        drawerOpen,
+        defaultDrawerOpen,
+        onDrawerOpenChange,
+        loop,
+        persistenceKey,
+        callbacks,
+    });
+
+    // Close drawer with Escape before bubbling to an enclosing maximized PanelFrame.
+    const handleKeyDown = React.useCallback(
+        (event: React.KeyboardEvent<HTMLDivElement>) => {
+            if (event.key === "Escape" && state.drawerOpen) {
+                event.stopPropagation();
+                state.setDrawerOpen(false);
+                return;
+            }
+            if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                state.prev();
+            } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                state.next();
+            }
+        },
+        [state],
+    );
+
+    const contextValue = React.useMemo<LayerContextValue>(
+        () => ({
+            layers,
+            activeId: state.activeId,
+            activeIndex: state.activeIndex,
+            drawerOpen: state.drawerOpen,
+            baseZIndex,
+            inactivePointerEvents,
+            drawerId,
+            registerLayer,
+            unregisterLayer,
+            select: state.select,
+            next: state.next,
+            prev: state.prev,
+            setDrawerOpen: state.setDrawerOpen,
+            toggleDrawer: state.toggleDrawer,
+            canPrev: state.canPrev,
+            canNext: state.canNext,
+        }),
+        [
+            layers,
+            state.activeId,
+            state.activeIndex,
+            state.drawerOpen,
+            state.select,
+            state.next,
+            state.prev,
+            state.setDrawerOpen,
+            state.toggleDrawer,
+            state.canPrev,
+            state.canNext,
+            baseZIndex,
+            inactivePointerEvents,
+            drawerId,
+            registerLayer,
+            unregisterLayer,
+        ],
+    );
+
+    const controlsElement = (
+        <div
+            role="toolbar"
+            aria-label={
+                typeof title === "string" && title.trim()
+                    ? `${title} layer controls`
+                    : "Layer controls"
+            }
+            onKeyDown={handleKeyDown}
+            className="flex items-center justify-center gap-0.5"
+        >
+            <IconButton
+                type="button"
+                size="sm"
+                priority="ghost"
+                ariaLabel="Previous layer"
+                disabled={!state.canPrev}
+                onClick={state.prev}
+                icon={<ChevronLeft className="h-3.5 w-3.5" />}
+            />
+            <IconButton
+                type="button"
+                size="sm"
+                priority="ghost"
+                ariaLabel="Toggle layer drawer"
+                aria-expanded={state.drawerOpen}
+                aria-controls={drawerId}
+                aria-pressed={state.drawerOpen}
+                onClick={state.toggleDrawer}
+                icon={<Layers className="h-3.5 w-3.5" />}
+            />
+            <IconButton
+                type="button"
+                size="sm"
+                priority="ghost"
+                ariaLabel="Next layer"
+                disabled={!state.canNext}
+                onClick={state.next}
+                icon={<ChevronRight className="h-3.5 w-3.5" />}
+            />
+        </div>
+    );
+
+    const panelConfig = resolvePanelConfig(panel);
+    const usePanel = Boolean(panelConfig && hasAnyPanelFlag(panelConfig));
+    const resolvedAriaLabel =
+        ariaLabel ?? (typeof title === "string" && title.trim() ? title : "Layered container");
+
+    if (usePanel && panelConfig) {
+        return (
+            <LayerContext.Provider value={contextValue}>
+                <PanelFrame
+                    {...panelConfig}
+                    title={panelConfig.title ?? title}
+                    headerCenter={showControls ? controlsElement : undefined}
+                    headerClassName={cn(headerClassName, panelConfig.headerClassName)}
+                    frameClassName={cn(className, panelConfig.frameClassName)}
+                >
+                    <div
+                        role="region"
+                        aria-label={resolvedAriaLabel}
+                        data-layer-frame=""
+                        onKeyDown={handleKeyDown}
+                        className="flex h-full min-h-0 flex-1 flex-col"
+                    >
+                        {children}
+                    </div>
+                </PanelFrame>
+            </LayerContext.Provider>
+        );
+    }
+
+    return (
+        <LayerContext.Provider value={contextValue}>
+            <div
+                role="region"
+                aria-label={resolvedAriaLabel}
+                data-layer-frame=""
+                onKeyDown={handleKeyDown}
+                className={cn(
+                    "flex flex-col rounded-lg border border-neutral-200 bg-white text-neutral-900 shadow-soft dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100",
+                    className,
+                )}
+            >
+                {showControls ? (
+                    <div
+                        data-layer-header=""
+                        className={cn(
+                            "grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-neutral-200 px-3 py-1.5 dark:border-neutral-800",
+                            headerClassName,
+                        )}
+                    >
+                        <div className="min-w-0 truncate text-xs font-medium text-neutral-600 dark:text-neutral-300">
+                            {title}
+                        </div>
+                        {controlsElement}
+                        <div aria-hidden="true" />
+                    </div>
+                ) : null}
+                {children}
+            </div>
+        </LayerContext.Provider>
+    );
+}
+LayerFrame.displayName = "LayerFrame";
+
+export interface LayerStackProps extends React.HTMLAttributes<HTMLDivElement> {
+    children: React.ReactNode;
+}
+
+/**
+ * Isolated stacking context container where LayerItem subcontainers overlap
+ * and are ordered via z-index. Also renders the LayerDrawer overlay when open.
+ */
+function LayerStack({ children, className, style, ...props }: LayerStackProps) {
+    const ctx = useLayerContext();
+    const drawerZIndex = ctx.baseZIndex + ctx.layers.length + 10;
+
+    return (
+        <div
+            data-layer-stack=""
+            style={{ isolation: "isolate", ...style }}
+            className={cn("relative min-h-0 flex-1 overflow-hidden", className)}
+            {...props}
+        >
+            {children}
+            {ctx.drawerOpen ? (
+                <div
+                    id={ctx.drawerId}
+                    role="region"
+                    aria-label="Layer list"
+                    data-layer-drawer=""
+                    style={{ zIndex: drawerZIndex }}
+                    className="absolute inset-x-0 top-0 max-h-full overflow-y-auto border-b border-neutral-200 bg-white/95 p-2 shadow-medium backdrop-blur-sm dark:border-neutral-800 dark:bg-neutral-900/95"
+                >
+                    <ul className="flex flex-col gap-1">
+                        {ctx.layers.map((layer, index) => {
+                            const isActive = layer.id === ctx.activeId;
+                            const zIndex =
+                                layer.zIndex !== undefined && !isActive
+                                    ? layer.zIndex
+                                    : computeLayerZIndex(
+                                          index,
+                                          ctx.activeIndex,
+                                          ctx.layers.length,
+                                          ctx.baseZIndex,
+                                      );
+                            return (
+                                <li key={layer.id}>
+                                    <button
+                                        type="button"
+                                        aria-current={isActive ? "true" : undefined}
+                                        onClick={() => ctx.select(layer.id)}
+                                        className={cn(
+                                            "flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs transition-colors",
+                                            isActive
+                                                ? "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900"
+                                                : "text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800",
+                                        )}
+                                    >
+                                        <span className="truncate">{layer.label}</span>
+                                        <span className="ml-2 shrink-0 font-mono text-[10px] opacity-75">
+                                            z:{zIndex}
+                                        </span>
+                                    </button>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </div>
+            ) : null}
+        </div>
+    );
+}
+LayerStack.displayName = "LayerStack";
+
+export interface LayerItemProps extends React.HTMLAttributes<HTMLDivElement> {
+    /** Unique identifier for this layer. */
+    layerId: string;
+    /** Label displayed in the LayerDrawer. */
+    label: React.ReactNode;
+    /** Optional base z-index override when inactive. */
+    zIndex?: number;
+    children: React.ReactNode;
+}
+
+/**
+ * A single layered subcontainer positioned inside a LayerStack.
+ */
+function LayerItem({
+    layerId,
+    label,
+    zIndex: customZIndex,
+    children,
+    className,
+    style,
+    ...props
+}: LayerItemProps) {
+    const {
+        layers,
+        activeId,
+        activeIndex,
+        baseZIndex,
+        inactivePointerEvents,
+        registerLayer,
+        unregisterLayer,
+    } = useLayerContext();
+
+    React.useEffect(() => {
+        registerLayer({ id: layerId, label, zIndex: customZIndex });
+    }, [customZIndex, label, layerId, registerLayer]);
+
+    React.useEffect(() => {
+        return () => {
+            unregisterLayer(layerId);
+        };
+    }, [layerId, unregisterLayer]);
+
+    const index = layers.findIndex((item) => item.id === layerId);
+    const isActive = activeId === layerId;
+    const computedZIndex =
+        customZIndex !== undefined && !isActive
+            ? customZIndex
+            : computeLayerZIndex(
+                  index === -1 ? 0 : index,
+                  activeIndex,
+                  layers.length,
+                  baseZIndex,
+              );
+
+    return (
+        <div
+            data-layer-id={layerId}
+            data-layer-index={index >= 0 ? index : 0}
+            data-layer-active={isActive ? "true" : "false"}
+            data-layer-z-index={computedZIndex}
+            aria-hidden={!isActive}
+            style={{ zIndex: computedZIndex, ...style }}
+            className={cn(
+                "absolute inset-0 h-full w-full overflow-auto",
+                !isActive && inactivePointerEvents === "none" && "pointer-events-none",
+                className,
+            )}
+            {...props}
+        >
+            {children}
+        </div>
+    );
+}
+LayerItem.displayName = "LayerItem";
+
+export { LayerFrame, LayerStack, LayerItem };

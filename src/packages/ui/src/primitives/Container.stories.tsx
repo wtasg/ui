@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import componentMeta from "../component-meta.json";
-import { Container } from "@repo/ui";
+import { Container, LayerFrame, LayerItem, LayerStack, PanelFrame } from "@repo/ui";
 
 const meta = {
     title: "Primitives/Container",
@@ -41,5 +41,44 @@ export const Sizes: Story = {
                 </Container>
             ))}
         </div>
+    ),
+};
+
+export const WithPanel: Story = {
+    render: () => (
+        <Container size="md" className="py-8">
+            <PanelFrame
+                title="Container Panel"
+                floatable
+                maximizable
+                minimizable
+                closeable
+            >
+                <div className="p-6 text-sm text-neutral-600">
+                    Container wrapped in PanelFrame for float, dock, maximize, minimize, and close.
+                </div>
+            </PanelFrame>
+        </Container>
+    ),
+};
+
+export const WithLayers: Story = {
+    render: () => (
+        <Container size="md" className="py-8">
+            <LayerFrame title="Layered Container" className="h-52">
+                <LayerStack>
+                    <LayerItem layerId="base" label="Base" className="bg-white p-6">
+                        <p className="text-sm text-neutral-700">
+                            Base container layer inside an isolated z-index stack.
+                        </p>
+                    </LayerItem>
+                    <LayerItem layerId="overlay" label="Overlay" className="bg-neutral-50 p-6">
+                        <p className="text-sm text-neutral-700">
+                            Second container layer cycled via Next, Previous, or the Drawer.
+                        </p>
+                    </LayerItem>
+                </LayerStack>
+            </LayerFrame>
+        </Container>
     ),
 };

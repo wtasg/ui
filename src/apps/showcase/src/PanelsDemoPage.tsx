@@ -11,6 +11,9 @@ import {
     CardHeader,
     CardTitle,
     Grid,
+    LayerFrame,
+    LayerItem,
+    LayerStack,
     PanelDockProvider,
     PanelFrame,
 } from "@wtasnorg/ui";
@@ -194,6 +197,56 @@ export default function PanelsDemoPage({ renderCodeBlock }: PanelsDemoPageProps)
                         className="mx-auto my-4"
                     />
                 ) : null}
+
+                <div className="space-y-2">
+                    <h3 className="text-lg font-semibold text-neutral-900">
+                        Layered container (PanelFrame compatible)
+                    </h3>
+                    <p className="text-sm text-neutral-600">
+                        Subcontainers overlap via z-index inside an isolated stack. Use the centered
+                        Previous, Drawer, and Next controls in the top bar to cycle layers.
+                    </p>
+                    <LayerFrame
+                        title="Layered Panel"
+                        panel={{
+                            floatable: true,
+                            fixed: "right",
+                            minimizable: true,
+                            maximizable: true,
+                            closeable: true,
+                        }}
+                        className="h-56"
+                    >
+                        <LayerStack>
+                            <LayerItem layerId="overview" label="Overview" className="bg-sky-50 p-5">
+                                <p className="text-sm font-semibold text-sky-900">Overview</p>
+                                <p className="mt-1 text-xs text-sky-800">
+                                    Base layer inside the unified PanelFrame header.
+                                </p>
+                            </LayerItem>
+                            <LayerItem
+                                layerId="details"
+                                label="Details"
+                                className="bg-amber-50 p-5"
+                            >
+                                <p className="text-sm font-semibold text-amber-900">Details</p>
+                                <p className="mt-1 text-xs text-amber-800">
+                                    Promoted to the top of the z-index stack when active.
+                                </p>
+                            </LayerItem>
+                            <LayerItem
+                                layerId="metrics"
+                                label="Metrics"
+                                className="bg-emerald-50 p-5"
+                            >
+                                <p className="text-sm font-semibold text-emerald-900">Metrics</p>
+                                <p className="mt-1 text-xs text-emerald-800">
+                                    Open the drawer to inspect z-index values and jump directly.
+                                </p>
+                            </LayerItem>
+                        </LayerStack>
+                    </LayerFrame>
+                </div>
 
                 {renderCodeBlock(exampleCode, "Per-instance panel prop example")}
             </div>

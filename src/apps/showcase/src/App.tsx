@@ -59,7 +59,8 @@ type Route =
     | { page: "catalog"; query: string }
     | { page: "category"; category: string; query: string }
     | { page: "component"; name: string }
-    | { page: "panels" };
+    | { page: "panels" }
+    | { page: "features" };
 
 const catalog = catalogJson as Catalog;
 const categoryById = new Map(catalog.categories.map((category) => [category.id, category]));
@@ -99,6 +100,9 @@ export function parseRoute(hash: string): Route {
     }
     if (segments[0] === "panels") {
         return { page: "panels" };
+    }
+    if (segments[0] === "features") {
+        return { page: "features" };
     }
     if (segments[0] === "category" && segments[1]) {
         return { page: "category", category: segments[1], query };
@@ -346,10 +350,10 @@ export function Example() {
                         Browse component index
                     </a>
                     <a
-                        href="#/panels"
+                        href="#/features"
                         className="rounded-lg border border-primary-200 bg-primary-50 px-5 py-2.5 text-sm font-semibold text-primary-700 transition hover:bg-primary-100"
                     >
-                        Try panel flags demo
+                        Explore features
                     </a>
                 </div>
 
@@ -867,6 +871,9 @@ export default function App() {
                         <a href="#/catalog" className="transition hover:text-primary-700">
                             Components
                         </a>
+                        <a href="#/features" className="transition hover:text-primary-700">
+                            Features
+                        </a>
                         <a href="#/panels" className="transition hover:text-primary-700">
                             Panels demo
                         </a>
@@ -914,20 +921,64 @@ export default function App() {
                     />
                 )}
                 {route.page === "component" && <ComponentDetailPage name={route.name} />}
-                {route.page === "panels" && (
-                    <React.Suspense
-                        fallback={
-                            <div className="py-12 text-center text-sm text-neutral-500">
-                                Loading panels demo...
-                            </div>
-                        }
-                    >
-                        <PanelsDemoPage
-                            renderCodeBlock={(code, label) => (
-                                <CodeBlock code={code} label={label} />
-                            )}
-                        />
-                    </React.Suspense>
+                {(route.page === "panels" || route.page === "features") && (
+                    <div className="space-y-8">
+                        {route.page === "features" && (
+                            <section className="space-y-4">
+                                <div>
+                                    <h1 className="text-3xl font-bold tracking-tight text-neutral-900">
+                                        Features
+                                    </h1>
+                                    <p className="mt-1 text-sm text-neutral-600">
+                                        Interactive demos for composable UI features such as panels,
+                                        docks, and layered frames.
+                                    </p>
+                                </div>
+                                <div className="grid gap-4 sm:grid-cols-3">
+                                    <div className="rounded-xl border border-neutral-200 bg-white p-4 shadow-subtle">
+                                        <h2 className="text-sm font-semibold text-neutral-900">
+                                            PanelFrame
+                                        </h2>
+                                        <p className="mt-1 text-xs text-neutral-600">
+                                            Floatable, left/right docked, maximizable, minimizable,
+                                            and closeable chrome wrapper.
+                                        </p>
+                                    </div>
+                                    <div className="rounded-xl border border-neutral-200 bg-white p-4 shadow-subtle">
+                                        <h2 className="text-sm font-semibold text-neutral-900">
+                                            PanelDock
+                                        </h2>
+                                        <p className="mt-1 text-xs text-neutral-600">
+                                            Floating footer tray that groups minimized and closed
+                                            panels into drawers.
+                                        </p>
+                                    </div>
+                                    <div className="rounded-xl border border-neutral-200 bg-white p-4 shadow-subtle">
+                                        <h2 className="text-sm font-semibold text-neutral-900">
+                                            LayerFrame
+                                        </h2>
+                                        <p className="mt-1 text-xs text-neutral-600">
+                                            Component top bar with centered Previous, Drawer, and
+                                            Next controls for z-index layered subcontainers.
+                                        </p>
+                                    </div>
+                                </div>
+                            </section>
+                        )}
+                        <React.Suspense
+                            fallback={
+                                <div className="py-12 text-center text-sm text-neutral-500">
+                                    Loading features demo...
+                                </div>
+                            }
+                        >
+                            <PanelsDemoPage
+                                renderCodeBlock={(code, label) => (
+                                    <CodeBlock code={code} label={label} />
+                                )}
+                            />
+                        </React.Suspense>
+                    </div>
                 )}
             </main>
 

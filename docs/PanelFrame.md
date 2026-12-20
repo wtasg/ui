@@ -50,6 +50,7 @@ function Example() {
 | `children` | `ReactNode` | Yes | — |
 | `className` | `string` | No | — |
 | `title` | `ReactNode` | No | Optional title displayed in the control bar. |
+| `headerCenter` | `ReactNode` | No | Optional centered slot inside the control bar (e.g. LayerFrame controls). |
 | `showControls` | `boolean` | No | Force-show or hide the control bar even when flags are set. |
 | `dockWidth` | `string \| number` | No | Fixed rail width when docked left or right (default: "20rem"). |
 | `zIndex` | `number` | No | z-index used when floating, docked, or maximized (default: 50). |
