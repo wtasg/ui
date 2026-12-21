@@ -62,6 +62,10 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
         const useLineLayout = showLineNumbers || highlighted.size > 0;
         const statusLabel =
             status === "copied" ? copiedLabel : status === "error" ? copyFailedLabel : "";
+        // Keep the accessible name in sync with the visible text so the
+        // button satisfies WCAG 2.5.3 (Label in Name) in every state.
+        const buttonLabel =
+            status === "copied" ? copiedLabel : status === "error" ? copyFailedLabel : copyLabel;
 
         const handleCopy = async () => {
             const succeeded = await copy(code);
@@ -97,7 +101,7 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
                             <button
                                 type="button"
                                 onClick={() => void handleCopy()}
-                                aria-label={copyLabel}
+                                aria-label={buttonLabel}
                                 className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-neutral-700 bg-neutral-800 px-2.5 py-1 text-xs font-medium text-neutral-100 transition-colors hover:bg-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950"
                             >
                                 {status === "copied" ? (

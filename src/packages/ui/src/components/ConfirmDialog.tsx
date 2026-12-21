@@ -93,6 +93,13 @@ function ConfirmDialog({
     }, [isOpen]);
 
     const setOpen = (nextOpen: boolean) => {
+        // Ignore close requests (Escape, backdrop, close button) while an
+        // async confirmation is in flight so a late rejection cannot leave
+        // a stale error for the next open. Consumers keep full control via
+        // the controlled `open` prop.
+        if (busy && !nextOpen) {
+            return;
+        }
         if (open === undefined) {
             setInternalOpen(nextOpen);
         }

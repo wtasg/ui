@@ -94,6 +94,7 @@ const Breadcrumbs = React.forwardRef<HTMLElement, BreadcrumbsProps>(
                             ) : null}
                             {entry.type === "ellipsis" ? (
                                 <span
+                                    role="img"
                                     aria-label="More breadcrumbs"
                                     className="inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground"
                                 >

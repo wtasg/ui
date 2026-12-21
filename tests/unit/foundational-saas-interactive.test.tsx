@@ -575,6 +575,53 @@ describe("ConfirmDialog", () => {
         await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     });
 
+    it("blocks dismissal while confirmation is pending so no stale error survives reopen", async () => {
+        let rejectConfirm: ((reason?: unknown) => void) | undefined;
+        const onConfirm = vi.fn(
+            () =>
+                new Promise<void>((_resolve, reject) => {
+                    rejectConfirm = reject;
+                }),
+        );
+        const onOpenChange = vi.fn();
+
+        render(
+            <ConfirmDialog
+                defaultOpen
+                title="Deploy?"
+                confirmLabel="Deploy"
+                onConfirm={onConfirm}
+                onOpenChange={onOpenChange}
+            >
+                <p>Deploying updates the live workspace.</p>
+            </ConfirmDialog>,
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Deploy" }));
+        expect(onConfirm).toHaveBeenCalledTimes(1);
+
+        // Escape, backdrop, and the close button are all ignored while busy.
+        fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+        fireEvent.pointerDown(screen.getByRole("dialog"), { button: 0 });
+        fireEvent.click(screen.getByRole("button", { name: "Close" }));
+        expect(screen.getByRole("dialog")).toBeTruthy();
+        expect(onOpenChange).not.toHaveBeenCalledWith(false);
+
+        // A late rejection surfaces inside the still-open dialog instead of
+        // being queued as a stale error for the next open.
+        await act(async () => {
+            rejectConfirm?.(new Error("Deploy failed"));
+            await Promise.resolve();
+        });
+        await waitFor(() => expect(screen.getByRole("alert").textContent).toBe("Deploy failed"));
+        expect(screen.getByRole("dialog")).toBeTruthy();
+
+        // Once settled, dismissal works again.
+        fireEvent.click(screen.getByRole("button", { name: "Close" }));
+        await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+        expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    });
+
     it("keeps the dialog open on error, supports closeOnConfirm false, and respects disabled/loading", async () => {
         const onConfirm = vi.fn(() => {
             throw new Error("Quota exceeded");
