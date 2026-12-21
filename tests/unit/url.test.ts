@@ -48,6 +48,8 @@ describe("URL sanitization", () => {
         expect(sanitizeImageSrc("data:text/html,<script>alert(1)</script>")).toBeUndefined();
         expect(sanitizeImageSrc("javascript:alert(1)")).toBeUndefined();
         expect(sanitizeImageSrc("java\nscript:alert(1)")).toBeUndefined();
+        expect(sanitizeImageSrc("   ")).toBeUndefined();
+        expect(sanitizeImageSrc(undefined)).toBeUndefined();
     });
 
     it("hardens rel for new browser contexts while preserving safe tokens", () => {

@@ -108,4 +108,22 @@ describe("Navbar", () => {
             screen.getByLabelText(/toggle navigation menu/i).getAttribute("aria-controls"),
         ).toBeNull();
     });
+
+    it("supports callback refs and keeps the mobile menu open for non-Escape keys and inside clicks", () => {
+        const ref = vi.fn();
+        render(<Navbar ref={ref} items={items} />);
+        expect(ref).toHaveBeenCalledWith(screen.getByRole("banner"));
+
+        const toggle = screen.getByLabelText(/toggle navigation menu/i);
+        fireEvent.click(toggle);
+        expect(toggle.getAttribute("aria-expanded")).toBe("true");
+
+        act(() => {
+            document.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+        });
+        expect(toggle.getAttribute("aria-expanded")).toBe("true");
+
+        fireEvent.mouseDown(toggle);
+        expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    });
 });

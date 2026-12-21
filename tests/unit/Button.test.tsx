@@ -352,4 +352,41 @@ describe("Button system", () => {
         expect(outline.className).toContain("border-neutral-300");
         expect(outline.className).toContain("rounded-[20%]");
     });
+
+    it("blocks and forwards context menu events for buttons, anchors, and asChild roots", () => {
+        const blocked = vi.fn();
+        const forwarded = vi.fn();
+
+        render(
+            <>
+                <Button disabled onContextMenu={blocked}>
+                    Disabled button
+                </Button>
+                <Button href="/account" disabled onContextMenu={blocked}>
+                    Disabled anchor
+                </Button>
+                <Button asChild disabled onContextMenu={blocked}>
+                    <a href="/docs">Disabled slot</a>
+                </Button>
+                <Button onContextMenu={forwarded}>Enabled button</Button>
+                <Button href="/enabled" onContextMenu={forwarded}>
+                    Enabled anchor
+                </Button>
+            </>,
+        );
+
+        const disabledMenu = new MouseEvent("contextmenu", {
+            bubbles: true,
+            cancelable: true,
+        });
+        fireEvent(screen.getByRole("button", { name: "Disabled button" }), disabledMenu);
+        expect(disabledMenu.defaultPrevented).toBe(true);
+        fireEvent.contextMenu(screen.getByRole("link", { name: "Disabled anchor" }));
+        fireEvent.contextMenu(screen.getByRole("link", { name: "Disabled slot" }));
+        expect(blocked).not.toHaveBeenCalled();
+
+        fireEvent.contextMenu(screen.getByRole("button", { name: "Enabled button" }));
+        fireEvent.contextMenu(screen.getByRole("link", { name: "Enabled anchor" }));
+        expect(forwarded).toHaveBeenCalledTimes(2);
+    });
 });
