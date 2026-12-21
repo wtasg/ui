@@ -125,3 +125,4 @@ export {
     type LayerStackProps,
     type LayerItemProps,
 } from "./LayerFrame";
+export { ConfirmDialog, type ConfirmDialogProps, type ConfirmDialogVariant } from "./ConfirmDialog";
