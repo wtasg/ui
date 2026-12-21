@@ -26,6 +26,11 @@ const STORIES: StoryAudit[] = [
     { id: "components-paneldock--default", name: "PanelDock / Default" },
     { id: "components-toast--with-action", name: "Toast / With action" },
     { id: "components-tooltip--default", name: "Tooltip / Default" },
+    { id: "features-offering-comparison--default", name: "Offering comparison / Default" },
+    {
+        id: "features-offering-comparison--overlays-and-media",
+        name: "Offering comparison / Overlays and media",
+    },
     { id: "forms-contact-form--default", name: "Contact form / Default" },
     { id: "layouts-marketing-sections--hero", name: "Layouts / Marketing hero" },
     { id: "layouts-page-chrome--navbar-default", name: "Layouts / Navbar" },

@@ -36,6 +36,7 @@
         "BeverageHeroFeature": "stable",
         "ProductSideScrollFeature": "stable",
         "ContactUsFeature": "stable",
+        "OfferingComparison": "stable",
         "ContactForm": "stable",
         "FormActions": "stable",
         "FormCheckbox": "stable",
@@ -123,6 +124,7 @@
         "BeverageHeroFeature": "Beverage hero composition with eyebrow, heading, description, actions, and background variants.",
         "ProductSideScrollFeature": "Product carousel feature with optional category filters, product cards, and view-details callbacks.",
         "ContactUsFeature": "Contact section composition combining a section heading, card, and ContactForm.",
+        "OfferingComparison": "Composable product offering and pricing comparison cards with a shared display title, group-owned minimum heights, equal-height growing cards without internal scrolling, a recommended outline, and typed link, popup, and state action rows.",
         "ContactForm": "Complete contact form with validation, loading state, success and failure messages, and optional reset after submission.",
         "FormActions": "Flexible action row for form buttons and controls.",
         "FormCheckbox": "Accessible checkbox field with label, hint, and error support.",
@@ -190,6 +192,7 @@
         "Calendar": "import { Calendar } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return <Calendar defaultMonth={new Date(2027, 0, 1)} onChange={(date) => console.log(date)} />;\n}",
         "ThemeProvider": "import { Button, Card, ThemeProvider } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ThemeProvider theme=\"dark\" contrast=\"high\" direction=\"rtl\">\n      <Card>\n        <Button>Save changes</Button>\n      </Card>\n    </ThemeProvider>\n  );\n}",
         "Icon": "import { Icon } from \"@wtasnorg/ui\";\nimport { Check } from \"lucide-react\";\n\nfunction Example() {\n  return <Icon icon={Check} label=\"Saved\" className=\"text-green-600\" />;\n}",
+        "OfferingComparison": "import { OfferingCard, OfferingCardActions, OfferingCardBody, OfferingCardFooter, OfferingComparison } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <OfferingComparison title=\"Choose your plan\" height=\"short\">\n      <OfferingCard>\n        <OfferingCardBody>\n          <h3>Starter</h3>\n          <p>$0 per month</p>\n        </OfferingCardBody>\n        <OfferingCardFooter>\n          <OfferingCardActions\n            actions={[\n              { id: \"starter-guide\", kind: \"link\", label: \"Read the guide\", href: \"/guides/getting-started\" },\n            ]}\n          />\n        </OfferingCardFooter>\n      </OfferingCard>\n      <OfferingCard recommended>\n        <OfferingCardBody>\n          <h3>Team</h3>\n          <p>$24 per seat / month</p>\n        </OfferingCardBody>\n        <OfferingCardFooter>\n          <OfferingCardActions\n            actions={[\n              { id: \"team-details\", kind: \"popup\", label: \"Learn more\", onSelect: () => console.log(\"open details dialog\") },\n              { id: \"team-accept\", kind: \"action\", label: \"Accept plan\", emphasis: \"primary\", onSelect: () => console.log(\"accept\") },\n            ]}\n          />\n        </OfferingCardFooter>\n      </OfferingCard>\n    </OfferingComparison>\n  );\n}",
         "form.integrations": "import { useEffect, useState } from \"react\";\nimport {\n  createContactFormZodSchema,\n  useFormAdapter,\n  type ContactFormData,\n  type SchemaLike,\n} from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [schema, setSchema] = useState<SchemaLike<ContactFormData> | null>(null);\n\n  useEffect(() => {\n    let active = true;\n    void createContactFormZodSchema().then((createdSchema) => {\n      if (active) {\n        setSchema(createdSchema);\n      }\n    });\n    return () => {\n      active = false;\n    };\n  }, []);\n\n  const form = useFormAdapter<ContactFormData>({ schema: schema ?? undefined });\n  return <form onSubmit={form.handleSubmit(console.log)} />;\n}"
     }
 }

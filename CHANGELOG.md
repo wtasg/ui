@@ -8,6 +8,17 @@ the versioning policy and release checklist.
 
 ## [Unreleased]
 
+### Added
+
+- Composable **offering comparison cards** (`OfferingComparison`, `OfferingCard`, `OfferingCardMedia`,
+  `OfferingCardBody`, `OfferingCardFooter`, `OfferingCardActions`) with a shared display title,
+  group-owned `short`/`normal`/`long` minimum heights (500/700/900px), equal-height growing cards
+  without internal card scrolling, a horizontally scrollable responsive track, a recommended
+  outline with localizable screen-reader text, and typed link, popup, and state-change action data.
+  Includes generated Markdown docs, the `Guides/Offering Comparison` Storybook guide, interactive
+  stories with `play` tests, Storybook accessibility coverage, Playwright layout/interaction tests,
+  unit tests, and a code-split live `#/features` playground in the Vite showcase.
+
 ## [0.2.0] - 2026-12-19
 
 ### Added

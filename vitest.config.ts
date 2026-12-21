@@ -43,6 +43,7 @@ export default defineConfig({
     resolve: {
         alias: {
             "@repo/ui": resolve(rootDirectory, "src/packages/ui/src"),
+            "@wtasnorg/ui": resolve(rootDirectory, "src/packages/ui/src/index.ts"),
         },
         dedupe: ["react", "react-dom"],
     },
