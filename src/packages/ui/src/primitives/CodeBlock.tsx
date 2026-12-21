@@ -56,7 +56,7 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
         },
         ref,
     ) => {
-        const { status, copy } = useCopyFeedback();
+        const { status, copy } = useCopyFeedback(2000, code);
         const lines = code.split("\n");
         const highlighted = new Set(highlightLines ?? []);
         const useLineLayout = showLineNumbers || highlighted.size > 0;
@@ -139,7 +139,9 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
                                           key={lineNumber}
                                           data-highlighted={isHighlighted ? "true" : undefined}
                                           className={cn(
-                                              "grid grid-cols-[auto_1fr] gap-4 rounded-sm",
+                                              showLineNumbers
+                                                  ? "grid grid-cols-[auto_1fr] gap-4 rounded-sm"
+                                                  : "block rounded-sm",
                                               isHighlighted && "-mx-2 bg-primary-500/20 px-2",
                                           )}
                                       >
@@ -150,9 +152,7 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
                                               >
                                                   {lineNumber}
                                               </span>
-                                          ) : (
-                                              <span aria-hidden="true" />
-                                          )}
+                                          ) : null}
                                           <span className="min-w-0">{line || " "}</span>
                                       </span>
                                   );

@@ -79,13 +79,19 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
         },
         ref,
     ) => {
+        if (!Number.isFinite(pageCount)) {
+            return null;
+        }
         const safePageCount = Math.max(1, Math.floor(pageCount));
         if (safePageCount <= 1) {
             return null;
         }
 
-        const currentPage = Math.min(Math.max(Math.floor(page), 1), safePageCount);
-        const safeSiblings = Math.max(0, Math.floor(siblingCount));
+        const normalizedPage = Number.isFinite(page) ? Math.floor(page) : 1;
+        const currentPage = Math.min(Math.max(normalizedPage, 1), safePageCount);
+        const safeSiblings = Number.isFinite(siblingCount)
+            ? Math.max(0, Math.floor(siblingCount))
+            : 1;
         const items = getPaginationItems(currentPage, safePageCount, safeSiblings);
 
         const goTo = (nextPage: number) => {

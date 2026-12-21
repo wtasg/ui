@@ -808,7 +808,7 @@ describe("CopyField", () => {
                 onCopy={failedCopy}
             />,
         );
-        fireEvent.click(screen.getByRole("button", { name: "Copied Identifier" }));
+        fireEvent.click(screen.getByRole("button", { name: "Copy id Identifier" }));
         await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Failed"));
         expect(failedCopy).not.toHaveBeenCalled();
         expect(screen.getByRole("button", { name: "Failed Identifier" }).textContent).toContain(
@@ -940,7 +940,7 @@ describe("CodeBlock", () => {
 
         rerender(<CodeBlock code="plain" copyable={false} />);
         expect(screen.queryByText("plain")?.closest("pre")).toBeTruthy();
-        expect(document.querySelector("[role='status']")?.textContent).toBe("Copied");
+        expect(document.querySelector("[role='status']")?.textContent).toBe("");
     });
 
     it("reports copy failures and supports custom labels", async () => {

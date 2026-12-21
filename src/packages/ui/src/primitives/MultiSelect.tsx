@@ -195,6 +195,7 @@ const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>(
                             return;
                         }
                         inputRef.current?.focus();
+                        setOpen(true);
                     }}
                     className={cn(
                         "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-md border border-border bg-surface px-2 py-1.5 text-sm text-foreground ring-offset-background focus-within:ring-2 focus-within:ring-primary-500 focus-within:ring-offset-2",

@@ -39,37 +39,65 @@ export async function copyTextToClipboard(text: string): Promise<void> {
  * @internal Manages temporary "copied"/"error" status feedback for copy
  * buttons and resets it after a short delay.
  */
-export function useCopyFeedback(resetDelay = 2000) {
+export function useCopyFeedback(resetDelay = 2000, sourceText?: string) {
     const [status, setStatus] = React.useState<CopyStatus>("idle");
     const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+    const invocationIdRef = React.useRef(0);
+    const mountedRef = React.useRef(true);
 
-    React.useEffect(
-        () => () => {
-            if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current);
-            }
-        },
-        [],
-    );
+    const clearResetTimer = React.useCallback(() => {
+        if (timeoutRef.current) {
+            clearTimeout(timeoutRef.current);
+            timeoutRef.current = null;
+        }
+    }, []);
+
+    React.useEffect(() => {
+        mountedRef.current = true;
+        return () => {
+            mountedRef.current = false;
+            invocationIdRef.current += 1;
+            clearResetTimer();
+        };
+    }, [clearResetTimer]);
+
+    React.useEffect(() => {
+        invocationIdRef.current += 1;
+        clearResetTimer();
+        setStatus("idle");
+    }, [sourceText, clearResetTimer]);
 
     const copy = React.useCallback(
         async (text: string): Promise<boolean> => {
-            if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current);
-            }
+            const invocationId = ++invocationIdRef.current;
+            clearResetTimer();
 
             try {
                 await copyTextToClipboard(text);
+                if (!mountedRef.current || invocationIdRef.current !== invocationId) {
+                    return false;
+                }
                 setStatus("copied");
-                timeoutRef.current = setTimeout(() => setStatus("idle"), resetDelay);
+                timeoutRef.current = setTimeout(() => {
+                    if (mountedRef.current && invocationIdRef.current === invocationId) {
+                        setStatus("idle");
+                    }
+                }, resetDelay);
                 return true;
             } catch {
+                if (!mountedRef.current || invocationIdRef.current !== invocationId) {
+                    return false;
+                }
                 setStatus("error");
-                timeoutRef.current = setTimeout(() => setStatus("idle"), resetDelay);
+                timeoutRef.current = setTimeout(() => {
+                    if (mountedRef.current && invocationIdRef.current === invocationId) {
+                        setStatus("idle");
+                    }
+                }, resetDelay);
                 return false;
             }
         },
-        [resetDelay],
+        [resetDelay, clearResetTimer],
     );
 
     return { status, copy };

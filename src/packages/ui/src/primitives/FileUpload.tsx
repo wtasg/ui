@@ -56,6 +56,34 @@ function sameFiles(left: File[], right: File[]): boolean {
     return left.length === right.length && left.every((file, index) => file === right[index]);
 }
 
+function matchesAccept(file: File, accept?: string): boolean {
+    if (!accept || !accept.trim()) {
+        return true;
+    }
+    const tokens = accept
+        .split(",")
+        .map((token) => token.trim().toLowerCase())
+        .filter(Boolean);
+    if (tokens.length === 0) {
+        return true;
+    }
+    const fileName = file.name.toLowerCase();
+    const fileType = file.type.toLowerCase();
+    return tokens.some((token) => {
+        if (token === "*/*") {
+            return true;
+        }
+        if (token.startsWith(".")) {
+            return fileName.endsWith(token);
+        }
+        if (token.endsWith("/*")) {
+            const prefix = token.slice(0, -1);
+            return fileType.startsWith(prefix);
+        }
+        return fileType === token;
+    });
+}
+
 /**
  * Accessible file upload and drag-and-drop dropzone with optional validation,
  * controlled/uncontrolled file state, and a removable file list.
@@ -124,7 +152,10 @@ const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
 
             if (!multiple) {
                 const file = firstFile;
-                if (maxSize !== undefined && file.size > maxSize) {
+                if (!matchesAccept(file, accept)) {
+                    nextErrors.push(`${file.name} is not an accepted file type.`);
+                    nextFiles = currentFiles;
+                } else if (maxSize !== undefined && file.size > maxSize) {
                     nextErrors.push(
                         `${file.name} is larger than the ${formatFileSize(maxSize)} limit.`,
                     );
@@ -146,6 +177,10 @@ const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
                     nextErrors.push(maxFilesMessage);
                 } else {
                     for (const file of incoming) {
+                        if (!matchesAccept(file, accept)) {
+                            nextErrors.push(`${file.name} is not an accepted file type.`);
+                            continue;
+                        }
                         if (maxSize !== undefined && file.size > maxSize) {
                             nextErrors.push(
                                 `${file.name} is larger than the ${formatFileSize(maxSize)} limit.`,

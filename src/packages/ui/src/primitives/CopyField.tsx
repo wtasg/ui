@@ -60,7 +60,7 @@ const CopyField = React.forwardRef<HTMLDivElement, CopyFieldProps>(
         const generatedId = React.useId();
         const inputId = id ?? generatedId;
         const descriptionId = description ? `${inputId}-description` : undefined;
-        const { status, copy } = useCopyFeedback();
+        const { status, copy } = useCopyFeedback(2000, value);
         const [revealed, setRevealed] = React.useState(!maskValue);
 
         React.useEffect(() => {
@@ -96,9 +96,12 @@ const CopyField = React.forwardRef<HTMLDivElement, CopyFieldProps>(
                     </label>
                 ) : null}
                 <div className="flex items-center gap-2">
+                    {maskValue && name ? (
+                        <input type="hidden" name={name} value={value} disabled={disabled} />
+                    ) : null}
                     <input
                         id={inputId}
-                        name={name}
+                        name={maskValue ? undefined : name}
                         readOnly
                         value={displayValue}
                         disabled={disabled}
