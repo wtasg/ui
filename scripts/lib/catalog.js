@@ -34,7 +34,7 @@ export const CATEGORY_INFO = [
         id: "features",
         label: "Features",
         description:
-            "Composed product, beverage hero, contact, chip, and horizontal scroller patterns built from the core primitives.",
+            "Composed offering comparison, product, beverage hero, contact, chip, and horizontal scroller patterns built from the core primitives.",
     },
     {
         id: "forms",

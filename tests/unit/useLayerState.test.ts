@@ -138,4 +138,56 @@ describe("useLayerState", () => {
         expect(result.current.activeId).toBe("a");
         expect(result.current.activeIndex).toBe(0);
     });
+
+    it("ignores malformed or primitive persisted payloads", () => {
+        const payloads = ["{not-json", "null", "42"];
+        for (const [index, payload] of payloads.entries()) {
+            const key = `invalid-layer-key-${index}`;
+            window.localStorage.setItem(key, payload);
+            const { result, unmount } = renderHook(() =>
+                useLayerState(LAYER_IDS, { persistenceKey: key }),
+            );
+            expect(result.current.activeId).toBe("a");
+            expect(result.current.activeIndex).toBe(0);
+            unmount();
+        }
+    });
+
+    it("handles controlled drawer state and no-op navigation with zero layers", () => {
+        const onDrawerOpenChange = vi.fn();
+        const controlled = renderHook(() =>
+            useLayerState(LAYER_IDS, {
+                drawerOpen: false,
+                onDrawerOpenChange,
+            }),
+        );
+        act(() => controlled.result.current.toggleDrawer());
+        expect(controlled.result.current.drawerOpen).toBe(false);
+        expect(onDrawerOpenChange).toHaveBeenCalledWith(true);
+        controlled.unmount();
+
+        const empty = renderHook(() => useLayerState([]));
+        expect(empty.result.current.activeId).toBeUndefined();
+        expect(empty.result.current.activeIndex).toBe(-1);
+        expect(empty.result.current.canPrev).toBe(false);
+        expect(empty.result.current.canNext).toBe(false);
+        act(() => {
+            empty.result.current.next();
+            empty.result.current.prev();
+            empty.result.current.select("missing");
+            empty.result.current.select(0);
+        });
+        expect(empty.result.current.activeId).toBeUndefined();
+    });
+
+    it("selects layers by id and ignores unknown ids", () => {
+        const { result } = renderHook(() => useLayerState(LAYER_IDS));
+
+        act(() => result.current.select("missing"));
+        expect(result.current.activeId).toBe("a");
+
+        act(() => result.current.select("b"));
+        expect(result.current.activeId).toBe("b");
+        expect(result.current.activeIndex).toBe(1);
+    });
 });

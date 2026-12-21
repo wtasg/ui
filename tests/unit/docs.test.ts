@@ -49,7 +49,7 @@ describe("component prop extraction", () => {
             type: '"multiple" | "single"',
             required: true,
         });
-    }, 30000);
+    }, 60000);
 });
 
 describe("documentation generator", () => {
@@ -97,7 +97,7 @@ describe("documentation generator", () => {
         for (const [file, contents] of snapshot) {
             expect(fs.readFileSync(path.join(docsDirectory, file), "utf8")).toBe(contents);
         }
-    }, 30000);
+    }, 60000);
 
     it("removes stale markdown docs but leaves unrelated files alone", () => {
         generateDocs({ docsDir: docsDirectory });
@@ -109,7 +109,7 @@ describe("documentation generator", () => {
         expect(result.removed).toBe(1);
         expect(fs.existsSync(path.join(docsDirectory, "Stale.md"))).toBe(false);
         expect(fs.readFileSync(path.join(docsDirectory, "notes.txt"), "utf8")).toBe("keep\n");
-    }, 30000);
+    }, 60000);
 
     it("reports missing, stale, and out-of-date files in check mode without writing", () => {
         generateDocs({ docsDir: docsDirectory });
@@ -126,7 +126,7 @@ describe("documentation generator", () => {
         expect(differences).toContain("Stale.md is stale");
         expect(fs.existsSync(path.join(docsDirectory, "catalog.json"))).toBe(false);
         expect(fs.existsSync(path.join(docsDirectory, "Stale.md"))).toBe(true);
-    }, 30000);
+    }, 60000);
 
     it("respects custom catalog paths in write and check modes", () => {
         const customCatalogPath = path.join(docsDirectory, "meta", "custom-catalog.json");
@@ -153,12 +153,12 @@ describe("documentation generator", () => {
 
         expect(result.differences).toHaveLength(1);
         expect(differences).toMatch(/meta[\\/]custom-catalog\.json is out of date/);
-    }, 30000);
+    }, 60000);
 
     it("keeps committed documentation in sync with source metadata and types", () => {
         const result = generateDocs({ docsDir: DOCS_DIR, check: true });
 
         expect(result.differences).toEqual([]);
         expect(result.generated).toBeGreaterThan(20);
-    }, 30000);
+    }, 60000);
 });

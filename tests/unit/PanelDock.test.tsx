@@ -1,6 +1,34 @@
+import * as React from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Card, PanelDockProvider, PanelDockTray, PanelFrame } from "@repo/ui";
+import { Card, PanelDockProvider, PanelDockTray, PanelFrame, usePanelDock } from "@repo/ui";
+
+function DockProbe({
+    id,
+    title,
+    registerTwice = false,
+}: {
+    id: string;
+    title: React.ReactNode;
+    registerTwice?: boolean;
+}) {
+    const dock = usePanelDock();
+    const registered = React.useRef(false);
+    const restore = React.useCallback(() => undefined, []);
+
+    React.useEffect(() => {
+        if (!dock || registered.current) return;
+        registered.current = true;
+        const entry = { id, title, status: "minimized" as const, restore };
+        dock.register(entry);
+        if (registerTwice) {
+            dock.register(entry);
+        }
+        dock.unregister("missing-entry");
+    }, [dock, id, registerTwice, restore, title]);
+
+    return null;
+}
 
 describe("PanelDockProvider & PanelDockTray", () => {
     it("hides the floating footer tray when no panels are minimized or closed", () => {
@@ -141,5 +169,21 @@ describe("PanelDockProvider & PanelDockTray", () => {
 
         expect(screen.getByText("Closed One body")).toBeTruthy();
         expect(within(tray).getByRole("button", { name: "Restore Closed Two" })).toBeTruthy();
+    });
+
+    it("uses fallback labels for non-string or empty titles and deduplicates registrations", () => {
+        render(
+            <PanelDockProvider showTray={false}>
+                <DockProbe id="node" title={<span>Node title</span>} registerTwice />
+                <DockProbe id="empty" title="" />
+                <PanelDockTray groupThreshold={5} />
+            </PanelDockProvider>,
+        );
+
+        const tray = screen.getByRole("region", { name: "Minimized and closed panels" });
+        const restoreButtons = within(tray).getAllByRole("button", { name: "Restore panel" });
+        expect(restoreButtons).toHaveLength(2);
+        expect(within(tray).getByText("Node title")).toBeTruthy();
+        expect(within(tray).getByText("Panel")).toBeTruthy();
     });
 });

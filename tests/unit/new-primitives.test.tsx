@@ -165,6 +165,39 @@ describe("new form and feedback primitives", () => {
         expect(screen.getByText("Teams")).toBeTruthy();
     });
 
+    it("renders labels and switches without descriptions", () => {
+        render(
+            <>
+                <Checkbox label="Checkbox label only" />
+                <RadioGroup>
+                    <RadioGroupItem value="label-only" label="Radio label only" />
+                </RadioGroup>
+                <Switch label="Switch label only" />
+            </>,
+        );
+
+        expect(screen.getByRole("checkbox", { name: "Checkbox label only" })).toBeTruthy();
+        expect(screen.getByRole("radio", { name: "Radio label only" })).toBeTruthy();
+        expect(screen.getByRole("switch", { name: "Switch label only" })).toBeTruthy();
+        expect(document.querySelectorAll("p[id$='-description']")).toHaveLength(0);
+    });
+
+    it("renders select content with the default popper positioning", () => {
+        render(
+            <Select defaultValue="design" open>
+                <SelectTrigger aria-label="Popper team">
+                    <SelectValue placeholder="Choose" />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="design">Design</SelectItem>
+                </SelectContent>
+            </Select>,
+        );
+
+        expect(screen.getByRole("listbox")).toBeTruthy();
+        expect(screen.getAllByText("Design").length).toBeGreaterThan(0);
+    });
+
     it("renders sliders with values, labels, and range support", () => {
         const onValueChange = vi.fn();
         const { rerender } = render(
@@ -184,6 +217,10 @@ describe("new form and feedback primitives", () => {
         expect(screen.getByText("40%")).toBeTruthy();
         expect(document.querySelector(".custom-slider")).toBeTruthy();
         expect(document.querySelector('[data-testid="slider-root"]')).toBeTruthy();
+
+        fireEvent.keyDown(screen.getByRole("slider", { name: "Volume" }), { key: "ArrowRight" });
+        expect(onValueChange).toHaveBeenCalledWith([41]);
+        expect(screen.getByText("40%")).toBeTruthy();
 
         rerender(<Slider key="range" defaultValue={[20, 80]} showValue aria-label="Range" />);
         expect(screen.getByText("20 – 80")).toBeTruthy();
@@ -235,6 +272,10 @@ describe("new form and feedback primitives", () => {
         expect(indeterminate.className).toContain("animate-progress-indeterminate");
         expect(indeterminate.className).toContain("indeterminate");
         expect(indeterminate.style.transform).toBe("");
+
+        rerender(<Progress value={Number.NaN} />);
+        const nonFinite = document.querySelector('[role="progressbar"] > div') as HTMLElement;
+        expect(nonFinite.style.transform).toBe("translateX(-100%)");
     });
 
     it("renders skeletons, alerts, and spinners", () => {
@@ -350,6 +391,29 @@ describe("ThemeProvider", () => {
 
         fireEvent.click(screen.getByText("system"));
         expect(screen.getByTestId("state").textContent).toBe("system|dark|high|rtl");
+    });
+
+    it("toggles from light to dark when the system resolves to light", () => {
+        window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+            matches: false,
+            media: query,
+            onchange: null,
+            addListener: vi.fn(),
+            removeListener: vi.fn(),
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+            dispatchEvent: vi.fn(),
+        })) as unknown as typeof window.matchMedia;
+
+        render(
+            <ThemeProvider>
+                <ThemeHarness />
+            </ThemeProvider>,
+        );
+
+        expect(screen.getByTestId("state").textContent).toBe("system|light|normal|ltr");
+        fireEvent.click(screen.getByText("toggle"));
+        expect(screen.getByTestId("state").textContent).toBe("dark|dark|normal|ltr");
     });
 
     it("supports controlled props and change callbacks", () => {

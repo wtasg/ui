@@ -2,7 +2,30 @@ import * as React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { LayerFrame, LayerItem, LayerStack } from "@wtasnorg/ui";
+import { LayerFrame, LayerItem, LayerStack, useLayerContext } from "@wtasnorg/ui";
+
+function LayerProbe() {
+    const ctx = useLayerContext();
+    return (
+        <>
+            <button
+                type="button"
+                onClick={() => ctx.registerLayer({ id: "l1", label: "Layer One" })}
+            >
+                Re-register same layer
+            </button>
+            <button
+                type="button"
+                onClick={() => ctx.registerLayer({ id: "l1", label: "Layer One Updated" })}
+            >
+                Re-register changed layer
+            </button>
+            <button type="button" onClick={() => ctx.unregisterLayer("missing")}>
+                Unregister missing layer
+            </button>
+        </>
+    );
+}
 
 function renderBasicLayers(props: Partial<React.ComponentProps<typeof LayerFrame>> = {}) {
     return render(
@@ -314,5 +337,137 @@ describe("LayerFrame", () => {
         expect(html).toContain("Server Content One");
         expect(html).not.toMatch(/<div data-layer-id="[^"]+"[^>]*aria-hidden=/);
         expect(html).not.toMatch(/<div data-layer-id="[^"]+"[^>]*inert=/);
+    });
+
+    it("throws when layer context consumers render outside a LayerFrame", () => {
+        expect(() =>
+            render(
+                <LayerStack>
+                    <div>Orphan</div>
+                </LayerStack>,
+            ),
+        ).toThrow("Layer subcomponents must be used inside a <LayerFrame>.");
+    });
+
+    it("falls back to generic labels for non-string titles and hides controls when requested", () => {
+        const { unmount } = render(
+            <LayerFrame title={<span>Node title</span>}>
+                <LayerStack>
+                    <LayerItem layerId="l1" label="One">
+                        <div>One</div>
+                    </LayerItem>
+                </LayerStack>
+            </LayerFrame>,
+        );
+
+        expect(screen.getByRole("region", { name: "Layered container" })).toBeTruthy();
+        expect(screen.getByRole("toolbar", { name: "Layer controls" })).toBeTruthy();
+        unmount();
+
+        const hidden = render(
+            <LayerFrame title="Hidden controls" showControls={false}>
+                <LayerStack>
+                    <LayerItem layerId="l1" label="One">
+                        <div>One</div>
+                    </LayerItem>
+                </LayerStack>
+            </LayerFrame>,
+        );
+        expect(hidden.container.querySelector("[data-layer-header]")).toBeNull();
+
+        const panelHidden = renderBasicLayers({
+            showControls: false,
+            panel: { title: "Panel Override", maximizable: true },
+        });
+        expect(screen.getByRole("toolbar", { name: "Panel Override panel controls" })).toBeTruthy();
+        expect(panelHidden.container.querySelector("[data-layer-header]")).toBeNull();
+    });
+
+    it("focuses the drawer itself when there are no layer buttons and ignores unrelated keys", () => {
+        const { container } = render(
+            <LayerFrame title="Empty layers">
+                <LayerStack>{null}</LayerStack>
+            </LayerFrame>,
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Toggle layer drawer" }));
+        const drawer = container.querySelector("[data-layer-drawer]") as HTMLElement;
+        expect(drawer).not.toBeNull();
+        expect(document.activeElement).toBe(drawer);
+
+        fireEvent.keyDown(document, { key: "Enter" });
+        expect(container.querySelector("[data-layer-drawer]")).not.toBeNull();
+
+        fireEvent.keyDown(document, { key: "Escape" });
+        expect(container.querySelector("[data-layer-drawer]")).toBeNull();
+    });
+
+    it("ignores modified or prevented arrow keys and supports ArrowLeft cycling", () => {
+        const { container } = renderBasicLayers();
+        const region = screen.getByRole("region", { name: "Test Layers" });
+
+        fireEvent.keyDown(region, { key: "ArrowRight", altKey: true });
+        expect(
+            container.querySelector('[data-layer-id="l1"]')?.getAttribute("data-layer-active"),
+        ).toBe("true");
+
+        const prevented = new KeyboardEvent("keydown", {
+            key: "ArrowRight",
+            bubbles: true,
+            cancelable: true,
+        });
+        prevented.preventDefault();
+        fireEvent(region, prevented);
+        expect(
+            container.querySelector('[data-layer-id="l1"]')?.getAttribute("data-layer-active"),
+        ).toBe("true");
+
+        fireEvent.keyDown(region, { key: "ArrowLeft" });
+        expect(
+            container.querySelector('[data-layer-id="l3"]')?.getAttribute("data-layer-active"),
+        ).toBe("true");
+    });
+
+    it("deduplicates unchanged layer registrations and updates changed metadata", () => {
+        const { container } = render(
+            <LayerFrame title="Registry">
+                <LayerProbe />
+                <LayerStack>
+                    <LayerItem layerId="l1" label="Layer One">
+                        <div>One</div>
+                    </LayerItem>
+                </LayerStack>
+            </LayerFrame>,
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Re-register same layer" }));
+        fireEvent.click(screen.getByRole("button", { name: "Unregister missing layer" }));
+        expect(
+            container.querySelector('[data-layer-id="l1"]')?.getAttribute("data-layer-active"),
+        ).toBe("true");
+
+        fireEvent.click(screen.getByRole("button", { name: "Re-register changed layer" }));
+        fireEvent.click(screen.getByRole("button", { name: "Toggle layer drawer" }));
+        expect(screen.getByText("Layer One Updated")).toBeTruthy();
+    });
+
+    it("ignores keyboard events originating from non-HTMLElement nodes", () => {
+        const { container } = render(
+            <LayerFrame title="SVG target">
+                <LayerStack>
+                    <LayerItem layerId="l1" label="One">
+                        <svg data-testid="layer-svg" />
+                    </LayerItem>
+                    <LayerItem layerId="l2" label="Two">
+                        <div>Two</div>
+                    </LayerItem>
+                </LayerStack>
+            </LayerFrame>,
+        );
+
+        fireEvent.keyDown(screen.getByTestId("layer-svg"), { key: "ArrowRight" });
+        expect(
+            container.querySelector('[data-layer-id="l1"]')?.getAttribute("data-layer-active"),
+        ).toBe("true");
     });
 });

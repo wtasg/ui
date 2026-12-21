@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 import { ROOT_DIR } from "./public-api.js";
@@ -5,6 +6,23 @@ import { ROOT_DIR } from "./public-api.js";
 const UI_TSCONFIG = path.join(ROOT_DIR, "src/packages/ui/tsconfig.json");
 const REACT_TYPE_DECLARATION = /[\\/]node_modules[\\/]@types[\\/]react(?:-dom)?[\\/]/;
 const TYPESCRIPT_LIB_DECLARATION = /[\\/]typescript[\\/]lib[\\/]lib\..*\.d\.ts$/;
+
+let cachedProgram = null;
+let cachedProgramSignature = null;
+
+function createProgramSignature(fileNames) {
+    const paths = [UI_TSCONFIG, ...fileNames];
+    return paths
+        .map((filePath) => {
+            try {
+                const stat = fs.statSync(filePath);
+                return `${filePath}:${stat.mtimeMs}:${stat.size}`;
+            } catch {
+                return `${filePath}:missing`;
+            }
+        })
+        .join("|");
+}
 
 function loadProgram() {
     const configFile = ts.readConfigFile(UI_TSCONFIG, ts.sys.readFile);
@@ -17,12 +35,19 @@ function loadProgram() {
         ts.sys,
         path.dirname(UI_TSCONFIG),
     );
-    const program = ts.createProgram({
+    const signature = createProgramSignature(parsed.fileNames);
+
+    if (cachedProgram && cachedProgramSignature === signature) {
+        return cachedProgram;
+    }
+
+    cachedProgram = ts.createProgram({
         rootNames: parsed.fileNames,
         options: { ...parsed.options, noEmit: true },
     });
+    cachedProgramSignature = signature;
 
-    return program;
+    return cachedProgram;
 }
 
 function isInheritedReactOrLibDeclaration(fileName) {

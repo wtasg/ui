@@ -161,6 +161,32 @@ describe("DatePicker", () => {
         );
     });
 
+    it("keeps controlled dates in sync with callbacks without mutating internal state", () => {
+        const onChange = vi.fn();
+        render(
+            <DatePicker
+                label="Controlled date"
+                value={new Date(2027, 0, 15)}
+                onChange={onChange}
+            />,
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Controlled date" }));
+        fireEvent.click(
+            screen.getByRole("button", { name: formatDateLabel(new Date(2027, 0, 20)) }),
+        );
+        expect(onChange).toHaveBeenCalledWith(new Date(2027, 0, 20));
+        expect(screen.getByRole("button", { name: "Controlled date" }).textContent).toContain(
+            "Jan 15, 2027",
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Clear date" }));
+        expect(onChange).toHaveBeenLastCalledWith(null);
+        expect(screen.getByRole("button", { name: "Controlled date" }).textContent).toContain(
+            "Jan 15, 2027",
+        );
+    });
+
     it("supports controlled values, custom formatting, and disabled state", () => {
         const onChange = vi.fn();
         const { rerender } = render(
@@ -221,6 +247,7 @@ describe("Combobox", () => {
 
         fireEvent.change(input, { target: { value: "" } });
         fireEvent.keyDown(input, { key: "ArrowDown" });
+        fireEvent.mouseDown(screen.getByRole("option", { name: /Engineering/ }));
         expect(screen.getByRole("option", { name: /Engineering/ })).toBeTruthy();
         fireEvent.keyDown(input, { key: "Enter" });
         expect(onChange).toHaveBeenCalledWith("engineering");
@@ -233,9 +260,47 @@ describe("Combobox", () => {
         expect(screen.getByText("No options found.")).toBeTruthy();
 
         fireEvent.keyDown(input, { key: "ArrowDown" });
+        fireEvent.keyDown(input, { key: "ArrowUp" });
         fireEvent.keyDown(input, { key: "Enter" });
+        fireEvent.keyDown(input, { key: "Tab" });
         fireEvent.keyDown(input, { key: "Escape" });
         expect(onInputChange).toHaveBeenCalled();
+    });
+
+    it("supports controlled input and clear callbacks, ArrowUp, and blur within the container", () => {
+        const onChange = vi.fn();
+        const onInputChange = vi.fn();
+        render(
+            <Combobox
+                options={options}
+                value="engineering"
+                inputValue="eng"
+                inputLabel="Controlled combo"
+                allowClear
+                onChange={onChange}
+                onInputChange={onInputChange}
+            />,
+        );
+
+        const input = screen.getByRole("combobox", { name: "Controlled combo" });
+        fireEvent.focus(input);
+        fireEvent.change(input, { target: { value: "des" } });
+        expect(onInputChange).toHaveBeenLastCalledWith("des");
+        expect((input as HTMLInputElement).value).toBe("eng");
+
+        fireEvent.keyDown(input, { key: "ArrowUp" });
+        expect(screen.getByRole("listbox")).toBeTruthy();
+
+        fireEvent.blur(input, { relatedTarget: screen.getAllByRole("option")[0] });
+        expect(screen.getByRole("listbox")).toBeTruthy();
+
+        fireEvent.blur(input, { relatedTarget: document.body });
+        expect(screen.queryByRole("listbox")).toBeNull();
+
+        fireEvent.focus(input);
+        fireEvent.click(screen.getByRole("button", { name: "Clear selection" }));
+        expect(onChange).toHaveBeenLastCalledWith(null);
+        expect((input as HTMLInputElement).value).toBe("eng");
     });
 
     it("supports controlled input, disabled options, blur closing, and empty options", () => {
@@ -329,6 +394,8 @@ describe("CommandPalette", () => {
 
         fireEvent.change(input, { target: { value: "archived" } });
         expect(screen.getByText("Archived workspace")).toBeTruthy();
+        fireEvent.click(screen.getByRole("option", { name: /Archived workspace/ }));
+        expect(items[2].onSelect).not.toHaveBeenCalled();
         fireEvent.keyDown(input, { key: "Enter" });
         expect(items[2].onSelect).not.toHaveBeenCalled();
 
@@ -362,7 +429,9 @@ describe("CommandPalette", () => {
             />,
         );
 
-        expect(screen.getByRole("combobox", { name: "Palette" })).toBeTruthy();
+        const input = screen.getByRole("combobox", { name: "Palette" });
+        fireEvent.change(input, { target: { value: "fir" } });
+        expect(onQueryChange).toHaveBeenCalledWith("fir");
         fireEvent.mouseEnter(screen.getByRole("option", { name: /First/ }));
         fireEvent.click(screen.getByRole("option", { name: /First/ }));
         expect(onSelect).toHaveBeenCalled();

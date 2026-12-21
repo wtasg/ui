@@ -36,7 +36,8 @@ describe("showcase hash routing", () => {
         expect(parseRoute("")).toEqual({ page: "home" });
     });
 
-    it("parses the panels demo route", () => {
+    it("parses the feature and panels demo routes", () => {
+        expect(parseRoute("#/features")).toEqual({ page: "features" });
         expect(parseRoute("#/panels")).toEqual({ page: "panels" });
     });
 });

@@ -1,0 +1,185 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Offering Comparison" />
+
+# Offering Comparison
+
+`OfferingComparison` composes cards for comparing two to five (or more) product offerings, plans, or packages. The group owns the shared display title and minimum card height, while consumers compose each card from optional media, body, footer, badges, ribbons, and actions.
+
+## Composition
+
+```tsx
+import {
+    OfferingCard,
+    OfferingCardActions,
+    OfferingCardBody,
+    OfferingCardFooter,
+    OfferingCardMedia,
+    OfferingComparison,
+} from "@wtasnorg/ui";
+
+function openDetailsDialog() {
+    // Open the consumer-owned Dialog or Popover.
+}
+
+function acceptTeamPlan() {
+    // Persist the selection in consumer state.
+}
+
+export function Pricing() {
+    return (
+        <OfferingComparison title="Find the right plan for your team" height="normal">
+            <OfferingCard>
+                <OfferingCardBody>
+                    <h3>Starter</h3>
+                    <p>$0 per month</p>
+                </OfferingCardBody>
+                <OfferingCardFooter>
+                    <OfferingCardActions
+                        actions={[
+                            {
+                                id: "starter-guide",
+                                kind: "link",
+                                label: "Read the guide",
+                                href: "/guides/getting-started",
+                            },
+                        ]}
+                    />
+                </OfferingCardFooter>
+            </OfferingCard>
+
+            <OfferingCard recommended>
+                <OfferingCardBody>
+                    <h3>Team</h3>
+                    <p>$24 per seat / month</p>
+                </OfferingCardBody>
+                <OfferingCardFooter>
+                    <OfferingCardActions
+                        actions={[
+                            {
+                                id: "team-details",
+                                kind: "popup",
+                                label: "Learn more",
+                                onSelect: openDetailsDialog,
+                            },
+                            {
+                                id: "team-accept",
+                                kind: "action",
+                                label: "Accept plan",
+                                emphasis: "primary",
+                                onSelect: acceptTeamPlan,
+                            },
+                        ]}
+                    />
+                </OfferingCardFooter>
+            </OfferingCard>
+        </OfferingComparison>
+    );
+}
+```
+
+- **Shared title:** `title` renders as a very large display heading (default `h2`; override with `headingAs`). Leave it out when the surrounding page already provides a heading and pass `scrollLabel` to name the scroll region.
+- **Optional regions:** `OfferingCardMedia`, `OfferingCardBody`, and `OfferingCardFooter` are optional, as are tags, ribbons, and card-specific headings. Compose them with existing primitives such as `Badge`, `Heading`, `Text`, and `Icon`.
+- **Group-owned minimum height:** `height` accepts `"short"` (500px), `"normal"` (700px, default), or `"long"` (900px). The group applies the minimum height to every card through an inherited CSS custom property; cards stretch to match the tallest card in the row and grow with their content.
+- **No internal card scrolling:** Cards never scroll internally. Only the card track scrolls horizontally, with snap points, centered safe alignment, internal padding, and a keyboard-focusable labeled region.
+- **Footer placement:** `OfferingCardFooter` uses flex `mt-auto` to pin actions to the bottom of equal-height cards without removing them from normal layout flow, so growing content cannot overlap the footer.
+
+## Recommended cards
+
+Set `recommended` to apply a primary-colored inset outline without changing layout. The card announces a screen-reader-only `"Recommended"` label by default. Localize it with `recommendedLabel`, or pass `recommendedLabel={null}` when the card already contains an equivalent visible label.
+
+```tsx
+<OfferingCard recommended recommendedLabel="Empfohlen">
+    {/* card content */}
+</OfferingCard>
+
+<OfferingCard recommended recommendedLabel={null}>
+    <Badge>Most popular</Badge>
+    {/* card content */}
+</OfferingCard>
+```
+
+## Card actions
+
+`OfferingCardActions` renders typed data actions and handles icons, semantics, emphasis, disabled and loading states, and callbacks. It does not own async state, dialogs, or popups.
+
+| `kind`   | Rendered element | Required prop | Behavior                                                                                                    |
+| -------- | ---------------- | ------------- | ----------------------------------------------------------------------------------------------------------- |
+| `link`   | `<a>`            | `href`        | Same-tab navigation. No external-link icon or new-tab behavior.                                             |
+| `popup`  | `<button>`       | `onSelect`    | Native `type="button"`, `aria-haspopup="dialog"`, and a decorative info icon. The consumer owns the dialog. |
+| `action` | `<button>`       | `onSelect`    | Native `type="button"` for state changes and application-owned behavior.                                    |
+
+Every action accepts `id`, `label`, optional `emphasis` (`"primary"` or `"secondary"`, default `"secondary"`), `disabled`, and `loading`. An empty action list renders nothing.
+
+```tsx
+import * as React from "react";
+import {
+    Button,
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    OfferingCard,
+    OfferingCardActions,
+    OfferingCardBody,
+    OfferingCardFooter,
+    OfferingComparison,
+} from "@wtasnorg/ui";
+
+export function InteractivePlans() {
+    const [detailsOpen, setDetailsOpen] = React.useState(false);
+    const [selected, setSelected] = React.useState<string | null>(null);
+
+    return (
+        <>
+            <OfferingComparison title="Choose your plan">
+                <OfferingCard>
+                    <OfferingCardBody>
+                        <h3>Starter</h3>
+                    </OfferingCardBody>
+                    <OfferingCardFooter>
+                        <OfferingCardActions
+                            actions={[
+                                {
+                                    id: "starter-details",
+                                    kind: "popup",
+                                    label: "Learn more",
+                                    onSelect: () => setDetailsOpen(true),
+                                },
+                                {
+                                    id: "starter-accept",
+                                    kind: "action",
+                                    label: "Accept plan",
+                                    emphasis: "primary",
+                                    onSelect: () => setSelected("Starter"),
+                                },
+                            ]}
+                        />
+                    </OfferingCardFooter>
+                </OfferingCard>
+            </OfferingComparison>
+
+            <Dialog open={detailsOpen} onOpenChange={setDetailsOpen}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Starter plan details</DialogTitle>
+                        <DialogDescription>
+                            The consumer owns the dialog opened by the card action.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter>
+                        <DialogClose asChild>
+                            <Button priority="secondary">Close details</Button>
+                        </DialogClose>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+            <p role="status">{selected ? `${selected} selected` : "No plan selected"}</p>
+        </>
+    );
+}
+```

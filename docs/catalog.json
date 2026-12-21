@@ -19,7 +19,7 @@
     {
       "id": "features",
       "label": "Features",
-      "description": "Composed product, beverage hero, contact, chip, and horizontal scroller patterns built from the core primitives."
+      "description": "Composed offering comparison, product, beverage hero, contact, chip, and horizontal scroller patterns built from the core primitives."
     },
     {
       "id": "forms",
@@ -7448,6 +7448,174 @@
       "storyTitle": "Features/Compositions",
       "storyId": "features-compositions--docs",
       "storyFile": "features/Compositions.stories.tsx"
+    },
+    {
+      "key": "OfferingComparison",
+      "docName": "OfferingComparison",
+      "category": "features",
+      "status": "stable",
+      "description": "Composable product offering and pricing comparison cards with a shared display title, group-owned minimum heights, equal-height growing cards without internal scrolling, a recommended outline, and typed link, popup, and state action rows.",
+      "example": "import { OfferingCard, OfferingCardActions, OfferingCardBody, OfferingCardFooter, OfferingComparison } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <OfferingComparison title=\"Choose your plan\" height=\"short\">\n      <OfferingCard>\n        <OfferingCardBody>\n          <h3>Starter</h3>\n          <p>$0 per month</p>\n        </OfferingCardBody>\n        <OfferingCardFooter>\n          <OfferingCardActions\n            actions={[\n              { id: \"starter-guide\", kind: \"link\", label: \"Read the guide\", href: \"/guides/getting-started\" },\n            ]}\n          />\n        </OfferingCardFooter>\n      </OfferingCard>\n      <OfferingCard recommended>\n        <OfferingCardBody>\n          <h3>Team</h3>\n          <p>$24 per seat / month</p>\n        </OfferingCardBody>\n        <OfferingCardFooter>\n          <OfferingCardActions\n            actions={[\n              { id: \"team-details\", kind: \"popup\", label: \"Learn more\", onSelect: () => console.log(\"open details dialog\") },\n              { id: \"team-accept\", kind: \"action\", label: \"Accept plan\", emphasis: \"primary\", onSelect: () => console.log(\"accept\") },\n            ]}\n          />\n        </OfferingCardFooter>\n      </OfferingCard>\n    </OfferingComparison>\n  );\n}",
+      "exports": [
+        {
+          "name": "OfferingComparison",
+          "kind": "component",
+          "description": "Horizontally scrollable comparison group for 2-5 or more offerings. The group owns the shared display title and minimum card height, stretches every card to the tallest card in the row, and gives the card list an accessible, keyboard-focusable scroll region."
+        },
+        {
+          "name": "OfferingCard",
+          "kind": "component",
+          "description": "Composable offering card that grows with its content without internal scrolling."
+        },
+        {
+          "name": "OfferingCardMedia",
+          "kind": "component",
+          "description": "Optional media slot pinned to the top of an offering card."
+        },
+        {
+          "name": "OfferingCardBody",
+          "kind": "component",
+          "description": "Flexible content region that grows to fill the space above the footer."
+        },
+        {
+          "name": "OfferingCardFooter",
+          "kind": "component",
+          "description": "Bottom action area pinned with flex layout while remaining in normal document flow."
+        },
+        {
+          "name": "OfferingCardActions",
+          "kind": "component",
+          "description": "Renders typed card actions with consistent semantics, emphasis, loading, and disabled states."
+        }
+      ],
+      "types": [
+        {
+          "name": "OfferingCardAction",
+          "description": "An action attached to an offering card. Links navigate in the same tab, popup actions signal dialog semantics and show an info icon, and plain actions cover state changes and application-owned navigation."
+        },
+        {
+          "name": "OfferingCardActionEmphasis",
+          "description": "Action emphasis mapped to the corresponding Button styling."
+        },
+        {
+          "name": "OfferingCardActionsProps",
+          "description": null
+        },
+        {
+          "name": "OfferingCardBodyProps",
+          "description": "Flexible content region that grows to fill the space above the footer."
+        },
+        {
+          "name": "OfferingCardFooterProps",
+          "description": "Bottom action area pinned with flex `mt-auto` so it stays at the bottom of equal-height cards while remaining in normal layout flow as content grows."
+        },
+        {
+          "name": "OfferingCardMediaProps",
+          "description": "Optional media slot pinned to the top of an offering card."
+        },
+        {
+          "name": "OfferingCardProps",
+          "description": "Composable offering card. Compose the optional media, body, footer, and tags inside it; the card grows with its content and never scrolls internally."
+        },
+        {
+          "name": "OfferingComparisonHeading",
+          "description": "Heading element used for the comparison's shared title."
+        },
+        {
+          "name": "OfferingComparisonHeight",
+          "description": "Supported minimum card heights for an offering comparison."
+        },
+        {
+          "name": "OfferingComparisonProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "OfferingComparison",
+          "props": [
+            {
+              "name": "title",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Shared display title shown above every card in the comparison."
+            },
+            {
+              "name": "headingAs",
+              "type": "OfferingComparisonHeading",
+              "required": false,
+              "description": "Heading level for the shared title. Defaults to \"h2\"."
+            },
+            {
+              "name": "height",
+              "type": "OfferingComparisonHeight",
+              "required": false,
+              "description": "Minimum height applied to every card. Defaults to \"normal\"."
+            },
+            {
+              "name": "scrollLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible name for the scrollable card region when no title is rendered."
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "OfferingCard",
+          "props": [
+            {
+              "name": "recommended",
+              "type": "boolean",
+              "required": false,
+              "description": "Applies the recommended outline and announces the card as recommended."
+            },
+            {
+              "name": "recommendedLabel",
+              "type": "string | null",
+              "required": false,
+              "description": "Screen-reader text paired with `recommended`. Pass `null` when the card already contains an equivalent visible label."
+            },
+            {
+              "name": "variant",
+              "type": "\"ghost\" | \"default\" | \"elevated\" | \"outlined\" | null",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "OfferingCardMedia",
+          "props": [],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "OfferingCardBody",
+          "props": [],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "OfferingCardFooter",
+          "props": [],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "OfferingCardActions",
+          "props": [
+            {
+              "name": "actions",
+              "type": "readonly OfferingCardAction[]",
+              "required": true,
+              "description": "Typed action data rendered as buttons or same-tab links. `link` actions navigate in the same tab, `popup` actions expose `aria-haspopup=\"dialog\"` with an info cue while the consumer owns the dialog, and `action` actions are native buttons for state changes. Emphasis defaults to `\"secondary\"`."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Features/Offering Comparison",
+      "storyId": "features-offering-comparison--docs",
+      "storyFile": "features/OfferingComparison.stories.tsx"
     },
     {
       "key": "ProductSideScrollFeature",

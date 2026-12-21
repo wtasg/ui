@@ -1,6 +1,7 @@
 import * as React from "react";
 import catalogJson from "../../../../docs/catalog.json";
 
+const OfferingComparisonDemoPage = React.lazy(() => import("./OfferingComparisonDemoPage"));
 const PanelsDemoPage = React.lazy(() => import("./PanelsDemoPage"));
 
 type PropRow = {
@@ -930,11 +931,20 @@ export default function App() {
                                         Features
                                     </h1>
                                     <p className="mt-1 text-sm text-neutral-600">
-                                        Interactive demos for composable UI features such as panels,
-                                        docks, and layered frames.
+                                        Interactive demos for composable UI features such as
+                                        offering comparisons, panels, docks, and layered frames.
                                     </p>
                                 </div>
-                                <div className="grid gap-4 sm:grid-cols-3">
+                                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                                    <div className="rounded-xl border border-neutral-200 bg-white p-4 shadow-subtle">
+                                        <h2 className="text-sm font-semibold text-neutral-900">
+                                            OfferingComparison
+                                        </h2>
+                                        <p className="mt-1 text-xs text-neutral-600">
+                                            Equal-height offering cards with group-owned minimum
+                                            heights, a recommended outline, and typed actions.
+                                        </p>
+                                    </div>
                                     <div className="rounded-xl border border-neutral-200 bg-white p-4 shadow-subtle">
                                         <h2 className="text-sm font-semibold text-neutral-900">
                                             PanelFrame
@@ -965,10 +975,25 @@ export default function App() {
                                 </div>
                             </section>
                         )}
+                        {route.page === "features" && (
+                            <React.Suspense
+                                fallback={
+                                    <div className="py-12 text-center text-sm text-neutral-500">
+                                        Loading offering comparison demo...
+                                    </div>
+                                }
+                            >
+                                <OfferingComparisonDemoPage
+                                    renderCodeBlock={(code, label) => (
+                                        <CodeBlock code={code} label={label} />
+                                    )}
+                                />
+                            </React.Suspense>
+                        )}
                         <React.Suspense
                             fallback={
                                 <div className="py-12 text-center text-sm text-neutral-500">
-                                    Loading features demo...
+                                    Loading panels demo...
                                 </div>
                             }
                         >

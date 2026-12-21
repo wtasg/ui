@@ -24,3 +24,21 @@ export {
     type ProductSideScrollItem,
 } from "./ProductSideScrollFeature";
 export { ContactUsFeature, type ContactUsFeatureProps } from "./ContactUsFeature";
+export {
+    OfferingComparison,
+    OfferingCard,
+    OfferingCardMedia,
+    OfferingCardBody,
+    OfferingCardFooter,
+    OfferingCardActions,
+    type OfferingCardAction,
+    type OfferingCardActionEmphasis,
+    type OfferingCardActionsProps,
+    type OfferingCardBodyProps,
+    type OfferingCardFooterProps,
+    type OfferingCardMediaProps,
+    type OfferingCardProps,
+    type OfferingComparisonHeading,
+    type OfferingComparisonHeight,
+    type OfferingComparisonProps,
+} from "./OfferingComparison";

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import {
     Accordion,
@@ -20,6 +20,7 @@ import {
     FeatureSection,
     Grid,
     HeroSection,
+    PanelDockProvider,
     PanelFrame,
     ProductSideScrollFeature,
     ScrollArea,
@@ -353,6 +354,176 @@ describe("PanelFrame", () => {
         expect(screen.getByText("Server returned 500")).toBeTruthy();
         expect(onPanelError).toHaveBeenCalledTimes(1);
         expect(onPanelError.mock.calls[0]?.[1]).toBe("close");
+    });
+
+    it("dismisses an error Toast through its close control", async () => {
+        render(
+            <PanelFrame
+                title="Dismissable error"
+                closeable
+                callbacks={{
+                    onPanelClose: () => {
+                        throw new Error("Boom");
+                    },
+                }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Close panel" }));
+        expect(await screen.findByText("Boom")).toBeTruthy();
+
+        fireEvent.click(screen.getByRole("button", { name: "Close" }));
+
+        await waitFor(() => expect(screen.queryByText("Boom")).toBeNull());
+    });
+
+    it("uses event-specific fallback messages for string, blank, and non-Error failures", async () => {
+        const onPanelError = vi.fn();
+
+        render(
+            <PanelFrame
+                title="Failure variants"
+                floatable
+                minimizable
+                closeable
+                callbacks={{
+                    onPanelFloat: () => {
+                        throw "   ";
+                    },
+                    onPanelMinimize: () => {
+                        throw "String failure";
+                    },
+                    onPanelClose: () => {
+                        throw 42;
+                    },
+                    onPanelError,
+                }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Float panel" }));
+        expect(await screen.findByText('Unable to complete "float" action.')).toBeTruthy();
+
+        fireEvent.click(screen.getByRole("button", { name: "Minimize panel" }));
+        expect(await screen.findByText("String failure")).toBeTruthy();
+
+        fireEvent.click(screen.getByRole("button", { name: "Close panel" }));
+        expect(await screen.findByText('Unable to complete "close" action.')).toBeTruthy();
+        expect(onPanelError).toHaveBeenCalledTimes(3);
+    });
+
+    it("supports left pin controls and invokes dock callbacks for both pin and unpin", () => {
+        const onPanelDockLeft = vi.fn();
+        const onPanelDockInline = vi.fn();
+
+        render(
+            <PanelFrame
+                title="Left rail"
+                fixed="left"
+                callbacks={{ onPanelDockLeft, onPanelDockInline }}
+            >
+                <div>Left body</div>
+            </PanelFrame>,
+        );
+
+        expect(document.querySelector("[data-panel-mode='left']")).not.toBeNull();
+
+        fireEvent.click(screen.getByRole("button", { name: "Unpin from left" }));
+        expect(document.querySelector("[data-panel-mode='normal']")).not.toBeNull();
+        expect(onPanelDockInline).toHaveBeenCalledTimes(1);
+
+        fireEvent.click(screen.getByRole("button", { name: "Pin to left" }));
+        expect(document.querySelector("[data-panel-mode='left']")).not.toBeNull();
+        expect(onPanelDockLeft).toHaveBeenCalledTimes(1);
+    });
+
+    it("restores maximized panels via Escape with callbacks and ignores other keys", () => {
+        const onPanelRestore = vi.fn();
+
+        render(
+            <PanelFrame title="Escape restore" maximizable callbacks={{ onPanelRestore }}>
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Maximize panel" }));
+        fireEvent.keyDown(window, { key: "Enter" });
+        expect(document.querySelector("[data-panel-mode='maximized']")).not.toBeNull();
+        expect(onPanelRestore).not.toHaveBeenCalled();
+
+        fireEvent.keyDown(window, { key: "Escape" });
+        expect(document.querySelector("[data-panel-mode='normal']")).not.toBeNull();
+        expect(onPanelRestore).toHaveBeenCalledWith("maximized");
+    });
+
+    it("cleans up pointer capture and reports dragged positions via onPanelMove", () => {
+        Object.defineProperty(window, "innerWidth", { value: 800, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 600, configurable: true });
+        const onPanelMove = vi.fn();
+
+        render(
+            <PanelFrame
+                title="Move callbacks"
+                floatable
+                defaultPlacement="floating"
+                defaultPosition={{ x: 50, y: 60 }}
+                callbacks={{ onPanelMove }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        const header = document.querySelector("[data-panel-header]") as HTMLElement;
+        const frame = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+        const setPointerCapture = vi.fn();
+        const hasPointerCapture = vi.fn(() => true);
+        const releasePointerCapture = vi.fn();
+        Object.defineProperty(header, "setPointerCapture", { value: setPointerCapture });
+        Object.defineProperty(header, "hasPointerCapture", { value: hasPointerCapture });
+        Object.defineProperty(header, "releasePointerCapture", { value: releasePointerCapture });
+
+        fireEvent.pointerDown(header, { button: 2, clientX: 60, clientY: 70, pointerId: 1 });
+        expect(frame.style.left).toBe("50px");
+        expect(frame.style.top).toBe("60px");
+
+        fireEvent.pointerDown(header, { button: 0, clientX: 60, clientY: 70, pointerId: 2 });
+        fireEvent.pointerMove(header, { clientX: 120, clientY: 140, pointerId: 2 });
+        fireEvent.pointerUp(header, { pointerId: 2 });
+
+        expect(onPanelMove).toHaveBeenCalledWith({ x: 110, y: 130 });
+        expect(setPointerCapture).toHaveBeenCalledWith(2);
+        expect(hasPointerCapture).toHaveBeenCalledWith(2);
+        expect(releasePointerCapture).toHaveBeenCalledWith(2);
+    });
+
+    it("fires restore callbacks when restoring panels from the dock", () => {
+        const onPanelRestore = vi.fn();
+
+        render(
+            <PanelDockProvider>
+                <PanelFrame
+                    title="Dock restore"
+                    minimizable
+                    closeable
+                    callbacks={{ onPanelRestore }}
+                >
+                    <div>Dock body</div>
+                </PanelFrame>
+            </PanelDockProvider>,
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Minimize panel" }));
+        fireEvent.click(screen.getByRole("button", { name: "Restore Dock restore" }));
+        expect(onPanelRestore).toHaveBeenLastCalledWith("minimized");
+
+        fireEvent.click(screen.getByRole("button", { name: "Close panel" }));
+        fireEvent.click(screen.getByRole("button", { name: "Restore Dock restore" }));
+        expect(onPanelRestore).toHaveBeenLastCalledWith("closed");
+        expect(screen.getByText("Dock body")).toBeTruthy();
     });
 });
 

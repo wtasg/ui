@@ -129,6 +129,7 @@ describe("form.validation", () => {
             expect(validateContactFormField(data, "email")).toBeUndefined();
             expect(validateContactFormField(data, "subject")).toBeUndefined();
             expect(validateContactFormField(data, "message")).toBeUndefined();
+            expect(validateContactFormField(data, "consent")).toBeUndefined();
         });
 
         it("returns undefined for unknown fields", () => {
