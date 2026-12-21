@@ -808,10 +808,10 @@ describe("CopyField", () => {
                 onCopy={failedCopy}
             />,
         );
-        fireEvent.click(screen.getByRole("button", { name: "Copy id Identifier" }));
+        fireEvent.click(screen.getByRole("button", { name: "Copied Identifier" }));
         await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Failed"));
         expect(failedCopy).not.toHaveBeenCalled();
-        expect(screen.getByRole("button", { name: "Copy id Identifier" }).textContent).toContain(
+        expect(screen.getByRole("button", { name: "Failed Identifier" }).textContent).toContain(
             "Failed",
         );
     });
@@ -831,7 +831,7 @@ describe("CopyField", () => {
             configurable: true,
             value: vi.fn(() => false),
         });
-        fireEvent.click(screen.getByRole("button", { name: "Copy fallback" }));
+        fireEvent.click(screen.getByRole("button", { name: "Copied" }));
         await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Copy failed"));
         unmount();
 

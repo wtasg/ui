@@ -65,12 +65,16 @@ const CopyField = React.forwardRef<HTMLDivElement, CopyFieldProps>(
 
         React.useEffect(() => {
             setRevealed(!maskValue);
-        }, [maskValue]);
+        }, [maskValue, value]);
 
         const maskedValue = value.length > 0 ? "•".repeat(Math.min(value.length, 32)) : "";
         const displayValue = maskValue && !revealed ? maskedValue : value;
+        const currentCopyLabel =
+            status === "copied" ? copiedLabel : status === "error" ? copyFailedLabel : copyLabel;
         const copyButtonLabel =
-            typeof label === "string" && label.length > 0 ? `${copyLabel} ${label}` : copyLabel;
+            typeof label === "string" && label.length > 0
+                ? `${currentCopyLabel} ${label}`
+                : currentCopyLabel;
         const statusLabel =
             status === "copied" ? copiedLabel : status === "error" ? copyFailedLabel : "";
 
@@ -141,11 +145,7 @@ const CopyField = React.forwardRef<HTMLDivElement, CopyFieldProps>(
                             )
                         }
                     >
-                        {status === "copied"
-                            ? copiedLabel
-                            : status === "error"
-                              ? copyFailedLabel
-                              : copyLabel}
+                        {currentCopyLabel}
                     </Button>
                 </div>
                 <span role="status" aria-live="polite" className="sr-only">

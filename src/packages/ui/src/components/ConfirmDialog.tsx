@@ -83,11 +83,14 @@ function ConfirmDialog({
     const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
     const [pending, setPending] = React.useState(false);
     const [error, setError] = React.useState<string | null>(null);
+    const confirmRunIdRef = React.useRef(0);
     const isOpen = open ?? internalOpen;
     const busy = loading || pending;
 
     React.useEffect(() => {
         if (!isOpen) {
+            confirmRunIdRef.current += 1;
+            setPending(false);
             setError(null);
         }
     }, [isOpen]);
@@ -121,21 +124,30 @@ function ConfirmDialog({
         if (disabled || busy) {
             return;
         }
+        const runId = ++confirmRunIdRef.current;
         setError(null);
         try {
             setPending(true);
             await onConfirm?.();
+            if (confirmRunIdRef.current !== runId) {
+                return;
+            }
             if (closeOnConfirm) {
                 setOpen(false);
             }
         } catch (caughtError) {
+            if (confirmRunIdRef.current !== runId) {
+                return;
+            }
             setError(
                 caughtError instanceof Error && caughtError.message
                     ? caughtError.message
                     : errorMessage,
             );
         } finally {
-            setPending(false);
+            if (confirmRunIdRef.current === runId) {
+                setPending(false);
+            }
         }
     };
 

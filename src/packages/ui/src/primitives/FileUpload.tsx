@@ -94,6 +94,18 @@ const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
         const [dragging, setDragging] = React.useState(false);
         const currentFiles = files ?? internalFiles;
 
+        React.useEffect(() => {
+            const input = inputRef.current;
+            if (!input || typeof DataTransfer === "undefined") {
+                return;
+            }
+            const dataTransfer = new DataTransfer();
+            for (const file of currentFiles) {
+                dataTransfer.items.add(file);
+            }
+            input.files = dataTransfer.files;
+        }, [currentFiles]);
+
         const updateFiles = (nextFiles: File[]) => {
             if (files === undefined) {
                 setInternalFiles(nextFiles);

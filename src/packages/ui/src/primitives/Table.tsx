@@ -167,6 +167,39 @@ const alignClasses: Record<NonNullable<DataTableColumn<unknown>["align"]>, strin
     end: "text-end",
 };
 
+const INTERACTIVE_DESCENDANT_SELECTOR =
+    'a[href], button, input, select, textarea, [role="button"], [role="link"], [contenteditable="true"]';
+
+function isInteractiveDescendant(target: EventTarget | null, currentTarget: EventTarget | null) {
+    if (!(target instanceof Element) || !(currentTarget instanceof Element)) {
+        return false;
+    }
+    const interactiveAncestor = target.closest(INTERACTIVE_DESCENDANT_SELECTOR);
+    return interactiveAncestor !== null && interactiveAncestor !== currentTarget;
+}
+
+function compareSortValues(left: unknown, right: unknown): number {
+    if (left == null && right == null) {
+        return 0;
+    }
+    if (left == null) {
+        return 1;
+    }
+    if (right == null) {
+        return -1;
+    }
+    if (typeof left === "number" && typeof right === "number") {
+        return left - right;
+    }
+    if (left instanceof Date && right instanceof Date) {
+        return left.getTime() - right.getTime();
+    }
+    return String(left).localeCompare(String(right), undefined, {
+        numeric: true,
+        sensitivity: "base",
+    });
+}
+
 /**
  * Generic data table with typed columns, optional sorting, loading and empty
  * states, and keyboard-accessible row actions.
@@ -190,6 +223,28 @@ function DataTable<Row>({
 }: DataTableProps<Row>) {
     const [internalSort, setInternalSort] = React.useState<DataTableSort | null>(defaultSort);
     const activeSort = sort !== undefined ? sort : internalSort;
+
+    const displayedData = React.useMemo(() => {
+        if (sort !== undefined || !activeSort) {
+            return data;
+        }
+        const sortColumn = columns.find((column) => column.key === activeSort.key);
+        if (!sortColumn) {
+            return data;
+        }
+        const getSortValue = (row: Row): unknown => {
+            if (typeof sortColumn.accessor === "function") {
+                return sortColumn.accessor(row);
+            }
+            return sortColumn.accessor !== undefined
+                ? row[sortColumn.accessor]
+                : row[sortColumn.key as keyof Row];
+        };
+        const direction = activeSort.direction === "asc" ? 1 : -1;
+        return [...data].sort(
+            (left, right) => compareSortValues(getSortValue(left), getSortValue(right)) * direction,
+        );
+    }, [activeSort, columns, data, sort]);
 
     const resolveRowKey = (row: Row, rowIndex: number): React.Key => {
         if (typeof rowKey === "function") {
@@ -298,7 +353,7 @@ function DataTable<Row>({
                             </span>
                         </TableCell>
                     </TableRow>
-                ) : data.length === 0 ? (
+                ) : displayedData.length === 0 ? (
                     <TableRow>
                         <TableCell colSpan={columnCount} className="py-10 text-center">
                             {emptyState ?? (
@@ -309,14 +364,36 @@ function DataTable<Row>({
                         </TableCell>
                     </TableRow>
                 ) : (
-                    data.map((row, rowIndex) => (
+                    displayedData.map((row, rowIndex) => (
                         <TableRow
                             key={resolveRowKey(row, rowIndex)}
                             tabIndex={interactive ? 0 : undefined}
-                            onClick={onRowClick ? () => onRowClick(row, rowIndex) : undefined}
+                            onClick={
+                                onRowClick
+                                    ? (event) => {
+                                          if (
+                                              isInteractiveDescendant(
+                                                  event.target,
+                                                  event.currentTarget,
+                                              )
+                                          ) {
+                                              return;
+                                          }
+                                          onRowClick(row, rowIndex);
+                                      }
+                                    : undefined
+                            }
                             onKeyDown={
                                 onRowClick
                                     ? (event) => {
+                                          if (
+                                              isInteractiveDescendant(
+                                                  event.target,
+                                                  event.currentTarget,
+                                              )
+                                          ) {
+                                              return;
+                                          }
                                           if (event.key === "Enter" || event.key === " ") {
                                               event.preventDefault();
                                               onRowClick(row, rowIndex);
