@@ -10,6 +10,13 @@ the versioning policy and release checklist.
 
 ### Added
 
+- Foundational **SaaS primitives**: `Table`/`DataTable`, `Pagination`, `EmptyState`,
+  `Breadcrumbs`, `PageHeader`, `Stepper`, `StatCard`, `FileUpload`/`Dropzone`, `MultiSelect`,
+  `ConfirmDialog`, `CopyField`, `Timeline`, and `CodeBlock`. Includes accessible labels and
+  keyboard behavior, controlled/uncontrolled states, validation and error feedback, copy-to-
+  clipboard feedback with a DOM fallback, TypeScript types, generated Markdown docs and catalog
+  metadata, Storybook stories with `play` interaction tests, unit coverage, and the code-split
+  live `#/saas` playground in the Vite showcase.
 - Composable **offering comparison cards** (`OfferingComparison`, `OfferingCard`, `OfferingCardMedia`,
   `OfferingCardBody`, `OfferingCardFooter`, `OfferingCardActions`) with a shared display title,
   group-owned `short`/`normal`/`long` minimum heights (500/700/900px), equal-height growing cards

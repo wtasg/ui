@@ -228,6 +228,66 @@
       "storyFile": "primitives/Badge.stories.tsx"
     },
     {
+      "key": "Breadcrumbs",
+      "docName": "Breadcrumbs",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Accessible breadcrumb navigation supporting links, button actions, current-page semantics, custom separators, and collapsing for long trails.",
+      "example": "import { Breadcrumbs } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Breadcrumbs\n      items={[\n        { label: \"Workspace\", href: \"/workspace\" },\n        { label: \"Settings\", href: \"/workspace/settings\" },\n        { label: \"Billing\" },\n      ]}\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "Breadcrumbs",
+          "kind": "component",
+          "description": "Accessible breadcrumb navigation with anchor, button, and current-page semantics, plus optional collapsing for long trails."
+        }
+      ],
+      "types": [
+        {
+          "name": "BreadcrumbItem",
+          "description": "A single breadcrumb entry."
+        },
+        {
+          "name": "BreadcrumbsProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Breadcrumbs",
+          "props": [
+            {
+              "name": "items",
+              "type": "BreadcrumbItem[]",
+              "required": true,
+              "description": "Ordered breadcrumb items from root to current page."
+            },
+            {
+              "name": "separator",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Separator rendered between items. Defaults to a chevron icon."
+            },
+            {
+              "name": "maxItems",
+              "type": "number",
+              "required": false,
+              "description": "Collapses long trails while keeping the first and final items visible."
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible label for the navigation landmark."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/Breadcrumbs",
+      "storyId": "primitives-breadcrumbs--docs",
+      "storyFile": "primitives/Breadcrumbs.stories.tsx"
+    },
+    {
       "key": "Button",
       "docName": "Button",
       "category": "primitives",
@@ -843,6 +903,104 @@
       "storyFile": "primitives/AdditionalPrimitives.stories.tsx"
     },
     {
+      "key": "CodeBlock",
+      "docName": "CodeBlock",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Monospaced code block with optional header label and language, line numbers, highlighted lines, wrapping, and accessible copy-to-clipboard feedback.",
+      "example": "import { CodeBlock } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CodeBlock\n      label=\"Install\"\n      language=\"bash\"\n      showLineNumbers\n      code=\"npm install @wtasnorg/ui\"\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "CodeBlock",
+          "kind": "component",
+          "description": "Monospaced code block with optional header label, line numbers, highlighted lines, and accessible copy-to-clipboard feedback."
+        }
+      ],
+      "types": [
+        {
+          "name": "CodeBlockProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "CodeBlock",
+          "props": [
+            {
+              "name": "code",
+              "type": "string",
+              "required": true,
+              "description": "Source code to display and optionally copy."
+            },
+            {
+              "name": "language",
+              "type": "string",
+              "required": false,
+              "description": "Optional language label shown in the header."
+            },
+            {
+              "name": "label",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional title or filename shown in the header."
+            },
+            {
+              "name": "showLineNumbers",
+              "type": "boolean",
+              "required": false,
+              "description": "Displays line numbers beside each line."
+            },
+            {
+              "name": "copyable",
+              "type": "boolean",
+              "required": false,
+              "description": "Shows the copy button. Defaults to true."
+            },
+            {
+              "name": "copyLabel",
+              "type": "string",
+              "required": false,
+              "description": "Copy button label before copying."
+            },
+            {
+              "name": "copiedLabel",
+              "type": "string",
+              "required": false,
+              "description": "Copy button label after a successful copy."
+            },
+            {
+              "name": "copyFailedLabel",
+              "type": "string",
+              "required": false,
+              "description": "Copy button label after a copy failure."
+            },
+            {
+              "name": "onCopy",
+              "type": "((code: string) => void)",
+              "required": false,
+              "description": "Called after the code is successfully copied."
+            },
+            {
+              "name": "highlightLines",
+              "type": "readonly number[]",
+              "required": false,
+              "description": "1-based line numbers to highlight."
+            },
+            {
+              "name": "wrap",
+              "type": "boolean",
+              "required": false,
+              "description": "Wraps long lines instead of horizontal scrolling."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/CodeBlock",
+      "storyId": "primitives-codeblock--docs",
+      "storyFile": "primitives/CodeBlock.stories.tsx"
+    },
+    {
       "key": "Container",
       "docName": "Container",
       "category": "primitives",
@@ -890,6 +1048,110 @@
       "storyTitle": "Primitives/Container",
       "storyId": "primitives-container--docs",
       "storyFile": "primitives/Container.stories.tsx"
+    },
+    {
+      "key": "CopyField",
+      "docName": "CopyField",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Read-only copyable field with clipboard feedback, optional masking and reveal controls, and accessibility labels for API keys, webhook URLs, and connection strings.",
+      "example": "import { CopyField } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CopyField\n      label=\"Webhook signing secret\"\n      value=\"whsec_1234567890\"\n      copyLabel=\"Copy secret\"\n      description=\"Keep this secret secure and rotate it if it is exposed.\"\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "CopyField",
+          "kind": "component",
+          "description": "Read-only copyable field with clipboard feedback, optional masking, and reveal controls, suitable for API keys, webhook URLs, and connection strings."
+        }
+      ],
+      "types": [
+        {
+          "name": "CopyFieldProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "CopyField",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "description": "Value shown in the read-only field and copied to the clipboard."
+            },
+            {
+              "name": "label",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Visible field label. When omitted, an accessible label is still applied."
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Supporting description below the field."
+            },
+            {
+              "name": "copyLabel",
+              "type": "string",
+              "required": false,
+              "description": "Text for the copy button before copying."
+            },
+            {
+              "name": "copiedLabel",
+              "type": "string",
+              "required": false,
+              "description": "Text for the copy button immediately after a successful copy."
+            },
+            {
+              "name": "copyFailedLabel",
+              "type": "string",
+              "required": false,
+              "description": "Text for the copy button after a copy failure."
+            },
+            {
+              "name": "onCopy",
+              "type": "((value: string) => void)",
+              "required": false,
+              "description": "Called after the value is successfully copied."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "Disables copying and value reveal controls."
+            },
+            {
+              "name": "maskValue",
+              "type": "boolean",
+              "required": false,
+              "description": "Masks the displayed value while still copying the full value."
+            },
+            {
+              "name": "revealable",
+              "type": "boolean",
+              "required": false,
+              "description": "Shows a control to reveal a masked value."
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "description": "Input element id."
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "description": "Optional form field name."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/CopyField",
+      "storyId": "primitives-copyfield--docs",
+      "storyFile": "primitives/CopyField.stories.tsx"
     },
     {
       "key": "Divider",
@@ -945,6 +1207,309 @@
       "storyTitle": "Primitives/Divider",
       "storyId": "primitives-divider--docs",
       "storyFile": "primitives/Divider.stories.tsx"
+    },
+    {
+      "key": "EmptyState",
+      "docName": "EmptyState",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Composable empty-state panel with an optional icon, description, actions, and size variants for empty tables, search results, and onboarding flows.",
+      "example": "import { Button, EmptyState } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <EmptyState\n      title=\"No invoices yet\"\n      description=\"Create your first invoice to start collecting payments.\"\n      action={<Button>New invoice</Button>}\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "EmptyState",
+          "kind": "component",
+          "description": "Composable empty-state panel with an optional icon, description, and actions."
+        }
+      ],
+      "types": [
+        {
+          "name": "EmptyStateProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "EmptyState",
+          "props": [
+            {
+              "name": "icon",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional decorative icon or illustration."
+            },
+            {
+              "name": "title",
+              "type": "ReactNode",
+              "required": true,
+              "description": "Primary empty-state heading."
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Supporting explanation."
+            },
+            {
+              "name": "action",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Primary action rendered below the message."
+            },
+            {
+              "name": "secondaryAction",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Secondary action rendered beside the primary action."
+            },
+            {
+              "name": "size",
+              "type": "\"default\" | \"sm\" | \"lg\"",
+              "required": false,
+              "description": "Vertical padding size. Defaults to `\"default\"`."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/EmptyState",
+      "storyId": "primitives-emptystate--docs",
+      "storyFile": "primitives/EmptyState.stories.tsx"
+    },
+    {
+      "key": "FileUpload",
+      "docName": "FileUpload",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Accessible file upload and drag-and-drop dropzone with single or multiple selection, size and count validation, controlled or uncontrolled files, and a removable file list.",
+      "example": "import { FileUpload } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <FileUpload\n      label=\"Upload documents\"\n      hint=\"PDF or PNG up to 5 MB\"\n      accept=\".pdf,.png\"\n      multiple\n      maxFiles={3}\n      maxSize={5 * 1024 * 1024}\n      onFilesChange={(files) => console.log(files)}\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "FileUpload",
+          "kind": "component",
+          "description": "Accessible file upload and drag-and-drop dropzone with optional validation, controlled/uncontrolled file state, and a removable file list."
+        },
+        {
+          "name": "Dropzone",
+          "kind": "component",
+          "description": "Alias for {@link FileUpload} for consumers that prefer the dropzone name."
+        }
+      ],
+      "types": [
+        {
+          "name": "FileUploadProps",
+          "description": "Props for the FileUpload component and Dropzone alias."
+        }
+      ],
+      "props": [
+        {
+          "name": "FileUpload",
+          "props": [
+            {
+              "name": "accept",
+              "type": "string",
+              "required": false,
+              "description": "Accepted MIME types or file extensions, passed to the file input."
+            },
+            {
+              "name": "multiple",
+              "type": "boolean",
+              "required": false,
+              "description": "Allows selecting multiple files."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "Disables selection, dropping, and removal."
+            },
+            {
+              "name": "maxSize",
+              "type": "number",
+              "required": false,
+              "description": "Maximum file size in bytes."
+            },
+            {
+              "name": "maxFiles",
+              "type": "number",
+              "required": false,
+              "description": "Maximum number of files kept when multiple selection is enabled."
+            },
+            {
+              "name": "files",
+              "type": "File[]",
+              "required": false,
+              "description": "Controlled list of files."
+            },
+            {
+              "name": "defaultFiles",
+              "type": "File[]",
+              "required": false,
+              "description": "Initial files for uncontrolled usage."
+            },
+            {
+              "name": "onFilesChange",
+              "type": "((files: File[]) => void)",
+              "required": false,
+              "description": "Called with the next file list after additions or removals."
+            },
+            {
+              "name": "onError",
+              "type": "((errors: string[]) => void)",
+              "required": false,
+              "description": "Called whenever validation reports one or more errors."
+            },
+            {
+              "name": "label",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Accessible label and dropzone heading."
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Supporting dropzone description."
+            },
+            {
+              "name": "hint",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Text announcing the maximum number/size of files."
+            },
+            {
+              "name": "buttonLabel",
+              "type": "string",
+              "required": false,
+              "description": "Text of the browse call-to-action."
+            },
+            {
+              "name": "showFileList",
+              "type": "boolean",
+              "required": false,
+              "description": "Shows the selected file list below the dropzone."
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "description": "Form field name for the underlying file input."
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "description": "Input element id."
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "Dropzone",
+          "props": [
+            {
+              "name": "accept",
+              "type": "string",
+              "required": false,
+              "description": "Accepted MIME types or file extensions, passed to the file input."
+            },
+            {
+              "name": "multiple",
+              "type": "boolean",
+              "required": false,
+              "description": "Allows selecting multiple files."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "Disables selection, dropping, and removal."
+            },
+            {
+              "name": "maxSize",
+              "type": "number",
+              "required": false,
+              "description": "Maximum file size in bytes."
+            },
+            {
+              "name": "maxFiles",
+              "type": "number",
+              "required": false,
+              "description": "Maximum number of files kept when multiple selection is enabled."
+            },
+            {
+              "name": "files",
+              "type": "File[]",
+              "required": false,
+              "description": "Controlled list of files."
+            },
+            {
+              "name": "defaultFiles",
+              "type": "File[]",
+              "required": false,
+              "description": "Initial files for uncontrolled usage."
+            },
+            {
+              "name": "onFilesChange",
+              "type": "((files: File[]) => void)",
+              "required": false,
+              "description": "Called with the next file list after additions or removals."
+            },
+            {
+              "name": "onError",
+              "type": "((errors: string[]) => void)",
+              "required": false,
+              "description": "Called whenever validation reports one or more errors."
+            },
+            {
+              "name": "label",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Accessible label and dropzone heading."
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Supporting dropzone description."
+            },
+            {
+              "name": "hint",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Text announcing the maximum number/size of files."
+            },
+            {
+              "name": "buttonLabel",
+              "type": "string",
+              "required": false,
+              "description": "Text of the browse call-to-action."
+            },
+            {
+              "name": "showFileList",
+              "type": "boolean",
+              "required": false,
+              "description": "Shows the selected file list below the dropzone."
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "description": "Form field name for the underlying file input."
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "description": "Input element id."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/FileUpload",
+      "storyId": "primitives-fileupload--docs",
+      "storyFile": "primitives/FileUpload.stories.tsx"
     },
     {
       "key": "Grid",
@@ -1148,6 +1713,262 @@
       "storyTitle": "Primitives/Inputs and feedback",
       "storyId": "primitives-inputs-and-feedback--docs",
       "storyFile": "primitives/AdditionalPrimitives.stories.tsx"
+    },
+    {
+      "key": "MultiSelect",
+      "docName": "MultiSelect",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Accessible multi-select combobox with removable tags, filtering, keyboard navigation, controlled or uncontrolled state, disabled options, and selection limits.",
+      "example": "import { MultiSelect } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <MultiSelect\n      inputLabel=\"Assign reviewers\"\n      defaultValue={[\"design\"]}\n      options={[\n        { value: \"design\", label: \"Design\" },\n        { value: \"engineering\", label: \"Engineering\" },\n        { value: \"support\", label: \"Support\" },\n      ]}\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "MultiSelect",
+          "kind": "component",
+          "description": "Accessible multi-select combobox with removable tags, filtering, keyboard navigation, controlled/uncontrolled state, and disabled options."
+        }
+      ],
+      "types": [
+        {
+          "name": "MultiSelectOption",
+          "description": "Option displayed in a {@link MultiSelect}."
+        },
+        {
+          "name": "MultiSelectProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "MultiSelect",
+          "props": [
+            {
+              "name": "options",
+              "type": "MultiSelectOption[]",
+              "required": true,
+              "description": "Available options."
+            },
+            {
+              "name": "value",
+              "type": "string[]",
+              "required": false,
+              "description": "Controlled selected values."
+            },
+            {
+              "name": "defaultValue",
+              "type": "string[]",
+              "required": false,
+              "description": "Initial selected values for uncontrolled usage."
+            },
+            {
+              "name": "onChange",
+              "type": "((value: string[]) => void)",
+              "required": false,
+              "description": "Called with the next selected values."
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "required": false,
+              "description": "Placeholder shown when the search input is empty."
+            },
+            {
+              "name": "inputLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible name for the search input. Defaults to `placeholder`."
+            },
+            {
+              "name": "emptyMessage",
+              "type": "string",
+              "required": false,
+              "description": "Message shown when filtering returns no options."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "Disables selection, removal, and clearing."
+            },
+            {
+              "name": "maxSelected",
+              "type": "number",
+              "required": false,
+              "description": "Maximum number of selected values."
+            },
+            {
+              "name": "allowClear",
+              "type": "boolean",
+              "required": false,
+              "description": "Shows a clear-all action when values are selected."
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "description": "Form field name. Renders one hidden input per selected value."
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "description": "Input element id."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/MultiSelect",
+      "storyId": "primitives-multiselect--docs",
+      "storyFile": "primitives/MultiSelect.stories.tsx"
+    },
+    {
+      "key": "PageHeader",
+      "docName": "PageHeader",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Page-level header composition with breadcrumbs, title, badge, description, metadata, and action slots.",
+      "example": "import { Button, PageHeader } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PageHeader\n      title=\"Team members\"\n      description=\"Invite teammates and manage their workspace roles.\"\n      actions={<Button>Invite member</Button>}\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "PageHeader",
+          "kind": "component",
+          "description": "Page-level header with optional breadcrumbs, badge, description, metadata, and action slots."
+        }
+      ],
+      "types": [
+        {
+          "name": "PageHeaderProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "PageHeader",
+          "props": [
+            {
+              "name": "title",
+              "type": "ReactNode",
+              "required": true,
+              "description": "Page title content."
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Supporting description shown below the title."
+            },
+            {
+              "name": "breadcrumbs",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Breadcrumbs or other navigation rendered above the title."
+            },
+            {
+              "name": "actions",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Primary and secondary page actions."
+            },
+            {
+              "name": "badge",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional badge or status next to the title."
+            },
+            {
+              "name": "metadata",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional metadata row below the description."
+            },
+            {
+              "name": "titleAs",
+              "type": "\"h1\" | \"h2\"",
+              "required": false,
+              "description": "Heading level for the title. Defaults to `\"h1\"`."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/PageHeader",
+      "storyId": "primitives-pageheader--docs",
+      "storyFile": "primitives/PageHeader.stories.tsx"
+    },
+    {
+      "key": "Pagination",
+      "docName": "Pagination",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Accessible pagination navigation with first/previous/next/last controls, compact page ranges, ellipsis handling, and current-page semantics.",
+      "example": "import { useState } from \"react\";\nimport { Pagination } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [page, setPage] = useState(1);\n  return <Pagination page={page} pageCount={12} onPageChange={setPage} />;\n}",
+      "exports": [
+        {
+          "name": "Pagination",
+          "kind": "component",
+          "description": "Accessible pagination navigation with first/previous/next/last controls, compact page ranges, and current-page announcements."
+        }
+      ],
+      "types": [
+        {
+          "name": "PaginationProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Pagination",
+          "props": [
+            {
+              "name": "page",
+              "type": "number",
+              "required": true,
+              "description": "Current page number, starting at 1."
+            },
+            {
+              "name": "pageCount",
+              "type": "number",
+              "required": true,
+              "description": "Total number of pages."
+            },
+            {
+              "name": "onPageChange",
+              "type": "(page: number) => void",
+              "required": true,
+              "description": "Called with the next page number when navigation is requested."
+            },
+            {
+              "name": "siblingCount",
+              "type": "number",
+              "required": false,
+              "description": "Number of sibling pages shown around the current page. Defaults to 1."
+            },
+            {
+              "name": "showEdges",
+              "type": "boolean",
+              "required": false,
+              "description": "Shows first/last page buttons when true. Defaults to true."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "Disables all pagination buttons."
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible label for the navigation landmark."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/Pagination",
+      "storyId": "primitives-pagination--docs",
+      "storyFile": "primitives/Pagination.stories.tsx"
     },
     {
       "key": "Progress",
@@ -2095,6 +2916,162 @@
       "storyFile": "primitives/Stack.stories.tsx"
     },
     {
+      "key": "StatCard",
+      "docName": "StatCard",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Compact metric card with label, value, optional icon, description, trend direction and sentiment, loading placeholders, and footer content.",
+      "example": "import { StatCard } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <StatCard\n      label=\"Monthly recurring revenue\"\n      value=\"$48,290\"\n      trend={{ value: \"+12.5%\", direction: \"up\", label: \"vs last month\" }}\n      description=\"Active subscriptions across all plans.\"\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "StatCard",
+          "kind": "component",
+          "description": "Compact metric card for dashboards, billing summaries, and analytics."
+        }
+      ],
+      "types": [
+        {
+          "name": "StatCardProps",
+          "description": null
+        },
+        {
+          "name": "StatCardTrend",
+          "description": "Optional trend summary displayed in a {@link StatCard}."
+        },
+        {
+          "name": "StatCardTrendDirection",
+          "description": "Direction indicator for a stat card trend."
+        },
+        {
+          "name": "StatCardTrendSentiment",
+          "description": "Semantic sentiment used to color a stat card trend."
+        }
+      ],
+      "props": [
+        {
+          "name": "StatCard",
+          "props": [
+            {
+              "name": "label",
+              "type": "ReactNode",
+              "required": true,
+              "description": "Short metric label."
+            },
+            {
+              "name": "value",
+              "type": "ReactNode",
+              "required": true,
+              "description": "Primary metric value."
+            },
+            {
+              "name": "icon",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional icon or visual accent."
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Supporting metric description."
+            },
+            {
+              "name": "trend",
+              "type": "StatCardTrend",
+              "required": false,
+              "description": "Trend summary shown beside the value."
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "description": "Shows loading skeleton placeholders."
+            },
+            {
+              "name": "footer",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional footer content."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/StatCard",
+      "storyId": "primitives-statcard--docs",
+      "storyFile": "primitives/StatCard.stories.tsx"
+    },
+    {
+      "key": "Stepper",
+      "docName": "Stepper",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Multi-step progress indicator with automatic complete/current/upcoming states, error states, horizontal or vertical layouts, and optional step navigation.",
+      "example": "import { useState } from \"react\";\nimport { Stepper } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [step, setStep] = useState(1);\n  return (\n    <Stepper\n      currentStep={step}\n      onStepChange={setStep}\n      steps={[\n        { id: \"account\", label: \"Account\" },\n        { id: \"workspace\", label: \"Workspace\" },\n        { id: \"billing\", label: \"Billing\" },\n      ]}\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "Stepper",
+          "kind": "component",
+          "description": "Multi-step progress indicator with automatic complete/current/upcoming states, error states, and optional interactive step navigation."
+        }
+      ],
+      "types": [
+        {
+          "name": "StepperProps",
+          "description": null
+        },
+        {
+          "name": "StepperStep",
+          "description": "A single step in a {@link Stepper}."
+        },
+        {
+          "name": "StepperStepStatus",
+          "description": "Visual and semantic state of an individual step."
+        }
+      ],
+      "props": [
+        {
+          "name": "Stepper",
+          "props": [
+            {
+              "name": "steps",
+              "type": "StepperStep[]",
+              "required": true,
+              "description": "Ordered steps to display."
+            },
+            {
+              "name": "currentStep",
+              "type": "number",
+              "required": true,
+              "description": "Zero-based index of the current step."
+            },
+            {
+              "name": "onStepChange",
+              "type": "((stepIndex: number) => void)",
+              "required": false,
+              "description": "Called when a step is activated. Omit to render a read-only stepper."
+            },
+            {
+              "name": "orientation",
+              "type": "\"horizontal\" | \"vertical\"",
+              "required": false,
+              "description": "Layout direction. Defaults to `\"horizontal\"`."
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible label for the ordered list."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/Stepper",
+      "storyId": "primitives-stepper--docs",
+      "storyFile": "primitives/Stepper.stories.tsx"
+    },
+    {
       "key": "Switch",
       "docName": "Switch",
       "category": "primitives",
@@ -2173,6 +3150,219 @@
       "storyTitle": "Primitives/Inputs and feedback",
       "storyId": "primitives-inputs-and-feedback--docs",
       "storyFile": "primitives/AdditionalPrimitives.stories.tsx"
+    },
+    {
+      "key": "Table",
+      "docName": "Table",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Semantic table primitives plus a generic DataTable with typed columns, optional sorting, loading and empty states, and keyboard-accessible row actions.",
+      "example": "import { DataTable } from \"@wtasnorg/ui\";\n\nconst rows = [\n  { id: \"1\", name: \"Acme Inc.\", plan: \"Team\" },\n  { id: \"2\", name: \"Globex\", plan: \"Starter\" },\n];\n\nfunction Example() {\n  return (\n    <DataTable\n      caption=\"Workspaces\"\n      columns={[\n        { key: \"name\", header: \"Name\", sortable: true },\n        { key: \"plan\", header: \"Plan\", accessor: \"plan\" },\n      ]}\n      data={rows}\n      rowKey=\"id\"\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "Table",
+          "kind": "component",
+          "description": "Semantic table with a horizontally scrollable wrapper."
+        },
+        {
+          "name": "TableHeader",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "TableBody",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "TableFooter",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "TableRow",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "TableHead",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "TableCell",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "TableCaption",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "DataTable",
+          "kind": "component",
+          "description": "Generic data table with typed columns, optional sorting, loading and empty states, and keyboard-accessible row actions."
+        }
+      ],
+      "types": [
+        {
+          "name": "DataTableColumn",
+          "description": "Column definition for a {@link DataTable}."
+        },
+        {
+          "name": "DataTableProps",
+          "description": "Props for the generic DataTable component, including columns, data, row keys, sort state, loading, empty state, and row interaction callbacks."
+        },
+        {
+          "name": "DataTableSort",
+          "description": "Current sort state for a {@link DataTable}."
+        },
+        {
+          "name": "DataTableSortDirection",
+          "description": "Supported sort directions for a {@link DataTable}."
+        },
+        {
+          "name": "TableProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Table",
+          "props": [
+            {
+              "name": "containerClassName",
+              "type": "string",
+              "required": false,
+              "description": "Optional class name for the responsive overflow wrapper."
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "TableHeader",
+          "props": [],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "TableBody",
+          "props": [],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "TableFooter",
+          "props": [],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "TableRow",
+          "props": [],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "TableHead",
+          "props": [],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "TableCell",
+          "props": [],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "TableCaption",
+          "props": [],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "DataTable",
+          "props": [
+            {
+              "name": "columns",
+              "type": "DataTableColumn<Row>[]",
+              "required": true,
+              "description": "Column definitions in display order."
+            },
+            {
+              "name": "data",
+              "type": "Row[]",
+              "required": true,
+              "description": "Rows to display."
+            },
+            {
+              "name": "rowKey",
+              "type": "keyof Row | ((row: Row, rowIndex: number) => Key)",
+              "required": true,
+              "description": "Stable row key accessor or property name."
+            },
+            {
+              "name": "caption",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional table caption."
+            },
+            {
+              "name": "emptyState",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Custom empty state content. Defaults to a short status message."
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "description": "Shows a loading row while data is being fetched."
+            },
+            {
+              "name": "loadingLabel",
+              "type": "string",
+              "required": false,
+              "description": "Loading row message."
+            },
+            {
+              "name": "sort",
+              "type": "DataTableSort | null",
+              "required": false,
+              "description": "Controlled sort state."
+            },
+            {
+              "name": "defaultSort",
+              "type": "DataTableSort | null",
+              "required": false,
+              "description": "Initial sort state for uncontrolled tables."
+            },
+            {
+              "name": "onSortChange",
+              "type": "((sort: DataTableSort | null) => void)",
+              "required": false,
+              "description": "Called when the user requests a new sort order."
+            },
+            {
+              "name": "onRowClick",
+              "type": "((row: Row, rowIndex: number) => void)",
+              "required": false,
+              "description": "Makes rows clickable."
+            },
+            {
+              "name": "rowClassName",
+              "type": "((row: Row, rowIndex: number) => string | undefined)",
+              "required": false,
+              "description": "Optional row class name callback."
+            },
+            {
+              "name": "containerClassName",
+              "type": "string",
+              "required": false,
+              "description": "Optional class name for the scroll wrapper."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/Table",
+      "storyId": "primitives-table--docs",
+      "storyFile": "primitives/Table.stories.tsx"
     },
     {
       "key": "Text",
@@ -2289,6 +3479,58 @@
       "storyTitle": "Primitives/Textarea",
       "storyId": "primitives-textarea--docs",
       "storyFile": "primitives/Textarea.stories.tsx"
+    },
+    {
+      "key": "Timeline",
+      "docName": "Timeline",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Vertical activity timeline with semantic list markup, status markers, custom icons, timestamps, descriptions, and trailing actions.",
+      "example": "import { Timeline } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Timeline\n      items={[\n        { title: \"Deployment started\", timestamp: \"10:00\", status: \"info\" },\n        { title: \"Build completed\", timestamp: \"10:02\", status: \"success\" },\n        { title: \"Health check failed\", timestamp: \"10:03\", status: \"error\" },\n      ]}\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "Timeline",
+          "kind": "component",
+          "description": "Vertical activity timeline for audit logs, deployment history, and notification feeds."
+        }
+      ],
+      "types": [
+        {
+          "name": "TimelineItemData",
+          "description": "A single event in a {@link Timeline}."
+        },
+        {
+          "name": "TimelineItemStatus",
+          "description": "Semantic tone of a timeline event marker."
+        },
+        {
+          "name": "TimelineProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Timeline",
+          "props": [
+            {
+              "name": "items",
+              "type": "TimelineItemData[]",
+              "required": true,
+              "description": "Ordered timeline events."
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible label for the timeline list."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Primitives/Timeline",
+      "storyId": "primitives-timeline--docs",
+      "storyFile": "primitives/Timeline.stories.tsx"
     },
     {
       "key": "Accordion",
@@ -2924,6 +4166,150 @@
       "storyTitle": "Components/Date and command",
       "storyId": "components-date-and-command--docs",
       "storyFile": "components/DateAndCommand.stories.tsx"
+    },
+    {
+      "key": "ConfirmDialog",
+      "docName": "ConfirmDialog",
+      "category": "components",
+      "status": "stable",
+      "description": "Accessible confirmation dialog built on Dialog with async confirmation, busy state, error handling, cancel support, and default or destructive styling.",
+      "example": "import { useState } from \"react\";\nimport { Button, ConfirmDialog } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Delete workspace</Button>\n      <ConfirmDialog\n        open={open}\n        onOpenChange={setOpen}\n        variant=\"destructive\"\n        title=\"Delete workspace?\"\n        description=\"This action cannot be undone.\"\n        confirmLabel=\"Delete\"\n        onConfirm={() => console.log(\"deleted\")}\n      />\n    </>\n  );\n}",
+      "exports": [
+        {
+          "name": "ConfirmDialog",
+          "kind": "component",
+          "description": "Accessible confirmation dialog built on the library Dialog with async confirmation, busy state, error handling, and danger styling."
+        }
+      ],
+      "types": [
+        {
+          "name": "ConfirmDialogProps",
+          "description": "Props for the ConfirmDialog component, including open state, labels, async confirmation, variant, and error handling."
+        },
+        {
+          "name": "ConfirmDialogVariant",
+          "description": "Visual tone of a {@link ConfirmDialog}."
+        }
+      ],
+      "props": [
+        {
+          "name": "ConfirmDialog",
+          "props": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "description": "Controlled open state."
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "required": false,
+              "description": "Initial open state for uncontrolled usage."
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "required": false,
+              "description": "Called whenever the dialog requests an open-state change."
+            },
+            {
+              "name": "trigger",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional trigger element that opens the dialog."
+            },
+            {
+              "name": "title",
+              "type": "ReactNode",
+              "required": true,
+              "description": "Dialog title."
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Supporting dialog description."
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Additional confirmation details rendered in the dialog body."
+            },
+            {
+              "name": "confirmLabel",
+              "type": "string",
+              "required": false,
+              "description": "Confirm button label."
+            },
+            {
+              "name": "cancelLabel",
+              "type": "string",
+              "required": false,
+              "description": "Cancel button label."
+            },
+            {
+              "name": "onConfirm",
+              "type": "(() => void | Promise<void>)",
+              "required": false,
+              "description": "Called when the user confirms. Promises keep the dialog busy until settled."
+            },
+            {
+              "name": "onCancel",
+              "type": "(() => void)",
+              "required": false,
+              "description": "Called when the user cancels."
+            },
+            {
+              "name": "variant",
+              "type": "ConfirmDialogVariant",
+              "required": false,
+              "description": "Visual tone for the confirm button and icon. Defaults to `\"default\"`."
+            },
+            {
+              "name": "icon",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional custom icon shown before the title."
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "description": "Shows the confirm button in a loading state."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "Disables confirmation."
+            },
+            {
+              "name": "closeOnConfirm",
+              "type": "boolean",
+              "required": false,
+              "description": "Keeps the dialog open after a successful confirmation."
+            },
+            {
+              "name": "errorMessage",
+              "type": "string",
+              "required": false,
+              "description": "Fallback error message when confirmation rejects without an Error message."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": "Optional class name for the dialog content."
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Components/ConfirmDialog",
+      "storyId": "components-confirmdialog--docs",
+      "storyFile": "components/ConfirmDialog.stories.tsx"
     },
     {
       "key": "DatePicker",
