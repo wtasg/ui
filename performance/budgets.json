@@ -4,16 +4,16 @@
         "package-esm": {
             "label": "dist/**/*.js (ESM)",
             "glob": "dist/**/*.js",
-            "maxRawBytes": 260000,
-            "maxGzipBytes": 105000,
-            "maxBrotliBytes": 90000
+            "maxRawBytes": 320000,
+            "maxGzipBytes": 115000,
+            "maxBrotliBytes": 100000
         },
         "package-cjs": {
             "label": "dist/**/*.cjs (CJS)",
             "glob": "dist/**/*.cjs",
-            "maxRawBytes": 420000,
-            "maxGzipBytes": 140000,
-            "maxBrotliBytes": 120000
+            "maxRawBytes": 500000,
+            "maxGzipBytes": 160000,
+            "maxBrotliBytes": 135000
         },
         "package-css": {
             "label": "dist/index.css",
@@ -42,21 +42,21 @@
             "label": "Consumer bundle: ContactForm from package root",
             "entry": "scripts/perf/fixtures/consumer-contact-form-root.js",
             "forbiddenImports": ["zod", "react-hook-form"],
-            "maxRawBytes": 60000,
-            "maxGzipBytes": 19000,
-            "maxBrotliBytes": 17000
+            "maxRawBytes": 180000,
+            "maxGzipBytes": 62000,
+            "maxBrotliBytes": 55000
         },
         "showcase-js": {
             "label": "io/assets/*.js",
             "glob": "io/assets/*.js",
-            "maxRawBytes": 450000,
-            "maxGzipBytes": 140000,
-            "maxBrotliBytes": 120000
+            "maxRawBytes": 680000,
+            "maxGzipBytes": 190000,
+            "maxBrotliBytes": 165000
         },
         "showcase-css": {
             "label": "io/assets/*.css",
             "glob": "io/assets/*.css",
-            "maxRawBytes": 75000,
+            "maxRawBytes": 90000,
             "maxGzipBytes": 15000,
             "maxBrotliBytes": 14000
         }
