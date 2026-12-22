@@ -10,6 +10,13 @@ the versioning policy and release checklist.
 
 ### Added
 
+- **Billing and subscription UI** in the new `billing` category: `PricingPlans`/`PricingPlanCard`,
+  `SubscriptionStatusCard`, `UsageMeter`, `InvoiceList`, `PaymentMethodCard`, `CheckoutSummary`,
+  `PaymentStatusAlert`, and Stripe handling actions `StripeCheckoutButton`/`StripePortalButton`,
+  plus currency, Stripe minor-unit, interval, and date formatters. Includes sanitized Stripe
+  session/invoice links, async loading/error feedback, accessible labels and progress semantics,
+  generated Markdown docs and catalog metadata, Storybook stories with `play` interaction tests,
+  unit coverage, and the code-split live `#/billing` showcase demo.
 - Foundational **SaaS primitives**: `Table`/`DataTable`, `Pagination`, `EmptyState`,
   `Breadcrumbs`, `PageHeader`, `Stepper`, `StatCard`, `FileUpload`/`Dropzone`, `MultiSelect`,
   `ConfirmDialog`, `CopyField`, `Timeline`, and `CodeBlock`. Includes accessible labels and

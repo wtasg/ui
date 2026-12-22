@@ -40,5 +40,6 @@ describe("showcase hash routing", () => {
         expect(parseRoute("#/features")).toEqual({ page: "features" });
         expect(parseRoute("#/panels")).toEqual({ page: "panels" });
         expect(parseRoute("#/saas")).toEqual({ page: "saas" });
+        expect(parseRoute("#/billing")).toEqual({ page: "billing" });
     });
 });

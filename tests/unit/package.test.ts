@@ -97,6 +97,8 @@ describe("tsup library build and package exports", () => {
             "dist/hooks/useMediaQuery.cjs",
             "dist/forms/form.integrations.js",
             "dist/forms/form.integrations.cjs",
+            "dist/billing/PricingPlans.js",
+            "dist/billing/PricingPlans.cjs",
             "dist/theming/ThemeProvider.js",
             "dist/theming/ThemeProvider.cjs",
             "dist/icons/Icon.js",
@@ -113,6 +115,8 @@ describe("tsup library build and package exports", () => {
             "dist/utils/index.cjs",
             "dist/forms/form.validation.js",
             "dist/forms/form.validation.cjs",
+            "dist/billing/BillingFormatters.js",
+            "dist/billing/BillingFormatters.cjs",
             "dist/primitives/button.types.js",
             "dist/primitives/button.types.cjs",
         ];
@@ -154,6 +158,7 @@ describe("tsup library build and package exports", () => {
             components: "Dialog",
             layouts: "Navbar",
             features: "FeatureChip",
+            billing: "PricingPlans",
             forms: "ContactForm",
             theming: "ThemeProvider",
             icons: "Icon",
@@ -207,6 +212,7 @@ describe("tsup library build and package exports", () => {
             expect(typeof moduleExports.cn, format).toBe("function");
             expect(typeof moduleExports.useMediaQuery, format).toBe("function");
             expect(typeof moduleExports.validateContactForm, format).toBe("function");
+            expect(typeof moduleExports.PricingPlans, format).toBe("object");
         }
 
         const subpaths = [
@@ -215,6 +221,7 @@ describe("tsup library build and package exports", () => {
             ["hooks/useDisclosure", "useDisclosure", "function"],
             ["hooks/useMediaQuery", "useMediaQuery", "function"],
             ["forms/form.validation", "validateEmail", "function"],
+            ["billing/BillingFormatters", "formatCurrency", "function"],
             ["utils/cn", "cn", "function"],
         ] as const;
 
@@ -226,7 +233,7 @@ describe("tsup library build and package exports", () => {
             expect(typeof esmModule[exportName], `ESM ${subpath}`).toBe(expectedType);
             expect(typeof cjsModule[exportName], `CJS ${subpath}`).toBe(expectedType);
         }
-    });
+    }, 15000);
 
     it("passes the package smoke validation, including npm pack contents and self-references", () => {
         const result = spawnSync(

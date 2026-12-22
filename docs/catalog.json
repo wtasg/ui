@@ -22,6 +22,11 @@
       "description": "Composed offering comparison, product, beverage hero, contact, chip, and horizontal scroller patterns built from the core primitives."
     },
     {
+      "id": "billing",
+      "label": "Billing and subscriptions",
+      "description": "Subscription pricing, subscription status, usage metering, invoices, payment methods, checkout summaries, and Stripe action/status handling."
+    },
+    {
       "id": "forms",
       "label": "Forms and validation",
       "description": "Composable accessible form primitives, submission controls, the contact form composition, and validation helpers."
@@ -9086,6 +9091,1010 @@
       "storyTitle": "Features/Compositions",
       "storyId": "features-compositions--docs",
       "storyFile": "features/Compositions.stories.tsx"
+    },
+    {
+      "key": "BillingFormatters",
+      "docName": "BillingFormatters",
+      "category": "billing",
+      "status": "stable",
+      "description": "Currency, Stripe minor-unit, billing interval, and billing date formatting helpers shared by billing components.",
+      "example": "import { formatBillingDate, formatBillingInterval, formatCurrency, formatStripeAmount } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ul>\n      <li>{formatCurrency(49, { currency: \"USD\" })}</li>\n      <li>{formatStripeAmount(4900, { currency: \"USD\" })}</li>\n      <li>{formatBillingInterval(\"month\", 3)}</li>\n      <li>{formatBillingDate(\"2026-12-22\")}</li>\n    </ul>\n  );\n}",
+      "exports": [
+        {
+          "name": "formatCurrency",
+          "kind": "utility",
+          "description": "Format a major-unit amount as localized currency. Non-finite amounts render as zero so callers never surface `NaN` in billing summaries."
+        },
+        {
+          "name": "formatStripeAmount",
+          "kind": "utility",
+          "description": "Format an amount expressed in Stripe's smallest currency unit (for example, cents for USD) using the correct currency multiplier."
+        },
+        {
+          "name": "getStripeCurrencyMultiplier",
+          "kind": "utility",
+          "description": "Return how many minor units make up one major unit for a Stripe currency. Stripe uses 1 for zero-decimal currencies, 1000 for three-decimal currencies, and 100 for all other currencies."
+        },
+        {
+          "name": "formatBillingInterval",
+          "kind": "utility",
+          "description": "Format a billing interval with an optional repetition count, such as `\"month\"` or `\"3 months\"`."
+        },
+        {
+          "name": "formatBillingDate",
+          "kind": "utility",
+          "description": "Format a subscription or invoice date as a localized human-readable string. Invalid dates render as an em dash."
+        }
+      ],
+      "types": [
+        {
+          "name": "BillingInterval",
+          "description": "Billing cadence supported by subscription pricing and usage components."
+        },
+        {
+          "name": "FormatCurrencyOptions",
+          "description": "Options for formatting monetary values with `Intl.NumberFormat`."
+        }
+      ],
+      "props": [],
+      "storyTitle": "Billing/BillingFormatters",
+      "storyId": "billing-billingformatters--docs",
+      "storyFile": "billing/BillingFormatters.stories.tsx"
+    },
+    {
+      "key": "CheckoutSummary",
+      "docName": "CheckoutSummary",
+      "category": "billing",
+      "status": "stable",
+      "description": "Stripe checkout order summary with line items, computed subtotal/discount/tax/total, secure payment notice, and integrated checkout action.",
+      "example": "import { CheckoutSummary } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CheckoutSummary\n      planName=\"Team\"\n      interval=\"month\"\n      lineItems={[{ id: \"seats\", label: \"Team seats\", amount: 24, quantity: 3 }]}\n      discount={12}\n      tax={5}\n      onCheckout={() => console.log(\"create Stripe Checkout session\")}\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "CheckoutSummary",
+          "kind": "component",
+          "description": "Stripe checkout order summary with line items, computed subtotal/discount/tax/ total, and a checkout action that accepts a session URL or async callback."
+        }
+      ],
+      "types": [
+        {
+          "name": "CheckoutLineItem",
+          "description": "Single line item rendered inside {@link CheckoutSummary}."
+        },
+        {
+          "name": "CheckoutSummaryProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "CheckoutSummary",
+          "props": [
+            {
+              "name": "lineItems",
+              "type": "CheckoutLineItem[]",
+              "required": true,
+              "description": "Line items included in the order."
+            },
+            {
+              "name": "currency",
+              "type": "string",
+              "required": false,
+              "description": "ISO 4217 currency code. Defaults to `\"USD\"`."
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "required": false,
+              "description": "Locale used for currency formatting. Defaults to `\"en-US\"`."
+            },
+            {
+              "name": "title",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Card heading. Defaults to `\"Order summary\"`."
+            },
+            {
+              "name": "planName",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional plan name shown under the heading."
+            },
+            {
+              "name": "interval",
+              "type": "BillingInterval",
+              "required": false,
+              "description": "Optional billing interval shown alongside the plan name."
+            },
+            {
+              "name": "intervalCount",
+              "type": "number",
+              "required": false,
+              "description": "Billing interval repetition count. Defaults to `1`."
+            },
+            {
+              "name": "discount",
+              "type": "number",
+              "required": false,
+              "description": "Positive discount amount in major currency units subtracted from the subtotal."
+            },
+            {
+              "name": "tax",
+              "type": "number",
+              "required": false,
+              "description": "Tax amount in major currency units added to the total."
+            },
+            {
+              "name": "checkoutUrl",
+              "type": "string",
+              "required": false,
+              "description": "Server-created Stripe Checkout Session URL."
+            },
+            {
+              "name": "checkoutLabel",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Checkout button label. Defaults to `\"Continue to secure checkout\"`."
+            },
+            {
+              "name": "onCheckout",
+              "type": "(() => void | Promise<void>)",
+              "required": false,
+              "description": "Callback that creates a Checkout Session or redirects to Stripe."
+            },
+            {
+              "name": "onCheckoutError",
+              "type": "((error: unknown) => void)",
+              "required": false,
+              "description": "Called with the thrown error when checkout fails."
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "description": "Externally controlled checkout loading state."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "Disables checkout."
+            },
+            {
+              "name": "errorMessage",
+              "type": "string",
+              "required": false,
+              "description": "Fallback error message when checkout fails without an Error message."
+            },
+            {
+              "name": "secureNotice",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Secure payment notice below the button. Pass `null` to hide it."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Billing/CheckoutSummary",
+      "storyId": "billing-checkoutsummary--docs",
+      "storyFile": "billing/CheckoutSummary.stories.tsx"
+    },
+    {
+      "key": "InvoiceList",
+      "docName": "InvoiceList",
+      "category": "billing",
+      "status": "stable",
+      "description": "Invoice history table with status badges, formatted currency, loading and empty states, safe hosted/PDF links, and download/view action callbacks.",
+      "example": "import { InvoiceList } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <InvoiceList\n      invoices={[\n        {\n          id: \"in_123\",\n          number: \"INV-0042\",\n          date: \"2026-12-01\",\n          amount: 240,\n          status: \"paid\",\n          pdfUrl: \"https://invoice.stripe.com/i/acct_example/pdf\",\n        },\n      ]}\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "InvoiceList",
+          "kind": "component",
+          "description": "Invoice history table with status badges, formatted amounts, safe hosted/PDF links, loading and empty states, and consumer-provided action fallbacks."
+        }
+      ],
+      "types": [
+        {
+          "name": "InvoiceRecord",
+          "description": "Invoice row rendered inside {@link InvoiceList}."
+        },
+        {
+          "name": "InvoiceListProps",
+          "description": null
+        },
+        {
+          "name": "InvoiceStatus",
+          "description": "Stripe invoice lifecycle statuses displayed by {@link InvoiceList}."
+        }
+      ],
+      "props": [
+        {
+          "name": "InvoiceList",
+          "props": [
+            {
+              "name": "invoices",
+              "type": "InvoiceRecord[]",
+              "required": true,
+              "description": "Invoices to display, typically newest first."
+            },
+            {
+              "name": "caption",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Table caption. Defaults to `\"Invoices\"`."
+            },
+            {
+              "name": "currency",
+              "type": "string",
+              "required": false,
+              "description": "Default currency for invoices without one. Defaults to `\"USD\"`."
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "required": false,
+              "description": "Locale used for dates and currency. Defaults to `\"en-US\"`."
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "description": "Shows a loading row instead of invoice rows."
+            },
+            {
+              "name": "loadingLabel",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Loading row label. Defaults to `\"Loading invoices...\"`."
+            },
+            {
+              "name": "emptyMessage",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Message shown when there are no invoices. Defaults to `\"No invoices yet.\"`."
+            },
+            {
+              "name": "onDownload",
+              "type": "((invoice: InvoiceRecord) => void)",
+              "required": false,
+              "description": "Called when an invoice download is requested and no safe `pdfUrl` exists."
+            },
+            {
+              "name": "onView",
+              "type": "((invoice: InvoiceRecord) => void)",
+              "required": false,
+              "description": "Called when an invoice view is requested and no safe `hostedUrl` exists."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Billing/InvoiceList",
+      "storyId": "billing-invoicelist--docs",
+      "storyFile": "billing/InvoiceList.stories.tsx"
+    },
+    {
+      "key": "PaymentMethodCard",
+      "docName": "PaymentMethodCard",
+      "category": "billing",
+      "status": "stable",
+      "description": "Stripe payment method card with brand recognition, default state, expiry and billing metadata, and set-default, edit, and remove actions.",
+      "example": "import { PaymentMethodCard } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PaymentMethodCard\n      paymentMethod={{\n        id: \"pm_123\",\n        brand: \"visa\",\n        last4: \"4242\",\n        expMonth: 12,\n        expYear: 2028,\n        cardholderName: \"Ada Lovelace\",\n        isDefault: true,\n      }}\n      onRemove={() => console.log(\"remove card\")}\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "PaymentMethodCard",
+          "kind": "component",
+          "description": "Payment method card for Stripe cards with brand recognition, default state, expiry metadata, and set-default, edit, and remove actions."
+        }
+      ],
+      "types": [
+        {
+          "name": "PaymentMethodBrand",
+          "description": "Card brands supported by Stripe payment method UI."
+        },
+        {
+          "name": "PaymentMethodCardProps",
+          "description": null
+        },
+        {
+          "name": "PaymentMethodSummary",
+          "description": "Payment method details rendered inside {@link PaymentMethodCard}."
+        }
+      ],
+      "props": [
+        {
+          "name": "PaymentMethodCard",
+          "props": [
+            {
+              "name": "paymentMethod",
+              "type": "PaymentMethodSummary",
+              "required": true,
+              "description": "Payment method to display."
+            },
+            {
+              "name": "onSetDefault",
+              "type": "((paymentMethod: PaymentMethodSummary) => void)",
+              "required": false,
+              "description": "Shows a set-as-default action when the method is not already default."
+            },
+            {
+              "name": "onEdit",
+              "type": "((paymentMethod: PaymentMethodSummary) => void)",
+              "required": false,
+              "description": "Shows an edit action when provided."
+            },
+            {
+              "name": "onRemove",
+              "type": "((paymentMethod: PaymentMethodSummary) => void)",
+              "required": false,
+              "description": "Shows a remove action when provided."
+            },
+            {
+              "name": "actions",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional custom actions rendered after the built-in actions."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Billing/PaymentMethodCard",
+      "storyId": "billing-paymentmethodcard--docs",
+      "storyFile": "billing/PaymentMethodCard.stories.tsx"
+    },
+    {
+      "key": "PaymentStatusAlert",
+      "docName": "PaymentStatusAlert",
+      "category": "billing",
+      "status": "stable",
+      "description": "Stripe checkout and payment status alert with semantic tones, icons, optional payment reference, custom actions, and retry handling.",
+      "example": "import { PaymentStatusAlert } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PaymentStatusAlert\n      status=\"succeeded\"\n      paymentId=\"pi_123\"\n      onRetry={() => console.log(\"retry payment\")}\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "PaymentStatusAlert",
+          "kind": "component",
+          "description": "Status banner for Stripe checkout return pages and payment feedback, with semantic alert tones, icons, optional payment reference, and retry action."
+        }
+      ],
+      "types": [
+        {
+          "name": "PaymentStatus",
+          "description": "Checkout or payment statuses rendered by {@link PaymentStatusAlert}."
+        },
+        {
+          "name": "PaymentStatusAlertProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "PaymentStatusAlert",
+          "props": [
+            {
+              "name": "status",
+              "type": "PaymentStatus",
+              "required": true,
+              "description": "Current Stripe payment or checkout status."
+            },
+            {
+              "name": "title",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional title override. Pass `null` to hide the title."
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional description override. Pass `null` to hide the description."
+            },
+            {
+              "name": "paymentId",
+              "type": "string",
+              "required": false,
+              "description": "Optional Stripe payment intent or checkout session reference."
+            },
+            {
+              "name": "action",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional custom action rendered beside the built-in retry button."
+            },
+            {
+              "name": "onRetry",
+              "type": "(() => void)",
+              "required": false,
+              "description": "Shows a retry action when provided."
+            },
+            {
+              "name": "retryLabel",
+              "type": "string",
+              "required": false,
+              "description": "Retry button label. Defaults to `\"Try again\"`."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Billing/PaymentStatusAlert",
+      "storyId": "billing-paymentstatusalert--docs",
+      "storyFile": "billing/PaymentStatusAlert.stories.tsx"
+    },
+    {
+      "key": "PricingPlans",
+      "docName": "PricingPlans",
+      "category": "billing",
+      "status": "stable",
+      "description": "Subscription plan selector with a monthly/annual toggle, optional controlled selection, savings badge, feature lists, and responsive plan cards.",
+      "example": "import { PricingPlans } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PricingPlans\n      title=\"Choose a plan\"\n      plans={[\n        {\n          id: \"starter\",\n          name: \"Starter\",\n          monthlyPrice: 0,\n          features: [\"One workspace\", \"Community support\"],\n        },\n        {\n          id: \"team\",\n          name: \"Team\",\n          monthlyPrice: 24,\n          annualPrice: 240,\n          recommended: true,\n          features: [\"Unlimited workspaces\", \"Priority support\"],\n        },\n      ]}\n      onPlanSelect={(plan, interval) => console.log(plan.id, interval)}\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "PricingPlans",
+          "kind": "component",
+          "description": "Subscription plan selector with a monthly/annual billing toggle, optional controlled selection, and responsive plan cards."
+        },
+        {
+          "name": "PricingPlanCard",
+          "kind": "component",
+          "description": "Individual subscription plan card with interval-aware pricing, feature list, recommended treatment, and selection state."
+        },
+        {
+          "name": "planCardVariants",
+          "kind": "utility",
+          "description": null
+        }
+      ],
+      "types": [
+        {
+          "name": "PricingInterval",
+          "description": "Billing cadence toggled by a pricing plan selector."
+        },
+        {
+          "name": "PricingPlan",
+          "description": "Subscription plan displayed by {@link PricingPlans}."
+        },
+        {
+          "name": "PricingPlanCardProps",
+          "description": null
+        },
+        {
+          "name": "PricingPlansProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "PricingPlans",
+          "props": [
+            {
+              "name": "plans",
+              "type": "PricingPlan[]",
+              "required": true,
+              "description": "Plans to display in a responsive grid."
+            },
+            {
+              "name": "interval",
+              "type": "PricingInterval",
+              "required": false,
+              "description": "Controlled billing interval."
+            },
+            {
+              "name": "defaultInterval",
+              "type": "PricingInterval",
+              "required": false,
+              "description": "Initial interval for uncontrolled usage. Defaults to `\"month\"`."
+            },
+            {
+              "name": "onIntervalChange",
+              "type": "((interval: PricingInterval) => void)",
+              "required": false,
+              "description": "Called when the billing interval changes."
+            },
+            {
+              "name": "selectedPlanId",
+              "type": "string | null",
+              "required": false,
+              "description": "Controlled selected plan id."
+            },
+            {
+              "name": "defaultSelectedPlanId",
+              "type": "string | null",
+              "required": false,
+              "description": "Initial selected plan id for uncontrolled usage."
+            },
+            {
+              "name": "onPlanSelect",
+              "type": "((plan: PricingPlan, interval: PricingInterval) => void)",
+              "required": false,
+              "description": "Called when a plan is selected."
+            },
+            {
+              "name": "currency",
+              "type": "string",
+              "required": false,
+              "description": "Default currency for plans without a currency. Defaults to `\"USD\"`."
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "required": false,
+              "description": "Locale used for price formatting. Defaults to `\"en-US\"`."
+            },
+            {
+              "name": "title",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional section heading."
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional supporting copy under the heading."
+            },
+            {
+              "name": "showIntervalToggle",
+              "type": "boolean",
+              "required": false,
+              "description": "Shows the monthly/annual toggle. Defaults to `true`."
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible label for the plan grid. Defaults to `\"Pricing plans\"`."
+            },
+            {
+              "name": "intervalAriaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible label for the interval toggle. Defaults to `\"Billing interval\"`."
+            },
+            {
+              "name": "monthlyLabel",
+              "type": "string",
+              "required": false,
+              "description": "Monthly toggle label. Defaults to `\"Monthly\"`."
+            },
+            {
+              "name": "annualLabel",
+              "type": "string",
+              "required": false,
+              "description": "Annual toggle label. Defaults to `\"Annual\"`."
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "PricingPlanCard",
+          "props": [
+            {
+              "name": "plan",
+              "type": "PricingPlan",
+              "required": true,
+              "description": "Plan to render."
+            },
+            {
+              "name": "interval",
+              "type": "PricingInterval",
+              "required": true,
+              "description": "Active billing interval used to resolve the price."
+            },
+            {
+              "name": "currency",
+              "type": "string",
+              "required": false,
+              "description": "Default currency code. Defaults to `\"USD\"`."
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "required": false,
+              "description": "Locale used for currency formatting. Defaults to `\"en-US\"`."
+            },
+            {
+              "name": "selected",
+              "type": "boolean",
+              "required": false,
+              "description": "Whether this plan is currently selected."
+            },
+            {
+              "name": "onSelect",
+              "type": "((plan: PricingPlan, interval: PricingInterval) => void)",
+              "required": false,
+              "description": "Called when the plan is selected."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Billing/PricingPlans",
+      "storyId": "billing-pricingplans--docs",
+      "storyFile": "billing/PricingPlans.stories.tsx"
+    },
+    {
+      "key": "StripeActions",
+      "docName": "StripeActions",
+      "category": "billing",
+      "status": "stable",
+      "description": "Stripe Checkout and Customer Portal action buttons supporting server-created session URLs or async callbacks with loading, sanitized links, and error feedback.",
+      "example": "import { StripeCheckoutButton, StripePortalButton } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <>\n      <StripeCheckoutButton onCheckout={() => console.log(\"create checkout session\")} />\n      <StripePortalButton portalUrl=\"https://billing.stripe.com/p/session_example\" />\n    </>\n  );\n}",
+      "exports": [
+        {
+          "name": "StripeCheckoutButton",
+          "kind": "component",
+          "description": "Button for starting a Stripe Checkout flow from either a server-created session URL or an async session-creation callback, with loading and error feedback."
+        },
+        {
+          "name": "StripePortalButton",
+          "kind": "component",
+          "description": "Button for opening the Stripe Customer Portal from either a server-created portal URL or an async session-creation callback, with loading and error feedback."
+        }
+      ],
+      "types": [
+        {
+          "name": "StripeCheckoutButtonProps",
+          "description": null
+        },
+        {
+          "name": "StripePortalButtonProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "StripeCheckoutButton",
+          "props": [
+            {
+              "name": "checkoutUrl",
+              "type": "string",
+              "required": false,
+              "description": "Server-created Stripe Checkout Session URL. Unsafe URLs are not linked."
+            },
+            {
+              "name": "onCheckout",
+              "type": "(() => void | Promise<void>)",
+              "required": false,
+              "description": "Callback that creates a Checkout Session or redirects to Stripe. Takes precedence when no URL is set."
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Button label. Defaults to `\"Continue to secure checkout\"`."
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "description": "Externally controlled loading state."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "Disables the button."
+            },
+            {
+              "name": "errorMessage",
+              "type": "string",
+              "required": false,
+              "description": "Fallback error message when checkout fails without an Error message."
+            },
+            {
+              "name": "onError",
+              "type": "((error: unknown) => void)",
+              "required": false,
+              "description": "Called with the thrown error when checkout fails."
+            },
+            {
+              "name": "size",
+              "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+              "required": false,
+              "description": "Button size. Defaults to `\"lg\"`."
+            },
+            {
+              "name": "priority",
+              "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\"",
+              "required": false,
+              "description": "Button visual priority. Defaults to `\"primary\"`."
+            },
+            {
+              "name": "fullWidth",
+              "type": "boolean",
+              "required": false,
+              "description": "Expands the button to the wrapper width. Defaults to `true`."
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Optional accessible label overriding the visible children."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": "Optional class name for the button wrapper."
+            }
+          ],
+          "inheritsDomAttributes": false
+        },
+        {
+          "name": "StripePortalButton",
+          "props": [
+            {
+              "name": "portalUrl",
+              "type": "string",
+              "required": false,
+              "description": "Server-created Stripe Customer Portal URL. Unsafe URLs are not linked."
+            },
+            {
+              "name": "onOpenPortal",
+              "type": "(() => void | Promise<void>)",
+              "required": false,
+              "description": "Callback that creates a portal session or redirects to Stripe. Takes precedence when no URL is set."
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Button label. Defaults to `\"Manage billing\"`."
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "description": "Externally controlled loading state."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "Disables the button."
+            },
+            {
+              "name": "errorMessage",
+              "type": "string",
+              "required": false,
+              "description": "Fallback error message when opening the portal fails without an Error message."
+            },
+            {
+              "name": "onError",
+              "type": "((error: unknown) => void)",
+              "required": false,
+              "description": "Called with the thrown error when opening the portal fails."
+            },
+            {
+              "name": "size",
+              "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+              "required": false,
+              "description": "Button size. Defaults to `\"md\"`."
+            },
+            {
+              "name": "priority",
+              "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\"",
+              "required": false,
+              "description": "Button visual priority. Defaults to `\"secondary\"`."
+            },
+            {
+              "name": "fullWidth",
+              "type": "boolean",
+              "required": false,
+              "description": "Expands the button to the wrapper width. Defaults to `false`."
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Optional accessible label overriding the visible children."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": "Optional class name for the button wrapper."
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Billing/StripeActions",
+      "storyId": "billing-stripeactions--docs",
+      "storyFile": "billing/StripeActions.stories.tsx"
+    },
+    {
+      "key": "SubscriptionStatusCard",
+      "docName": "SubscriptionStatusCard",
+      "category": "billing",
+      "status": "stable",
+      "description": "Current subscription summary card with Stripe lifecycle statuses, renewal or cancellation messaging, billing period details, seats, and manage/cancel/resume actions.",
+      "example": "import { SubscriptionStatusCard } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <SubscriptionStatusCard\n      subscription={{\n        status: \"active\",\n        planName: \"Team\",\n        price: 24,\n        interval: \"month\",\n        currentPeriodEnd: \"2027-01-22\",\n        cancelAtPeriodEnd: false,\n      }}\n      onManage={() => console.log(\"open Stripe portal\")}\n      onCancel={() => console.log(\"cancel subscription\")}\n    />\n  );\n}",
+      "exports": [
+        {
+          "name": "SubscriptionStatusCard",
+          "kind": "component",
+          "description": "Summary card for the current subscription with Stripe lifecycle status, renewal or cancellation messaging, billing period details, and actions."
+        }
+      ],
+      "types": [
+        {
+          "name": "SubscriptionStatus",
+          "description": "Stripe subscription lifecycle states supported by the billing UI."
+        },
+        {
+          "name": "SubscriptionStatusCardProps",
+          "description": null
+        },
+        {
+          "name": "SubscriptionSummary",
+          "description": "Subscription details rendered inside {@link SubscriptionStatusCard}."
+        }
+      ],
+      "props": [
+        {
+          "name": "SubscriptionStatusCard",
+          "props": [
+            {
+              "name": "subscription",
+              "type": "SubscriptionSummary",
+              "required": true,
+              "description": "Subscription to summarize."
+            },
+            {
+              "name": "title",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Small heading above the plan name. Defaults to `\"Subscription\"`."
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "required": false,
+              "description": "Locale used for dates and currency. Defaults to `\"en-US\"`."
+            },
+            {
+              "name": "actions",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional custom actions rendered before the built-in action buttons."
+            },
+            {
+              "name": "onManage",
+              "type": "(() => void)",
+              "required": false,
+              "description": "Shows a manage-billing action when provided."
+            },
+            {
+              "name": "manageLabel",
+              "type": "string",
+              "required": false,
+              "description": "Manage-billing button label. Defaults to `\"Manage billing\"`."
+            },
+            {
+              "name": "onCancel",
+              "type": "(() => void)",
+              "required": false,
+              "description": "Shows a cancel-subscription action when provided."
+            },
+            {
+              "name": "cancelLabel",
+              "type": "string",
+              "required": false,
+              "description": "Cancel button label. Defaults to `\"Cancel subscription\"`."
+            },
+            {
+              "name": "onResume",
+              "type": "(() => void)",
+              "required": false,
+              "description": "Shows a resume-subscription action when cancellation is scheduled."
+            },
+            {
+              "name": "resumeLabel",
+              "type": "string",
+              "required": false,
+              "description": "Resume button label. Defaults to `\"Resume subscription\"`."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Billing/SubscriptionStatusCard",
+      "storyId": "billing-subscriptionstatuscard--docs",
+      "storyFile": "billing/SubscriptionStatusCard.stories.tsx"
+    },
+    {
+      "key": "UsageMeter",
+      "docName": "UsageMeter",
+      "category": "billing",
+      "status": "stable",
+      "description": "Usage metering panel for subscription quotas with warning and overage thresholds, customizable formatting, and accessible progress feedback.",
+      "example": "import { UsageMeter } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return <UsageMeter label=\"API requests\" used={8400} limit={10000} unit=\"requests\" />;\n}",
+      "exports": [
+        {
+          "name": "UsageMeter",
+          "kind": "component",
+          "description": "Usage metering panel for subscription quotas, API limits, and storage consumption with warning and overage states."
+        }
+      ],
+      "types": [
+        {
+          "name": "UsageMeterProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "UsageMeter",
+          "props": [
+            {
+              "name": "label",
+              "type": "ReactNode",
+              "required": true,
+              "description": "Usage category label, such as `\"API requests\"`."
+            },
+            {
+              "name": "used",
+              "type": "number",
+              "required": true,
+              "description": "Amount currently consumed."
+            },
+            {
+              "name": "limit",
+              "type": "number | null",
+              "required": false,
+              "description": "Plan limit. Omit or pass `null` for unlimited usage."
+            },
+            {
+              "name": "unit",
+              "type": "string",
+              "required": false,
+              "description": "Optional unit suffix, such as `\"requests\"` or `\"GB\"`."
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Supporting description under the label."
+            },
+            {
+              "name": "warningThreshold",
+              "type": "number",
+              "required": false,
+              "description": "Percentage at which usage is flagged as approaching the limit. Defaults to `80`."
+            },
+            {
+              "name": "formatValue",
+              "type": "((value: number) => string)",
+              "required": false,
+              "description": "Custom value formatter. Defaults to localized numbers."
+            },
+            {
+              "name": "showPercentage",
+              "type": "boolean",
+              "required": false,
+              "description": "Shows the usage percentage beside the label. Defaults to `true`."
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "required": false,
+              "description": "Locale used by the default number formatter. Defaults to `\"en-US\"`."
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible label for the progress bar. Defaults to `\"Usage\"`."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Billing/UsageMeter",
+      "storyId": "billing-usagemeter--docs",
+      "storyFile": "billing/UsageMeter.stories.tsx"
     },
     {
       "key": "ContactForm",

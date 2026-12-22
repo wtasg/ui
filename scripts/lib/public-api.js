@@ -14,6 +14,7 @@ export const CATEGORIES = [
     "components",
     "layouts",
     "features",
+    "billing",
     "forms",
     "theming",
     "icons",
