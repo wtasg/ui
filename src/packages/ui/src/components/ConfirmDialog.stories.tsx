@@ -47,9 +47,8 @@ export const Destructive: Story = {
         const canvas = within(canvasElement);
         await userEvent.click(canvas.getByRole("button", { name: "Delete workspace" }));
         const dialog = await screen.findByRole("dialog");
-        await expect(
-            within(dialog).getByRole("heading", { name: "Delete workspace?" }),
-        ).toBeVisible();
+        const heading = within(dialog).getByRole("heading", { name: "Delete workspace?" });
+        await waitFor(() => expect(heading).toBeVisible());
         await userEvent.click(within(dialog).getByRole("button", { name: "Delete workspace" }));
         await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
         await expect(canvas.getByRole("status")).toHaveTextContent("Workspace deleted.");

@@ -108,10 +108,13 @@ export const SortableDataTable: Story = {
     play: async ({ canvasElement }) => {
         const canvas = within(canvasElement);
         await userEvent.click(canvas.getByRole("button", { name: "Sort by Name" }));
-        await expect(canvas.getByRole("columnheader", { name: /Name/ })).toHaveAttribute(
-            "aria-sort",
-            "descending",
-        );
+        const sortableTable = canvas.getAllByRole("table")[0];
+        if (!sortableTable) {
+            throw new Error("Expected a sortable table to be rendered.");
+        }
+        await expect(
+            within(sortableTable).getByRole("columnheader", { name: /Name/ }),
+        ).toHaveAttribute("aria-sort", "descending");
     },
 };
 
