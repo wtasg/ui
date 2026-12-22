@@ -773,7 +773,13 @@ describe("Tier 2 & Tier 3 components with panel prop", () => {
         window.localStorage.clear();
 
         render(
-            <PanelFrame title="Dockable" fixed="right" defaultPlacement="normal" resizable persistenceKey={key}>
+            <PanelFrame
+                title="Dockable"
+                fixed="right"
+                defaultPlacement="normal"
+                resizable
+                persistenceKey={key}
+            >
                 <div>Body</div>
             </PanelFrame>,
         );
@@ -810,7 +816,13 @@ describe("Tier 2 & Tier 3 components with panel prop", () => {
         const onPanelResize = vi.fn();
 
         render(
-            <PanelFrame title="Floating" floatable defaultPlacement="floating" resizable callbacks={{ onPanelResize }}>
+            <PanelFrame
+                title="Floating"
+                floatable
+                defaultPlacement="floating"
+                resizable
+                callbacks={{ onPanelResize }}
+            >
                 <div>Body</div>
             </PanelFrame>,
         );
@@ -1186,5 +1198,99 @@ describe("Tier 2 & Tier 3 components with panel prop", () => {
         expect(restored.style.top).toBe("200px");
         expect(restored.style.width).toBe("");
         expect(onPanelResize).not.toHaveBeenCalled();
+    });
+
+    it("constrains inline keyboard and pointer height resizing to parent height", () => {
+        Object.defineProperty(window, "innerWidth", { value: 1000, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
+        const onPanelResize = vi.fn();
+
+        const observers: Array<ResizeObserverCallback> = [];
+        const OriginalResizeObserver = globalThis.ResizeObserver;
+        globalThis.ResizeObserver = class {
+            constructor(cb: ResizeObserverCallback) {
+                observers.push(cb);
+            }
+            observe() {}
+            unobserve() {}
+            disconnect() {}
+        } as unknown as typeof ResizeObserver;
+
+        try {
+            render(
+                <div data-testid="parent">
+                    <PanelFrame title="InlineHeight" resizable callbacks={{ onPanelResize }}>
+                        <div>Body</div>
+                    </PanelFrame>
+                </div>,
+            );
+
+            const frame = document.querySelector("[data-panel-mode='normal']") as HTMLElement;
+            const heightSep = screen.getByRole("separator", {
+                name: "Resize InlineHeight height",
+            });
+
+            act(() => {
+                observers.forEach((cb) =>
+                    cb(
+                        [{ contentRect: { width: 600, height: 300 } } as ResizeObserverEntry],
+                        {} as ResizeObserver,
+                    ),
+                );
+            });
+
+            fireEvent.keyDown(heightSep, { key: "End" });
+            expect(frame.style.height).toBe("300px");
+            expect(onPanelResize).toHaveBeenLastCalledWith({ height: 300 });
+
+            const sHandle = document.querySelector("[data-panel-resize-handle='s']") as HTMLElement;
+            fireEvent.pointerDown(sHandle, {
+                button: 0,
+                pointerId: 1,
+                clientX: 100,
+                clientY: 300,
+            });
+            fireEvent.pointerMove(sHandle, {
+                pointerId: 1,
+                clientX: 100,
+                clientY: 650,
+            });
+            fireEvent.pointerUp(sHandle, {
+                pointerId: 1,
+                clientX: 100,
+                clientY: 650,
+            });
+            expect(frame.style.height).toBe("300px");
+        } finally {
+            globalThis.ResizeObserver = OriginalResizeObserver;
+        }
+    });
+
+    it("provides non-overlapping 24px pointer targets for resize handles", () => {
+        render(
+            <PanelFrame title="Targets" floatable defaultPlacement="floating" resizable>
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        const widthHandle = document.querySelector("[data-panel-resize-handle='e']") as HTMLElement;
+        expect(widthHandle.className).toContain("w-6");
+        expect(widthHandle.className).toContain("top-3");
+        expect(widthHandle.className).toContain("bottom-3");
+
+        const bottomHandle = document.querySelector(
+            "[data-panel-resize-handle='s']",
+        ) as HTMLElement;
+        expect(bottomHandle.className).toContain("h-6");
+        expect(bottomHandle.className).toContain("start-3");
+        expect(bottomHandle.className).toContain("end-3");
+
+        for (const corner of ["ne", "nw", "se", "sw"]) {
+            const cornerHandle = document.querySelector(
+                `[data-panel-resize-handle='${corner}']`,
+            ) as HTMLElement;
+            expect(cornerHandle.className).toContain("h-6");
+            expect(cornerHandle.className).toContain("w-6");
+        }
     });
 });

@@ -155,11 +155,18 @@ function getMaxSizeBounds(
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
     if (mode === "normal") {
-        const parentWidth = frameEl?.parentElement?.clientWidth;
+        const parent = frameEl?.parentElement;
+        const parentWidth = parent?.clientWidth;
+        const parentHeight = parent?.clientHeight;
         return {
             maxWidth:
-                parentWidth && parentWidth > 0 ? Math.min(parentWidth, viewportWidth) : viewportWidth,
-            maxHeight: viewportHeight,
+                parentWidth && parentWidth > 0
+                    ? Math.min(parentWidth, viewportWidth)
+                    : viewportWidth,
+            maxHeight:
+                parentHeight && parentHeight > 0
+                    ? Math.min(parentHeight, viewportHeight)
+                    : viewportHeight,
         };
     }
     return {
@@ -286,7 +293,10 @@ function PanelFrame({
         width: number;
         height: number;
     } | null>(null);
-    const [observedParentWidth, setObservedParentWidth] = React.useState<number | null>(null);
+    const [observedParentBounds, setObservedParentBounds] = React.useState<{
+        width: number | null;
+        height: number | null;
+    }>({ width: null, height: null });
     const latestPositionRef = React.useRef(state.position);
     latestPositionRef.current = state.position;
     const latestSizeRef = React.useRef(state.size);
@@ -474,20 +484,31 @@ function PanelFrame({
                 width: window.innerWidth,
                 height: window.innerHeight,
             });
-            const parentWidth = frameRef.current?.parentElement?.clientWidth;
-            setObservedParentWidth(parentWidth && parentWidth > 0 ? parentWidth : null);
+            const parent = frameRef.current?.parentElement;
+            const parentWidth = parent?.clientWidth;
+            const parentHeight = parent?.clientHeight;
+            setObservedParentBounds({
+                width: parentWidth && parentWidth > 0 ? parentWidth : null,
+                height: parentHeight && parentHeight > 0 ? parentHeight : null,
+            });
         };
         updateBounds();
         window.addEventListener("resize", updateBounds);
 
-        const parentEl = state.placement === "normal" && !state.maximized
-            ? frameRef.current?.parentElement
-            : null;
+        const parentEl =
+            state.placement === "normal" && !state.maximized
+                ? frameRef.current?.parentElement
+                : null;
         let observer: ResizeObserver | null = null;
         if (parentEl && typeof ResizeObserver !== "undefined") {
             observer = new ResizeObserver((entries) => {
-                const entryWidth = entries[0]?.contentRect?.width ?? parentEl.clientWidth;
-                setObservedParentWidth(entryWidth > 0 ? entryWidth : null);
+                const contentRect = entries[0]?.contentRect;
+                const entryWidth = contentRect?.width ?? parentEl.clientWidth;
+                const entryHeight = contentRect?.height ?? parentEl.clientHeight;
+                setObservedParentBounds({
+                    width: entryWidth > 0 ? entryWidth : null,
+                    height: entryHeight > 0 ? entryHeight : null,
+                });
             });
             observer.observe(parentEl);
         }
@@ -582,15 +603,19 @@ function PanelFrame({
     const viewportW = viewportBounds?.width ?? computedMaxWidth;
     const viewportH = viewportBounds?.height ?? computedMaxHeight;
     const inlineParentW =
-        activeMode === "normal" && observedParentWidth && observedParentWidth > 0
-            ? Math.min(observedParentWidth, viewportW)
+        activeMode === "normal" && observedParentBounds.width && observedParentBounds.width > 0
+            ? Math.min(observedParentBounds.width, viewportW)
             : computedMaxWidth;
+    const inlineParentH =
+        activeMode === "normal" && observedParentBounds.height && observedParentBounds.height > 0
+            ? Math.min(observedParentBounds.height, viewportH)
+            : computedMaxHeight;
     const effectiveMaxWidth = isFloating
         ? Math.max(0, viewportW - displayPosition.x)
         : Math.min(inlineParentW, viewportW);
     const effectiveMaxHeight = isFloating
         ? Math.max(0, viewportH - displayPosition.y)
-        : Math.min(computedMaxHeight, viewportH);
+        : Math.min(inlineParentH, viewportH);
 
     const clampedDisplaySize =
         !state.maximized && !state.minimized
@@ -698,7 +723,9 @@ function PanelFrame({
             const startWidth = rect?.width || frameRef.current?.offsetWidth || 320;
             const startHeight = rect?.height || frameRef.current?.offsetHeight || 200;
             const isRtl = getElementDirectionRtl(frameRef.current);
-            const bounds = getMaxSizeBounds(frameRef.current, activeMode);
+            const bounds = isFloating
+                ? { maxWidth: viewportW, maxHeight: viewportH }
+                : { maxWidth: effectiveMaxWidth, maxHeight: effectiveMaxHeight };
 
             const gesture: ActiveResizeGesture = {
                 pointerId: event.pointerId,
@@ -938,9 +965,10 @@ function PanelFrame({
         inlineStyle.height = displayHeight;
     }
 
-    const panelLabel =
-        typeof title === "string" && title.trim() ? title.trim() : "Panel";
-    const widthNow = Math.round(displayWidth ?? currentSize.width ?? frameRef.current?.offsetWidth ?? 320);
+    const panelLabel = typeof title === "string" && title.trim() ? title.trim() : "Panel";
+    const widthNow = Math.round(
+        displayWidth ?? currentSize.width ?? frameRef.current?.offsetWidth ?? 320,
+    );
     const heightNow = Math.round(
         displayHeight ?? currentSize.height ?? frameRef.current?.offsetHeight ?? 200,
     );
@@ -961,8 +989,12 @@ function PanelFrame({
         const widthHandleEdge: ResizeEdge = activeMode === "right" ? startEdge : endEdge;
         const widthHandlePosClass =
             activeMode === "right"
-                ? "inset-y-0 start-0 w-2 -translate-x-1/2 rtl:translate-x-1/2 cursor-ew-resize"
-                : "inset-y-0 end-0 w-2 translate-x-1/2 rtl:-translate-x-1/2 cursor-ew-resize";
+                ? "inset-y-0 start-0 w-6 -translate-x-1/2 rtl:translate-x-1/2 cursor-ew-resize"
+                : activeMode === "left"
+                  ? "inset-y-0 end-0 w-6 translate-x-1/2 rtl:-translate-x-1/2 cursor-ew-resize"
+                  : activeMode === "floating"
+                    ? "top-3 bottom-3 end-0 w-6 translate-x-1/2 rtl:-translate-x-1/2 cursor-ew-resize"
+                    : "top-0 bottom-3 end-0 w-6 translate-x-1/2 rtl:-translate-x-1/2 cursor-ew-resize";
 
         return (
             <>
@@ -1004,7 +1036,8 @@ function PanelFrame({
                         onKeyDown={handleAxisKeyDown("height")}
                         className={cn(
                             handleBaseClass,
-                            "inset-x-0 bottom-0 h-2 translate-y-1/2 cursor-ns-resize",
+                            isFloating ? "start-3 end-3" : "start-0 end-3",
+                            "bottom-0 h-6 translate-y-1/2 cursor-ns-resize",
                         )}
                     />
                 ) : null}
@@ -1020,7 +1053,7 @@ function PanelFrame({
                         onPointerCancel={handleResizePointerCancel}
                         className={cn(
                             handleBaseClass,
-                            "bottom-0 end-0 h-3 w-3 translate-x-1/2 translate-y-1/2 rtl:-translate-x-1/2 cursor-nwse-resize rtl:cursor-nesw-resize",
+                            "bottom-0 end-0 h-6 w-6 translate-x-1/2 translate-y-1/2 rtl:-translate-x-1/2 cursor-nwse-resize rtl:cursor-nesw-resize",
                         )}
                     />
                 ) : null}
@@ -1037,7 +1070,7 @@ function PanelFrame({
                             onPointerCancel={handleResizePointerCancel}
                             className={cn(
                                 handleBaseClass,
-                                "inset-y-0 start-0 w-2 -translate-x-1/2 rtl:translate-x-1/2 cursor-ew-resize",
+                                "top-3 bottom-3 start-0 w-6 -translate-x-1/2 rtl:translate-x-1/2 cursor-ew-resize",
                             )}
                         />
                         <div
@@ -1050,7 +1083,7 @@ function PanelFrame({
                             onPointerCancel={handleResizePointerCancel}
                             className={cn(
                                 handleBaseClass,
-                                "inset-x-0 top-0 h-2 -translate-y-1/2 cursor-ns-resize",
+                                "start-3 end-3 top-0 h-6 -translate-y-1/2 cursor-ns-resize",
                             )}
                         />
                         <div
@@ -1063,7 +1096,7 @@ function PanelFrame({
                             onPointerCancel={handleResizePointerCancel}
                             className={cn(
                                 handleBaseClass,
-                                "start-0 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 cursor-nwse-resize rtl:cursor-nesw-resize",
+                                "start-0 top-0 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 cursor-nwse-resize rtl:cursor-nesw-resize",
                             )}
                         />
                         <div
@@ -1076,7 +1109,7 @@ function PanelFrame({
                             onPointerCancel={handleResizePointerCancel}
                             className={cn(
                                 handleBaseClass,
-                                "end-0 top-0 h-3 w-3 translate-x-1/2 -translate-y-1/2 rtl:-translate-x-1/2 cursor-nesw-resize rtl:cursor-nwse-resize",
+                                "end-0 top-0 h-6 w-6 translate-x-1/2 -translate-y-1/2 rtl:-translate-x-1/2 cursor-nesw-resize rtl:cursor-nwse-resize",
                             )}
                         />
                         <div
@@ -1089,7 +1122,7 @@ function PanelFrame({
                             onPointerCancel={handleResizePointerCancel}
                             className={cn(
                                 handleBaseClass,
-                                "bottom-0 start-0 h-3 w-3 -translate-x-1/2 translate-y-1/2 rtl:translate-x-1/2 cursor-nesw-resize rtl:cursor-nwse-resize",
+                                "bottom-0 start-0 h-6 w-6 -translate-x-1/2 translate-y-1/2 rtl:translate-x-1/2 cursor-nesw-resize rtl:cursor-nwse-resize",
                             )}
                         />
                     </>
