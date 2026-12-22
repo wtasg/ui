@@ -18,12 +18,17 @@ import { IconButton } from "../primitives/Button";
 import { useThemePortalContainer } from "../theming/PortalContainer";
 import { usePanelDock } from "./PanelDock";
 import {
+    DEFAULT_MIN_PANEL_HEIGHT,
+    DEFAULT_MIN_PANEL_WIDTH,
+    clampPanelDimension,
     clampPanelPosition,
     hasAnyPanelFlag,
     usePanelState,
     type PanelCallbacks,
     type PanelEventName,
+    type PanelPosition,
     type PanelRestoreSource,
+    type PanelSize,
     type PanelStateOptions,
 } from "../hooks/usePanelState";
 
@@ -110,6 +115,57 @@ const panelFrameVariants = cva(
 );
 
 const INTERACTIVE_SELECTOR = 'button, a, input, select, textarea, [role="button"]';
+const KEYBOARD_RESIZE_STEP = 16;
+const KEYBOARD_RESIZE_STEP_LARGE = 48;
+
+type ResizeEdge = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
+
+interface ActiveResizeGesture {
+    pointerId: number;
+    edge: ResizeEdge;
+    startX: number;
+    startY: number;
+    startWidth: number;
+    startHeight: number;
+    startPosition: PanelPosition;
+    originalSize: PanelSize;
+    isRtl: boolean;
+    maxWidth: number;
+    maxHeight: number;
+    target: HTMLElement | null;
+}
+
+function getElementDirectionRtl(el: HTMLElement | null): boolean {
+    if (!el || typeof window === "undefined") return false;
+    try {
+        return window.getComputedStyle(el).direction === "rtl";
+    } catch {
+        return false;
+    }
+}
+
+function getMaxSizeBounds(
+    frameEl: HTMLElement | null,
+    mode: "normal" | "floating" | "left" | "right" | "maximized",
+): { maxWidth: number; maxHeight: number } {
+    if (typeof window === "undefined") {
+        return { maxWidth: 1200, maxHeight: 800 };
+    }
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+    if (mode === "normal") {
+        const parentWidth = frameEl?.parentElement?.clientWidth;
+        return {
+            maxWidth:
+                parentWidth && parentWidth > 0 ? Math.min(parentWidth, viewportWidth) : viewportWidth,
+            maxHeight: viewportHeight,
+        };
+    }
+    return {
+        maxWidth: viewportWidth,
+        maxHeight: viewportHeight,
+    };
+}
 
 interface PanelErrorNotice {
     id: number;
@@ -164,6 +220,7 @@ function PanelFrame({
     maximizable,
     minimizable,
     closeable,
+    resizable,
     placement: controlledPlacement,
     defaultPlacement,
     onPlacementChange,
@@ -187,6 +244,7 @@ function PanelFrame({
         maximizable,
         minimizable,
         closeable,
+        resizable,
     });
 
     const state = usePanelState({
@@ -195,6 +253,7 @@ function PanelFrame({
         maximizable,
         minimizable,
         closeable,
+        resizable,
         placement: controlledPlacement,
         defaultPlacement,
         onPlacementChange,
@@ -216,8 +275,17 @@ function PanelFrame({
     const [mounted, setMounted] = React.useState(false);
     const frameRef = React.useRef<HTMLDivElement>(null);
     const dragOffsetRef = React.useRef<{ x: number; y: number } | null>(null);
+    const resizeGestureRef = React.useRef<ActiveResizeGesture | null>(null);
+    const [activeResizeSize, setActiveResizeSize] = React.useState<PanelSize | null>(null);
+    const [resizeAnnouncement, setResizeAnnouncement] = React.useState<string>("");
+    const [viewportBounds, setViewportBounds] = React.useState<{
+        width: number;
+        height: number;
+    } | null>(null);
     const latestPositionRef = React.useRef(state.position);
     latestPositionRef.current = state.position;
+    const latestSizeRef = React.useRef(state.size);
+    latestSizeRef.current = state.size;
     const bodyId = React.useId();
     const panelId = React.useId();
     const [errorNotice, setErrorNotice] = React.useState<PanelErrorNotice | null>(null);
@@ -361,6 +429,54 @@ function PanelFrame({
         title,
     ]);
 
+    const cancelResizeGesture = React.useCallback(() => {
+        const gesture = resizeGestureRef.current;
+        if (!gesture) return;
+        resizeGestureRef.current = null;
+        try {
+            if (gesture.target?.hasPointerCapture?.(gesture.pointerId)) {
+                gesture.target.releasePointerCapture(gesture.pointerId);
+            }
+        } catch {
+            // Ignore pointer capture errors for synthetic events.
+        }
+        setActiveResizeSize(null);
+        latestSizeRef.current = gesture.originalSize;
+        if (state.placement === "floating") {
+            latestPositionRef.current = gesture.startPosition;
+            state.setPosition(gesture.startPosition);
+        }
+        setResizeAnnouncement("Resize cancelled. Size restored.");
+    }, [state]);
+
+    // Cancel active resize gesture with Escape.
+    React.useEffect(() => {
+        if (!anyFlagEnabled || !resizable) return;
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape" && resizeGestureRef.current) {
+                event.preventDefault();
+                event.stopPropagation();
+                cancelResizeGesture();
+            }
+        };
+        window.addEventListener("keydown", onKeyDown, true);
+        return () => window.removeEventListener("keydown", onKeyDown, true);
+    }, [anyFlagEnabled, cancelResizeGesture, resizable]);
+
+    // Track viewport bounds so stored sizes clamp visually without overwriting stored state.
+    React.useEffect(() => {
+        if (!anyFlagEnabled || !resizable || typeof window === "undefined") return;
+        const updateBounds = () => {
+            setViewportBounds({
+                width: window.innerWidth,
+                height: window.innerHeight,
+            });
+        };
+        updateBounds();
+        window.addEventListener("resize", updateBounds);
+        return () => window.removeEventListener("resize", updateBounds);
+    }, [anyFlagEnabled, resizable]);
+
     // Exit maximized mode with Escape.
     React.useEffect(() => {
         if (!anyFlagEnabled || !state.maximized || state.closed) return;
@@ -416,7 +532,284 @@ function PanelFrame({
     const isFloating = activeMode === "floating";
     const isDocked = activeMode === "left" || activeMode === "right";
     const canDrag = Boolean(floatable && isFloating);
+    const canResize = Boolean(resizable && !state.maximized && !state.minimized && !state.closed);
+    const canResizeHeight = canResize && (activeMode === "normal" || activeMode === "floating");
     const renderHeader = showControls ?? true;
+
+    const currentSize = activeResizeSize ?? state.size;
+    const { maxWidth: computedMaxWidth, maxHeight: computedMaxHeight } = getMaxSizeBounds(
+        frameRef.current,
+        activeMode,
+    );
+    const effectiveMaxWidth = viewportBounds
+        ? Math.min(computedMaxWidth, viewportBounds.width)
+        : computedMaxWidth;
+    const effectiveMaxHeight = viewportBounds
+        ? Math.min(computedMaxHeight, viewportBounds.height)
+        : computedMaxHeight;
+
+    const displayWidth =
+        !state.maximized && !state.minimized && currentSize.width !== undefined
+            ? clampPanelDimension(currentSize.width, DEFAULT_MIN_PANEL_WIDTH, effectiveMaxWidth)
+            : undefined;
+    const displayHeight =
+        !state.maximized &&
+        !state.minimized &&
+        !isDocked &&
+        currentSize.height !== undefined
+            ? clampPanelDimension(currentSize.height, DEFAULT_MIN_PANEL_HEIGHT, effectiveMaxHeight)
+            : undefined;
+
+    const computeResizeResult = (
+        gesture: ActiveResizeGesture,
+        clientX: number,
+        clientY: number,
+    ): { nextSize: PanelSize; nextPos: PanelPosition } => {
+        const dx = clientX - gesture.startX;
+        const dy = clientY - gesture.startY;
+        const hasE = gesture.edge.includes("e");
+        const hasW = gesture.edge.includes("w");
+        const hasS = gesture.edge.includes("s");
+        const hasN = gesture.edge.includes("n");
+
+        let nextWidth = gesture.startWidth;
+        let nextHeight = gesture.startHeight;
+        let nextX = gesture.startPosition.x;
+        let nextY = gesture.startPosition.y;
+
+        if (hasE) {
+            nextWidth = clampPanelDimension(
+                gesture.startWidth + dx,
+                DEFAULT_MIN_PANEL_WIDTH,
+                gesture.maxWidth,
+            );
+        } else if (hasW) {
+            const candidate = clampPanelDimension(
+                gesture.startWidth - dx,
+                DEFAULT_MIN_PANEL_WIDTH,
+                gesture.maxWidth,
+            );
+            if (isFloating) {
+                nextX = gesture.startPosition.x + (gesture.startWidth - candidate);
+            }
+            nextWidth = candidate;
+        }
+
+        if (canResizeHeight) {
+            if (hasS) {
+                nextHeight = clampPanelDimension(
+                    gesture.startHeight + dy,
+                    DEFAULT_MIN_PANEL_HEIGHT,
+                    gesture.maxHeight,
+                );
+            } else if (hasN) {
+                const candidate = clampPanelDimension(
+                    gesture.startHeight - dy,
+                    DEFAULT_MIN_PANEL_HEIGHT,
+                    gesture.maxHeight,
+                );
+                if (isFloating) {
+                    nextY = gesture.startPosition.y + (gesture.startHeight - candidate);
+                }
+                nextHeight = candidate;
+            }
+        }
+
+        const nextSize: PanelSize = {
+            ...gesture.originalSize,
+            ...(hasE || hasW ? { width: nextWidth } : {}),
+            ...(canResizeHeight && (hasN || hasS) ? { height: nextHeight } : {}),
+        };
+
+        const nextPos = isFloating
+            ? clampPanelPosition({ x: nextX, y: nextY }, nextWidth)
+            : gesture.startPosition;
+
+        return { nextSize, nextPos };
+    };
+
+    const handleResizePointerDown =
+        (edge: ResizeEdge) => (event: React.PointerEvent<HTMLDivElement>) => {
+            if (!canResize || event.button !== 0) return;
+            event.preventDefault();
+            event.stopPropagation();
+
+            const rect = frameRef.current?.getBoundingClientRect();
+            const startWidth = rect?.width || frameRef.current?.offsetWidth || 320;
+            const startHeight = rect?.height || frameRef.current?.offsetHeight || 200;
+            const isRtl = getElementDirectionRtl(frameRef.current);
+            const bounds = getMaxSizeBounds(frameRef.current, activeMode);
+
+            const gesture: ActiveResizeGesture = {
+                pointerId: event.pointerId,
+                edge,
+                startX: event.clientX,
+                startY: event.clientY,
+                startWidth,
+                startHeight,
+                startPosition: { ...latestPositionRef.current },
+                originalSize: { ...latestSizeRef.current },
+                isRtl,
+                maxWidth: bounds.maxWidth,
+                maxHeight: bounds.maxHeight,
+                target: event.currentTarget,
+            };
+            resizeGestureRef.current = gesture;
+            setActiveResizeSize({ ...gesture.originalSize });
+            try {
+                event.currentTarget.setPointerCapture?.(event.pointerId);
+            } catch {
+                // Ignore pointer capture errors for synthetic events.
+            }
+        };
+
+    const handleResizePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+        const gesture = resizeGestureRef.current;
+        if (!gesture || event.pointerId !== gesture.pointerId) return;
+        event.stopPropagation();
+
+        const { nextSize, nextPos } = computeResizeResult(gesture, event.clientX, event.clientY);
+        latestSizeRef.current = nextSize;
+        setActiveResizeSize(nextSize);
+        if (isFloating && (nextPos.x !== latestPositionRef.current.x || nextPos.y !== latestPositionRef.current.y)) {
+            latestPositionRef.current = nextPos;
+            state.setPosition(nextPos);
+        }
+    };
+
+    const handleResizePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+        const gesture = resizeGestureRef.current;
+        if (!gesture || event.pointerId !== gesture.pointerId) return;
+        event.stopPropagation();
+
+        resizeGestureRef.current = null;
+        try {
+            if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+                event.currentTarget.releasePointerCapture(event.pointerId);
+            }
+        } catch {
+            // Ignore pointer capture errors for synthetic events.
+        }
+        const { nextSize: finalSize } = computeResizeResult(gesture, event.clientX, event.clientY);
+        setActiveResizeSize(null);
+        latestSizeRef.current = finalSize;
+        state.setSize(finalSize);
+        const announcedWidth = finalSize.width ?? Math.round(gesture.startWidth);
+        const announcedHeight = finalSize.height ?? Math.round(gesture.startHeight);
+        setResizeAnnouncement(
+            isDocked
+                ? `Panel width ${announcedWidth} pixels`
+                : `Panel size ${announcedWidth} by ${announcedHeight} pixels`,
+        );
+        const cb = callbacksRef.current?.onPanelResize;
+        if (cb) {
+            invokeCallback("resize", () => cb(finalSize));
+        }
+    };
+
+    const handleResizePointerCancel = (event: React.PointerEvent<HTMLDivElement>) => {
+        const gesture = resizeGestureRef.current;
+        if (!gesture || event.pointerId !== gesture.pointerId) return;
+        event.stopPropagation();
+        cancelResizeGesture();
+    };
+
+    const handleAxisKeyDown =
+        (axis: "width" | "height") => (event: React.KeyboardEvent<HTMLDivElement>) => {
+            if (!canResize) return;
+            const step = event.shiftKey ? KEYBOARD_RESIZE_STEP_LARGE : KEYBOARD_RESIZE_STEP;
+            const isRtl = getElementDirectionRtl(frameRef.current);
+            const rect = frameRef.current?.getBoundingClientRect();
+            const bounds = getMaxSizeBounds(frameRef.current, activeMode);
+
+            if (axis === "width") {
+                const currentW =
+                    currentSize.width ?? Math.round(rect?.width || frameRef.current?.offsetWidth || 320);
+                let nextW: number | null = null;
+                const expandSign = activeMode === "right" ? (isRtl ? 1 : -1) : isRtl ? -1 : 1;
+
+                if (event.key === "ArrowRight") {
+                    nextW = clampPanelDimension(
+                        currentW + expandSign * step,
+                        DEFAULT_MIN_PANEL_WIDTH,
+                        bounds.maxWidth,
+                    );
+                } else if (event.key === "ArrowLeft") {
+                    nextW = clampPanelDimension(
+                        currentW - expandSign * step,
+                        DEFAULT_MIN_PANEL_WIDTH,
+                        bounds.maxWidth,
+                    );
+                } else if (event.key === "Home") {
+                    nextW = clampPanelDimension(
+                        DEFAULT_MIN_PANEL_WIDTH,
+                        DEFAULT_MIN_PANEL_WIDTH,
+                        bounds.maxWidth,
+                    );
+                } else if (event.key === "End") {
+                    nextW = clampPanelDimension(
+                        bounds.maxWidth,
+                        DEFAULT_MIN_PANEL_WIDTH,
+                        bounds.maxWidth,
+                    );
+                }
+
+                if (nextW === null) return;
+                event.preventDefault();
+                event.stopPropagation();
+                const finalSize: PanelSize = { ...latestSizeRef.current, width: nextW };
+                latestSizeRef.current = finalSize;
+                state.setSize(finalSize);
+                setResizeAnnouncement(
+                    `Panel width ${nextW} pixels. Minimum ${DEFAULT_MIN_PANEL_WIDTH}, maximum ${Math.round(bounds.maxWidth)}.`,
+                );
+                const cb = callbacksRef.current?.onPanelResize;
+                if (cb) invokeCallback("resize", () => cb(finalSize));
+            } else if (canResizeHeight) {
+                const currentH =
+                    currentSize.height ??
+                    Math.round(rect?.height || frameRef.current?.offsetHeight || 200);
+                let nextH: number | null = null;
+
+                if (event.key === "ArrowDown") {
+                    nextH = clampPanelDimension(
+                        currentH + step,
+                        DEFAULT_MIN_PANEL_HEIGHT,
+                        bounds.maxHeight,
+                    );
+                } else if (event.key === "ArrowUp") {
+                    nextH = clampPanelDimension(
+                        currentH - step,
+                        DEFAULT_MIN_PANEL_HEIGHT,
+                        bounds.maxHeight,
+                    );
+                } else if (event.key === "Home") {
+                    nextH = clampPanelDimension(
+                        DEFAULT_MIN_PANEL_HEIGHT,
+                        DEFAULT_MIN_PANEL_HEIGHT,
+                        bounds.maxHeight,
+                    );
+                } else if (event.key === "End") {
+                    nextH = clampPanelDimension(
+                        bounds.maxHeight,
+                        DEFAULT_MIN_PANEL_HEIGHT,
+                        bounds.maxHeight,
+                    );
+                }
+
+                if (nextH === null) return;
+                event.preventDefault();
+                event.stopPropagation();
+                const finalSize: PanelSize = { ...latestSizeRef.current, height: nextH };
+                latestSizeRef.current = finalSize;
+                state.setSize(finalSize);
+                setResizeAnnouncement(
+                    `Panel height ${nextH} pixels. Minimum ${DEFAULT_MIN_PANEL_HEIGHT}, maximum ${Math.round(bounds.maxHeight)}.`,
+                );
+                const cb = callbacksRef.current?.onPanelResize;
+                if (cb) invokeCallback("resize", () => cb(finalSize));
+            }
+        };
 
     const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
         if (!canDrag || event.button !== 0) return;
@@ -465,15 +858,185 @@ function PanelFrame({
         inlineStyle.left = state.position.x;
         inlineStyle.top = state.position.y;
     }
-    if (isDocked) {
+    if (displayWidth !== undefined) {
+        inlineStyle.width = displayWidth;
+    } else if (isDocked) {
         inlineStyle.width = dockWidth;
     }
+    if (displayHeight !== undefined) {
+        inlineStyle.height = displayHeight;
+    }
+
+    const panelLabel =
+        typeof title === "string" && title.trim() ? title.trim() : "Panel";
+    const widthNow = Math.round(displayWidth ?? currentSize.width ?? frameRef.current?.offsetWidth ?? 320);
+    const heightNow = Math.round(
+        displayHeight ?? currentSize.height ?? frameRef.current?.offsetHeight ?? 200,
+    );
+    const handleBaseClass =
+        "absolute z-10 touch-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1";
+
+    const renderResizeHandles = () => {
+        if (!canResize) return null;
+
+        const isRtl = getElementDirectionRtl(frameRef.current);
+        const endEdge: ResizeEdge = isRtl ? "w" : "e";
+        const startEdge: ResizeEdge = isRtl ? "e" : "w";
+        const bottomEndEdge: ResizeEdge = isRtl ? "sw" : "se";
+        const bottomStartEdge: ResizeEdge = isRtl ? "se" : "sw";
+        const topEndEdge: ResizeEdge = isRtl ? "nw" : "ne";
+        const topStartEdge: ResizeEdge = isRtl ? "ne" : "nw";
+
+        const widthHandleEdge: ResizeEdge = activeMode === "right" ? startEdge : endEdge;
+        const widthHandlePosClass =
+            activeMode === "right"
+                ? "inset-y-0 start-0 w-2 -translate-x-1/2 rtl:translate-x-1/2 cursor-ew-resize"
+                : "inset-y-0 end-0 w-2 translate-x-1/2 rtl:-translate-x-1/2 cursor-ew-resize";
+
+        return (
+            <>
+                <div
+                    role="separator"
+                    aria-orientation="vertical"
+                    aria-label={`Resize ${panelLabel} width`}
+                    aria-valuemin={DEFAULT_MIN_PANEL_WIDTH}
+                    aria-valuemax={Math.round(effectiveMaxWidth)}
+                    aria-valuenow={widthNow}
+                    aria-valuetext={`${widthNow} pixels`}
+                    tabIndex={0}
+                    data-panel-resize-handle={widthHandleEdge}
+                    data-panel-resize-axis="width"
+                    onPointerDown={handleResizePointerDown(widthHandleEdge)}
+                    onPointerMove={handleResizePointerMove}
+                    onPointerUp={handleResizePointerUp}
+                    onPointerCancel={handleResizePointerCancel}
+                    onKeyDown={handleAxisKeyDown("width")}
+                    className={cn(handleBaseClass, widthHandlePosClass)}
+                />
+
+                {canResizeHeight ? (
+                    <div
+                        role="separator"
+                        aria-orientation="horizontal"
+                        aria-label={`Resize ${panelLabel} height`}
+                        aria-valuemin={DEFAULT_MIN_PANEL_HEIGHT}
+                        aria-valuemax={Math.round(effectiveMaxHeight)}
+                        aria-valuenow={heightNow}
+                        aria-valuetext={`${heightNow} pixels`}
+                        tabIndex={0}
+                        data-panel-resize-handle="s"
+                        data-panel-resize-axis="height"
+                        onPointerDown={handleResizePointerDown("s")}
+                        onPointerMove={handleResizePointerMove}
+                        onPointerUp={handleResizePointerUp}
+                        onPointerCancel={handleResizePointerCancel}
+                        onKeyDown={handleAxisKeyDown("height")}
+                        className={cn(
+                            handleBaseClass,
+                            "inset-x-0 bottom-0 h-2 translate-y-1/2 cursor-ns-resize",
+                        )}
+                    />
+                ) : null}
+
+                {canResizeHeight ? (
+                    <div
+                        aria-hidden="true"
+                        tabIndex={-1}
+                        data-panel-resize-handle={bottomEndEdge}
+                        onPointerDown={handleResizePointerDown(bottomEndEdge)}
+                        onPointerMove={handleResizePointerMove}
+                        onPointerUp={handleResizePointerUp}
+                        onPointerCancel={handleResizePointerCancel}
+                        className={cn(
+                            handleBaseClass,
+                            "bottom-0 end-0 h-3 w-3 translate-x-1/2 translate-y-1/2 rtl:-translate-x-1/2 cursor-nwse-resize rtl:cursor-nesw-resize",
+                        )}
+                    />
+                ) : null}
+
+                {isFloating ? (
+                    <>
+                        <div
+                            aria-hidden="true"
+                            tabIndex={-1}
+                            data-panel-resize-handle={startEdge}
+                            onPointerDown={handleResizePointerDown(startEdge)}
+                            onPointerMove={handleResizePointerMove}
+                            onPointerUp={handleResizePointerUp}
+                            onPointerCancel={handleResizePointerCancel}
+                            className={cn(
+                                handleBaseClass,
+                                "inset-y-0 start-0 w-2 -translate-x-1/2 rtl:translate-x-1/2 cursor-ew-resize",
+                            )}
+                        />
+                        <div
+                            aria-hidden="true"
+                            tabIndex={-1}
+                            data-panel-resize-handle="n"
+                            onPointerDown={handleResizePointerDown("n")}
+                            onPointerMove={handleResizePointerMove}
+                            onPointerUp={handleResizePointerUp}
+                            onPointerCancel={handleResizePointerCancel}
+                            className={cn(
+                                handleBaseClass,
+                                "inset-x-0 top-0 h-2 -translate-y-1/2 cursor-ns-resize",
+                            )}
+                        />
+                        <div
+                            aria-hidden="true"
+                            tabIndex={-1}
+                            data-panel-resize-handle={topStartEdge}
+                            onPointerDown={handleResizePointerDown(topStartEdge)}
+                            onPointerMove={handleResizePointerMove}
+                            onPointerUp={handleResizePointerUp}
+                            onPointerCancel={handleResizePointerCancel}
+                            className={cn(
+                                handleBaseClass,
+                                "start-0 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 cursor-nwse-resize rtl:cursor-nesw-resize",
+                            )}
+                        />
+                        <div
+                            aria-hidden="true"
+                            tabIndex={-1}
+                            data-panel-resize-handle={topEndEdge}
+                            onPointerDown={handleResizePointerDown(topEndEdge)}
+                            onPointerMove={handleResizePointerMove}
+                            onPointerUp={handleResizePointerUp}
+                            onPointerCancel={handleResizePointerCancel}
+                            className={cn(
+                                handleBaseClass,
+                                "end-0 top-0 h-3 w-3 translate-x-1/2 -translate-y-1/2 rtl:-translate-x-1/2 cursor-nesw-resize rtl:cursor-nwse-resize",
+                            )}
+                        />
+                        <div
+                            aria-hidden="true"
+                            tabIndex={-1}
+                            data-panel-resize-handle={bottomStartEdge}
+                            onPointerDown={handleResizePointerDown(bottomStartEdge)}
+                            onPointerMove={handleResizePointerMove}
+                            onPointerUp={handleResizePointerUp}
+                            onPointerCancel={handleResizePointerCancel}
+                            className={cn(
+                                handleBaseClass,
+                                "bottom-0 start-0 h-3 w-3 -translate-x-1/2 translate-y-1/2 rtl:translate-x-1/2 cursor-nesw-resize rtl:cursor-nwse-resize",
+                            )}
+                        />
+                    </>
+                ) : null}
+
+                <div className="sr-only" aria-live="polite" aria-atomic="true">
+                    {resizeAnnouncement}
+                </div>
+            </>
+        );
+    };
 
     const frameElement = (
         <div
             ref={frameRef}
             data-panel-mode={activeMode}
             data-panel-minimized={state.minimized ? "true" : undefined}
+            data-panel-resizable={resizable ? "true" : undefined}
             style={Object.keys(inlineStyle).length > 0 ? inlineStyle : undefined}
             className={cn(
                 panelFrameVariants({ mode: activeMode }),
@@ -625,6 +1188,7 @@ function PanelFrame({
             >
                 {children}
             </div>
+            {renderResizeHandles()}
         </div>
     );
 

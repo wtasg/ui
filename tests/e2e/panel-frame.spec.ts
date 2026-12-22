@@ -53,6 +53,28 @@ test.describe("PanelFrame", () => {
             page.getByText("Server returned 503 while saving minimized state.", { exact: true }),
         ).toBeVisible();
     });
+
+    test("supports opt-in keyboard resizing via separator controls", async ({ page }) => {
+        await openStory(page, "components-panelframe--resizable");
+
+        const frame = page.locator("[data-panel-mode='normal']").first();
+        await expect(frame).toBeVisible();
+
+        const widthSep = page.getByRole("separator", {
+            name: "Resize Resizable Inspector width",
+        });
+        await expect(widthSep).toBeVisible();
+
+        const initialBox = await frame.boundingBox();
+        expect(initialBox).not.toBeNull();
+
+        await widthSep.focus();
+        await page.keyboard.press("Shift+ArrowRight");
+
+        const resizedBox = await frame.boundingBox();
+        expect(resizedBox).not.toBeNull();
+        expect((resizedBox?.width ?? 0) > (initialBox?.width ?? 0)).toBe(true);
+    });
 });
 
 test.describe("PanelDock", () => {
