@@ -22,6 +22,7 @@ import {
     DEFAULT_MIN_PANEL_WIDTH,
     clampPanelDimension,
     clampPanelPosition,
+    clampPanelSize,
     hasAnyPanelFlag,
     usePanelState,
     type PanelCallbacks,
@@ -282,6 +283,7 @@ function PanelFrame({
         width: number;
         height: number;
     } | null>(null);
+    const [observedParentWidth, setObservedParentWidth] = React.useState<number | null>(null);
     const latestPositionRef = React.useRef(state.position);
     latestPositionRef.current = state.position;
     const latestSizeRef = React.useRef(state.size);
@@ -463,7 +465,7 @@ function PanelFrame({
         return () => window.removeEventListener("keydown", onKeyDown, true);
     }, [anyFlagEnabled, cancelResizeGesture, resizable]);
 
-    // Track viewport bounds so stored sizes clamp visually without overwriting stored state.
+    // Track viewport and inline parent bounds so stored sizes clamp visually without overwriting stored state.
     React.useEffect(() => {
         if (!anyFlagEnabled || !resizable || typeof window === "undefined") return;
         const updateBounds = () => {
@@ -471,11 +473,45 @@ function PanelFrame({
                 width: window.innerWidth,
                 height: window.innerHeight,
             });
+            const parentWidth = frameRef.current?.parentElement?.clientWidth;
+            setObservedParentWidth(parentWidth && parentWidth > 0 ? parentWidth : null);
         };
         updateBounds();
         window.addEventListener("resize", updateBounds);
-        return () => window.removeEventListener("resize", updateBounds);
-    }, [anyFlagEnabled, resizable]);
+
+        const parentEl = state.placement === "normal" && !state.maximized
+            ? frameRef.current?.parentElement
+            : null;
+        let observer: ResizeObserver | null = null;
+        if (parentEl && typeof ResizeObserver !== "undefined") {
+            observer = new ResizeObserver((entries) => {
+                const entryWidth = entries[0]?.contentRect?.width ?? parentEl.clientWidth;
+                setObservedParentWidth(entryWidth > 0 ? entryWidth : null);
+            });
+            observer.observe(parentEl);
+        }
+
+        return () => {
+            window.removeEventListener("resize", updateBounds);
+            observer?.disconnect();
+        };
+    }, [anyFlagEnabled, resizable, state.placement, state.maximized]);
+
+    // Cancel any active resize gesture if resizing becomes unavailable or panel mode changes.
+    const previousResizeModeRef = React.useRef<string>(
+        state.maximized ? "maximized" : state.placement,
+    );
+    const resizeCurrentlyAllowed = Boolean(
+        anyFlagEnabled && resizable && !state.maximized && !state.minimized && !state.closed,
+    );
+    React.useEffect(() => {
+        const nextMode = state.maximized ? "maximized" : state.placement;
+        const modeChanged = previousResizeModeRef.current !== nextMode;
+        previousResizeModeRef.current = nextMode;
+        if (resizeGestureRef.current && (!resizeCurrentlyAllowed || modeChanged)) {
+            cancelResizeGesture();
+        }
+    }, [cancelResizeGesture, resizeCurrentlyAllowed, state.maximized, state.placement]);
 
     // Exit maximized mode with Escape.
     React.useEffect(() => {
@@ -541,24 +577,28 @@ function PanelFrame({
         frameRef.current,
         activeMode,
     );
-    const effectiveMaxWidth = viewportBounds
-        ? Math.min(computedMaxWidth, viewportBounds.width)
-        : computedMaxWidth;
-    const effectiveMaxHeight = viewportBounds
-        ? Math.min(computedMaxHeight, viewportBounds.height)
-        : computedMaxHeight;
+    const viewportW = viewportBounds?.width ?? computedMaxWidth;
+    const viewportH = viewportBounds?.height ?? computedMaxHeight;
+    const inlineParentW =
+        activeMode === "normal" && observedParentWidth && observedParentWidth > 0
+            ? Math.min(observedParentWidth, viewportW)
+            : computedMaxWidth;
+    const effectiveMaxWidth = isFloating
+        ? Math.max(0, viewportW - state.position.x)
+        : Math.min(inlineParentW, viewportW);
+    const effectiveMaxHeight = isFloating
+        ? Math.max(0, viewportH - state.position.y)
+        : Math.min(computedMaxHeight, viewportH);
 
-    const displayWidth =
-        !state.maximized && !state.minimized && currentSize.width !== undefined
-            ? clampPanelDimension(currentSize.width, DEFAULT_MIN_PANEL_WIDTH, effectiveMaxWidth)
-            : undefined;
-    const displayHeight =
-        !state.maximized &&
-        !state.minimized &&
-        !isDocked &&
-        currentSize.height !== undefined
-            ? clampPanelDimension(currentSize.height, DEFAULT_MIN_PANEL_HEIGHT, effectiveMaxHeight)
-            : undefined;
+    const clampedDisplaySize =
+        !state.maximized && !state.minimized
+            ? clampPanelSize(currentSize, {
+                  maxWidth: effectiveMaxWidth,
+                  maxHeight: effectiveMaxHeight,
+              })
+            : {};
+    const displayWidth = clampedDisplaySize.width;
+    const displayHeight = !isDocked ? clampedDisplaySize.height : undefined;
 
     const computeResizeResult = (
         gesture: ActiveResizeGesture,
@@ -578,40 +618,60 @@ function PanelFrame({
         let nextY = gesture.startPosition.y;
 
         if (hasE) {
+            const eastMaxWidth = isFloating
+                ? Math.max(0, gesture.maxWidth - gesture.startPosition.x)
+                : gesture.maxWidth;
             nextWidth = clampPanelDimension(
                 gesture.startWidth + dx,
                 DEFAULT_MIN_PANEL_WIDTH,
-                gesture.maxWidth,
+                eastMaxWidth,
             );
         } else if (hasW) {
-            const candidate = clampPanelDimension(
-                gesture.startWidth - dx,
-                DEFAULT_MIN_PANEL_WIDTH,
-                gesture.maxWidth,
-            );
             if (isFloating) {
-                nextX = gesture.startPosition.x + (gesture.startWidth - candidate);
+                const rightEdge = gesture.startPosition.x + gesture.startWidth;
+                const westMaxWidth = Math.max(0, rightEdge);
+                nextWidth = clampPanelDimension(
+                    gesture.startWidth - dx,
+                    DEFAULT_MIN_PANEL_WIDTH,
+                    westMaxWidth,
+                );
+                nextX = Math.max(0, rightEdge - nextWidth);
+            } else {
+                nextWidth = clampPanelDimension(
+                    gesture.startWidth - dx,
+                    DEFAULT_MIN_PANEL_WIDTH,
+                    gesture.maxWidth,
+                );
             }
-            nextWidth = candidate;
         }
 
         if (canResizeHeight) {
             if (hasS) {
+                const southMaxHeight = isFloating
+                    ? Math.max(0, gesture.maxHeight - gesture.startPosition.y)
+                    : gesture.maxHeight;
                 nextHeight = clampPanelDimension(
                     gesture.startHeight + dy,
                     DEFAULT_MIN_PANEL_HEIGHT,
-                    gesture.maxHeight,
+                    southMaxHeight,
                 );
             } else if (hasN) {
-                const candidate = clampPanelDimension(
-                    gesture.startHeight - dy,
-                    DEFAULT_MIN_PANEL_HEIGHT,
-                    gesture.maxHeight,
-                );
                 if (isFloating) {
-                    nextY = gesture.startPosition.y + (gesture.startHeight - candidate);
+                    const bottomEdge = gesture.startPosition.y + gesture.startHeight;
+                    const northMaxHeight = Math.max(0, bottomEdge);
+                    nextHeight = clampPanelDimension(
+                        gesture.startHeight - dy,
+                        DEFAULT_MIN_PANEL_HEIGHT,
+                        northMaxHeight,
+                    );
+                    nextY = Math.max(0, bottomEdge - nextHeight);
+                } else {
+                    nextHeight = clampPanelDimension(
+                        gesture.startHeight - dy,
+                        DEFAULT_MIN_PANEL_HEIGHT,
+                        gesture.maxHeight,
+                    );
                 }
-                nextHeight = candidate;
             }
         }
 
@@ -621,9 +681,7 @@ function PanelFrame({
             ...(canResizeHeight && (hasN || hasS) ? { height: nextHeight } : {}),
         };
 
-        const nextPos = isFloating
-            ? clampPanelPosition({ x: nextX, y: nextY }, nextWidth)
-            : gesture.startPosition;
+        const nextPos = isFloating ? { x: nextX, y: nextY } : gesture.startPosition;
 
         return { nextSize, nextPos };
     };
@@ -720,11 +778,10 @@ function PanelFrame({
             const step = event.shiftKey ? KEYBOARD_RESIZE_STEP_LARGE : KEYBOARD_RESIZE_STEP;
             const isRtl = getElementDirectionRtl(frameRef.current);
             const rect = frameRef.current?.getBoundingClientRect();
-            const bounds = getMaxSizeBounds(frameRef.current, activeMode);
 
             if (axis === "width") {
                 const currentW =
-                    currentSize.width ?? Math.round(rect?.width || frameRef.current?.offsetWidth || 320);
+                    displayWidth ?? Math.round(rect?.width || frameRef.current?.offsetWidth || 320);
                 let nextW: number | null = null;
                 const expandSign = activeMode === "right" ? (isRtl ? 1 : -1) : isRtl ? -1 : 1;
 
@@ -732,25 +789,25 @@ function PanelFrame({
                     nextW = clampPanelDimension(
                         currentW + expandSign * step,
                         DEFAULT_MIN_PANEL_WIDTH,
-                        bounds.maxWidth,
+                        effectiveMaxWidth,
                     );
                 } else if (event.key === "ArrowLeft") {
                     nextW = clampPanelDimension(
                         currentW - expandSign * step,
                         DEFAULT_MIN_PANEL_WIDTH,
-                        bounds.maxWidth,
+                        effectiveMaxWidth,
                     );
                 } else if (event.key === "Home") {
                     nextW = clampPanelDimension(
                         DEFAULT_MIN_PANEL_WIDTH,
                         DEFAULT_MIN_PANEL_WIDTH,
-                        bounds.maxWidth,
+                        effectiveMaxWidth,
                     );
                 } else if (event.key === "End") {
                     nextW = clampPanelDimension(
-                        bounds.maxWidth,
+                        effectiveMaxWidth,
                         DEFAULT_MIN_PANEL_WIDTH,
-                        bounds.maxWidth,
+                        effectiveMaxWidth,
                     );
                 }
 
@@ -761,13 +818,13 @@ function PanelFrame({
                 latestSizeRef.current = finalSize;
                 state.setSize(finalSize);
                 setResizeAnnouncement(
-                    `Panel width ${nextW} pixels. Minimum ${DEFAULT_MIN_PANEL_WIDTH}, maximum ${Math.round(bounds.maxWidth)}.`,
+                    `Panel width ${nextW} pixels. Minimum ${DEFAULT_MIN_PANEL_WIDTH}, maximum ${Math.round(effectiveMaxWidth)}.`,
                 );
                 const cb = callbacksRef.current?.onPanelResize;
                 if (cb) invokeCallback("resize", () => cb(finalSize));
             } else if (canResizeHeight) {
                 const currentH =
-                    currentSize.height ??
+                    displayHeight ??
                     Math.round(rect?.height || frameRef.current?.offsetHeight || 200);
                 let nextH: number | null = null;
 
@@ -775,25 +832,25 @@ function PanelFrame({
                     nextH = clampPanelDimension(
                         currentH + step,
                         DEFAULT_MIN_PANEL_HEIGHT,
-                        bounds.maxHeight,
+                        effectiveMaxHeight,
                     );
                 } else if (event.key === "ArrowUp") {
                     nextH = clampPanelDimension(
                         currentH - step,
                         DEFAULT_MIN_PANEL_HEIGHT,
-                        bounds.maxHeight,
+                        effectiveMaxHeight,
                     );
                 } else if (event.key === "Home") {
                     nextH = clampPanelDimension(
                         DEFAULT_MIN_PANEL_HEIGHT,
                         DEFAULT_MIN_PANEL_HEIGHT,
-                        bounds.maxHeight,
+                        effectiveMaxHeight,
                     );
                 } else if (event.key === "End") {
                     nextH = clampPanelDimension(
-                        bounds.maxHeight,
+                        effectiveMaxHeight,
                         DEFAULT_MIN_PANEL_HEIGHT,
-                        bounds.maxHeight,
+                        effectiveMaxHeight,
                     );
                 }
 
@@ -804,7 +861,7 @@ function PanelFrame({
                 latestSizeRef.current = finalSize;
                 state.setSize(finalSize);
                 setResizeAnnouncement(
-                    `Panel height ${nextH} pixels. Minimum ${DEFAULT_MIN_PANEL_HEIGHT}, maximum ${Math.round(bounds.maxHeight)}.`,
+                    `Panel height ${nextH} pixels. Minimum ${DEFAULT_MIN_PANEL_HEIGHT}, maximum ${Math.round(effectiveMaxHeight)}.`,
                 );
                 const cb = callbacksRef.current?.onPanelResize;
                 if (cb) invokeCallback("resize", () => cb(finalSize));

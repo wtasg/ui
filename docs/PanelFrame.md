@@ -78,6 +78,7 @@ function Example() {
 | `maximizable` | `boolean` | No | Allow expanding to fill the viewport, restoring prior placement on exit. |
 | `minimizable` | `boolean` | No | Allow collapsing the content body while keeping the header bar visible. |
 | `closeable` | `boolean` | No | Allow closing (hiding) the component. |
+| `resizable` | `boolean` | No | Allow user resizing of the panel via edge/corner handles and keyboard. |
 
 ## Subcomponents & Utilities
 
