@@ -15,8 +15,9 @@ Container and block-level components in `@wtasnorg/ui` support an opt-in `panel`
 | `maximizable`              | Expands to fill the viewport (`Escape` restores the prior placement).                             |
 | `minimizable`              | Collapses the panel to its topbar height (`h-auto self-start`) while keeping child state mounted. |
 | `closeable`                | Hides (`return null`) the panel cleanly.                                                          |
+| `resizable`                | Enables opt-in edge/corner and keyboard resizing (stored `size` persists across reloads).         |
 
-Passing `panel={true}` enables `floatable`, `maximizable`, `minimizable`, and `closeable` with default settings. Passing `panel={false}` or omitting it renders the component normally.
+Passing `panel={true}` enables `floatable`, `maximizable`, `minimizable`, and `closeable` with default settings (resizing remains opt-in). Passing `panel={false}` or omitting it renders the component normally.
 
 ## Components With Built-In `panel` Prop
 
@@ -87,6 +88,7 @@ Pass a `callbacks` object inside `panel` (or on `PanelFrame`) to hook into user 
             onPanelDockRight: () => {},
             onPanelDockInline: () => {},
             onPanelMove: (pos) => console.log("Moved to", pos),
+            onPanelResize: (size) => console.log("Resized to", size),
             onPanelError: (err, event) => console.error(event, err),
         },
     }}

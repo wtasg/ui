@@ -1,5 +1,5 @@
 import * as React from "react";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import {
     Accordion,
@@ -687,5 +687,610 @@ describe("Tier 2 & Tier 3 components with panel prop", () => {
         render(element);
         expect(screen.getByRole("button", { name: "Minimize panel" })).toBeTruthy();
         expect(screen.getByRole("button", { name: "Close panel" })).toBeTruthy();
+    });
+
+    it("keeps resizing opt-in and does not render handles for panel={true}", () => {
+        render(
+            <Card panel>
+                <div>Body</div>
+            </Card>,
+        );
+        expect(document.querySelectorAll("[data-panel-resize-handle]").length).toBe(0);
+    });
+
+    it("renders one keyboard-focusable separator per adjustable axis by mode", () => {
+        const { rerender } = render(
+            <PanelFrame title="Inline" resizable>
+                <div>Body</div>
+            </PanelFrame>,
+        );
+        expect(screen.getByRole("separator", { name: "Resize Inline width" })).toBeTruthy();
+        expect(screen.getByRole("separator", { name: "Resize Inline height" })).toBeTruthy();
+        expect(document.querySelectorAll("[role='separator']").length).toBe(2);
+
+        rerender(
+            <PanelFrame key="docked" title="Docked" fixed="right" resizable>
+                <div>Body</div>
+            </PanelFrame>,
+        );
+        expect(screen.getByRole("separator", { name: "Resize Docked width" })).toBeTruthy();
+        expect(screen.queryByRole("separator", { name: "Resize Docked height" })).toBeNull();
+        expect(document.querySelectorAll("[role='separator']").length).toBe(1);
+
+        rerender(
+            <PanelFrame key="maximized" title="Maximized" maximizable defaultMaximized resizable>
+                <div>Body</div>
+            </PanelFrame>,
+        );
+        expect(document.querySelectorAll("[data-panel-resize-handle]").length).toBe(0);
+
+        rerender(
+            <PanelFrame key="minimized" title="Minimized" minimizable defaultMinimized resizable>
+                <div>Body</div>
+            </PanelFrame>,
+        );
+        expect(document.querySelectorAll("[data-panel-resize-handle]").length).toBe(0);
+    });
+
+    it("supports keyboard resizing with Arrow, Shift+Arrow, Home, End and invokes onPanelResize", () => {
+        Object.defineProperty(window, "innerWidth", { value: 1000, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
+        const onPanelResize = vi.fn();
+
+        render(
+            <PanelFrame title="Inspector" resizable callbacks={{ onPanelResize }}>
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        const widthSep = screen.getByRole("separator", { name: "Resize Inspector width" });
+        const heightSep = screen.getByRole("separator", { name: "Resize Inspector height" });
+        const frame = document.querySelector("[data-panel-mode='normal']") as HTMLElement;
+
+        fireEvent.keyDown(widthSep, { key: "ArrowRight" });
+        expect(frame.style.width).toBe("336px");
+        expect(onPanelResize).toHaveBeenLastCalledWith({ width: 336 });
+
+        fireEvent.keyDown(widthSep, { key: "ArrowRight", shiftKey: true });
+        expect(frame.style.width).toBe("384px");
+        expect(onPanelResize).toHaveBeenLastCalledWith({ width: 384 });
+
+        fireEvent.keyDown(widthSep, { key: "Home" });
+        expect(frame.style.width).toBe("200px");
+
+        fireEvent.keyDown(widthSep, { key: "End" });
+        expect(frame.style.width).toBe("1000px");
+
+        fireEvent.keyDown(heightSep, { key: "ArrowDown" });
+        expect(frame.style.height).toBe("216px");
+        expect(onPanelResize).toHaveBeenLastCalledWith({ width: 1000, height: 216 });
+    });
+
+    it("retains stored height across docked mode and persists on resize completion", () => {
+        Object.defineProperty(window, "innerWidth", { value: 1000, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
+        const key = "panel-resize-persist-test";
+        window.localStorage.clear();
+
+        render(
+            <PanelFrame
+                title="Dockable"
+                fixed="right"
+                defaultPlacement="normal"
+                resizable
+                persistenceKey={key}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        const frame = document.querySelector("[data-panel-mode='normal']") as HTMLElement;
+        fireEvent.keyDown(screen.getByRole("separator", { name: "Resize Dockable width" }), {
+            key: "ArrowRight",
+        });
+        fireEvent.keyDown(screen.getByRole("separator", { name: "Resize Dockable height" }), {
+            key: "ArrowDown",
+        });
+        expect(frame.style.width).toBe("336px");
+        expect(frame.style.height).toBe("216px");
+
+        // Dock right: height is not applied while docked, but stored height is retained
+        fireEvent.click(screen.getByRole("button", { name: "Pin to right" }));
+        const dockedFrame = document.querySelector("[data-panel-mode='right']") as HTMLElement;
+        expect(dockedFrame.style.width).toBe("336px");
+        expect(dockedFrame.style.height).toBe("");
+
+        // Unpin back to normal: height returns
+        fireEvent.click(screen.getByRole("button", { name: "Unpin from right" }));
+        const restoredFrame = document.querySelector("[data-panel-mode='normal']") as HTMLElement;
+        expect(restoredFrame.style.width).toBe("336px");
+        expect(restoredFrame.style.height).toBe("216px");
+
+        const saved = JSON.parse(window.localStorage.getItem(key) ?? "{}");
+        expect(saved.size).toEqual({ width: 336, height: 216 });
+    });
+
+    it("supports pointer resizing and restores size on Escape cancellation", () => {
+        Object.defineProperty(window, "innerWidth", { value: 1000, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
+        const onPanelResize = vi.fn();
+
+        render(
+            <PanelFrame
+                title="Floating"
+                floatable
+                defaultPlacement="floating"
+                resizable
+                callbacks={{ onPanelResize }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        const frame = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+        const handle = document.querySelector("[data-panel-resize-handle='e']") as HTMLElement;
+
+        fireEvent.pointerDown(handle, { button: 0, pointerId: 1, clientX: 320, clientY: 100 });
+        fireEvent.pointerMove(handle, { pointerId: 1, clientX: 420, clientY: 100 });
+        expect(frame.style.width).toBe("420px");
+        expect(onPanelResize).not.toHaveBeenCalled();
+
+        // Escape cancels active resize gesture without calling onPanelResize
+        fireEvent.keyDown(window, { key: "Escape" });
+        expect(frame.style.width).toBe("");
+        expect(onPanelResize).not.toHaveBeenCalled();
+
+        // Complete a second drag
+        fireEvent.pointerDown(handle, { button: 0, pointerId: 2, clientX: 320, clientY: 100 });
+        fireEvent.pointerMove(handle, { pointerId: 2, clientX: 400, clientY: 100 });
+        fireEvent.pointerUp(handle, { pointerId: 2, clientX: 400, clientY: 100 });
+        expect(frame.style.width).toBe("400px");
+        expect(onPanelResize).toHaveBeenCalledWith({ width: 400 });
+    });
+
+    it("prevents nested resizable panel gestures from bubbling to outer panel", () => {
+        Object.defineProperty(window, "innerWidth", { value: 1000, configurable: true });
+        const outerResize = vi.fn();
+        const innerResize = vi.fn();
+
+        render(
+            <PanelFrame title="Outer" resizable callbacks={{ onPanelResize: outerResize }}>
+                <PanelFrame title="Inner" resizable callbacks={{ onPanelResize: innerResize }}>
+                    <div>Nested content</div>
+                </PanelFrame>
+            </PanelFrame>,
+        );
+
+        fireEvent.keyDown(screen.getByRole("separator", { name: "Resize Inner width" }), {
+            key: "ArrowRight",
+        });
+        expect(innerResize).toHaveBeenCalledTimes(1);
+        expect(outerResize).not.toHaveBeenCalled();
+    });
+
+    it("shows destructive Toast notification when async onPanelResize rejects", async () => {
+        render(
+            <PanelFrame
+                title="Resize fail"
+                resizable
+                callbacks={{
+                    onPanelResize: async () => {
+                        throw new Error("Resize save failed");
+                    },
+                }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        fireEvent.keyDown(screen.getByRole("separator", { name: "Resize Resize fail width" }), {
+            key: "ArrowRight",
+        });
+
+        expect(await screen.findByText("Panel action failed")).toBeTruthy();
+        expect(screen.getByText("Resize save failed")).toBeTruthy();
+    });
+
+    it("clamps floating resize growth to viewport boundaries and anchors opposite edges", () => {
+        Object.defineProperty(window, "innerWidth", { value: 1000, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 600, configurable: true });
+        const onPanelResize = vi.fn();
+
+        const { unmount } = render(
+            <PanelFrame
+                title="EastSouth"
+                floatable
+                defaultPlacement="floating"
+                defaultPosition={{ x: 800, y: 400 }}
+                resizable
+                callbacks={{ onPanelResize }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        let frame = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+        const seHandle = document.querySelector("[data-panel-resize-handle='se']") as HTMLElement;
+        fireEvent.pointerDown(seHandle, { button: 0, pointerId: 1, clientX: 1000, clientY: 600 });
+        fireEvent.pointerMove(seHandle, { pointerId: 1, clientX: 1400, clientY: 900 });
+        fireEvent.pointerUp(seHandle, { pointerId: 1, clientX: 1400, clientY: 900 });
+        // Mount clamp shifts x=800 to 680 (using fallback width 320); east/south stay within viewport
+        const left = Number.parseInt(frame.style.left, 10);
+        const top = Number.parseInt(frame.style.top, 10);
+        const width = Number.parseInt(frame.style.width, 10);
+        const height = Number.parseInt(frame.style.height, 10);
+        expect(left + width).toBe(1000);
+        expect(top + height).toBe(600);
+        unmount();
+
+        // West and north edges keep opposite edges anchored
+        render(
+            <PanelFrame
+                title="WestNorth"
+                floatable
+                defaultPlacement="floating"
+                defaultPosition={{ x: 300, y: 200 }}
+                resizable
+                callbacks={{ onPanelResize }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+        frame = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+        const nwHandle = document.querySelector("[data-panel-resize-handle='nw']") as HTMLElement;
+        // default fallback size in jsdom is 320x200 -> rightEdge = 620, bottomEdge = 400
+        fireEvent.pointerDown(nwHandle, { button: 0, pointerId: 2, clientX: 300, clientY: 200 });
+        fireEvent.pointerMove(nwHandle, { pointerId: 2, clientX: -200, clientY: -200 });
+        fireEvent.pointerUp(nwHandle, { pointerId: 2, clientX: -200, clientY: -200 });
+        expect(frame.style.left).toBe("0px");
+        expect(frame.style.top).toBe("0px");
+        expect(frame.style.width).toBe("620px");
+        expect(frame.style.height).toBe("400px");
+    });
+
+    it("re-clamps inline panel when parent shrinks and starts keyboard resize from displayed width", () => {
+        Object.defineProperty(window, "innerWidth", { value: 1000, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
+        const onPanelResize = vi.fn();
+
+        const observers: Array<ResizeObserverCallback> = [];
+        const OriginalResizeObserver = globalThis.ResizeObserver;
+        globalThis.ResizeObserver = class {
+            constructor(cb: ResizeObserverCallback) {
+                observers.push(cb);
+            }
+            observe() {}
+            unobserve() {}
+            disconnect() {}
+        } as unknown as typeof ResizeObserver;
+
+        try {
+            render(
+                <div data-testid="parent">
+                    <PanelFrame title="InlineClamp" resizable callbacks={{ onPanelResize }}>
+                        <div>Body</div>
+                    </PanelFrame>
+                </div>,
+            );
+
+            const frame = document.querySelector("[data-panel-mode='normal']") as HTMLElement;
+            const widthSep = screen.getByRole("separator", { name: "Resize InlineClamp width" });
+
+            // Grow stored width to 600 via Shift+ArrowRight/End
+            fireEvent.keyDown(widthSep, { key: "ArrowRight", shiftKey: true }); // 368
+            fireEvent.keyDown(widthSep, { key: "ArrowRight", shiftKey: true }); // 416
+            fireEvent.keyDown(widthSep, { key: "ArrowRight", shiftKey: true }); // 464
+            fireEvent.keyDown(widthSep, { key: "ArrowRight", shiftKey: true }); // 512
+            expect(frame.style.width).toBe("512px");
+
+            // Parent shrinks to 400px without a window resize event
+            act(() => {
+                observers.forEach((cb) =>
+                    cb(
+                        [{ contentRect: { width: 400 } } as ResizeObserverEntry],
+                        {} as ResizeObserver,
+                    ),
+                );
+            });
+            expect(frame.style.width).toBe("400px");
+
+            // Keyboard ArrowLeft starts from displayed 400px -> 384px (not 496px)
+            fireEvent.keyDown(widthSep, { key: "ArrowLeft" });
+            expect(frame.style.width).toBe("384px");
+            expect(onPanelResize).toHaveBeenLastCalledWith({ width: 384 });
+        } finally {
+            globalThis.ResizeObserver = OriginalResizeObserver;
+        }
+    });
+
+    it("cancels an active resize gesture when mode or resizable flag changes", () => {
+        Object.defineProperty(window, "innerWidth", { value: 1000, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
+        const onPanelResize = vi.fn();
+
+        const { rerender } = render(
+            <PanelFrame
+                title="CancelOnMode"
+                floatable
+                maximizable
+                defaultPlacement="floating"
+                resizable
+                callbacks={{ onPanelResize }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        const frame = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+        const handle = document.querySelector("[data-panel-resize-handle='e']") as HTMLElement;
+        fireEvent.pointerDown(handle, { button: 0, pointerId: 1, clientX: 320, clientY: 100 });
+        fireEvent.pointerMove(handle, { pointerId: 1, clientX: 460, clientY: 100 });
+        expect(frame.style.width).toBe("460px");
+
+        // Maximize during active drag -> cancels gesture
+        rerender(
+            <PanelFrame
+                title="CancelOnMode"
+                floatable
+                maximizable
+                defaultPlacement="floating"
+                maximized
+                resizable
+                callbacks={{ onPanelResize }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        // Return from maximize -> stale 460px preview must be gone
+        rerender(
+            <PanelFrame
+                title="CancelOnMode"
+                floatable
+                maximizable
+                defaultPlacement="floating"
+                maximized={false}
+                resizable
+                callbacks={{ onPanelResize }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+        const restored = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+        expect(restored.style.width).toBe("");
+        expect(onPanelResize).not.toHaveBeenCalled();
+    });
+
+    it("reverses keyboard width resize direction in RTL layouts", () => {
+        Object.defineProperty(window, "innerWidth", { value: 1000, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
+        const onPanelResize = vi.fn();
+
+        render(
+            <div dir="rtl">
+                <PanelFrame title="RtlPanel" resizable callbacks={{ onPanelResize }}>
+                    <div>Body</div>
+                </PanelFrame>
+            </div>,
+        );
+
+        const frame = document.querySelector("[data-panel-mode='normal']") as HTMLElement;
+        const origGetComputedStyle = window.getComputedStyle;
+        const spy = vi.spyOn(window, "getComputedStyle").mockImplementation((el) => {
+            const style = origGetComputedStyle(el);
+            if (el === frame) {
+                return { ...style, direction: "rtl" } as CSSStyleDeclaration;
+            }
+            return style;
+        });
+
+        try {
+            const widthSep = screen.getByRole("separator", { name: "Resize RtlPanel width" });
+            // In RTL inline mode, ArrowLeft expands width from the inline-end (left) edge
+            fireEvent.keyDown(widthSep, { key: "ArrowLeft" });
+            expect(frame.style.width).toBe("336px");
+            expect(onPanelResize).toHaveBeenLastCalledWith({ width: 336 });
+        } finally {
+            spy.mockRestore();
+        }
+    });
+
+    it("commits final position when west/north pointerUp differs from last pointerMove and does not persist on move", () => {
+        Object.defineProperty(window, "innerWidth", { value: 1000, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
+        const key = "panel-west-north-pointerup-test";
+        window.localStorage.clear();
+        const setItemSpy = vi.spyOn(Storage.prototype, "setItem");
+
+        try {
+            render(
+                <PanelFrame
+                    title="WestNorthSync"
+                    floatable
+                    defaultPlacement="floating"
+                    defaultPosition={{ x: 300, y: 200 }}
+                    resizable
+                    persistenceKey={key}
+                >
+                    <div>Body</div>
+                </PanelFrame>,
+            );
+
+            setItemSpy.mockClear();
+            const frame = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+            const wHandle = document.querySelector("[data-panel-resize-handle='w']") as HTMLElement;
+
+            // default fallback width is 320 -> rightEdge = 620
+            fireEvent.pointerDown(wHandle, { button: 0, pointerId: 1, clientX: 300, clientY: 250 });
+            fireEvent.pointerMove(wHandle, { pointerId: 1, clientX: 200, clientY: 250 });
+            expect(frame.style.left).toBe("200px");
+            expect(frame.style.width).toBe("420px");
+            expect(setItemSpy).not.toHaveBeenCalled();
+
+            // pointerUp lands at clientX=100 (different from last pointerMove)
+            fireEvent.pointerUp(wHandle, { pointerId: 1, clientX: 100, clientY: 250 });
+            expect(frame.style.left).toBe("100px");
+            expect(frame.style.width).toBe("520px");
+            expect(
+                Number.parseInt(frame.style.left, 10) + Number.parseInt(frame.style.width, 10),
+            ).toBe(620);
+            expect(setItemSpy).toHaveBeenCalled();
+        } finally {
+            setItemSpy.mockRestore();
+        }
+    });
+
+    it("restores original floating position when placement changes during a west/north resize", () => {
+        Object.defineProperty(window, "innerWidth", { value: 1000, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
+        const onPanelResize = vi.fn();
+
+        const { rerender } = render(
+            <PanelFrame
+                title="PlacementCancel"
+                floatable
+                placement="floating"
+                defaultPosition={{ x: 300, y: 200 }}
+                resizable
+                callbacks={{ onPanelResize }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        const frame = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+        const nwHandle = document.querySelector("[data-panel-resize-handle='nw']") as HTMLElement;
+
+        fireEvent.pointerDown(nwHandle, { button: 0, pointerId: 1, clientX: 300, clientY: 200 });
+        fireEvent.pointerMove(nwHandle, { pointerId: 1, clientX: 150, clientY: 120 });
+        expect(frame.style.left).toBe("150px");
+        expect(frame.style.top).toBe("120px");
+
+        // Switch placement to normal during active west/north resize
+        rerender(
+            <PanelFrame
+                title="PlacementCancel"
+                floatable
+                placement="normal"
+                defaultPosition={{ x: 300, y: 200 }}
+                resizable
+                callbacks={{ onPanelResize }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        // Return to floating -> original position (300, 200) must be intact
+        rerender(
+            <PanelFrame
+                title="PlacementCancel"
+                floatable
+                placement="floating"
+                defaultPosition={{ x: 300, y: 200 }}
+                resizable
+                callbacks={{ onPanelResize }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+        const restored = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+        expect(restored.style.left).toBe("300px");
+        expect(restored.style.top).toBe("200px");
+        expect(restored.style.width).toBe("");
+        expect(onPanelResize).not.toHaveBeenCalled();
+    });
+
+    it("constrains inline keyboard and pointer height resizing to parent height", () => {
+        Object.defineProperty(window, "innerWidth", { value: 1000, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
+        const onPanelResize = vi.fn();
+
+        const observers: Array<ResizeObserverCallback> = [];
+        const OriginalResizeObserver = globalThis.ResizeObserver;
+        globalThis.ResizeObserver = class {
+            constructor(cb: ResizeObserverCallback) {
+                observers.push(cb);
+            }
+            observe() {}
+            unobserve() {}
+            disconnect() {}
+        } as unknown as typeof ResizeObserver;
+
+        try {
+            render(
+                <div data-testid="parent">
+                    <PanelFrame title="InlineHeight" resizable callbacks={{ onPanelResize }}>
+                        <div>Body</div>
+                    </PanelFrame>
+                </div>,
+            );
+
+            const frame = document.querySelector("[data-panel-mode='normal']") as HTMLElement;
+            const heightSep = screen.getByRole("separator", {
+                name: "Resize InlineHeight height",
+            });
+
+            act(() => {
+                observers.forEach((cb) =>
+                    cb(
+                        [{ contentRect: { width: 600, height: 300 } } as ResizeObserverEntry],
+                        {} as ResizeObserver,
+                    ),
+                );
+            });
+
+            fireEvent.keyDown(heightSep, { key: "End" });
+            expect(frame.style.height).toBe("300px");
+            expect(onPanelResize).toHaveBeenLastCalledWith({ height: 300 });
+
+            const sHandle = document.querySelector("[data-panel-resize-handle='s']") as HTMLElement;
+            fireEvent.pointerDown(sHandle, {
+                button: 0,
+                pointerId: 1,
+                clientX: 100,
+                clientY: 300,
+            });
+            fireEvent.pointerMove(sHandle, {
+                pointerId: 1,
+                clientX: 100,
+                clientY: 650,
+            });
+            fireEvent.pointerUp(sHandle, {
+                pointerId: 1,
+                clientX: 100,
+                clientY: 650,
+            });
+            expect(frame.style.height).toBe("300px");
+        } finally {
+            globalThis.ResizeObserver = OriginalResizeObserver;
+        }
+    });
+
+    it("provides non-overlapping 24px pointer targets for resize handles", () => {
+        render(
+            <PanelFrame title="Targets" floatable defaultPlacement="floating" resizable>
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        const widthHandle = document.querySelector("[data-panel-resize-handle='e']") as HTMLElement;
+        expect(widthHandle.className).toContain("w-6");
+        expect(widthHandle.className).toContain("top-3");
+        expect(widthHandle.className).toContain("bottom-3");
+
+        const bottomHandle = document.querySelector(
+            "[data-panel-resize-handle='s']",
+        ) as HTMLElement;
+        expect(bottomHandle.className).toContain("h-6");
+        expect(bottomHandle.className).toContain("start-3");
+        expect(bottomHandle.className).toContain("end-3");
+
+        for (const corner of ["ne", "nw", "se", "sw"]) {
+            const cornerHandle = document.querySelector(
+                `[data-panel-resize-handle='${corner}']`,
+            ) as HTMLElement;
+            expect(cornerHandle.className).toContain("h-6");
+            expect(cornerHandle.className).toContain("w-6");
+        }
     });
 });

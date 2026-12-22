@@ -311,3 +311,39 @@ export const WithLayers: Story = {
         </PanelDockProvider>
     ),
 };
+
+export const Resizable: Story = {
+    args: {
+        title: "Resizable Inspector",
+        floatable: true,
+        fixed: "right",
+        defaultPlacement: "normal",
+        maximizable: true,
+        minimizable: true,
+        closeable: true,
+        resizable: true,
+        frameClassName: "w-80",
+        children: (
+            <div className="p-4 text-sm text-neutral-600 dark:text-neutral-300">
+                Drag the inline-end edge, bottom edge, or bottom-end corner to resize. Focus a
+                resize separator and use Arrow keys, Shift+Arrow, Home, or End.
+            </div>
+        ),
+    },
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        const widthHandle = canvas.getByRole("separator", {
+            name: "Resize Resizable Inspector width",
+        });
+        await expect(widthHandle).toBeVisible();
+        await expect(
+            canvas.getByRole("separator", { name: "Resize Resizable Inspector height" }),
+        ).toBeVisible();
+
+        widthHandle.focus();
+        await userEvent.keyboard("{ArrowRight}");
+        const frame = canvasElement.querySelector("[data-panel-mode='normal']") as HTMLElement;
+        await expect(frame).not.toBeNull();
+        await expect(Number.parseInt(frame.style.width, 10)).toBeGreaterThan(0);
+    },
+};

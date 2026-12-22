@@ -1,6 +1,12 @@
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { clampPanelPosition, hasAnyPanelFlag, usePanelState } from "@repo/ui/hooks/usePanelState";
+import {
+    clampPanelDimension,
+    clampPanelPosition,
+    clampPanelSize,
+    hasAnyPanelFlag,
+    usePanelState,
+} from "@repo/ui/hooks/usePanelState";
 
 describe("hasAnyPanelFlag", () => {
     it("returns false for undefined, false, or empty object", () => {
@@ -312,5 +318,35 @@ describe("usePanelState", () => {
         } finally {
             vi.stubGlobal("window", originalWindow);
         }
+    });
+
+    it("recognizes resizable in hasAnyPanelFlag and persists/rehydrates size", () => {
+        expect(hasAnyPanelFlag({ resizable: true })).toBe(true);
+
+        const key = "test-panel-size-state";
+        const { result, unmount } = renderHook(() =>
+            usePanelState({ persistenceKey: key, resizable: true }),
+        );
+
+        act(() => {
+            result.current.setSize({ width: 420, height: 310 });
+        });
+        unmount();
+
+        const { result: rehydrated } = renderHook(() =>
+            usePanelState({ persistenceKey: key, resizable: true }),
+        );
+        expect(rehydrated.current.size).toEqual({ width: 420, height: 310 });
+    });
+
+    it("clamps panel dimensions and sizes safely", () => {
+        expect(clampPanelDimension(100, 200, 600)).toBe(200);
+        expect(clampPanelDimension(750, 200, 600)).toBe(600);
+        expect(clampPanelDimension(350, 200, 600)).toBe(350);
+        expect(clampPanelDimension(300, 250, 180)).toBe(180);
+
+        expect(
+            clampPanelSize({ width: 100, height: 900 }, { maxWidth: 800, maxHeight: 500 }),
+        ).toEqual({ width: 200, height: 500 });
     });
 });

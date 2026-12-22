@@ -109,11 +109,12 @@ export default function PanelsDemoPage({ renderCodeBlock }: PanelsDemoPageProps)
                 <Grid cols={3} gap="default">
                     <Card
                         panel={{
-                            title: "Floating Card (all flags)",
+                            title: "Floating Card (all flags + resizable)",
                             floatable: true,
                             maximizable: true,
                             minimizable: true,
                             closeable: true,
+                            resizable: true,
                             closed: cardClosed,
                             onClosedChange: setCardClosed,
                         }}
@@ -124,8 +125,8 @@ export default function PanelsDemoPage({ renderCodeBlock }: PanelsDemoPageProps)
                             <CardDescription>Monthly recurring revenue</CardDescription>
                         </CardHeader>
                         <CardContent className="pt-2 text-sm text-neutral-600">
-                            Click Float to detach and drag by the header bar, or press Escape to
-                            exit maximize.
+                            Click Float to detach and drag by the header bar, resize from edges or
+                            corners (or with Arrow keys), or press Escape to exit maximize.
                         </CardContent>
                     </Card>
 

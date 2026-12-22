@@ -6327,6 +6327,12 @@
               "type": "boolean",
               "required": false,
               "description": "Allow closing (hiding) the component."
+            },
+            {
+              "name": "resizable",
+              "type": "boolean",
+              "required": false,
+              "description": "Allow user resizing of the panel via edge/corner handles and keyboard."
             }
           ],
           "inheritsDomAttributes": false

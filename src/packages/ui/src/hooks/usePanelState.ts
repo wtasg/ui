@@ -9,6 +9,11 @@ export interface PanelPosition {
     y: number;
 }
 
+export interface PanelSize {
+    width?: number;
+    height?: number;
+}
+
 export type PanelEventName =
     | "minimize"
     | "maximize"
@@ -18,7 +23,8 @@ export type PanelEventName =
     | "dockLeft"
     | "dockRight"
     | "dockInline"
-    | "move";
+    | "move"
+    | "resize";
 
 export type PanelRestoreSource = "minimized" | "maximized" | "closed";
 
@@ -41,6 +47,8 @@ export interface PanelCallbacks {
     onPanelDockInline?: () => void | Promise<void>;
     /** Fired when dragging finishes with the final floating position. */
     onPanelMove?: (position: PanelPosition) => void | Promise<void>;
+    /** Fired when resizing finishes with the final panel size. */
+    onPanelResize?: (size: PanelSize) => void | Promise<void>;
     /** Optional hook invoked alongside the built-in error Toast notification. */
     onPanelError?: (error: unknown, event: PanelEventName) => void;
 }
@@ -56,6 +64,8 @@ export interface PanelFlags {
     minimizable?: boolean;
     /** Allow closing (hiding) the component. */
     closeable?: boolean;
+    /** Allow user resizing of the panel via edge/corner handles and keyboard. */
+    resizable?: boolean;
 }
 
 export interface PanelStateOptions extends PanelFlags {
@@ -86,9 +96,14 @@ interface PersistedPanelState {
     minimized?: boolean;
     closed?: boolean;
     position?: PanelPosition;
+    size?: PanelSize;
 }
 
 const DEFAULT_POSITION: PanelPosition = { x: 24, y: 24 };
+
+function isValidSizeValue(value: unknown): value is number {
+    return typeof value === "number" && Number.isFinite(value) && value > 0;
+}
 
 function isValidPlacement(value: unknown): value is PanelPlacement {
     return value === "normal" || value === "floating" || value === "left" || value === "right";
@@ -118,6 +133,15 @@ function readPersistedState(key: string | undefined): PersistedPanelState | null
                 y: (parsed.position as PanelPosition).y,
             };
         }
+        if (parsed.size && typeof parsed.size === "object") {
+            const rawSize = parsed.size as Record<string, unknown>;
+            const nextSize: PanelSize = {};
+            if (isValidSizeValue(rawSize.width)) nextSize.width = rawSize.width;
+            if (isValidSizeValue(rawSize.height)) nextSize.height = rawSize.height;
+            if (nextSize.width !== undefined || nextSize.height !== undefined) {
+                next.size = nextSize;
+            }
+        }
         return next;
     } catch {
         return null;
@@ -142,8 +166,53 @@ export function hasAnyPanelFlag(flags?: PanelFlags | boolean): boolean {
         flags.fixed === "right" ||
         flags.maximizable ||
         flags.minimizable ||
-        flags.closeable,
+        flags.closeable ||
+        flags.resizable,
     );
+}
+
+export const DEFAULT_MIN_PANEL_WIDTH = 200;
+export const DEFAULT_MIN_PANEL_HEIGHT = 120;
+
+export interface PanelSizeConstraints {
+    minWidth?: number;
+    maxWidth?: number;
+    minHeight?: number;
+    maxHeight?: number;
+}
+
+/**
+ * Clamp a panel dimension within min/max bounds, ensuring min never exceeds max.
+ */
+export function clampPanelDimension(value: number, min: number, max: number): number {
+    const effectiveMax = Math.max(0, max);
+    const effectiveMin = Math.min(Math.max(0, min), effectiveMax);
+    return Math.round(Math.min(Math.max(effectiveMin, value), effectiveMax));
+}
+
+/**
+ * Clamp a panel size object within optional min/max constraints.
+ */
+export function clampPanelSize(
+    size: PanelSize,
+    constraints: PanelSizeConstraints = {},
+): PanelSize {
+    const next: PanelSize = {};
+    if (size.width !== undefined) {
+        const minW = constraints.minWidth ?? DEFAULT_MIN_PANEL_WIDTH;
+        const maxW =
+            constraints.maxWidth ??
+            (typeof window !== "undefined" ? window.innerWidth : Math.max(size.width, minW));
+        next.width = clampPanelDimension(size.width, minW, maxW);
+    }
+    if (size.height !== undefined) {
+        const minH = constraints.minHeight ?? DEFAULT_MIN_PANEL_HEIGHT;
+        const maxH =
+            constraints.maxHeight ??
+            (typeof window !== "undefined" ? window.innerHeight : Math.max(size.height, minH));
+        next.height = clampPanelDimension(size.height, minH, maxH);
+    }
+    return next;
 }
 
 /**
@@ -197,6 +266,7 @@ export function usePanelState(options: PanelStateOptions = {}) {
         React.useState<boolean>(defaultMinimized);
     const [uncontrolledClosed, setUncontrolledClosed] = React.useState<boolean>(defaultClosed);
     const [position, setPositionState] = React.useState<PanelPosition>(defaultPosition);
+    const [size, setSizeState] = React.useState<PanelSize>({});
     const [rehydratedKey, setRehydratedKey] = React.useState<string | undefined>(undefined);
 
     // Rehydrate persisted state after mount to avoid SSR/client hydration mismatches.
@@ -222,6 +292,9 @@ export function usePanelState(options: PanelStateOptions = {}) {
             if (persisted.position !== undefined) {
                 setPositionState(persisted.position);
             }
+            if (persisted.size !== undefined) {
+                setSizeState(persisted.size);
+            }
         }
         setRehydratedKey(persistenceKey);
     }, [
@@ -241,14 +314,18 @@ export function usePanelState(options: PanelStateOptions = {}) {
 
     React.useEffect(() => {
         if (!persistenceKey || rehydratedKey !== persistenceKey) return;
-        writePersistedState(persistenceKey, {
+        const payload: PersistedPanelState = {
             placement,
             maximized,
             minimized,
             closed,
             position,
-        });
-    }, [persistenceKey, rehydratedKey, placement, maximized, minimized, closed, position]);
+        };
+        if (size.width !== undefined || size.height !== undefined) {
+            payload.size = size;
+        }
+        writePersistedState(persistenceKey, payload);
+    }, [persistenceKey, rehydratedKey, placement, maximized, minimized, closed, position, size]);
 
     const setPlacement = React.useCallback(
         (next: PanelPlacement) => {
@@ -366,18 +443,24 @@ export function usePanelState(options: PanelStateOptions = {}) {
         setPositionState(next);
     }, []);
 
+    const setSize = React.useCallback((next: PanelSize) => {
+        setSizeState(next);
+    }, []);
+
     return {
         placement,
         maximized,
         minimized,
         closed,
         position,
+        size,
         isDetached: maximized || placement !== "normal",
         setPlacement,
         setMaximized,
         setMinimized,
         setClosed,
         setPosition,
+        setSize,
         toggleFloat,
         dock,
         toggleMaximize,
