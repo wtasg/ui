@@ -9123,7 +9123,7 @@
         {
           "name": "formatBillingDate",
           "kind": "utility",
-          "description": "Format a subscription or invoice date as a localized human-readable string. Invalid dates render as an em dash."
+          "description": "Format a subscription or invoice date as a localized human-readable string. Numeric values are interpreted as Unix timestamps in seconds, matching Stripe. Invalid dates render as an em dash."
         }
       ],
       "types": [

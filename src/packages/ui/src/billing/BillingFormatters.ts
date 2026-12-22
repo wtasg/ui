@@ -100,16 +100,31 @@ function toBillingDate(value: string | number | Date): Date {
     if (value instanceof Date) {
         return value;
     }
+    if (typeof value === "number") {
+        // Stripe timestamps are Unix seconds rather than milliseconds.
+        return new Date(value * 1000);
+    }
     if (typeof value === "string" && ISO_DATE_ONLY_PATTERN.test(value)) {
         const [year = 1970, month = 1, day = 1] = value.split("-").map(Number);
-        return new Date(year, month - 1, day);
+        const date = new Date(0);
+        date.setFullYear(year, month - 1, day);
+        date.setHours(0, 0, 0, 0);
+        if (
+            date.getFullYear() !== year ||
+            date.getMonth() !== month - 1 ||
+            date.getDate() !== day
+        ) {
+            return new Date(Number.NaN);
+        }
+        return date;
     }
     return new Date(value);
 }
 
 /**
  * Format a subscription or invoice date as a localized human-readable string.
- * Invalid dates render as an em dash.
+ * Numeric values are interpreted as Unix timestamps in seconds, matching
+ * Stripe. Invalid dates render as an em dash.
  */
 export function formatBillingDate(
     value: string | number | Date,

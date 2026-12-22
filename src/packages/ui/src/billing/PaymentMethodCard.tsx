@@ -12,11 +12,14 @@ export type PaymentMethodBrand =
     | "visa"
     | "mastercard"
     | "amex"
+    | "american_express"
     | "discover"
     | "diners"
     | "jcb"
     | "unionpay"
     | "link"
+    | "cartes_bancaires"
+    | "eftpos_au"
     | "unknown";
 
 /** Payment method details rendered inside {@link PaymentMethodCard}. */
@@ -59,11 +62,14 @@ const brandLabels: Record<PaymentMethodBrand, string> = {
     visa: "Visa",
     mastercard: "Mastercard",
     amex: "American Express",
+    american_express: "American Express",
     discover: "Discover",
     diners: "Diners Club",
     jcb: "JCB",
     unionpay: "UnionPay",
     link: "Link",
+    cartes_bancaires: "Cartes Bancaires",
+    eftpos_au: "Eftpos Australia",
     unknown: "Card",
 };
 
@@ -81,7 +87,7 @@ function formatExpiry(month: number, year: number): string {
  */
 const PaymentMethodCard = React.forwardRef<HTMLDivElement, PaymentMethodCardProps>(
     ({ paymentMethod, onSetDefault, onEdit, onRemove, actions, className, ...props }, ref) => {
-        const brandLabel = brandLabels[paymentMethod.brand];
+        const brandLabel = brandLabels[paymentMethod.brand] ?? brandLabels.unknown;
         const methodLabel = `${brandLabel} ending in ${paymentMethod.last4}`;
         const showSetDefault = onSetDefault !== undefined && !paymentMethod.isDefault;
 

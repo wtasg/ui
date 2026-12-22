@@ -55,7 +55,7 @@ Format a billing interval with an optional repetition count, such as \`"month"\`
 
 _Utility_
 
-Format a subscription or invoice date as a localized human-readable string. Invalid dates render as an em dash.
+Format a subscription or invoice date as a localized human-readable string. Numeric values are interpreted as Unix timestamps in seconds, matching Stripe. Invalid dates render as an em dash.
 
 
 ## Types

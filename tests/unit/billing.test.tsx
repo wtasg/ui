@@ -53,8 +53,9 @@ describe("billing formatters", () => {
         expect(formatBillingInterval("month", -2)).toBe("month");
 
         expect(formatBillingDate("2026-12-22")).toBe("Dec 22, 2026");
+        expect(formatBillingDate("2026-02-31")).toBe("—");
         expect(formatBillingDate(new Date(2026, 0, 5))).toBe("Jan 5, 2026");
-        expect(formatBillingDate(Date.UTC(2026, 5, 15, 12))).toContain("2026");
+        expect(formatBillingDate(Date.UTC(2026, 5, 15, 12) / 1000)).toContain("2026");
         expect(formatBillingDate("not-a-date")).toBe("—");
         expect(
             formatBillingDate("2026-12-22", "en-US", {
@@ -616,8 +617,17 @@ describe("UsageMeter", () => {
                 formatValue={(value) => `${value}`}
             />,
         );
-        expect(screen.getByText("0 used")).toBeTruthy();
-        expect(screen.queryByRole("progressbar")).toBeNull();
+        expect(screen.getByText("Within limit")).toBeTruthy();
+        expect(screen.getByText("0%")).toBeTruthy();
+        expect(screen.getByText("0 of 0")).toBeTruthy();
+        expect(screen.getByRole("progressbar")).toBeTruthy();
+
+        rerender(
+            <UsageMeter label="Requests" used={3} limit={0} formatValue={(value) => `${value}`} />,
+        );
+        expect(screen.getByText("Over limit")).toBeTruthy();
+        expect(screen.getByText("3 of 0")).toBeTruthy();
+        expect(screen.getByText("3 over limit")).toBeTruthy();
 
         rerender(
             <UsageMeter
@@ -627,7 +637,9 @@ describe("UsageMeter", () => {
                 formatValue={(value) => `${value}`}
             />,
         );
+        expect(screen.getByText("Unlimited")).toBeTruthy();
         expect(screen.getByText("0 used")).toBeTruthy();
+        expect(screen.queryByRole("progressbar")).toBeNull();
     });
 });
 
@@ -826,5 +838,44 @@ describe("PaymentMethodCard", () => {
         expect(screen.getByText("12/2030")).toBeTruthy();
         expect(screen.queryByRole("button")).toBeNull();
         expect(screen.queryByText("Default")).toBeNull();
+
+        rerender(
+            <PaymentMethodCard
+                paymentMethod={{
+                    id: "pm_4",
+                    brand: "american_express",
+                    last4: "4242",
+                    expMonth: 4,
+                    expYear: 2028,
+                }}
+            />,
+        );
+        expect(screen.getByText("American Express")).toBeTruthy();
+
+        rerender(
+            <PaymentMethodCard
+                paymentMethod={{
+                    id: "pm_5",
+                    brand: "cartes_bancaires",
+                    last4: "1234",
+                    expMonth: 4,
+                    expYear: 2028,
+                }}
+            />,
+        );
+        expect(screen.getByText("Cartes Bancaires")).toBeTruthy();
+
+        rerender(
+            <PaymentMethodCard
+                paymentMethod={{
+                    id: "pm_6",
+                    brand: "eftpos_au",
+                    last4: "5678",
+                    expMonth: 4,
+                    expYear: 2028,
+                }}
+            />,
+        );
+        expect(screen.getByText("Eftpos Australia")).toBeTruthy();
     });
 });

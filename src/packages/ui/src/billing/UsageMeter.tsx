@@ -76,7 +76,7 @@ const UsageMeter = React.forwardRef<HTMLDivElement, UsageMeterProps>(
         );
         const safeUsed = Number.isFinite(used) ? Math.max(0, used) : 0;
         const effectiveLimit =
-            limit !== undefined && limit !== null && Number.isFinite(limit) && limit > 0
+            limit !== undefined && limit !== null && Number.isFinite(limit) && limit >= 0
                 ? limit
                 : null;
         const unitSuffix = unit ? ` ${unit}` : "";
@@ -85,6 +85,9 @@ const UsageMeter = React.forwardRef<HTMLDivElement, UsageMeterProps>(
         let percentage: number | null = null;
         if (effectiveLimit === null) {
             status = "unlimited";
+        } else if (effectiveLimit === 0) {
+            percentage = safeUsed > 0 ? 100 : 0;
+            status = safeUsed > 0 ? "exceeded" : "normal";
         } else {
             percentage = (safeUsed / effectiveLimit) * 100;
             if (percentage > 100) {
