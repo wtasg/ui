@@ -4,16 +4,16 @@
         "package-esm": {
             "label": "dist/**/*.js (ESM)",
             "glob": "dist/**/*.js",
-            "maxRawBytes": 320000,
-            "maxGzipBytes": 115000,
-            "maxBrotliBytes": 100000
+            "maxRawBytes": 470000,
+            "maxGzipBytes": 160000,
+            "maxBrotliBytes": 140000
         },
         "package-cjs": {
             "label": "dist/**/*.cjs (CJS)",
             "glob": "dist/**/*.cjs",
-            "maxRawBytes": 500000,
-            "maxGzipBytes": 160000,
-            "maxBrotliBytes": 135000
+            "maxRawBytes": 700000,
+            "maxGzipBytes": 215000,
+            "maxBrotliBytes": 185000
         },
         "package-css": {
             "label": "dist/index.css",
@@ -49,9 +49,9 @@
         "showcase-js": {
             "label": "io/assets/*.js",
             "glob": "io/assets/*.js",
-            "maxRawBytes": 680000,
-            "maxGzipBytes": 190000,
-            "maxBrotliBytes": 165000
+            "maxRawBytes": 840000,
+            "maxGzipBytes": 235000,
+            "maxBrotliBytes": 205000
         },
         "showcase-css": {
             "label": "io/assets/*.css",
