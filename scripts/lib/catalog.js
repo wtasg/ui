@@ -37,6 +37,12 @@ export const CATEGORY_INFO = [
             "Composed offering comparison, product, beverage hero, contact, chip, and horizontal scroller patterns built from the core primitives.",
     },
     {
+        id: "billing",
+        label: "Billing and subscriptions",
+        description:
+            "Subscription pricing, subscription status, usage metering, invoices, payment methods, checkout summaries, and Stripe action/status handling.",
+    },
+    {
         id: "forms",
         label: "Forms and validation",
         description:

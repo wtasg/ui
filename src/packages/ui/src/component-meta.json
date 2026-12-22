@@ -98,7 +98,16 @@
         "ConfirmDialog": "stable",
         "CopyField": "stable",
         "Timeline": "stable",
-        "CodeBlock": "stable"
+        "CodeBlock": "stable",
+        "BillingFormatters": "stable",
+        "PricingPlans": "stable",
+        "SubscriptionStatusCard": "stable",
+        "UsageMeter": "stable",
+        "InvoiceList": "stable",
+        "PaymentMethodCard": "stable",
+        "StripeActions": "stable",
+        "CheckoutSummary": "stable",
+        "PaymentStatusAlert": "stable"
     },
     "descriptions": {
         "Button": "Button component for triggering actions or navigating to links, with priorities, shapes, sizes, icons, and loading states.",
@@ -204,7 +213,16 @@
         "MultiSelectOption": "Option definition for MultiSelect with a value, label, optional description, and disabled state.",
         "TimelineItemData": "Event data rendered by Timeline, including title, description, timestamp, icon, status, and action.",
         "StatCardTrend": "Trend summary displayed by StatCard with a formatted value, direction, sentiment, and comparison label.",
-        "ConfirmDialogProps": "Props for the ConfirmDialog component, including open state, labels, async confirmation, variant, and error handling."
+        "ConfirmDialogProps": "Props for the ConfirmDialog component, including open state, labels, async confirmation, variant, and error handling.",
+        "BillingFormatters": "Currency, Stripe minor-unit, billing interval, and billing date formatting helpers shared by billing components.",
+        "PricingPlans": "Subscription plan selector with a monthly/annual toggle, optional controlled selection, savings badge, feature lists, and responsive plan cards.",
+        "SubscriptionStatusCard": "Current subscription summary card with Stripe lifecycle statuses, renewal or cancellation messaging, billing period details, seats, and manage/cancel/resume actions.",
+        "UsageMeter": "Usage metering panel for subscription quotas with warning and overage thresholds, customizable formatting, and accessible progress feedback.",
+        "InvoiceList": "Invoice history table with status badges, formatted currency, loading and empty states, safe hosted/PDF links, and download/view action callbacks.",
+        "PaymentMethodCard": "Stripe payment method card with brand recognition, default state, expiry and billing metadata, and set-default, edit, and remove actions.",
+        "StripeActions": "Stripe Checkout and Customer Portal action buttons supporting server-created session URLs or async callbacks with loading, sanitized links, and error feedback.",
+        "CheckoutSummary": "Stripe checkout order summary with line items, computed subtotal/discount/tax/total, secure payment notice, and integrated checkout action.",
+        "PaymentStatusAlert": "Stripe checkout and payment status alert with semantic tones, icons, optional payment reference, custom actions, and retry handling."
     },
     "examples": {
         "Button": "import { Button, ButtonGroup, ButtonLink, IconButton } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ButtonGroup>\n      <Button priority=\"primary\" size=\"default\">Save</Button>\n      <Button priority=\"secondary\" size=\"default\">Cancel</Button>\n      <ButtonLink href=\"/docs\" priority=\"tertiary\">Docs</ButtonLink>\n      <IconButton ariaLabel=\"Add item\" icon={<span aria-hidden=\"true\">+</span>} />\n    </ButtonGroup>\n  );\n}",
@@ -240,6 +258,15 @@
         "ConfirmDialog": "import { useState } from \"react\";\nimport { Button, ConfirmDialog } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Delete workspace</Button>\n      <ConfirmDialog\n        open={open}\n        onOpenChange={setOpen}\n        variant=\"destructive\"\n        title=\"Delete workspace?\"\n        description=\"This action cannot be undone.\"\n        confirmLabel=\"Delete\"\n        onConfirm={() => console.log(\"deleted\")}\n      />\n    </>\n  );\n}",
         "CopyField": "import { CopyField } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CopyField\n      label=\"Webhook signing secret\"\n      value=\"whsec_1234567890\"\n      copyLabel=\"Copy secret\"\n      description=\"Keep this secret secure and rotate it if it is exposed.\"\n    />\n  );\n}",
         "Timeline": "import { Timeline } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Timeline\n      items={[\n        { title: \"Deployment started\", timestamp: \"10:00\", status: \"info\" },\n        { title: \"Build completed\", timestamp: \"10:02\", status: \"success\" },\n        { title: \"Health check failed\", timestamp: \"10:03\", status: \"error\" },\n      ]}\n    />\n  );\n}",
-        "CodeBlock": "import { CodeBlock } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CodeBlock\n      label=\"Install\"\n      language=\"bash\"\n      showLineNumbers\n      code=\"npm install @wtasnorg/ui\"\n    />\n  );\n}"
+        "CodeBlock": "import { CodeBlock } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CodeBlock\n      label=\"Install\"\n      language=\"bash\"\n      showLineNumbers\n      code=\"npm install @wtasnorg/ui\"\n    />\n  );\n}",
+        "BillingFormatters": "import { formatBillingDate, formatBillingInterval, formatCurrency, formatStripeAmount } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ul>\n      <li>{formatCurrency(49, { currency: \"USD\" })}</li>\n      <li>{formatStripeAmount(4900, { currency: \"USD\" })}</li>\n      <li>{formatBillingInterval(\"month\", 3)}</li>\n      <li>{formatBillingDate(\"2026-12-22\")}</li>\n    </ul>\n  );\n}",
+        "PricingPlans": "import { PricingPlans } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PricingPlans\n      title=\"Choose a plan\"\n      plans={[\n        {\n          id: \"starter\",\n          name: \"Starter\",\n          monthlyPrice: 0,\n          features: [\"One workspace\", \"Community support\"],\n        },\n        {\n          id: \"team\",\n          name: \"Team\",\n          monthlyPrice: 24,\n          annualPrice: 240,\n          recommended: true,\n          features: [\"Unlimited workspaces\", \"Priority support\"],\n        },\n      ]}\n      onPlanSelect={(plan, interval) => console.log(plan.id, interval)}\n    />\n  );\n}",
+        "SubscriptionStatusCard": "import { SubscriptionStatusCard } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <SubscriptionStatusCard\n      subscription={{\n        status: \"active\",\n        planName: \"Team\",\n        price: 24,\n        interval: \"month\",\n        currentPeriodEnd: \"2027-01-22\",\n        cancelAtPeriodEnd: false,\n      }}\n      onManage={() => console.log(\"open Stripe portal\")}\n      onCancel={() => console.log(\"cancel subscription\")}\n    />\n  );\n}",
+        "UsageMeter": "import { UsageMeter } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return <UsageMeter label=\"API requests\" used={8400} limit={10000} unit=\"requests\" />;\n}",
+        "InvoiceList": "import { InvoiceList } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <InvoiceList\n      invoices={[\n        {\n          id: \"in_123\",\n          number: \"INV-0042\",\n          date: \"2026-12-01\",\n          amount: 240,\n          status: \"paid\",\n          pdfUrl: \"https://invoice.stripe.com/i/acct_example/pdf\",\n        },\n      ]}\n    />\n  );\n}",
+        "PaymentMethodCard": "import { PaymentMethodCard } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PaymentMethodCard\n      paymentMethod={{\n        id: \"pm_123\",\n        brand: \"visa\",\n        last4: \"4242\",\n        expMonth: 12,\n        expYear: 2028,\n        cardholderName: \"Ada Lovelace\",\n        isDefault: true,\n      }}\n      onRemove={() => console.log(\"remove card\")}\n    />\n  );\n}",
+        "StripeActions": "import { StripeCheckoutButton, StripePortalButton } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <>\n      <StripeCheckoutButton onCheckout={() => console.log(\"create checkout session\")} />\n      <StripePortalButton portalUrl=\"https://billing.stripe.com/p/session_example\" />\n    </>\n  );\n}",
+        "CheckoutSummary": "import { CheckoutSummary } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CheckoutSummary\n      planName=\"Team\"\n      interval=\"month\"\n      lineItems={[{ id: \"seats\", label: \"Team seats\", amount: 24, quantity: 3 }]}\n      discount={12}\n      tax={5}\n      onCheckout={() => console.log(\"create Stripe Checkout session\")}\n    />\n  );\n}",
+        "PaymentStatusAlert": "import { PaymentStatusAlert } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PaymentStatusAlert\n      status=\"succeeded\"\n      paymentId=\"pi_123\"\n      onRetry={() => console.log(\"retry payment\")}\n    />\n  );\n}"
     }
 }

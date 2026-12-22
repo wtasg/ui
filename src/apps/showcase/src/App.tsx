@@ -1,6 +1,7 @@
 import * as React from "react";
 import catalogJson from "../../../../docs/catalog.json";
 
+const BillingDemoPage = React.lazy(() => import("./BillingDemoPage"));
 const OfferingComparisonDemoPage = React.lazy(() => import("./OfferingComparisonDemoPage"));
 const PanelsDemoPage = React.lazy(() => import("./PanelsDemoPage"));
 const SaasPrimitivesDemoPage = React.lazy(() => import("./SaasPrimitivesDemoPage"));
@@ -63,7 +64,8 @@ type Route =
     | { page: "component"; name: string }
     | { page: "panels" }
     | { page: "features" }
-    | { page: "saas" };
+    | { page: "saas" }
+    | { page: "billing" };
 
 const catalog = catalogJson as Catalog;
 const categoryById = new Map(catalog.categories.map((category) => [category.id, category]));
@@ -109,6 +111,9 @@ export function parseRoute(hash: string): Route {
     }
     if (segments[0] === "saas") {
         return { page: "saas" };
+    }
+    if (segments[0] === "billing") {
+        return { page: "billing" };
     }
     if (segments[0] === "category" && segments[1]) {
         return { page: "category", category: segments[1], query };
@@ -366,6 +371,12 @@ export function Example() {
                         className="rounded-lg border border-primary-200 bg-primary-50 px-5 py-2.5 text-sm font-semibold text-primary-700 transition hover:bg-primary-100"
                     >
                         SaaS primitives demo
+                    </a>
+                    <a
+                        href="#/billing"
+                        className="rounded-lg border border-primary-200 bg-primary-50 px-5 py-2.5 text-sm font-semibold text-primary-700 transition hover:bg-primary-100"
+                    >
+                        Billing demo
                     </a>
                 </div>
 
@@ -892,6 +903,9 @@ export default function App() {
                         <a href="#/saas" className="transition hover:text-primary-700">
                             SaaS demo
                         </a>
+                        <a href="#/billing" className="transition hover:text-primary-700">
+                            Billing demo
+                        </a>
                         <a
                             href={getStorybookUrl()}
                             target="_blank"
@@ -945,6 +959,17 @@ export default function App() {
                         }
                     >
                         <SaasPrimitivesDemoPage />
+                    </React.Suspense>
+                )}
+                {route.page === "billing" && (
+                    <React.Suspense
+                        fallback={
+                            <div className="py-12 text-center text-sm text-neutral-500">
+                                Loading billing demo...
+                            </div>
+                        }
+                    >
+                        <BillingDemoPage />
                     </React.Suspense>
                 )}
                 {(route.page === "panels" || route.page === "features") && (

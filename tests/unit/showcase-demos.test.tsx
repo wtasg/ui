@@ -1,6 +1,7 @@
 import * as React from "react";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import BillingDemoPage from "../../src/apps/showcase/src/BillingDemoPage";
 import OfferingComparisonDemoPage from "../../src/apps/showcase/src/OfferingComparisonDemoPage";
 import SaasPrimitivesDemoPage from "../../src/apps/showcase/src/SaasPrimitivesDemoPage";
 
@@ -54,6 +55,59 @@ describe("showcase offering comparison demo", () => {
             expect.stringContaining('height="short"'),
             "Offering comparison example",
         );
+    });
+});
+
+describe("showcase billing demo", () => {
+    it("composes billing, subscription, invoice, and Stripe interactions", async () => {
+        render(<BillingDemoPage />);
+
+        expect(
+            screen.getByRole("heading", { level: 1, name: "Billing & subscriptions" }),
+        ).toBeTruthy();
+        expect(screen.getByText("No billing action yet.")).toBeTruthy();
+        expect(screen.getByText("Team selected monthly.")).toBeTruthy();
+        expect(screen.getByText("28 GB over limit")).toBeTruthy();
+        expect(screen.getByText("$65.00")).toBeTruthy();
+
+        fireEvent.click(screen.getByRole("radio", { name: "Annual" }));
+        const scaleItem = screen
+            .getByRole("heading", { name: "Scale" })
+            .closest('[role="listitem"]') as HTMLElement;
+        fireEvent.click(within(scaleItem).getByRole("button", { name: "Choose plan" }));
+        expect(screen.getByText("Scale selected annually.")).toBeTruthy();
+
+        const manageButtons = screen.getAllByRole("button", { name: "Manage billing" });
+        fireEvent.click(manageButtons[0]!);
+        await waitFor(() =>
+            expect(screen.getByText("Stripe billing portal session requested.")).toBeTruthy(),
+        );
+
+        fireEvent.click(
+            screen.getByRole("button", {
+                name: "Set Mastercard ending in 4444 as default",
+            }),
+        );
+        expect(
+            screen.getByText("mastercard ending in 4444 is now the default payment method."),
+        ).toBeTruthy();
+        fireEvent.click(screen.getByRole("button", { name: "Remove Mastercard ending in 4444" }));
+        expect(screen.getByText("mastercard ending in 4444 was removed.")).toBeTruthy();
+        expect(
+            screen.queryByRole("button", { name: "Remove Mastercard ending in 4444" }),
+        ).toBeNull();
+
+        fireEvent.click(screen.getByRole("button", { name: "Continue to secure checkout" }));
+        await waitFor(() =>
+            expect(screen.getByText("Stripe Checkout session created.")).toBeTruthy(),
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+        expect(await screen.findByText("Payment successful")).toBeTruthy();
+        expect(screen.getByText("Retry completed successfully.")).toBeTruthy();
+
+        fireEvent.click(screen.getByRole("button", { name: "Download invoice INV-0041" }));
+        expect(screen.getByText("Download requested for INV-0041.")).toBeTruthy();
     });
 });
 

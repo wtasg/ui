@@ -95,7 +95,7 @@ import { ContactForm } from "@wtasnorg/ui/forms/ContactForm";
 Package exports cover:
 
 - `@wtasnorg/ui` — the root ESM/CommonJS entry and every public component, hook, utility, and type.
-- `@wtasnorg/ui/<category>` — category barrels at `@wtasnorg/ui/primitives`, `@wtasnorg/ui/components`, `@wtasnorg/ui/layouts`, `@wtasnorg/ui/features`, `@wtasnorg/ui/forms`, `@wtasnorg/ui/theming`, `@wtasnorg/ui/icons`, `@wtasnorg/ui/hooks`, and `@wtasnorg/ui/utils`.
+- `@wtasnorg/ui/<category>` — category barrels at `@wtasnorg/ui/primitives`, `@wtasnorg/ui/components`, `@wtasnorg/ui/layouts`, `@wtasnorg/ui/features`, `@wtasnorg/ui/billing`, `@wtasnorg/ui/forms`, `@wtasnorg/ui/theming`, `@wtasnorg/ui/icons`, `@wtasnorg/ui/hooks`, and `@wtasnorg/ui/utils`.
 - `@wtasnorg/ui/<category>/<Module>` — per-module subpaths such as `@wtasnorg/ui/primitives/Button` or `@wtasnorg/ui/forms/form.validation`.
 - `@wtasnorg/ui/styles.css` — the compiled Tailwind CSS v4 stylesheet and design tokens.
 - `@wtasnorg/ui/package.json` — package metadata for tooling.
@@ -282,6 +282,69 @@ export function ContactPage() {
 | [ContactUsFeature](https://wtasg.github.io/ui/storybook/?path=/docs/features-compositions--docs)          | `ContactUsFeature`                                                                                                         | Contact section composition combining section heading, card, and `ContactForm` with submit callbacks.                                                                                                                                                                              |
 | [OfferingComparison](https://wtasg.github.io/ui/storybook/?path=/docs/features-offering-comparison--docs) | `OfferingComparison`, `OfferingCard`, `OfferingCardMedia`, `OfferingCardBody`, `OfferingCardFooter`, `OfferingCardActions` | Composable offering/pricing comparison cards with a shared display title, group-owned `short`/`normal`/`long` minimum heights (500/700/900px) and equal-height growing cards, a recommended outline with localizable screen-reader text, and typed link, popup, and state actions. |
 
+### Billing and Subscriptions
+
+| Component                                                                                                       | Exports                                                                                                             | Description                                                                                                                                                      |
+| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [BillingFormatters](https://wtasg.github.io/ui/storybook/?path=/docs/billing-billingformatters--docs)           | `formatCurrency`, `formatStripeAmount`, `getStripeCurrencyMultiplier`, `formatBillingInterval`, `formatBillingDate` | Currency, Stripe minor-unit, billing interval, and billing date formatting helpers shared by billing components.                                                 |
+| [PricingPlans](https://wtasg.github.io/ui/storybook/?path=/docs/billing-pricingplans--docs)                     | `PricingPlans`, `PricingPlanCard`, `planCardVariants`                                                               | Subscription plan selector with a monthly/annual toggle, savings badge, controlled or uncontrolled selection, feature lists, and recommended cards.              |
+| [SubscriptionStatusCard](https://wtasg.github.io/ui/storybook/?path=/docs/billing-subscriptionstatuscard--docs) | `SubscriptionStatusCard`                                                                                            | Current subscription summary with Stripe lifecycle statuses, renewal or cancellation messaging, billing period details, seats, and manage/cancel/resume actions. |
+| [UsageMeter](https://wtasg.github.io/ui/storybook/?path=/docs/billing-usagemeter--docs)                         | `UsageMeter`                                                                                                        | Usage metering panel for quotas with warning and overage thresholds, custom formatting, and accessible progress feedback.                                        |
+| [InvoiceList](https://wtasg.github.io/ui/storybook/?path=/docs/billing-invoicelist--docs)                       | `InvoiceList`                                                                                                       | Invoice history table with status badges, formatted currency, loading and empty states, safe hosted/PDF links, and download/view callbacks.                      |
+| [PaymentMethodCard](https://wtasg.github.io/ui/storybook/?path=/docs/billing-paymentmethodcard--docs)           | `PaymentMethodCard`                                                                                                 | Stripe payment method card with brand recognition, default state, expiry and billing metadata, and set-default, edit, and remove actions.                        |
+| [StripeActions](https://wtasg.github.io/ui/storybook/?path=/docs/billing-stripeactions--docs)                   | `StripeCheckoutButton`, `StripePortalButton`                                                                        | Stripe Checkout and Customer Portal action buttons accepting server-created session URLs or async callbacks with loading, sanitized links, and error feedback.   |
+| [CheckoutSummary](https://wtasg.github.io/ui/storybook/?path=/docs/billing-checkoutsummary--docs)               | `CheckoutSummary`                                                                                                   | Stripe checkout order summary with line items, computed subtotal/discount/tax/total, secure payment notice, and integrated checkout action.                      |
+| [PaymentStatusAlert](https://wtasg.github.io/ui/storybook/?path=/docs/billing-paymentstatusalert--docs)         | `PaymentStatusAlert`                                                                                                | Stripe checkout and payment status alert with semantic tones, icons, optional payment reference, custom actions, and retry handling.                             |
+
+Example:
+
+```tsx
+import {
+    CheckoutSummary,
+    PricingPlans,
+    SubscriptionStatusCard,
+    type PricingPlan,
+} from "@wtasnorg/ui";
+
+const plans: PricingPlan[] = [
+    { id: "starter", name: "Starter", monthlyPrice: 0, features: ["One workspace"] },
+    {
+        id: "team",
+        name: "Team",
+        monthlyPrice: 24,
+        annualPrice: 240,
+        recommended: true,
+        features: ["Unlimited workspaces", "Priority support"],
+    },
+];
+
+export function BillingPage() {
+    return (
+        <>
+            <SubscriptionStatusCard
+                subscription={{
+                    status: "active",
+                    planName: "Team",
+                    price: 24,
+                    currentPeriodEnd: "2027-01-01",
+                }}
+                onManage={() => startStripePortal()}
+            />
+            <PricingPlans
+                plans={plans}
+                onPlanSelect={(plan, interval) => startCheckout(plan, interval)}
+            />
+            <CheckoutSummary
+                planName="Team"
+                interval="month"
+                lineItems={[{ label: "Team seats", amount: 24, quantity: 3 }]}
+                onCheckout={() => createStripeCheckoutSession()}
+            />
+        </>
+    );
+}
+```
+
 ### Hooks and Utilities
 
 | Export                                                                                                      | Description                                                                                                                                                           |
@@ -309,6 +372,7 @@ src/packages/ui/src/
   forms/        Form primitives, ContactForm, validation, and RHF/Zod adapters
   layouts/      Page-level sections and navigation layouts
   features/     Composed feature sections and scroller helpers
+  billing/      Pricing plans, subscription status, usage meters, invoices, payment methods, and Stripe actions
   theming/      ThemeProvider, semantic theme/contrast/direction state, and useTheme
   icons/        Accessible Lucide icon wrapper
   hooks/        Reusable React hooks

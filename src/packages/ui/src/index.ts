@@ -14,6 +14,9 @@ export * from "./layouts/index";
 // Feature Sections
 export * from "./features/index";
 
+// Billing
+export * from "./billing/index";
+
 // Forms
 export * from "./forms/index";
 

@@ -122,6 +122,26 @@
                 "default": "./dist/features/*.cjs"
             }
         },
+        "./billing": {
+            "import": {
+                "types": "./dist/billing/index.d.ts",
+                "default": "./dist/billing/index.js"
+            },
+            "require": {
+                "types": "./dist/billing/index.d.cts",
+                "default": "./dist/billing/index.cjs"
+            }
+        },
+        "./billing/*": {
+            "import": {
+                "types": "./dist/billing/*.d.ts",
+                "default": "./dist/billing/*.js"
+            },
+            "require": {
+                "types": "./dist/billing/*.d.cts",
+                "default": "./dist/billing/*.cjs"
+            }
+        },
         "./forms": {
             "import": {
                 "types": "./dist/forms/index.d.ts",
