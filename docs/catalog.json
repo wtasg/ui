@@ -9756,7 +9756,7 @@
               "name": "onCheckout",
               "type": "(() => void | Promise<void>)",
               "required": false,
-              "description": "Callback that creates a Checkout Session or redirects to Stripe. Takes precedence when no URL is set."
+              "description": "Callback that creates a Checkout Session or redirects to Stripe. Used when no `checkoutUrl` is set."
             },
             {
               "name": "children",
@@ -9834,7 +9834,7 @@
               "name": "onOpenPortal",
               "type": "(() => void | Promise<void>)",
               "required": false,
-              "description": "Callback that creates a portal session or redirects to Stripe. Takes precedence when no URL is set."
+              "description": "Callback that creates a portal session or redirects to Stripe. Used when no `portalUrl` is set."
             },
             {
               "name": "children",

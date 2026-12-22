@@ -221,6 +221,60 @@ describe("PricingPlans", () => {
         expect(screen.getByRole("heading", { name: "Solo" }).closest("[data-selected]")).toBeNull();
     });
 
+    it("supports arrow, Home, and End keyboard navigation in the interval radio group", () => {
+        render(
+            <PricingPlans
+                plans={[
+                    {
+                        id: "team",
+                        name: "Team",
+                        monthlyPrice: 20,
+                        annualPrice: 240,
+                    },
+                ]}
+            />,
+        );
+
+        const monthly = screen.getByRole("radio", { name: "Monthly" });
+        const annual = screen.getByRole("radio", { name: "Annual" });
+        expect(monthly.getAttribute("tabindex")).toBe("0");
+        expect(annual.getAttribute("tabindex")).toBe("-1");
+
+        monthly.focus();
+        fireEvent.keyDown(monthly, { key: "ArrowRight" });
+        expect(annual.getAttribute("aria-checked")).toBe("true");
+        expect(document.activeElement).toBe(annual);
+        expect(annual.getAttribute("tabindex")).toBe("0");
+
+        fireEvent.keyDown(annual, { key: "Home" });
+        expect(monthly.getAttribute("aria-checked")).toBe("true");
+        expect(document.activeElement).toBe(monthly);
+
+        fireEvent.keyDown(monthly, { key: "End" });
+        expect(annual.getAttribute("aria-checked")).toBe("true");
+        expect(document.activeElement).toBe(annual);
+
+        fireEvent.keyDown(annual, { key: "ArrowUp" });
+        expect(monthly.getAttribute("aria-checked")).toBe("true");
+        expect(document.activeElement).toBe(monthly);
+
+        fireEvent.keyDown(monthly, { key: "ArrowDown" });
+        expect(annual.getAttribute("aria-checked")).toBe("true");
+        expect(document.activeElement).toBe(annual);
+
+        fireEvent.keyDown(annual, { key: "ArrowRight" });
+        expect(monthly.getAttribute("aria-checked")).toBe("true");
+        expect(document.activeElement).toBe(monthly);
+
+        fireEvent.keyDown(monthly, { key: "ArrowLeft" });
+        expect(annual.getAttribute("aria-checked")).toBe("true");
+        expect(document.activeElement).toBe(annual);
+
+        fireEvent.keyDown(annual, { key: "a" });
+        expect(annual.getAttribute("aria-checked")).toBe("true");
+        expect(document.activeElement).toBe(annual);
+    });
+
     it("renders a single plan card directly and hides the toggle when requested", () => {
         const onSelect = vi.fn();
         render(
@@ -455,6 +509,21 @@ describe("SubscriptionStatusCard", () => {
         }
     });
 
+    it("falls back safely for an unknown subscription status", () => {
+        render(
+            <SubscriptionStatusCard
+                subscription={{
+                    status: "mystery" as SubscriptionStatus,
+                    planName: "Mystery",
+                    price: 10,
+                }}
+            />,
+        );
+
+        expect(screen.getByText("Unknown")).toBeTruthy();
+        expect(screen.getByText("Subscription status is unavailable.")).toBeTruthy();
+    });
+
     it("renders canceled subscription details with and without timestamps", () => {
         const { rerender } = render(
             <SubscriptionStatusCard
@@ -657,6 +726,23 @@ describe("InvoiceList", () => {
         rerender(<InvoiceList invoices={invoices} loading loadingLabel="Fetching invoices..." />);
         expect(screen.getByText("Fetching invoices...")).toBeTruthy();
         expect(screen.queryByText("INV-001")).toBeNull();
+    });
+
+    it("falls back safely for an unknown invoice status", () => {
+        render(
+            <InvoiceList
+                invoices={[
+                    {
+                        id: "in_unknown",
+                        date: "2026-12-01",
+                        amount: 10,
+                        status: "mystery" as InvoiceRecord["status"],
+                    },
+                ]}
+            />,
+        );
+
+        expect(screen.getByText("Unknown")).toBeTruthy();
     });
 });
 

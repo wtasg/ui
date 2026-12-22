@@ -77,10 +77,12 @@ export interface SubscriptionStatusCardProps extends Omit<
     resumeLabel?: string;
 }
 
-const statusConfig: Record<
-    SubscriptionStatus,
-    { label: string; variant: NonNullable<BadgeProps["variant"]> }
-> = {
+type StatusDisplay = {
+    label: string;
+    variant: NonNullable<BadgeProps["variant"]>;
+};
+
+const statusConfig: Record<SubscriptionStatus, StatusDisplay> = {
     active: { label: "Active", variant: "success" },
     trialing: { label: "Trialing", variant: "default" },
     past_due: { label: "Past due", variant: "warning" },
@@ -90,6 +92,8 @@ const statusConfig: Record<
     unpaid: { label: "Unpaid", variant: "warning" },
     paused: { label: "Paused", variant: "secondary" },
 };
+
+const fallbackStatus: StatusDisplay = { label: "Unknown", variant: "secondary" };
 
 function buildStatusMessage(subscription: SubscriptionSummary, locale: string): string {
     const periodEnd =
@@ -124,6 +128,8 @@ function buildStatusMessage(subscription: SubscriptionSummary, locale: string): 
             return "The latest invoice is unpaid. Update your payment method to restore service.";
         case "paused":
             return "This subscription is paused.";
+        default:
+            return "Subscription status is unavailable.";
     }
 }
 
@@ -149,7 +155,7 @@ const SubscriptionStatusCard = React.forwardRef<HTMLDivElement, SubscriptionStat
         },
         ref,
     ) => {
-        const status = statusConfig[subscription.status];
+        const status = statusConfig[subscription.status] ?? fallbackStatus;
         const currency = subscription.currency ?? "USD";
         const interval = subscription.interval ?? "month";
         const intervalCount = subscription.intervalCount ?? 1;

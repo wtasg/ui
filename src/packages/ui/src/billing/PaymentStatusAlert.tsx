@@ -36,6 +36,14 @@ interface PaymentStatusConfig {
     icon: React.ComponentType<{ "aria-hidden"?: boolean; className?: string }>;
 }
 
+const fallbackPaymentStatusConfig: PaymentStatusConfig = {
+    variant: "default",
+    title: "Payment status unavailable",
+    description: "We could not determine the current payment status.",
+    role: "status",
+    icon: Clock,
+};
+
 const paymentStatusConfig: Record<PaymentStatus, PaymentStatusConfig> = {
     succeeded: {
         variant: "success",
@@ -93,7 +101,7 @@ const PaymentStatusAlert = React.forwardRef<HTMLDivElement, PaymentStatusAlertPr
         },
         ref,
     ) => {
-        const config = paymentStatusConfig[status];
+        const config = paymentStatusConfig[status] ?? fallbackPaymentStatusConfig;
         const Icon = config.icon;
         const resolvedTitle = title !== undefined ? title : config.title;
         const resolvedDescription = description !== undefined ? description : config.description;

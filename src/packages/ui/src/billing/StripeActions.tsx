@@ -7,7 +7,7 @@ import { Button, type ButtonPriority, type ButtonSize } from "../primitives/Butt
 export interface StripeCheckoutButtonProps {
     /** Server-created Stripe Checkout Session URL. Unsafe URLs are not linked. */
     checkoutUrl?: string;
-    /** Callback that creates a Checkout Session or redirects to Stripe. Takes precedence when no URL is set. */
+    /** Callback that creates a Checkout Session or redirects to Stripe. Used when no `checkoutUrl` is set. */
     onCheckout?: () => void | Promise<void>;
     /** Button label. Defaults to `"Continue to secure checkout"`. */
     children?: React.ReactNode;
@@ -34,7 +34,7 @@ export interface StripeCheckoutButtonProps {
 export interface StripePortalButtonProps {
     /** Server-created Stripe Customer Portal URL. Unsafe URLs are not linked. */
     portalUrl?: string;
-    /** Callback that creates a portal session or redirects to Stripe. Takes precedence when no URL is set. */
+    /** Callback that creates a portal session or redirects to Stripe. Used when no `portalUrl` is set. */
     onOpenPortal?: () => void | Promise<void>;
     /** Button label. Defaults to `"Manage billing"`. */
     children?: React.ReactNode;

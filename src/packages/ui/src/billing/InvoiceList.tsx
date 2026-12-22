@@ -62,15 +62,22 @@ export interface InvoiceListProps extends React.HTMLAttributes<HTMLDivElement> {
     onView?: (invoice: InvoiceRecord) => void;
 }
 
-const invoiceStatusConfig: Record<
-    InvoiceStatus,
-    { label: string; variant: NonNullable<BadgeProps["variant"]> }
-> = {
+type InvoiceStatusDisplay = {
+    label: string;
+    variant: NonNullable<BadgeProps["variant"]>;
+};
+
+const invoiceStatusConfig: Record<InvoiceStatus, InvoiceStatusDisplay> = {
     paid: { label: "Paid", variant: "success" },
     open: { label: "Open", variant: "warning" },
     draft: { label: "Draft", variant: "secondary" },
     void: { label: "Void", variant: "outline" },
     uncollectible: { label: "Uncollectible", variant: "destructive" },
+};
+
+const fallbackInvoiceStatus: InvoiceStatusDisplay = {
+    label: "Unknown",
+    variant: "secondary",
 };
 
 /**
@@ -132,7 +139,8 @@ const InvoiceList = React.forwardRef<HTMLDivElement, InvoiceListProps>(
                         ) : null}
                         {hasRows
                             ? invoices.map((invoice) => {
-                                  const status = invoiceStatusConfig[invoice.status];
+                                  const status =
+                                      invoiceStatusConfig[invoice.status] ?? fallbackInvoiceStatus;
                                   const invoiceNumber = invoice.number ?? invoice.id;
                                   const downloadHref = sanitizeLinkHref(invoice.pdfUrl);
                                   const viewHref = sanitizeLinkHref(invoice.hostedUrl);

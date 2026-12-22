@@ -26,7 +26,7 @@ function Example() {
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
 | `checkoutUrl` | `string` | No | Server-created Stripe Checkout Session URL. Unsafe URLs are not linked. |
-| `onCheckout` | `(() => void \| Promise<void>)` | No | Callback that creates a Checkout Session or redirects to Stripe. Takes precedence when no URL is set. |
+| `onCheckout` | `(() => void \| Promise<void>)` | No | Callback that creates a Checkout Session or redirects to Stripe. Used when no \`checkoutUrl\` is set. |
 | `children` | `ReactNode` | No | Button label. Defaults to \`"Continue to secure checkout"\`. |
 | `loading` | `boolean` | No | Externally controlled loading state. |
 | `disabled` | `boolean` | No | Disables the button. |
@@ -43,7 +43,7 @@ function Example() {
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
 | `portalUrl` | `string` | No | Server-created Stripe Customer Portal URL. Unsafe URLs are not linked. |
-| `onOpenPortal` | `(() => void \| Promise<void>)` | No | Callback that creates a portal session or redirects to Stripe. Takes precedence when no URL is set. |
+| `onOpenPortal` | `(() => void \| Promise<void>)` | No | Callback that creates a portal session or redirects to Stripe. Used when no \`portalUrl\` is set. |
 | `children` | `ReactNode` | No | Button label. Defaults to \`"Manage billing"\`. |
 | `loading` | `boolean` | No | Externally controlled loading state. |
 | `disabled` | `boolean` | No | Disables the button. |

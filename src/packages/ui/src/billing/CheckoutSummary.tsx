@@ -103,8 +103,9 @@ const CheckoutSummary = React.forwardRef<HTMLDivElement, CheckoutSummaryProps>(
             0,
         );
         const safeDiscount = Math.max(0, Number.isFinite(discount) ? discount : 0);
+        const appliedDiscount = Math.min(safeDiscount, Math.max(0, subtotal));
         const safeTax = Math.max(0, Number.isFinite(tax) ? tax : 0);
-        const total = Math.max(0, subtotal - safeDiscount + safeTax);
+        const total = Math.max(0, subtotal - appliedDiscount + safeTax);
         const format = (amount: number) => formatCurrency(amount, { currency, locale });
 
         return (
@@ -159,11 +160,11 @@ const CheckoutSummary = React.forwardRef<HTMLDivElement, CheckoutSummaryProps>(
                             <dt className="text-muted-foreground">Subtotal</dt>
                             <dd className="font-medium text-foreground">{format(subtotal)}</dd>
                         </div>
-                        {safeDiscount > 0 ? (
+                        {appliedDiscount > 0 ? (
                             <div className="flex items-center justify-between gap-4">
                                 <dt className="text-muted-foreground">Discount</dt>
                                 <dd className="font-medium text-green-700 dark:text-green-400">
-                                    −{format(safeDiscount)}
+                                    −{format(appliedDiscount)}
                                 </dd>
                             </div>
                         ) : null}

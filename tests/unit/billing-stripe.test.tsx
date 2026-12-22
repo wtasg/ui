@@ -312,7 +312,8 @@ describe("CheckoutSummary", () => {
         expect(screen.getAllByText("€0.00")).toHaveLength(2);
         expect(screen.getAllByText("€10.00")).toHaveLength(2);
         expect(screen.getByText("Custom secure notice")).toBeTruthy();
-        expect(screen.getAllByText("−€50.00")).toHaveLength(1);
+        expect(screen.getByText("−€10.00")).toBeTruthy();
+        expect(screen.queryByText("−€50.00")).toBeNull();
 
         rerender(
             <CheckoutSummary
@@ -358,6 +359,15 @@ describe("PaymentStatusAlert", () => {
         const alert = screen.getByRole(role);
         expect(alert.textContent).toContain(title);
         expect(alert.textContent).toContain(description);
+    });
+
+    it("falls back safely for an unknown payment status", () => {
+        render(<PaymentStatusAlert status={"mystery" as PaymentStatus} />);
+
+        expect(screen.getByRole("status").textContent).toContain("Payment status unavailable");
+        expect(screen.getByRole("status").textContent).toContain(
+            "We could not determine the current payment status.",
+        );
     });
 
     it("supports custom content, payment references, actions, and retry", () => {

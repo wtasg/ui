@@ -276,12 +276,46 @@ const PricingPlans = React.forwardRef<HTMLDivElement, PricingPlansProps>(
         const activeInterval = interval ?? internalInterval;
         const selectedId = selectedPlanId !== undefined ? selectedPlanId : internalSelectedPlanId;
         const maxSavings = calculateMaxAnnualSavings(plans);
+        const intervalOptions = [
+            ["month", monthlyLabel],
+            ["year", annualLabel],
+        ] as const;
+        const intervalButtonRefs = React.useRef<Array<HTMLButtonElement | null>>([]);
 
         const handleIntervalChange = (nextInterval: PricingInterval) => {
             if (interval === undefined) {
                 setInternalInterval(nextInterval);
             }
             onIntervalChange?.(nextInterval);
+        };
+
+        const handleIntervalKeyDown = (
+            event: React.KeyboardEvent<HTMLButtonElement>,
+            index: number,
+        ) => {
+            let nextIndex: number | null = null;
+            if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+                nextIndex = (index + 1) % intervalOptions.length;
+            } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+                nextIndex = (index - 1 + intervalOptions.length) % intervalOptions.length;
+            } else if (event.key === "Home") {
+                nextIndex = 0;
+            } else if (event.key === "End") {
+                nextIndex = intervalOptions.length - 1;
+            }
+
+            if (nextIndex === null) {
+                return;
+            }
+
+            const nextOption = intervalOptions[nextIndex];
+            if (!nextOption) {
+                return;
+            }
+
+            event.preventDefault();
+            handleIntervalChange(nextOption[0]);
+            intervalButtonRefs.current[nextIndex]?.focus();
         };
 
         const handleSelect = (plan: PricingPlan, nextInterval: PricingInterval) => {
@@ -314,19 +348,18 @@ const PricingPlans = React.forwardRef<HTMLDivElement, PricingPlansProps>(
                         className="flex flex-wrap items-center justify-center gap-3"
                     >
                         <div className="inline-flex rounded-lg border border-border bg-surface-muted p-1">
-                            {(
-                                [
-                                    ["month", monthlyLabel],
-                                    ["year", annualLabel],
-                                ] as const
-                            ).map(([value, label]) => {
+                            {intervalOptions.map(([value, label], index) => {
                                 const isActive = activeInterval === value;
                                 return (
                                     <button
                                         key={value}
+                                        ref={(node) => {
+                                            intervalButtonRefs.current[index] = node;
+                                        }}
                                         type="button"
                                         role="radio"
                                         aria-checked={isActive}
+                                        tabIndex={isActive ? 0 : -1}
                                         className={cn(
                                             "rounded-md px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
                                             isActive
@@ -334,6 +367,7 @@ const PricingPlans = React.forwardRef<HTMLDivElement, PricingPlansProps>(
                                                 : "text-muted-foreground hover:text-foreground",
                                         )}
                                         onClick={() => handleIntervalChange(value)}
+                                        onKeyDown={(event) => handleIntervalKeyDown(event, index)}
                                     >
                                         {label}
                                     </button>
