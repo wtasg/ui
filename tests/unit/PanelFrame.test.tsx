@@ -1082,4 +1082,109 @@ describe("Tier 2 & Tier 3 components with panel prop", () => {
             spy.mockRestore();
         }
     });
+
+    it("commits final position when west/north pointerUp differs from last pointerMove and does not persist on move", () => {
+        Object.defineProperty(window, "innerWidth", { value: 1000, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
+        const key = "panel-west-north-pointerup-test";
+        window.localStorage.clear();
+        const setItemSpy = vi.spyOn(Storage.prototype, "setItem");
+
+        try {
+            render(
+                <PanelFrame
+                    title="WestNorthSync"
+                    floatable
+                    defaultPlacement="floating"
+                    defaultPosition={{ x: 300, y: 200 }}
+                    resizable
+                    persistenceKey={key}
+                >
+                    <div>Body</div>
+                </PanelFrame>,
+            );
+
+            setItemSpy.mockClear();
+            const frame = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+            const wHandle = document.querySelector("[data-panel-resize-handle='w']") as HTMLElement;
+
+            // default fallback width is 320 -> rightEdge = 620
+            fireEvent.pointerDown(wHandle, { button: 0, pointerId: 1, clientX: 300, clientY: 250 });
+            fireEvent.pointerMove(wHandle, { pointerId: 1, clientX: 200, clientY: 250 });
+            expect(frame.style.left).toBe("200px");
+            expect(frame.style.width).toBe("420px");
+            expect(setItemSpy).not.toHaveBeenCalled();
+
+            // pointerUp lands at clientX=100 (different from last pointerMove)
+            fireEvent.pointerUp(wHandle, { pointerId: 1, clientX: 100, clientY: 250 });
+            expect(frame.style.left).toBe("100px");
+            expect(frame.style.width).toBe("520px");
+            expect(
+                Number.parseInt(frame.style.left, 10) + Number.parseInt(frame.style.width, 10),
+            ).toBe(620);
+            expect(setItemSpy).toHaveBeenCalled();
+        } finally {
+            setItemSpy.mockRestore();
+        }
+    });
+
+    it("restores original floating position when placement changes during a west/north resize", () => {
+        Object.defineProperty(window, "innerWidth", { value: 1000, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
+        const onPanelResize = vi.fn();
+
+        const { rerender } = render(
+            <PanelFrame
+                title="PlacementCancel"
+                floatable
+                placement="floating"
+                defaultPosition={{ x: 300, y: 200 }}
+                resizable
+                callbacks={{ onPanelResize }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        const frame = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+        const nwHandle = document.querySelector("[data-panel-resize-handle='nw']") as HTMLElement;
+
+        fireEvent.pointerDown(nwHandle, { button: 0, pointerId: 1, clientX: 300, clientY: 200 });
+        fireEvent.pointerMove(nwHandle, { pointerId: 1, clientX: 150, clientY: 120 });
+        expect(frame.style.left).toBe("150px");
+        expect(frame.style.top).toBe("120px");
+
+        // Switch placement to normal during active west/north resize
+        rerender(
+            <PanelFrame
+                title="PlacementCancel"
+                floatable
+                placement="normal"
+                defaultPosition={{ x: 300, y: 200 }}
+                resizable
+                callbacks={{ onPanelResize }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+
+        // Return to floating -> original position (300, 200) must be intact
+        rerender(
+            <PanelFrame
+                title="PlacementCancel"
+                floatable
+                placement="floating"
+                defaultPosition={{ x: 300, y: 200 }}
+                resizable
+                callbacks={{ onPanelResize }}
+            >
+                <div>Body</div>
+            </PanelFrame>,
+        );
+        const restored = document.querySelector("[data-panel-mode='floating']") as HTMLElement;
+        expect(restored.style.left).toBe("300px");
+        expect(restored.style.top).toBe("200px");
+        expect(restored.style.width).toBe("");
+        expect(onPanelResize).not.toHaveBeenCalled();
+    });
 });

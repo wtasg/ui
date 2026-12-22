@@ -278,6 +278,9 @@ function PanelFrame({
     const dragOffsetRef = React.useRef<{ x: number; y: number } | null>(null);
     const resizeGestureRef = React.useRef<ActiveResizeGesture | null>(null);
     const [activeResizeSize, setActiveResizeSize] = React.useState<PanelSize | null>(null);
+    const [activeResizePosition, setActiveResizePosition] = React.useState<PanelPosition | null>(
+        null,
+    );
     const [resizeAnnouncement, setResizeAnnouncement] = React.useState<string>("");
     const [viewportBounds, setViewportBounds] = React.useState<{
         width: number;
@@ -443,13 +446,11 @@ function PanelFrame({
             // Ignore pointer capture errors for synthetic events.
         }
         setActiveResizeSize(null);
+        setActiveResizePosition(null);
         latestSizeRef.current = gesture.originalSize;
-        if (state.placement === "floating") {
-            latestPositionRef.current = gesture.startPosition;
-            state.setPosition(gesture.startPosition);
-        }
+        latestPositionRef.current = gesture.startPosition;
         setResizeAnnouncement("Resize cancelled. Size restored.");
-    }, [state]);
+    }, []);
 
     // Cancel active resize gesture with Escape.
     React.useEffect(() => {
@@ -573,6 +574,7 @@ function PanelFrame({
     const renderHeader = showControls ?? true;
 
     const currentSize = activeResizeSize ?? state.size;
+    const displayPosition = activeResizePosition ?? state.position;
     const { maxWidth: computedMaxWidth, maxHeight: computedMaxHeight } = getMaxSizeBounds(
         frameRef.current,
         activeMode,
@@ -584,10 +586,10 @@ function PanelFrame({
             ? Math.min(observedParentWidth, viewportW)
             : computedMaxWidth;
     const effectiveMaxWidth = isFloating
-        ? Math.max(0, viewportW - state.position.x)
+        ? Math.max(0, viewportW - displayPosition.x)
         : Math.min(inlineParentW, viewportW);
     const effectiveMaxHeight = isFloating
-        ? Math.max(0, viewportH - state.position.y)
+        ? Math.max(0, viewportH - displayPosition.y)
         : Math.min(computedMaxHeight, viewportH);
 
     const clampedDisplaySize =
@@ -714,6 +716,7 @@ function PanelFrame({
             };
             resizeGestureRef.current = gesture;
             setActiveResizeSize({ ...gesture.originalSize });
+            setActiveResizePosition(isFloating ? { ...gesture.startPosition } : null);
             try {
                 event.currentTarget.setPointerCapture?.(event.pointerId);
             } catch {
@@ -729,9 +732,8 @@ function PanelFrame({
         const { nextSize, nextPos } = computeResizeResult(gesture, event.clientX, event.clientY);
         latestSizeRef.current = nextSize;
         setActiveResizeSize(nextSize);
-        if (isFloating && (nextPos.x !== latestPositionRef.current.x || nextPos.y !== latestPositionRef.current.y)) {
-            latestPositionRef.current = nextPos;
-            state.setPosition(nextPos);
+        if (isFloating) {
+            setActiveResizePosition(nextPos);
         }
     };
 
@@ -748,10 +750,22 @@ function PanelFrame({
         } catch {
             // Ignore pointer capture errors for synthetic events.
         }
-        const { nextSize: finalSize } = computeResizeResult(gesture, event.clientX, event.clientY);
+        const { nextSize: finalSize, nextPos: finalPos } = computeResizeResult(
+            gesture,
+            event.clientX,
+            event.clientY,
+        );
         setActiveResizeSize(null);
+        setActiveResizePosition(null);
         latestSizeRef.current = finalSize;
         state.setSize(finalSize);
+        if (
+            isFloating &&
+            (finalPos.x !== gesture.startPosition.x || finalPos.y !== gesture.startPosition.y)
+        ) {
+            latestPositionRef.current = finalPos;
+            state.setPosition(finalPos);
+        }
         const announcedWidth = finalSize.width ?? Math.round(gesture.startWidth);
         const announcedHeight = finalSize.height ?? Math.round(gesture.startHeight);
         setResizeAnnouncement(
@@ -912,8 +926,8 @@ function PanelFrame({
         inlineStyle.zIndex = zIndex;
     }
     if (isFloating) {
-        inlineStyle.left = state.position.x;
-        inlineStyle.top = state.position.y;
+        inlineStyle.left = displayPosition.x;
+        inlineStyle.top = displayPosition.y;
     }
     if (displayWidth !== undefined) {
         inlineStyle.width = displayWidth;
