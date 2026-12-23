@@ -128,4 +128,31 @@ describe("SplitPane component", () => {
         fireEvent.keyDown(separator, { key: "Enter" });
         expect(separator.getAttribute("aria-valuenow")).toBe(expandedValue);
     });
+
+    it("restores pre-collapse defaultSize and toggles right collapsible pane with Shift+Enter", () => {
+        render(
+            <SplitPane orientation="horizontal" defaultSizes={[35, 65]}>
+                <SplitPanePanel id="left" minSize={15} collapsible collapsed>
+                    Left
+                </SplitPanePanel>
+                <SplitPanePanel id="right" minSize={15} collapsible>
+                    Right
+                </SplitPanePanel>
+            </SplitPane>,
+        );
+
+        const separator = screen.getByRole("separator");
+        expect(separator.getAttribute("aria-valuenow")).toBe("0");
+
+        // Restores exact pre-collapse 35%
+        fireEvent.keyDown(separator, { key: "Enter" });
+        expect(separator.getAttribute("aria-valuenow")).toBe("35");
+
+        // Shift+Enter toggles the right collapsible pane when both are collapsible
+        fireEvent.keyDown(separator, { key: "Enter", shiftKey: true });
+        expect(separator.getAttribute("aria-valuenow")).toBe("100");
+
+        fireEvent.keyDown(separator, { key: "Enter" });
+        expect(separator.getAttribute("aria-valuenow")).toBe("35");
+    });
 });

@@ -653,6 +653,74 @@ function PanelWorkspace({
                 ) : (
                     horizontalColumns[0]?.node
                 )}
+                {draggingPanelId !== null && (!leftVisible || !rightVisible || !bottomVisible) && (
+                    <div
+                        data-workspace-empty-drops=""
+                        className="pointer-events-none absolute inset-0 z-10 flex items-stretch justify-between p-1"
+                    >
+                        {!leftVisible ? (
+                            <div
+                                role="region"
+                                aria-label="Drop into left slot"
+                                data-workspace-drop-zone="left"
+                                onDragOver={(event) => handleDragOver(event, "left")}
+                                onDragLeave={() => {
+                                    if (dragOverSlot === "left") setDragOverSlot(null);
+                                }}
+                                onDrop={(event) => handleDrop(event, "left")}
+                                className={cn(
+                                    "pointer-events-auto flex w-16 items-center justify-center rounded-md border-2 border-dashed border-primary-400 bg-primary-500/10 text-[10px] font-semibold uppercase text-primary-700 dark:text-primary-300",
+                                    dragOverSlot === "left" &&
+                                        "bg-primary-500/25 ring-2 ring-primary-500",
+                                )}
+                            >
+                                Left
+                            </div>
+                        ) : (
+                            <span />
+                        )}
+                        {!bottomVisible && (
+                            <div
+                                role="region"
+                                aria-label="Drop into bottom slot"
+                                data-workspace-drop-zone="bottom"
+                                onDragOver={(event) => handleDragOver(event, "bottom")}
+                                onDragLeave={() => {
+                                    if (dragOverSlot === "bottom") setDragOverSlot(null);
+                                }}
+                                onDrop={(event) => handleDrop(event, "bottom")}
+                                className={cn(
+                                    "pointer-events-auto mt-auto flex h-10 w-40 items-center justify-center self-end rounded-md border-2 border-dashed border-primary-400 bg-primary-500/10 text-[10px] font-semibold uppercase text-primary-700 dark:text-primary-300",
+                                    dragOverSlot === "bottom" &&
+                                        "bg-primary-500/25 ring-2 ring-primary-500",
+                                )}
+                            >
+                                Bottom
+                            </div>
+                        )}
+                        {!rightVisible ? (
+                            <div
+                                role="region"
+                                aria-label="Drop into right slot"
+                                data-workspace-drop-zone="right"
+                                onDragOver={(event) => handleDragOver(event, "right")}
+                                onDragLeave={() => {
+                                    if (dragOverSlot === "right") setDragOverSlot(null);
+                                }}
+                                onDrop={(event) => handleDrop(event, "right")}
+                                className={cn(
+                                    "pointer-events-auto flex w-16 items-center justify-center rounded-md border-2 border-dashed border-primary-400 bg-primary-500/10 text-[10px] font-semibold uppercase text-primary-700 dark:text-primary-300",
+                                    dragOverSlot === "right" &&
+                                        "bg-primary-500/25 ring-2 ring-primary-500",
+                                )}
+                            >
+                                Right
+                            </div>
+                        ) : (
+                            <span />
+                        )}
+                    </div>
+                )}
             </div>
 
             {floatingEntries.map(([panelId, floatingState]) => {

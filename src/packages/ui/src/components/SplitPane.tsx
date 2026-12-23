@@ -263,9 +263,34 @@ const SplitPane = React.forwardRef<HTMLDivElement, SplitPaneProps>(
             return base;
         }, [defaultSizes, paneMeta, panes.length]);
 
-        const [uncontrolledSizes, setUncontrolledSizes] =
-            React.useState<number[]>(computeInitialSizes);
         const lastExpandedSizesRef = React.useRef<Record<number, number>>({});
+
+        const [uncontrolledSizes, setUncontrolledSizes] = React.useState<number[]>(() => {
+            const count = panes.length;
+            let base: number[];
+            if (defaultSizes && defaultSizes.length === count) {
+                base = normalizeSplitSizes(defaultSizes, count);
+            } else if (paneMeta.some((meta) => meta.defaultSize !== undefined)) {
+                const raw = paneMeta.map((meta) => meta.defaultSize ?? 100 / count);
+                base = normalizeSplitSizes(raw, count);
+            } else {
+                base = normalizeSplitSizes([], count);
+            }
+            // Seed pre-collapse sizes so Enter/Space restores the original defaultSize.
+            base.forEach((size, idx) => {
+                if (size > 0) {
+                    lastExpandedSizesRef.current[idx] = size;
+                }
+            });
+            const hasCollapsed = paneMeta.some((meta) => meta.collapsible && meta.collapsed);
+            if (hasCollapsed && count > 1) {
+                const collapsedApplied = base.map((size, idx) =>
+                    paneMeta[idx]?.collapsible && paneMeta[idx]?.collapsed ? 0 : size,
+                );
+                return normalizeSplitSizes(collapsedApplied, count);
+            }
+            return base;
+        });
 
         // Keep uncontrolled sizes aligned if pane count changes.
         React.useEffect(() => {
@@ -421,18 +446,11 @@ const SplitPane = React.forwardRef<HTMLDivElement, SplitPaneProps>(
                 const rightMeta = paneMeta[handleIndex + 1];
                 const leftSize = currentSizes[handleIndex] ?? 0;
                 const rightSize = currentSizes[handleIndex + 1] ?? 0;
-                if (leftMeta?.collapsible) {
-                    if (leftSize > 0) {
-                        lastExpandedSizesRef.current[handleIndex] = leftSize;
-                        next = resizeAdjacentPanes(currentSizes, handleIndex, -leftSize, paneMeta);
-                    } else {
-                        const restore =
-                            lastExpandedSizesRef.current[handleIndex] ??
-                            leftMeta.defaultSize ??
-                            Math.max(leftMeta.minSize, 20);
-                        next = resizeAdjacentPanes(currentSizes, handleIndex, restore, paneMeta);
-                    }
-                } else if (rightMeta?.collapsible) {
+                // Prefer right pane when Shift is held or when right is already collapsed while left is expanded.
+                const targetRight =
+                    Boolean(rightMeta?.collapsible) &&
+                    (!leftMeta?.collapsible || event.shiftKey || (rightSize === 0 && leftSize > 0));
+                if (targetRight && rightMeta?.collapsible) {
                     if (rightSize > 0) {
                         lastExpandedSizesRef.current[handleIndex + 1] = rightSize;
                         next = resizeAdjacentPanes(currentSizes, handleIndex, rightSize, paneMeta);
@@ -442,6 +460,17 @@ const SplitPane = React.forwardRef<HTMLDivElement, SplitPaneProps>(
                             rightMeta.defaultSize ??
                             Math.max(rightMeta.minSize, 20);
                         next = resizeAdjacentPanes(currentSizes, handleIndex, -restore, paneMeta);
+                    }
+                } else if (leftMeta?.collapsible) {
+                    if (leftSize > 0) {
+                        lastExpandedSizesRef.current[handleIndex] = leftSize;
+                        next = resizeAdjacentPanes(currentSizes, handleIndex, -leftSize, paneMeta);
+                    } else {
+                        const restore =
+                            lastExpandedSizesRef.current[handleIndex] ??
+                            leftMeta.defaultSize ??
+                            Math.max(leftMeta.minSize, 20);
+                        next = resizeAdjacentPanes(currentSizes, handleIndex, restore, paneMeta);
                     }
                 }
             }
