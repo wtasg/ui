@@ -1,6 +1,7 @@
 import * as React from "react";
 import catalogJson from "../../../../docs/catalog.json";
 
+const AppShellDemoPage = React.lazy(() => import("./AppShellDemoPage"));
 const BillingDemoPage = React.lazy(() => import("./BillingDemoPage"));
 const OfferingComparisonDemoPage = React.lazy(() => import("./OfferingComparisonDemoPage"));
 const PanelsDemoPage = React.lazy(() => import("./PanelsDemoPage"));
@@ -67,7 +68,8 @@ type Route =
     | { page: "features" }
     | { page: "saas" }
     | { page: "billing" }
-    | { page: "workspace" };
+    | { page: "workspace" }
+    | { page: "app-shell" };
 
 const catalog = catalogJson as Catalog;
 const categoryById = new Map(catalog.categories.map((category) => [category.id, category]));
@@ -119,6 +121,9 @@ export function parseRoute(hash: string): Route {
     }
     if (segments[0] === "workspace") {
         return { page: "workspace" };
+    }
+    if (segments[0] === "app-shell") {
+        return { page: "app-shell" };
     }
     if (segments[0] === "category" && segments[1]) {
         return { page: "category", category: segments[1], query };
@@ -388,6 +393,12 @@ export function Example() {
                         className="rounded-lg border border-primary-200 bg-primary-50 px-5 py-2.5 text-sm font-semibold text-primary-700 transition hover:bg-primary-100"
                     >
                         Workspace demo
+                    </a>
+                    <a
+                        href="#/app-shell"
+                        className="rounded-lg border border-primary-200 bg-primary-50 px-5 py-2.5 text-sm font-semibold text-primary-700 transition hover:bg-primary-100"
+                    >
+                        App shell demo
                     </a>
                 </div>
 
@@ -992,6 +1003,17 @@ export default function App() {
                         }
                     >
                         <WorkspaceDemoPage />
+                    </React.Suspense>
+                )}
+                {route.page === "app-shell" && (
+                    <React.Suspense
+                        fallback={
+                            <div className="py-12 text-center text-sm text-neutral-500">
+                                Loading app shell demo...
+                            </div>
+                        }
+                    >
+                        <AppShellDemoPage />
                     </React.Suspense>
                 )}
                 {(route.page === "panels" || route.page === "features") && (
