@@ -260,6 +260,9 @@ function DataGrid<Row>({
     const selectedIds = controlledSelectedIds ?? uncontrolledSelection;
     const selectedSet = React.useMemo(() => new Set(selectedIds), [selectedIds]);
     const lastClickedRowIndexRef = React.useRef<number | null>(null);
+    const shiftClickRef = React.useRef(false);
+    const scrollContainerRef = React.useRef<HTMLDivElement | null>(null);
+    const hasMountedRef = React.useRef(false);
 
     const [announcement, setAnnouncement] = React.useState("");
     const [scrollTop, setScrollTop] = React.useState(0);
@@ -268,9 +271,39 @@ function DataGrid<Row>({
         (patch: Partial<DataGridState>) => {
             const next = mergeState(stateRef.current, patch);
             stateRef.current = next;
-            if (!controlledState) {
-                setUncontrolledState(next);
-            }
+            // Update uncontrolled state for any field not explicitly controlled by `state`.
+            setUncontrolledState((prev) => {
+                const updated: DataGridState = { ...prev };
+                let changed = false;
+                if (patch.sort !== undefined && controlledState?.sort === undefined) {
+                    updated.sort = patch.sort;
+                    changed = true;
+                }
+                if (patch.search !== undefined && controlledState?.search === undefined) {
+                    updated.search = patch.search;
+                    changed = true;
+                }
+                if (patch.filters !== undefined && controlledState?.filters === undefined) {
+                    updated.filters = patch.filters;
+                    changed = true;
+                }
+                if (
+                    patch.columnVisibility !== undefined &&
+                    controlledState?.columnVisibility === undefined
+                ) {
+                    updated.columnVisibility = patch.columnVisibility;
+                    changed = true;
+                }
+                if (patch.density !== undefined && controlledState?.density === undefined) {
+                    updated.density = patch.density;
+                    changed = true;
+                }
+                if (patch.pagination !== undefined && controlledState?.pagination === undefined) {
+                    updated.pagination = patch.pagination;
+                    changed = true;
+                }
+                return changed ? updated : prev;
+            });
             onStateChange?.(next);
         },
         [controlledState, onStateChange],
@@ -288,23 +321,69 @@ function DataGrid<Row>({
         return () => window.clearTimeout(timer);
     }, [searchDebounceMs, searchDraft, updateState]);
 
+    // Map every row reference in `data` to its original index so index-based `rowKey` stays consistent everywhere.
+    const originalIndexMap = React.useMemo(() => {
+        const map = new Map<Row, number>();
+        data.forEach((row, idx) => {
+            map.set(row, idx);
+        });
+        return map;
+    }, [data]);
+
     const resolveRowId = React.useCallback(
-        (row: Row, rowIndex: number): string => {
+        (row: Row, fallbackIndex: number): string => {
+            const stableIndex = originalIndexMap.get(row) ?? fallbackIndex;
             if (typeof rowKey === "function") {
-                return String(rowKey(row, rowIndex));
+                return String(rowKey(row, stableIndex));
             }
             const value = row[rowKey];
             return typeof value === "string" || typeof value === "number"
                 ? String(value)
-                : String(rowIndex);
+                : String(stableIndex);
         },
-        [rowKey],
+        [originalIndexMap, rowKey],
     );
 
     const visibleColumns = React.useMemo(
         () => columns.filter((col) => activeState.columnVisibility[col.key] !== false),
         [activeState.columnVisibility, columns],
     );
+
+    // Compute cumulative logical offsets for pinned columns (RTL-safe).
+    const pinnedOffsets = React.useMemo(() => {
+        const SELECTION_COL_WIDTH = 40;
+        const DEFAULT_PINNED_WIDTH = 160;
+        const toPx = (w: number | string | undefined): number => {
+            if (typeof w === "number" && Number.isFinite(w) && w > 0) return w;
+            if (typeof w === "string") {
+                const parsed = Number.parseFloat(w);
+                if (Number.isFinite(parsed) && parsed > 0 && w.trim().endsWith("px")) {
+                    return parsed;
+                }
+            }
+            return DEFAULT_PINNED_WIDTH;
+        };
+
+        const startOffsets: Record<string, number> = {};
+        let startCursor = selectable ? SELECTION_COL_WIDTH : 0;
+        for (const col of visibleColumns) {
+            if (col.pinned === "start") {
+                startOffsets[col.key] = startCursor;
+                startCursor += toPx(col.width);
+            }
+        }
+
+        const endOffsets: Record<string, number> = {};
+        let endCursor = 0;
+        for (let i = visibleColumns.length - 1; i >= 0; i -= 1) {
+            const col = visibleColumns[i];
+            if (col?.pinned === "end") {
+                endOffsets[col.key] = endCursor;
+                endCursor += toPx(col.width);
+            }
+        }
+        return { startOffsets, endOffsets };
+    }, [selectable, visibleColumns]);
 
     const filterableColumns = React.useMemo(
         () => columns.filter((col) => col.filter !== undefined),
@@ -437,16 +516,44 @@ function DataGrid<Row>({
         setAnnouncement("Cleared all filters.");
     };
 
+    // Reset shift-click anchor and virtual scroll position when view dataset changes.
+    React.useEffect(() => {
+        lastClickedRowIndexRef.current = null;
+        if (virtualized) {
+            setScrollTop(0);
+            if (scrollContainerRef.current) {
+                scrollContainerRef.current.scrollTop = 0;
+            }
+        }
+    }, [activeState.filters, activeState.search, activeState.sort, safePage, virtualized]);
+
+    // Announce filter/search result count changes to screen readers.
+    React.useEffect(() => {
+        if (!hasMountedRef.current) {
+            hasMountedRef.current = true;
+            return;
+        }
+        setAnnouncement(`Showing ${totalCount} matching row${totalCount === 1 ? "" : "s"}.`);
+    }, [activeState.filters, activeState.search, totalCount]);
+
     // Optional lightweight row windowing when `virtualized` is enabled.
     const overscan = 4;
     const totalHeight = pagedData.length * estimateRowHeight;
-    const startIndex = virtualized
-        ? Math.max(0, Math.floor(scrollTop / estimateRowHeight) - overscan)
-        : 0;
+    const maxStartIndex = Math.max(0, pagedData.length - 1);
+    const startIndex =
+        virtualized && pagedData.length > 0
+            ? Math.min(
+                  maxStartIndex,
+                  Math.max(0, Math.floor(scrollTop / estimateRowHeight) - overscan),
+              )
+            : 0;
     const endIndex = virtualized
         ? Math.min(
               pagedData.length,
-              Math.ceil((scrollTop + viewportHeight) / estimateRowHeight) + overscan,
+              Math.max(
+                  startIndex,
+                  Math.ceil((scrollTop + viewportHeight) / estimateRowHeight) + overscan,
+              ),
           )
         : pagedData.length;
     const renderedRows = virtualized ? pagedData.slice(startIndex, endIndex) : pagedData;
@@ -688,6 +795,7 @@ function DataGrid<Row>({
 
             {/* Grid table */}
             <div
+                ref={scrollContainerRef}
                 className={cn(
                     "overflow-auto rounded-lg border border-border",
                     virtualized && "relative",
@@ -736,21 +844,30 @@ function DataGrid<Row>({
                                     : undefined;
                                 const align = column.align ?? "start";
                                 const pinnedClass =
+                                    column.pinned === "start" || column.pinned === "end"
+                                        ? "sticky z-20 bg-surface"
+                                        : undefined;
+                                const pinnedStyle: React.CSSProperties | undefined =
                                     column.pinned === "start"
-                                        ? "sticky start-0 z-10 bg-surface"
+                                        ? {
+                                              insetInlineStart: `${pinnedOffsets.startOffsets[column.key] ?? 0}px`,
+                                          }
                                         : column.pinned === "end"
-                                          ? "sticky end-0 z-10 bg-surface"
+                                          ? {
+                                                insetInlineEnd: `${pinnedOffsets.endOffsets[column.key] ?? 0}px`,
+                                            }
                                           : undefined;
 
                                 return (
                                     <TableHead
                                         key={column.key}
                                         aria-sort={ariaSort}
-                                        style={
-                                            column.width !== undefined
+                                        style={{
+                                            ...(column.width !== undefined
                                                 ? { width: column.width }
-                                                : undefined
-                                        }
+                                                : {}),
+                                            ...pinnedStyle,
+                                        }}
                                         className={cn(
                                             ALIGN_CLASSES[align],
                                             pinnedClass,
@@ -858,8 +975,13 @@ function DataGrid<Row>({
                                                         aria-label={`Select row ${rowId}`}
                                                         checked={isSelected}
                                                         onClick={(event) => {
+                                                            shiftClickRef.current = event.shiftKey;
+                                                        }}
+                                                        onCheckedChange={(checked) => {
+                                                            const isShift = shiftClickRef.current;
+                                                            shiftClickRef.current = false;
                                                             if (
-                                                                event.shiftKey &&
+                                                                isShift &&
                                                                 lastClickedRowIndexRef.current !==
                                                                     null
                                                             ) {
@@ -875,16 +997,23 @@ function DataGrid<Row>({
                                                                     from,
                                                                     to + 1,
                                                                 );
-                                                                setSelection([
-                                                                    ...selectedIds,
-                                                                    ...rangeIds,
-                                                                ]);
-                                                            }
-                                                            lastClickedRowIndexRef.current =
-                                                                rowIndex;
-                                                        }}
-                                                        onCheckedChange={(checked) => {
-                                                            if (checked) {
+                                                                if (checked) {
+                                                                    setSelection([
+                                                                        ...selectedIds,
+                                                                        ...rangeIds,
+                                                                    ]);
+                                                                } else {
+                                                                    const rangeSet = new Set(
+                                                                        rangeIds,
+                                                                    );
+                                                                    setSelection(
+                                                                        selectedIds.filter(
+                                                                            (id) =>
+                                                                                !rangeSet.has(id),
+                                                                        ),
+                                                                    );
+                                                                }
+                                                            } else if (checked) {
                                                                 setSelection([
                                                                     ...selectedIds,
                                                                     rowId,
@@ -896,6 +1025,8 @@ function DataGrid<Row>({
                                                                     ),
                                                                 );
                                                             }
+                                                            lastClickedRowIndexRef.current =
+                                                                rowIndex;
                                                         }}
                                                     />
                                                 </TableCell>
@@ -903,14 +1034,24 @@ function DataGrid<Row>({
                                             {visibleColumns.map((column) => {
                                                 const align = column.align ?? "start";
                                                 const pinnedClass =
+                                                    column.pinned === "start" ||
+                                                    column.pinned === "end"
+                                                        ? "sticky z-10 bg-surface"
+                                                        : undefined;
+                                                const pinnedStyle: React.CSSProperties | undefined =
                                                     column.pinned === "start"
-                                                        ? "sticky start-0 bg-surface"
+                                                        ? {
+                                                              insetInlineStart: `${pinnedOffsets.startOffsets[column.key] ?? 0}px`,
+                                                          }
                                                         : column.pinned === "end"
-                                                          ? "sticky end-0 bg-surface"
+                                                          ? {
+                                                                insetInlineEnd: `${pinnedOffsets.endOffsets[column.key] ?? 0}px`,
+                                                            }
                                                           : undefined;
                                                 return (
                                                     <TableCell
                                                         key={column.key}
+                                                        style={pinnedStyle}
                                                         className={cn(
                                                             DENSITY_CELL_CLASS[activeState.density],
                                                             ALIGN_CLASSES[align],

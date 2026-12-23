@@ -159,4 +159,108 @@ describe("DataGrid", () => {
         const rendered = screen.getAllByRole("row").length;
         expect(rendered).toBeLessThan(30);
     });
+
+    it("supports Shift+click range selection without overwriting", () => {
+        const onSelectedRowIdsChange = vi.fn();
+        render(
+            <DataGrid
+                columns={columns}
+                data={rows}
+                rowKey="id"
+                selectable
+                onSelectedRowIdsChange={onSelectedRowIdsChange}
+            />,
+        );
+
+        fireEvent.click(screen.getByRole("checkbox", { name: "Select row u1" }));
+        fireEvent.click(screen.getByRole("checkbox", { name: "Select row u3" }), {
+            shiftKey: true,
+        });
+
+        expect(onSelectedRowIdsChange).toHaveBeenLastCalledWith(
+            ["u1", "u2", "u3"],
+            expect.arrayContaining([
+                expect.objectContaining({ id: "u1" }),
+                expect.objectContaining({ id: "u2" }),
+                expect.objectContaining({ id: "u3" }),
+            ]),
+        );
+    });
+
+    it("keeps uncontrolled fields interactive when state is partially controlled", () => {
+        render(
+            <DataGrid columns={columns} data={rows} rowKey="id" state={{ density: "compact" }} />,
+        );
+
+        expect(document.querySelector("[data-data-grid]")?.getAttribute("data-density")).toBe(
+            "compact",
+        );
+
+        // Sorting still works even though density is controlled
+        fireEvent.click(screen.getByRole("button", { name: "Sort by Seats" }));
+        const bodyRows = screen.getAllByRole("row").slice(1);
+        expect(bodyRows[0]?.textContent).toContain("Alan Turing");
+
+        // Column filter still works
+        fireEvent.change(screen.getByLabelText("Filter by Role"), { target: { value: "Editor" } });
+        expect(screen.getByText("Grace Hopper")).toBeTruthy();
+        expect(screen.queryByText("Ada Lovelace")).toBeNull();
+    });
+
+    it("computes cumulative pinned offset when selectable and pinned: 'start'", () => {
+        render(<DataGrid columns={columns} data={rows} rowKey="id" selectable />);
+
+        const nameHeader = screen.getByRole("columnheader", { name: /Name/i });
+        expect(nameHeader.style.insetInlineStart).toBe("40px");
+    });
+
+    it("keeps virtualized rows visible after scrolling down and filtering", () => {
+        const manyRows: UserRow[] = Array.from({ length: 100 }, (_, i) => ({
+            id: `row-${i}`,
+            name: i < 2 ? `Special ${i}` : `User ${i}`,
+            role: i < 2 ? "Admin" : "Viewer",
+            seats: i,
+        }));
+
+        render(
+            <DataGrid
+                columns={columns}
+                data={manyRows}
+                rowKey="id"
+                showPagination={false}
+                virtualized
+                estimateRowHeight={40}
+                viewportHeight={200}
+            />,
+        );
+
+        const scroller = document.querySelector("[data-data-grid] .overflow-auto")!;
+        fireEvent.scroll(scroller, { target: { scrollTop: 3200 } });
+
+        fireEvent.change(screen.getByLabelText("Filter by Role"), { target: { value: "Admin" } });
+        expect(screen.getByText("Special 0")).toBeTruthy();
+        expect(screen.getByText("Special 1")).toBeTruthy();
+        expect(screen.queryByText("No matching rows")).toBeNull();
+    });
+
+    it("uses original data index consistently for function-based rowKey across pages", () => {
+        const onSelectedRowIdsChange = vi.fn();
+        render(
+            <DataGrid
+                columns={columns}
+                data={rows}
+                rowKey={(_row, i) => `idx-${i}`}
+                selectable
+                defaultState={{ pagination: { page: 2, pageSize: 2 } }}
+                onSelectedRowIdsChange={onSelectedRowIdsChange}
+            />,
+        );
+
+        // Page 2 contains rows[2] (Margaret) and rows[3] (Alan)
+        fireEvent.click(screen.getByRole("checkbox", { name: "Select row idx-2" }));
+        expect(onSelectedRowIdsChange).toHaveBeenLastCalledWith(
+            ["idx-2"],
+            [expect.objectContaining({ id: "u3" })],
+        );
+    });
 });
