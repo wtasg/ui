@@ -25,3 +25,20 @@ export {
     type ResponsiveWrapperProps,
     type ResponsiveLayoutMode,
 } from "./ResponsiveWrapper";
+export { Sidebar, type SidebarNavGroup, type SidebarNavItem, type SidebarProps } from "./Sidebar";
+export {
+    WorkspaceSwitcher,
+    type WorkspaceOption,
+    type WorkspaceSwitcherProps,
+} from "./WorkspaceSwitcher";
+export {
+    NotificationCenter,
+    type NotificationCenterProps,
+    type NotificationItem,
+} from "./NotificationCenter";
+export {
+    AppShell,
+    createAppCommandItems,
+    type AppShellProps,
+    type CreateAppCommandItemsOptions,
+} from "./AppShell";

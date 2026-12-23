@@ -1226,7 +1226,7 @@
               "name": "rowKey",
               "type": "keyof Row | ((row: Row, rowIndex: number) => string | number)",
               "required": true,
-              "description": "Stable row key accessor or property name."
+              "description": "Stable row key accessor or property name. In `manual` (server-side) mode, prefer deriving IDs from stable row fields rather than the array index so keys stay unique across pages."
             },
             {
               "name": "caption",
@@ -8310,6 +8310,119 @@
       "storyFile": "components/Tooltip.stories.tsx"
     },
     {
+      "key": "AppShell",
+      "docName": "AppShell",
+      "category": "layouts",
+      "status": "stable",
+      "description": "Authenticated application shell providing skip-to-content navigation, semantic landmarks (`header`, `main`, `aside`), collapsible sidebar slot, optional inspector rail, and optional footer/dock slot.",
+      "example": null,
+      "exports": [
+        {
+          "name": "AppShell",
+          "kind": "component",
+          "description": "Authenticated application shell providing skip-to-content navigation, semantic landmarks (`header`, `main`, `aside`), collapsible sidebar slot, optional inspector rail, and optional footer/dock slot."
+        },
+        {
+          "name": "createAppCommandItems",
+          "kind": "utility",
+          "description": "Helper that builds `CommandPaletteItem[]` from sidebar routes (supporting both `onSelect` and sanitized `href` links), workspaces, theme toggle, and custom actions for zero-boilerplate `Cmd/Ctrl+K` wiring."
+        }
+      ],
+      "types": [
+        {
+          "name": "AppShellProps",
+          "description": null
+        },
+        {
+          "name": "CreateAppCommandItemsOptions",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "AppShell",
+          "props": [
+            {
+              "name": "header",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional top header bar content."
+            },
+            {
+              "name": "sidebar",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional left sidebar element (e.g., <Sidebar />)."
+            },
+            {
+              "name": "inspector",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional right inspector/panel aside slot."
+            },
+            {
+              "name": "footer",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional footer or PanelDockTray slot."
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "description": "Main application content."
+            },
+            {
+              "name": "onOpenMobileNav",
+              "type": "(() => void)",
+              "required": false,
+              "description": "Optional callback for opening mobile sidebar navigation."
+            },
+            {
+              "name": "commandItems",
+              "type": "CommandPaletteItem[]",
+              "required": false,
+              "description": "Optional CommandPalette items; enables global Cmd/Ctrl+K shortcut automatically."
+            },
+            {
+              "name": "commandOpen",
+              "type": "boolean",
+              "required": false,
+              "description": "Controlled CommandPalette open state."
+            },
+            {
+              "name": "onCommandOpenChange",
+              "type": "((open: boolean) => void)",
+              "required": false,
+              "description": "Callback invoked when CommandPalette open state changes."
+            },
+            {
+              "name": "skipLinkLabel",
+              "type": "string",
+              "required": false,
+              "description": "Label for the skip-to-content link."
+            },
+            {
+              "name": "inspectorAriaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible label for the inspector aside landmark."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": "Optional className on the outer shell container."
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Layouts/AppShell",
+      "storyId": "layouts-appshell--docs",
+      "storyFile": "layouts/AppShell.stories.tsx"
+    },
+    {
       "key": "BlogGridSection",
       "docName": "BlogGridSection",
       "category": "layouts",
@@ -8804,6 +8917,78 @@
       "storyFile": "layouts/PageChrome.stories.tsx"
     },
     {
+      "key": "NotificationCenter",
+      "docName": "NotificationCenter",
+      "category": "layouts",
+      "status": "stable",
+      "description": "Accessible popover notification center with unread badge, All/Unread tabs, mark-as-read and mark-all-read actions, EmptyState fallback, and sanitized notification links.",
+      "example": null,
+      "exports": [
+        {
+          "name": "NotificationCenter",
+          "kind": "component",
+          "description": "Accessible popover notification center with unread badge, All/Unread tabs, mark-as-read and mark-all-read actions, EmptyState fallback, and sanitized notification links."
+        }
+      ],
+      "types": [
+        {
+          "name": "NotificationCenterProps",
+          "description": null
+        },
+        {
+          "name": "NotificationItem",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "NotificationCenter",
+          "props": [
+            {
+              "name": "notifications",
+              "type": "NotificationItem[]",
+              "required": true,
+              "description": "Notification entries to render."
+            },
+            {
+              "name": "onMarkAsRead",
+              "type": "((id: string) => void)",
+              "required": false,
+              "description": "Called when a user marks a single notification as read."
+            },
+            {
+              "name": "onMarkAllRead",
+              "type": "(() => void)",
+              "required": false,
+              "description": "Called when a user marks all notifications as read."
+            },
+            {
+              "name": "emptyTitle",
+              "type": "string",
+              "required": false,
+              "description": "Optional empty state title."
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible label for the bell trigger button."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": "Extra className for the trigger button."
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Layouts/AppShell",
+      "storyId": "layouts-appshell--docs",
+      "storyFile": "layouts/AppShell.stories.tsx"
+    },
+    {
       "key": "ResponsiveWrapper",
       "docName": "ResponsiveWrapper",
       "category": "layouts",
@@ -8892,6 +9077,118 @@
       "storyTitle": "Layouts/Page chrome",
       "storyId": "layouts-page-chrome--docs",
       "storyFile": "layouts/PageChrome.stories.tsx"
+    },
+    {
+      "key": "Sidebar",
+      "docName": "Sidebar",
+      "category": "layouts",
+      "status": "stable",
+      "description": "Collapsible application navigation sidebar supporting nested groups, active indicators, badges, desktop icon-rail tooltips, persistence, RTL logical positioning, and a mobile Sheet drawer fallback.",
+      "example": null,
+      "exports": [
+        {
+          "name": "Sidebar",
+          "kind": "component",
+          "description": "Collapsible application navigation sidebar supporting nested groups, active indicators, badges, desktop icon-rail tooltips, persistence, RTL logical positioning, and a mobile Sheet drawer fallback."
+        }
+      ],
+      "types": [
+        {
+          "name": "SidebarNavGroup",
+          "description": null
+        },
+        {
+          "name": "SidebarNavItem",
+          "description": null
+        },
+        {
+          "name": "SidebarProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "Sidebar",
+          "props": [
+            {
+              "name": "groups",
+              "type": "SidebarNavGroup[]",
+              "required": true,
+              "description": "Grouped navigation items."
+            },
+            {
+              "name": "header",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional header slot (e.g., logo or WorkspaceSwitcher)."
+            },
+            {
+              "name": "footer",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional footer slot (e.g., user profile or billing link)."
+            },
+            {
+              "name": "collapsed",
+              "type": "boolean",
+              "required": false,
+              "description": "Controlled collapsed (icon-only rail) state for desktop."
+            },
+            {
+              "name": "defaultCollapsed",
+              "type": "boolean",
+              "required": false,
+              "description": "Initial collapsed state when uncontrolled."
+            },
+            {
+              "name": "onCollapsedChange",
+              "type": "((collapsed: boolean) => void)",
+              "required": false,
+              "description": "Callback invoked when collapsed state changes."
+            },
+            {
+              "name": "persistenceKey",
+              "type": "string",
+              "required": false,
+              "description": "Optional localStorage key to persist desktop collapsed state."
+            },
+            {
+              "name": "showCollapseToggle",
+              "type": "boolean",
+              "required": false,
+              "description": "Show collapse/expand toggle button in sidebar. Defaults to true."
+            },
+            {
+              "name": "mobileOpen",
+              "type": "boolean",
+              "required": false,
+              "description": "Controlled mobile drawer open state."
+            },
+            {
+              "name": "onMobileOpenChange",
+              "type": "((open: boolean) => void)",
+              "required": false,
+              "description": "Callback invoked when mobile drawer open state changes."
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible label for the navigation landmark."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": "Extra className for the desktop sidebar container."
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Layouts/AppShell",
+      "storyId": "layouts-appshell--docs",
+      "storyFile": "layouts/AppShell.stories.tsx"
     },
     {
       "key": "StickyHeader",
@@ -9044,6 +9341,90 @@
       "storyTitle": "Layouts/Marketing sections",
       "storyId": "layouts-marketing-sections--docs",
       "storyFile": "layouts/MarketingSections.stories.tsx"
+    },
+    {
+      "key": "WorkspaceSwitcher",
+      "docName": "WorkspaceSwitcher",
+      "category": "layouts",
+      "status": "stable",
+      "description": "Accessible workspace/organization switcher built on `Popover` with sanitized avatars, role badges, quick search filtering, and a create-workspace action.",
+      "example": null,
+      "exports": [
+        {
+          "name": "WorkspaceSwitcher",
+          "kind": "component",
+          "description": "Accessible workspace/organization switcher built on `Popover` with sanitized avatars, role badges, quick search filtering, and a create-workspace action."
+        }
+      ],
+      "types": [
+        {
+          "name": "WorkspaceOption",
+          "description": null
+        },
+        {
+          "name": "WorkspaceSwitcherProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "WorkspaceSwitcher",
+          "props": [
+            {
+              "name": "workspaces",
+              "type": "WorkspaceOption[]",
+              "required": true,
+              "description": "Available workspaces/organizations."
+            },
+            {
+              "name": "activeWorkspaceId",
+              "type": "string",
+              "required": true,
+              "description": "Currently active workspace ID."
+            },
+            {
+              "name": "onSelectWorkspace",
+              "type": "(workspace: WorkspaceOption) => void",
+              "required": true,
+              "description": "Called when a user selects a workspace."
+            },
+            {
+              "name": "onCreateWorkspace",
+              "type": "(() => void)",
+              "required": false,
+              "description": "Optional action callback for creating a new workspace."
+            },
+            {
+              "name": "createLabel",
+              "type": "string",
+              "required": false,
+              "description": "Label for the create action button."
+            },
+            {
+              "name": "searchPlaceholder",
+              "type": "string",
+              "required": false,
+              "description": "Placeholder for the quick search input."
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible label for the trigger button."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": "Optional className for the trigger button."
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Layouts/AppShell",
+      "storyId": "layouts-appshell--docs",
+      "storyFile": "layouts/AppShell.stories.tsx"
     },
     {
       "key": "BeverageHeroFeature",

@@ -12,7 +12,7 @@ Full-featured, accessible SaaS data grid composing \`Table\`, \`Checkbox\`, \`In
 | --- | --- | --- | --- |
 | `columns` | `DataGridColumn<Row>[]` | Yes | Column definitions in display order. |
 | `data` | `Row[]` | Yes | Rows to display (or current page rows when \`manual\` is true). |
-| `rowKey` | `keyof Row \| ((row: Row, rowIndex: number) => string \| number)` | Yes | Stable row key accessor or property name. |
+| `rowKey` | `keyof Row \| ((row: Row, rowIndex: number) => string \| number)` | Yes | Stable row key accessor or property name. In \`manual\` (server-side) mode, prefer deriving IDs from stable row fields rather than the array index so keys stay unique across pages. |
 | `caption` | `ReactNode` | No | Optional table caption. |
 | `state` | `Partial<DataGridState>` | No | Controlled unified grid state (for server-side or saved-view wiring). |
 | `defaultState` | `Partial<DataGridState>` | No | Initial state when uncontrolled. |
