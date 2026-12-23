@@ -1,0 +1,15 @@
+{
+  "components": {
+    "primitives-timeline": {
+      "id": "primitives-timeline",
+      "path": "./src/packages/ui/src/primitives/Timeline.stories.tsx",
+      "name": "Timeline",
+      "description": "Vertical activity timeline for audit logs, deployment history, and\nnotification feeds.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Timeline\" component.\nsrc/packages/ui/src/primitives/Timeline.stories.tsx: (6:0)\n> 6 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/Timeline.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { Rocket } from \"lucide-react\";\nimport componentMeta from \"../component-meta.json\";\nimport { Button, Timeline } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/Timeline\",\n    component: Timeline,\n    parameters: {\n        status: componentMeta.status.Timeline,\n        layout: \"centered\",\n    },\n    args: {\n        items: [{ title: \"Event\" }],\n    },\n} satisfies Meta<typeof Timeline>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const DeploymentHistory: Story = {\n    render: () => (\n        <div className=\"w-[34rem]\">\n            <Timeline\n                items={[\n                    {\n                        id: \"started\",\n                        title: \"Deployment started\",\n                        timestamp: \"10:00\",\n                        status: \"info\",\n                        description: \"Triggered by ada@example.com.\",\n                    },\n                    {\n                        id: \"build\",\n                        title: \"Build completed\",\n                        timestamp: \"10:02\",\n                        status: \"success\",\n                        description: \"All checks passed in 2 minutes.\",\n                    },\n                    {\n                        id: \"release\",\n                        title: \"Release promoted\",\n                        timestamp: \"10:04\",\n                        status: \"warning\",\n                        icon: <Rocket aria-hidden=\"true\" className=\"h-4 w-4\" />,\n                        action: <Button size=\"xs\">View release</Button>,\n                    },\n                    {\n                        id: \"rollback\",\n                        title: \"Rollback executed\",\n                        timestamp: \"10:08\",\n                        status: \"error\",\n                        description: \"Error rate exceeded the configured threshold.\",\n                    },\n                    {\n                        id: \"note\",\n                        title: \"Postmortem scheduled\",\n                    },\n                ]}\n            />\n        </div>\n    ),\n};\n"
+      }
+    }
+  }
+}

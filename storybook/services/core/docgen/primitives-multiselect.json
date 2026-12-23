@@ -1,0 +1,15 @@
+{
+  "components": {
+    "primitives-multiselect": {
+      "id": "primitives-multiselect",
+      "path": "./src/packages/ui/src/primitives/MultiSelect.stories.tsx",
+      "name": "MultiSelect",
+      "description": "Accessible multi-select combobox with removable tags, filtering, keyboard\nnavigation, controlled/uncontrolled state, and disabled options.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"MultiSelect\" component.\nsrc/packages/ui/src/primitives/MultiSelect.stories.tsx: (6:0)\n> 6 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/MultiSelect.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { expect, userEvent, within } from \"storybook/test\";\nimport componentMeta from \"../component-meta.json\";\nimport { MultiSelect } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/MultiSelect\",\n    component: MultiSelect,\n    parameters: {\n        status: componentMeta.status.MultiSelect,\n        layout: \"centered\",\n    },\n    args: {\n        options: [\n            { value: \"design\", label: \"Design\" },\n            { value: \"engineering\", label: \"Engineering\" },\n            { value: \"support\", label: \"Support\" },\n        ],\n    },\n} satisfies Meta<typeof MultiSelect>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nconst options = [\n    { value: \"design\", label: \"Design\", description: \"Visual interfaces\" },\n    { value: \"engineering\", label: \"Engineering\", description: \"Application code\" },\n    { value: \"support\", label: \"Support\", description: \"Customer requests\" },\n];\n\nexport const Default: Story = {\n    render: () => (\n        <div className=\"w-80\">\n            <MultiSelect\n                inputLabel=\"Assign reviewers\"\n                placeholder=\"Select reviewers\"\n                defaultValue={[\"design\"]}\n                options={options}\n                allowClear\n            />\n        </div>\n    ),\n    play: async ({ canvasElement }) => {\n        const canvas = within(canvasElement);\n        const input = canvas.getByRole(\"combobox\", { name: \"Assign reviewers\" });\n        await userEvent.click(input);\n        await userEvent.click(canvas.getByRole(\"option\", { name: /Engineering/ }));\n        await expect(canvas.getByRole(\"button\", { name: \"Remove Engineering\" })).toBeVisible();\n        await userEvent.keyboard(\"{Escape}\");\n    },\n};\n\nexport const Disabled: Story = {\n    render: () => (\n        <div className=\"w-80\">\n            <MultiSelect\n                inputLabel=\"Unavailable teams\"\n                defaultValue={[\"design\"]}\n                options={options}\n                disabled\n            />\n        </div>\n    ),\n};\n"
+      }
+    }
+  }
+}

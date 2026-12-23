@@ -1,0 +1,112 @@
+{
+  "components": {
+    "primitives-copyfield": {
+      "id": "primitives-copyfield",
+      "name": "CopyField",
+      "path": "./src/packages/ui/src/primitives/CopyField.stories.tsx",
+      "import": "import { CopyField } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-copyfield--default": {
+          "id": "primitives-copyfield--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <CopyField\n    label=\"API endpoint\"\n    value=\"https://api.example.com/v1/workspaces/ws_123\"\n    description=\"Use this endpoint for server-to-server requests.\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <CopyField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"API endpoint\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"https://api.example.com/v1/workspaces/ws_123\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Use this endpoint for server-to-server requests.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "description"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-copyfield--masked-secret": {
+          "id": "primitives-copyfield--masked-secret",
+          "name": "Masked Secret",
+          "snippet": "const MaskedSecret = () => (\n  <CopyField\n    label=\"Signing secret\"\n    value=\"whsec_1234567890abcdef\"\n    maskValue\n    revealable\n    copyLabel=\"Copy secret\"\n    description=\"Rotate the secret if it is exposed.\"\n  />\n);",
+          "template": [
+            "const MaskedSecret = () => (\n  <CopyField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Signing secret\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"whsec_1234567890abcdef\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maskValue",
+              "text": "\n    maskValue",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "revealable",
+              "text": "\n    revealable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "copyLabel",
+              "text": "\n    copyLabel=\"Copy secret\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Rotate the secret if it is exposed.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "maskValue",
+                "revealable",
+                "copyLabel",
+                "description"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

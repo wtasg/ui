@@ -1,0 +1,15 @@
+{
+  "components": {
+    "billing-paymentstatusalert": {
+      "id": "billing-paymentstatusalert",
+      "path": "./src/packages/ui/src/billing/PaymentStatusAlert.stories.tsx",
+      "name": "PaymentStatusAlert",
+      "description": "Status banner for Stripe checkout return pages and payment feedback, with\nsemantic alert tones, icons, optional payment reference, and retry action.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"PaymentStatusAlert\" component.\nsrc/packages/ui/src/billing/PaymentStatusAlert.stories.tsx: (6:0)\n> 6 | const meta = {\n    | ^\n\n./src/packages/ui/src/billing/PaymentStatusAlert.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { expect, userEvent, within } from \"storybook/test\";\nimport componentMeta from \"../component-meta.json\";\nimport { PaymentStatusAlert } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Billing/PaymentStatusAlert\",\n    component: PaymentStatusAlert,\n    parameters: {\n        status: componentMeta.status.PaymentStatusAlert,\n        layout: \"centered\",\n    },\n    args: {\n        status: \"succeeded\",\n    },\n} satisfies Meta<typeof PaymentStatusAlert>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Succeeded: Story = {\n    render: () => (\n        <div className=\"w-[30rem]\">\n            <PaymentStatusAlert status=\"succeeded\" paymentId=\"pi_3N4xExample\" />\n        </div>\n    ),\n    play: async ({ canvasElement }) => {\n        const canvas = within(canvasElement);\n        await expect(canvas.getByRole(\"status\")).toBeVisible();\n        await expect(canvas.getByText(\"Payment successful\")).toBeVisible();\n    },\n};\n\nexport const FailedWithRetry: Story = {\n    render: () => (\n        <div className=\"w-[30rem]\">\n            <PaymentStatusAlert status=\"failed\" onRetry={() => undefined} />\n        </div>\n    ),\n    play: async ({ canvasElement }) => {\n        const canvas = within(canvasElement);\n        await expect(canvas.getByRole(\"alert\")).toBeVisible();\n        await userEvent.click(canvas.getByRole(\"button\", { name: \"Try again\" }));\n    },\n};\n\nexport const AllStatuses: Story = {\n    render: () => (\n        <div className=\"w-[30rem] space-y-3\">\n            <PaymentStatusAlert status=\"processing\" />\n            <PaymentStatusAlert status=\"requires_action\" />\n            <PaymentStatusAlert status=\"canceled\" />\n        </div>\n    ),\n};\n"
+      }
+    }
+  }
+}

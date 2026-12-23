@@ -1,0 +1,14 @@
+{
+  "components": {
+    "billing-billingformatters": {
+      "id": "billing-billingformatters",
+      "path": "./src/packages/ui/src/billing/BillingFormatters.stories.tsx",
+      "name": "BillingFormattersDemo",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"BillingFormattersDemo\" component.\nsrc/packages/ui/src/billing/BillingFormatters.stories.tsx: (40:0)\n> 40 | const meta = {\n     | ^\n\n./src/packages/ui/src/billing/BillingFormatters.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport componentMeta from \"../component-meta.json\";\nimport {\n    formatBillingDate,\n    formatBillingInterval,\n    formatCurrency,\n    formatStripeAmount,\n    getStripeCurrencyMultiplier,\n} from \"@repo/ui\";\n\nfunction BillingFormattersDemo() {\n    return (\n        <dl className=\"grid gap-3 text-sm sm:grid-cols-2\">\n            <div>\n                <dt className=\"font-medium text-neutral-900\">formatCurrency</dt>\n                <dd className=\"text-neutral-600\">{formatCurrency(49, { currency: \"USD\" })}</dd>\n            </div>\n            <div>\n                <dt className=\"font-medium text-neutral-900\">formatStripeAmount</dt>\n                <dd className=\"text-neutral-600\">\n                    {formatStripeAmount(4900, { currency: \"USD\" })}\n                </dd>\n            </div>\n            <div>\n                <dt className=\"font-medium text-neutral-900\">getStripeCurrencyMultiplier</dt>\n                <dd className=\"text-neutral-600\">{getStripeCurrencyMultiplier(\"JPY\")}</dd>\n            </div>\n            <div>\n                <dt className=\"font-medium text-neutral-900\">formatBillingInterval</dt>\n                <dd className=\"text-neutral-600\">{formatBillingInterval(\"month\", 3)}</dd>\n            </div>\n            <div>\n                <dt className=\"font-medium text-neutral-900\">formatBillingDate</dt>\n                <dd className=\"text-neutral-600\">{formatBillingDate(\"2026-12-22\")}</dd>\n            </div>\n        </dl>\n    );\n}\n\nconst meta = {\n    title: \"Billing/BillingFormatters\",\n    component: BillingFormattersDemo,\n    parameters: {\n        status: componentMeta.status.BillingFormatters,\n        layout: \"centered\",\n    },\n} satisfies Meta<typeof BillingFormattersDemo>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {};\n"
+      }
+    }
+  }
+}

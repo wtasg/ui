@@ -1,0 +1,30 @@
+{
+  "components": {
+    "billing-billingformatters": {
+      "id": "billing-billingformatters",
+      "name": "BillingFormattersDemo",
+      "path": "./src/packages/ui/src/billing/BillingFormatters.stories.tsx",
+      "import": "import { BillingFormattersDemo } from '@wtasnorg/ui';",
+      "stories": {
+        "billing-billingformatters--default": {
+          "id": "billing-billingformatters--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BillingFormattersDemo />;",
+          "template": [
+            "const Default = () => <BillingFormattersDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

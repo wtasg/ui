@@ -1,0 +1,15 @@
+{
+  "components": {
+    "primitives-breadcrumbs": {
+      "id": "primitives-breadcrumbs",
+      "path": "./src/packages/ui/src/primitives/Breadcrumbs.stories.tsx",
+      "name": "Breadcrumbs",
+      "description": "Accessible breadcrumb navigation with anchor, button, and current-page\nsemantics, plus optional collapsing for long trails.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Breadcrumbs\" component.\nsrc/packages/ui/src/primitives/Breadcrumbs.stories.tsx: (6:0)\n> 6 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/Breadcrumbs.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { Home } from \"lucide-react\";\nimport componentMeta from \"../component-meta.json\";\nimport { Breadcrumbs } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/Breadcrumbs\",\n    component: Breadcrumbs,\n    parameters: {\n        status: componentMeta.status.Breadcrumbs,\n        layout: \"centered\",\n    },\n} satisfies Meta<typeof Breadcrumbs>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n    args: {\n        items: [\n            {\n                label: \"Workspace\",\n                href: \"#workspace\",\n                icon: <Home aria-hidden=\"true\" className=\"h-3.5 w-3.5\" />,\n            },\n            { label: \"Settings\", href: \"#settings\" },\n            { label: \"Billing\" },\n        ],\n    },\n};\n\nexport const Collapsed: Story = {\n    args: {\n        maxItems: 3,\n        items: [\n            { label: \"Workspace\", href: \"#workspace\" },\n            { label: \"Team\", href: \"#team\" },\n            { label: \"Settings\", href: \"#settings\" },\n            { label: \"Billing\", href: \"#billing\" },\n            { label: \"Invoices\" },\n        ],\n    },\n};\n"
+      }
+    }
+  }
+}

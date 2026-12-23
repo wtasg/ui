@@ -1,0 +1,60 @@
+{
+  "components": {
+    "primitives-statcard": {
+      "id": "primitives-statcard",
+      "name": "StatCard",
+      "path": "./src/packages/ui/src/primitives/StatCard.stories.tsx",
+      "import": "import { DollarSign, Users } from 'lucide-react';\nimport { StatCard } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-statcard--dashboard-cards": {
+          "id": "primitives-statcard--dashboard-cards",
+          "name": "Dashboard Cards",
+          "snippet": "const DashboardCards = () => (\n    <div className=\"grid w-[42rem] gap-4 sm:grid-cols-2\">\n        <StatCard\n            label=\"Monthly recurring revenue\"\n            value=\"$48,290\"\n            icon={<DollarSign aria-hidden=\"true\" className=\"h-4 w-4\" />}\n            trend={{ value: \"+12.5%\", direction: \"up\", label: \"vs last month\" }}\n            description=\"Active subscriptions across all plans.\"\n            footer=\"Updated 5 minutes ago\"\n        />\n        <StatCard\n            label=\"Active seats\"\n            value=\"1,248\"\n            icon={<Users aria-hidden=\"true\" className=\"h-4 w-4\" />}\n            trend={{ value: \"-2.1%\", direction: \"down\", label: \"vs last month\" }}\n        />\n    </div>\n);",
+          "template": [
+            "const DashboardCards = () => (\n    <div className=\"grid w-[42rem] gap-4 sm:grid-cols-2\">\n        <StatCard\n            label=\"Monthly recurring revenue\"\n            value=\"$48,290\"\n            icon={<DollarSign aria-hidden=\"true\" className=\"h-4 w-4\" />}\n            trend={{ value: \"+12.5%\", direction: \"up\", label: \"vs last month\" }}\n            description=\"Active subscriptions across all plans.\"\n            footer=\"Updated 5 minutes ago\"\n        />\n        <StatCard\n            label=\"Active seats\"\n            value=\"1,248\"\n            icon={<Users aria-hidden=\"true\" className=\"h-4 w-4\" />}\n            trend={{ value: \"-2.1%\", direction: \"down\", label: \"vs last month\" }}\n        />\n    </div>\n);"
+          ]
+        },
+        "primitives-statcard--loading": {
+          "id": "primitives-statcard--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <StatCard label=\"Churn rate\" value=\"2.4%\" loading />;",
+          "template": [
+            "const Loading = () => <StatCard",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Churn rate\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"2.4%\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loading",
+              "text": " loading",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "loading"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

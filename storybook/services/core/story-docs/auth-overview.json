@@ -1,0 +1,61 @@
+{
+  "components": {
+    "auth-overview": {
+      "id": "auth-overview",
+      "name": "SignInForm",
+      "path": "./src/packages/ui/src/auth/Auth.stories.tsx",
+      "import": "import {\n  ApiKeysPanel,\n  Button,\n  ForgotPasswordForm,\n  InviteMemberDialog,\n  MagicLinkForm,\n  OAuthButtons,\n  OnboardingChecklist,\n  OtpInput,\n  PasskeyButton,\n  ResetPasswordForm,\n  SignInForm,\n  SignUpForm,\n  TeamMembersTable,\n} from '@wtasnorg/ui';",
+      "stories": {
+        "auth-overview--sign-in": {
+          "id": "auth-overview--sign-in",
+          "name": "Sign In",
+          "snippet": "const SignIn = () => (\n    <div className=\"mx-auto max-w-sm rounded-xl border border-border bg-surface p-6\">\n        <SignInForm\n            onSubmit={() => undefined}\n            providersSlot={\n                <div className=\"space-y-2 pb-2\">\n                    <OAuthButtons\n                        providers={[\n                            { id: \"google\", label: \"Continue with Google\" },\n                            { id: \"github\", label: \"Continue with GitHub\" },\n                        ]}\n                        onProviderSelect={() => undefined}\n                    />\n                    <PasskeyButton onClick={() => undefined} />\n                </div>\n            }\n        />\n    </div>\n);",
+          "template": [
+            "const SignIn = () => (\n    <div className=\"mx-auto max-w-sm rounded-xl border border-border bg-surface p-6\">\n        <SignInForm\n            onSubmit={() => undefined}\n            providersSlot={\n                <div className=\"space-y-2 pb-2\">\n                    <OAuthButtons\n                        providers={[\n                            { id: \"google\", label: \"Continue with Google\" },\n                            { id: \"github\", label: \"Continue with GitHub\" },\n                        ]}\n                        onProviderSelect={() => undefined}\n                    />\n                    <PasskeyButton onClick={() => undefined} />\n                </div>\n            }\n        />\n    </div>\n);"
+          ]
+        },
+        "auth-overview--sign-up-and-recovery": {
+          "id": "auth-overview--sign-up-and-recovery",
+          "name": "Sign Up And Recovery",
+          "snippet": "const SignUpAndRecovery = () => (\n    <div className=\"grid gap-6 md:grid-cols-2\">\n        <div className=\"rounded-xl border border-border bg-surface p-5\">\n            <SignUpForm onSubmit={() => undefined} />\n        </div>\n        <div className=\"space-y-6 rounded-xl border border-border bg-surface p-5\">\n            <ForgotPasswordForm onSubmit={() => undefined} />\n            <ResetPasswordForm onSubmit={() => undefined} />\n            <MagicLinkForm onSubmit={() => undefined} />\n        </div>\n    </div>\n);",
+          "template": [
+            "const SignUpAndRecovery = () => (\n    <div className=\"grid gap-6 md:grid-cols-2\">\n        <div className=\"rounded-xl border border-border bg-surface p-5\">\n            <SignUpForm onSubmit={() => undefined} />\n        </div>\n        <div className=\"space-y-6 rounded-xl border border-border bg-surface p-5\">\n            <ForgotPasswordForm onSubmit={() => undefined} />\n            <ResetPasswordForm onSubmit={() => undefined} />\n            <MagicLinkForm onSubmit={() => undefined} />\n        </div>\n    </div>\n);"
+          ]
+        },
+        "auth-overview--verification-otp": {
+          "id": "auth-overview--verification-otp",
+          "name": "Verification Otp",
+          "snippet": "const VerificationOtp = () => (\n    <div className=\"space-y-2 p-4\">\n        <p className=\"text-sm font-medium\">Enter 6-digit code</p>\n        <OtpInput length={6} defaultValue=\"123456\" />\n    </div>\n);",
+          "template": [
+            "const VerificationOtp = () => (\n    <div className=\"space-y-2 p-4\">\n        <p className=\"text-sm font-medium\">Enter 6-digit code</p>\n        <OtpInput length={6} defaultValue=\"123456\" />\n    </div>\n);"
+          ]
+        },
+        "auth-overview--invite-dialog": {
+          "id": "auth-overview--invite-dialog",
+          "name": "Invite Dialog",
+          "snippet": "const InviteDialog = () => <InviteDialogDemo />;",
+          "template": [
+            "const InviteDialog = () => <InviteDialogDemo />;"
+          ]
+        },
+        "auth-overview--account-and-onboarding": {
+          "id": "auth-overview--account-and-onboarding",
+          "name": "Account And Onboarding",
+          "snippet": "const AccountAndOnboarding = () => (\n    <div className=\"space-y-8\">\n        <ApiKeysPanel\n            keys={[\n                {\n                    id: \"k1\",\n                    name: \"Production\",\n                    prefix: \"pk_live_\",\n                    createdAt: \"2026-12-01\",\n                    lastUsedAt: \"2m ago\",\n                    status: \"active\",\n                },\n            ]}\n            newlyCreatedSecret=\"sk_live_example_123456\"\n            exampleCode='curl -H \"Authorization: Bearer $API_KEY\" https://api.example.com/v1/me'\n            onCreateKey={() => {\n                throw new Error(\"Simulated create error\");\n            }}\n            onRotateKey={() => {\n                throw new Error(\"Simulated rotate error\");\n            }}\n            onRevokeKey={() => undefined}\n        />\n        <TeamMembersTable\n            members={[\n                {\n                    id: \"m1\",\n                    name: \"Ada Lovelace\",\n                    email: \"ada@example.com\",\n                    role: \"Owner\",\n                    status: \"active\",\n                },\n                {\n                    id: \"m2\",\n                    name: \"Grace Hopper\",\n                    email: \"grace@example.com\",\n                    role: \"Admin\",\n                    status: \"invited\",\n                },\n            ]}\n            onRoleChange={() => undefined}\n            onRemoveMember={() => undefined}\n            onInviteMember={() => undefined}\n        />\n        <InteractiveOnboarding />\n    </div>\n);",
+          "template": [
+            "const AccountAndOnboarding = () => (\n    <div className=\"space-y-8\">\n        <ApiKeysPanel\n            keys={[\n                {\n                    id: \"k1\",\n                    name: \"Production\",\n                    prefix: \"pk_live_\",\n                    createdAt: \"2026-12-01\",\n                    lastUsedAt: \"2m ago\",\n                    status: \"active\",\n                },\n            ]}\n            newlyCreatedSecret=\"sk_live_example_123456\"\n            exampleCode='curl -H \"Authorization: Bearer $API_KEY\" https://api.example.com/v1/me'\n            onCreateKey={() => {\n                throw new Error(\"Simulated create error\");\n            }}\n            onRotateKey={() => {\n                throw new Error(\"Simulated rotate error\");\n            }}\n            onRevokeKey={() => undefined}\n        />\n        <TeamMembersTable\n            members={[\n                {\n                    id: \"m1\",\n                    name: \"Ada Lovelace\",\n                    email: \"ada@example.com\",\n                    role: \"Owner\",\n                    status: \"active\",\n                },\n                {\n                    id: \"m2\",\n                    name: \"Grace Hopper\",\n                    email: \"grace@example.com\",\n                    role: \"Admin\",\n                    status: \"invited\",\n                },\n            ]}\n            onRoleChange={() => undefined}\n            onRemoveMember={() => undefined}\n            onInviteMember={() => undefined}\n        />\n        <InteractiveOnboarding />\n    </div>\n);"
+          ]
+        },
+        "auth-overview--validation-helpers": {
+          "id": "auth-overview--validation-helpers",
+          "name": "Validation Helpers",
+          "snippet": "const ValidationHelpers = () => {\n    const emailValid = isValidAuthEmail(\"ada@example.com\");\n    return (\n        <div className=\"space-y-1 font-mono text-xs\">\n            <div>isValidAuthEmail(&quot;ada@example.com&quot;) = {String(emailValid)}</div>\n            <div>createSignInZodSchema = {typeof createSignInZodSchema}</div>\n            <div>createSignUpZodSchema = {typeof createSignUpZodSchema}</div>\n        </div>\n    );\n};",
+          "template": [
+            "const ValidationHelpers = () => {\n    const emailValid = isValidAuthEmail(\"ada@example.com\");\n    return (\n        <div className=\"space-y-1 font-mono text-xs\">\n            <div>isValidAuthEmail(&quot;ada@example.com&quot;) = {String(emailValid)}</div>\n            <div>createSignInZodSchema = {typeof createSignInZodSchema}</div>\n            <div>createSignUpZodSchema = {typeof createSignUpZodSchema}</div>\n        </div>\n    );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

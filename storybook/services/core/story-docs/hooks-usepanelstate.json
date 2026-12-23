@@ -1,0 +1,30 @@
+{
+  "components": {
+    "hooks-usepanelstate": {
+      "id": "hooks-usepanelstate",
+      "name": "PanelStateDemo",
+      "path": "./src/packages/ui/src/hooks/usePanelState.stories.tsx",
+      "import": "import { Button } from '@wtasnorg/ui';",
+      "stories": {
+        "hooks-usepanelstate--default": {
+          "id": "hooks-usepanelstate--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PanelStateDemo />;",
+          "template": [
+            "const Default = () => <PanelStateDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

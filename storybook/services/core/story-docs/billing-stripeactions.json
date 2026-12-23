@@ -1,0 +1,29 @@
+{
+  "components": {
+    "billing-stripeactions": {
+      "id": "billing-stripeactions",
+      "name": "StripeActionsDemo",
+      "path": "./src/packages/ui/src/billing/StripeActions.stories.tsx",
+      "import": "import { StripeCheckoutButton, StripePortalButton } from '@wtasnorg/ui';",
+      "stories": {
+        "billing-stripeactions--default": {
+          "id": "billing-stripeactions--default",
+          "name": "Default",
+          "snippet": "const Default = () => <StripeActionsDemo />;",
+          "template": [
+            "const Default = () => <StripeActionsDemo />;"
+          ]
+        },
+        "billing-stripeactions--links-and-errors": {
+          "id": "billing-stripeactions--links-and-errors",
+          "name": "Links And Errors",
+          "snippet": "const LinksAndErrors = () => (\n    <div className=\"w-96 space-y-4\">\n        <StripeCheckoutButton checkoutUrl=\"https://checkout.stripe.com/c/pay/cs_example\" />\n        <StripePortalButton portalUrl=\"https://billing.stripe.com/p/session_example\" />\n        <StripeCheckoutButton\n            onCheckout={async () => {\n                throw new Error(\"Checkout session could not be created.\");\n            }}\n        />\n    </div>\n);",
+          "template": [
+            "const LinksAndErrors = () => (\n    <div className=\"w-96 space-y-4\">\n        <StripeCheckoutButton checkoutUrl=\"https://checkout.stripe.com/c/pay/cs_example\" />\n        <StripePortalButton portalUrl=\"https://billing.stripe.com/p/session_example\" />\n        <StripeCheckoutButton\n            onCheckout={async () => {\n                throw new Error(\"Checkout session could not be created.\");\n            }}\n        />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

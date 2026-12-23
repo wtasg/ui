@@ -1,0 +1,15 @@
+{
+  "components": {
+    "primitives-fileupload": {
+      "id": "primitives-fileupload",
+      "path": "./src/packages/ui/src/primitives/FileUpload.stories.tsx",
+      "name": "FileUpload",
+      "description": "Accessible file upload and drag-and-drop dropzone with optional validation,\ncontrolled/uncontrolled file state, and a removable file list.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"FileUpload\" component.\nsrc/packages/ui/src/primitives/FileUpload.stories.tsx: (6:0)\n> 6 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/FileUpload.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { expect, userEvent, within } from \"storybook/test\";\nimport componentMeta from \"../component-meta.json\";\nimport { Dropzone, FileUpload } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/FileUpload\",\n    component: FileUpload,\n    subcomponents: { Dropzone },\n    parameters: {\n        status: componentMeta.status.FileUpload,\n        layout: \"centered\",\n    },\n} satisfies Meta<typeof FileUpload>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n    args: {\n        label: \"Upload documents\",\n        description: \"Drag and drop files here, or click to browse.\",\n        hint: \"PDF or PNG up to 5 MB\",\n        accept: \".pdf,.png\",\n        multiple: true,\n        maxFiles: 3,\n        maxSize: 5 * 1024 * 1024,\n    },\n    play: async ({ canvasElement }) => {\n        const canvas = within(canvasElement);\n        const input = canvas.getByLabelText(/Upload documents/);\n        const file = new File([\"hello\"], \"contract.pdf\", { type: \"application/pdf\" });\n        await userEvent.upload(input, file);\n        await expect(canvas.getByText(\"contract.pdf\")).toBeVisible();\n        await expect(canvas.getByText(\"5 B\")).toBeVisible();\n    },\n};\n\nexport const SingleDisabled: Story = {\n    args: {\n        label: \"Company logo\",\n        disabled: true,\n        defaultFiles: [new File([\"logo\"], \"logo.png\", { type: \"image/png\" })],\n    },\n};\n"
+      }
+    }
+  }
+}

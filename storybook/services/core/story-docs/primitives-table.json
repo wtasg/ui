@@ -1,0 +1,37 @@
+{
+  "components": {
+    "primitives-table": {
+      "id": "primitives-table",
+      "name": "Table",
+      "path": "./src/packages/ui/src/primitives/Table.stories.tsx",
+      "import": "import {\n  DataTable,\n  Table,\n  TableBody,\n  TableCaption,\n  TableCell,\n  TableFooter,\n  TableHead,\n  TableHeader,\n  TableRow,\n} from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-table--basic-table": {
+          "id": "primitives-table--basic-table",
+          "name": "Basic Table",
+          "snippet": "const BasicTable = () => (\n    <div className=\"w-[36rem]\">\n        <Table>\n            <TableCaption>Workspace members</TableCaption>\n            <TableHeader>\n                <TableRow>\n                    <TableHead>Name</TableHead>\n                    <TableHead>Role</TableHead>\n                    <TableHead>Status</TableHead>\n                </TableRow>\n            </TableHeader>\n            <TableBody>\n                {members.map((member) => (\n                    <TableRow key={member.id}>\n                        <TableCell>{member.name}</TableCell>\n                        <TableCell>{member.role}</TableCell>\n                        <TableCell>{member.status}</TableCell>\n                    </TableRow>\n                ))}\n            </TableBody>\n            <TableFooter>\n                <TableRow>\n                    <TableCell colSpan={3}>3 members</TableCell>\n                </TableRow>\n            </TableFooter>\n        </Table>\n    </div>\n);",
+          "template": [
+            "const BasicTable = () => (\n    <div className=\"w-[36rem]\">\n        <Table>\n            <TableCaption>Workspace members</TableCaption>\n            <TableHeader>\n                <TableRow>\n                    <TableHead>Name</TableHead>\n                    <TableHead>Role</TableHead>\n                    <TableHead>Status</TableHead>\n                </TableRow>\n            </TableHeader>\n            <TableBody>\n                {members.map((member) => (\n                    <TableRow key={member.id}>\n                        <TableCell>{member.name}</TableCell>\n                        <TableCell>{member.role}</TableCell>\n                        <TableCell>{member.status}</TableCell>\n                    </TableRow>\n                ))}\n            </TableBody>\n            <TableFooter>\n                <TableRow>\n                    <TableCell colSpan={3}>3 members</TableCell>\n                </TableRow>\n            </TableFooter>\n        </Table>\n    </div>\n);"
+          ]
+        },
+        "primitives-table--sortable-data-table": {
+          "id": "primitives-table--sortable-data-table",
+          "name": "Sortable Data Table",
+          "snippet": "const SortableDataTable = () => (\n    <div className=\"w-[40rem] space-y-4\">\n        <DataTable\n            caption=\"Team members\"\n            rowKey=\"id\"\n            defaultSort={{ key: \"name\", direction: \"asc\" }}\n            columns={[\n                { key: \"name\", header: \"Name\", sortable: true },\n                { key: \"role\", header: \"Role\", sortable: true },\n                {\n                    key: \"status\",\n                    header: \"Status\",\n                    align: \"end\",\n                    cell: (row) => (\n                        <span className=\"font-medium text-primary-700\">{row.status}</span>\n                    ),\n                },\n            ]}\n            data={members}\n            onRowClick={() => undefined}\n        />\n        <DataTable\n            columns={[\n                { key: \"name\", header: \"Name\" },\n                { key: \"role\", header: \"Role\" },\n            ]}\n            data={[]}\n            rowKey=\"name\"\n            emptyState=\"No members match your filters.\"\n        />\n    </div>\n);",
+          "template": [
+            "const SortableDataTable = () => (\n    <div className=\"w-[40rem] space-y-4\">\n        <DataTable\n            caption=\"Team members\"\n            rowKey=\"id\"\n            defaultSort={{ key: \"name\", direction: \"asc\" }}\n            columns={[\n                { key: \"name\", header: \"Name\", sortable: true },\n                { key: \"role\", header: \"Role\", sortable: true },\n                {\n                    key: \"status\",\n                    header: \"Status\",\n                    align: \"end\",\n                    cell: (row) => (\n                        <span className=\"font-medium text-primary-700\">{row.status}</span>\n                    ),\n                },\n            ]}\n            data={members}\n            onRowClick={() => undefined}\n        />\n        <DataTable\n            columns={[\n                { key: \"name\", header: \"Name\" },\n                { key: \"role\", header: \"Role\" },\n            ]}\n            data={[]}\n            rowKey=\"name\"\n            emptyState=\"No members match your filters.\"\n        />\n    </div>\n);"
+          ]
+        },
+        "primitives-table--loading-data-table": {
+          "id": "primitives-table--loading-data-table",
+          "name": "Loading Data Table",
+          "snippet": "const LoadingDataTable = () => (\n    <div className=\"w-[36rem]\">\n        <DataTable\n            columns={[\n                { key: \"name\", header: \"Name\" },\n                { key: \"role\", header: \"Role\" },\n            ]}\n            data={[]}\n            rowKey=\"name\"\n            loading\n        />\n    </div>\n);",
+          "template": [
+            "const LoadingDataTable = () => (\n    <div className=\"w-[36rem]\">\n        <DataTable\n            columns={[\n                { key: \"name\", header: \"Name\" },\n                { key: \"role\", header: \"Role\" },\n            ]}\n            data={[]}\n            rowKey=\"name\"\n            loading\n        />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

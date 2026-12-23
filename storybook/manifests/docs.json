@@ -28,6 +28,24 @@
       "title": "Guides/Migration",
       "summary": "# Migration guide This guide covers compatibility details for applications upgrading to th..."
     },
+    "guides-offering-comparison--docs": {
+      "id": "guides-offering-comparison--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-offering-comparison--docs.json#/components/guides-offering-comparison--docs/docs/guides-offering-comparison--docs"
+      },
+      "title": "Guides/Offering Comparison",
+      "summary": "# Offering Comparison `OfferingComparison` composes cards for comparing two to five (or mo..."
+    },
+    "guides-panels-docking--docs": {
+      "id": "guides-panels-docking--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-panels-docking--docs.json#/components/guides-panels-docking--docs/docs/guides-panels-docking--docs"
+      },
+      "title": "Guides/Panels & Docking",
+      "summary": "# Panels & Docking Container and block-level components in `@wtasnorg/ui` support an opt-i..."
+    },
     "guides-ssr-and-rsc--docs": {
       "id": "guides-ssr-and-rsc--docs",
       "name": "Docs",

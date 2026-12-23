@@ -1,0 +1,15 @@
+{
+  "components": {
+    "primitives-emptystate": {
+      "id": "primitives-emptystate",
+      "path": "./src/packages/ui/src/primitives/EmptyState.stories.tsx",
+      "name": "EmptyState",
+      "description": "Composable empty-state panel with an optional icon, description, and actions.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"EmptyState\" component.\nsrc/packages/ui/src/primitives/EmptyState.stories.tsx: (6:0)\n> 6 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/EmptyState.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { Inbox } from \"lucide-react\";\nimport componentMeta from \"../component-meta.json\";\nimport { Button, EmptyState } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/EmptyState\",\n    component: EmptyState,\n    parameters: {\n        status: componentMeta.status.EmptyState,\n        layout: \"centered\",\n    },\n} satisfies Meta<typeof EmptyState>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n    args: {\n        icon: <Inbox aria-hidden=\"true\" className=\"h-5 w-5\" />,\n        title: \"No invoices yet\",\n        description: \"Create your first invoice to start collecting payments.\",\n        action: <Button>New invoice</Button>,\n        secondaryAction: <Button priority=\"secondary\">Import CSV</Button>,\n    },\n};\n\nexport const Small: Story = {\n    args: {\n        size: \"sm\",\n        title: \"No results found\",\n        description: \"Try adjusting your search or filters.\",\n    },\n};\n"
+      }
+    }
+  }
+}

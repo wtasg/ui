@@ -1,0 +1,15 @@
+{
+  "components": {
+    "billing-paymentmethodcard": {
+      "id": "billing-paymentmethodcard",
+      "path": "./src/packages/ui/src/billing/PaymentMethodCard.stories.tsx",
+      "name": "PaymentMethodCard",
+      "description": "Payment method card for Stripe cards with brand recognition, default state,\nexpiry metadata, and set-default, edit, and remove actions.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"PaymentMethodCard\" component.\nsrc/packages/ui/src/billing/PaymentMethodCard.stories.tsx: (17:0)\n> 17 | const meta = {\n     | ^\n\n./src/packages/ui/src/billing/PaymentMethodCard.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { expect, userEvent, within } from \"storybook/test\";\nimport componentMeta from \"../component-meta.json\";\nimport { PaymentMethodCard, type PaymentMethodSummary } from \"@repo/ui\";\n\nconst paymentMethod: PaymentMethodSummary = {\n    id: \"pm_123\",\n    brand: \"visa\",\n    last4: \"4242\",\n    expMonth: 12,\n    expYear: 2028,\n    cardholderName: \"Ada Lovelace\",\n    billingEmail: \"billing@acme.example\",\n    isDefault: true,\n};\n\nconst meta = {\n    title: \"Billing/PaymentMethodCard\",\n    component: PaymentMethodCard,\n    parameters: {\n        status: componentMeta.status.PaymentMethodCard,\n        layout: \"centered\",\n    },\n    args: {\n        paymentMethod,\n    },\n} satisfies Meta<typeof PaymentMethodCard>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n    render: () => (\n        <div className=\"w-[26rem] max-w-full\">\n            <PaymentMethodCard\n                paymentMethod={paymentMethod}\n                onEdit={() => undefined}\n                onRemove={() => undefined}\n            />\n        </div>\n    ),\n    play: async ({ canvasElement }) => {\n        const canvas = within(canvasElement);\n        await expect(canvas.getByText(\"Default\")).toBeVisible();\n        await expect(canvas.getByText(\"12/2028\")).toBeVisible();\n        await userEvent.click(canvas.getByRole(\"button\", { name: \"Edit Visa ending in 4242\" }));\n    },\n};\n\nexport const SetAsDefault: Story = {\n    render: () => (\n        <div className=\"w-[26rem] max-w-full\">\n            <PaymentMethodCard\n                paymentMethod={{\n                    id: \"pm_456\",\n                    brand: \"mastercard\",\n                    last4: \"4444\",\n                    expMonth: 4,\n                    expYear: 2029,\n                }}\n                onSetDefault={() => undefined}\n                onRemove={() => undefined}\n            />\n        </div>\n    ),\n};\n"
+      }
+    }
+  }
+}

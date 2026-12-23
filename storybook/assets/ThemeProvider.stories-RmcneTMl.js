@@ -1,0 +1,25 @@
+import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{M as n}from"./iframe-Dpyg3pUJ.js";import{t as r}from"./jsx-runtime-tLXMZmm6.js";import{n as i,t as a}from"./component-meta-CJ1Aa4d6.js";import{n as o,t as s}from"./cn-Cz78dBHe.js";import{o as c,t as l}from"./Button-B4fj5dfb.js";import{a as u,s as d}from"./Combination-O__8fNAz.js";import{a as f,c as p,i as m,n as h,o as g,r as _,t as v}from"./Card-Cb8UoVeK.js";import{n as y,t as b}from"./Input-DPM2OzJJ.js";import{r as x,t as S}from"./Badge-BuGYEnz7.js";import{n as C,t as w}from"./dist-5Uau8a0s.js";import{a as T,n as E,r as D,t as O}from"./Alert-CmQIMFrY.js";import{n as k,t as A}from"./useMediaQuery-B1eE1ChS.js";function j(e){let{value:t,defaultValue:n,onChange:r}=e,[i,a]=N.useState(n);return[t??i,N.useCallback(e=>{t===void 0&&a(e),r?.(e)},[r,t])]}function M(){let e=N.useContext(F);if(!e)throw Error(`useTheme must be used within a ThemeProvider`);return e}var N,P,F,I;function L(){return(L=t((()=>{N=e(n(),1),C(),o(),A(),d(),P=r(),F=N.createContext(null),I=N.forwardRef(({children:e,className:t,theme:n,defaultTheme:r=`system`,onThemeChange:i,contrast:a,defaultContrast:o=`normal`,onContrastChange:c,direction:l,defaultDirection:d=`ltr`,onDirectionChange:f,...p},m)=>{let h=k(`(prefers-color-scheme: dark)`),[g,_]=N.useState(null),[v,y]=j({value:n,defaultValue:r,onChange:i}),[b,x]=j({value:a,defaultValue:o,onChange:c}),[S,C]=j({value:l,defaultValue:d,onChange:f}),T=v===`system`?h?`dark`:`light`:v,E=N.useCallback(()=>{y(T===`dark`?`light`:`dark`)},[T,y]),D=N.useMemo(()=>({theme:v,resolvedTheme:T,contrast:b,direction:S,setTheme:y,toggleTheme:E,setContrast:x,setDirection:C}),[b,S,v,T,x,C,y,E]);return P.jsx(F.Provider,{value:D,children:P.jsx(w,{dir:S,children:P.jsx(`div`,{ref:m,className:s(`bg-background text-foreground`,t),"data-theme":T,"data-contrast":b,dir:S,...p,children:P.jsxs(u.Provider,{value:g,children:[e,P.jsx(`div`,{ref:_,className:`contents`,"data-ui-portal-container":``})]})})})})}),I.displayName=`ThemeProvider`})))()}function R(){let{theme:e,resolvedTheme:t,contrast:n,direction:r,setTheme:i,toggleTheme:a,setContrast:o,setDirection:s}=M();return B.jsxs(`div`,{className:`flex flex-wrap items-center gap-3`,children:[B.jsxs(l,{type:`button`,size:`sm`,onClick:a,children:[`Toggle theme (`,e,` / `,t,`)`]}),B.jsx(l,{type:`button`,size:`sm`,priority:`tertiary`,onClick:()=>i(`system`),children:`Use system`}),B.jsxs(l,{type:`button`,size:`sm`,priority:`tertiary`,onClick:()=>o(n===`high`?`normal`:`high`),children:[`Contrast: `,n]}),B.jsxs(l,{type:`button`,size:`sm`,priority:`tertiary`,onClick:()=>s(r===`rtl`?`ltr`:`rtl`),children:[`Direction: `,r]})]})}function z(){return B.jsxs(`div`,{className:`grid max-w-xl gap-4`,children:[B.jsxs(v,{children:[B.jsxs(f,{children:[B.jsx(g,{children:`Semantic tokens`}),B.jsx(_,{children:`Components follow the active theme and contrast.`})]}),B.jsxs(h,{className:`grid gap-3`,children:[B.jsx(b,{"aria-label":`Example field`,placeholder:`Type something...`}),B.jsxs(`div`,{className:`flex flex-wrap gap-2`,children:[B.jsx(S,{children:`Primary`}),B.jsx(S,{variant:`secondary`,children:`Secondary`}),B.jsx(S,{variant:`outline`,children:`Outline`})]}),B.jsxs(O,{variant:`info`,children:[B.jsx(D,{children:`Theme aware`}),B.jsx(E,{children:`Semantic colors update automatically for dark and high-contrast modes.`})]})]}),B.jsx(m,{children:B.jsx(l,{children:`Save changes`})})]}),B.jsx(R,{})]})}var B,V,H,U,W,G,K;function q(){return(q=t((()=>{i(),T(),x(),c(),p(),y(),L(),B=r(),V={title:`Theming/ThemeProvider`,component:I,parameters:{status:a.status.ThemeProvider,layout:`padded`}},H={render:()=>B.jsx(I,{theme:`light`,children:B.jsx(z,{})})},U={render:()=>B.jsx(I,{theme:`dark`,children:B.jsx(z,{})})},W={render:()=>B.jsx(I,{theme:`dark`,contrast:`high`,children:B.jsx(z,{})})},G={render:()=>B.jsx(I,{theme:`light`,direction:`rtl`,children:B.jsx(z,{})})},K=[`Light`,`DarkMode`,`HighContrast`,`RTL`],H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
+    render: () => (
+        <ThemeProvider theme="light">
+            <ThemePreview />
+        </ThemeProvider>
+    ),
+}`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+    render: () => (
+        <ThemeProvider theme="dark">
+            <ThemePreview />
+        </ThemeProvider>
+    ),
+}`,...U.parameters?.docs?.source}}},W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
+    render: () => (
+        <ThemeProvider theme="dark" contrast="high">
+            <ThemePreview />
+        </ThemeProvider>
+    ),
+}`,...W.parameters?.docs?.source}}},G.parameters={...G.parameters,docs:{...G.parameters?.docs,source:{originalSource:`{
+    render: () => (
+        <ThemeProvider theme="light" direction="rtl">
+            <ThemePreview />
+        </ThemeProvider>
+    ),
+}`,...G.parameters?.docs?.source}}}})))()}q();export{U as DarkMode,W as HighContrast,H as Light,G as RTL,K as __namedExportsOrder,V as default};

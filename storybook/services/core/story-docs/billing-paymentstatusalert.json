@@ -1,0 +1,37 @@
+{
+  "components": {
+    "billing-paymentstatusalert": {
+      "id": "billing-paymentstatusalert",
+      "name": "PaymentStatusAlert",
+      "path": "./src/packages/ui/src/billing/PaymentStatusAlert.stories.tsx",
+      "import": "import { PaymentStatusAlert } from '@wtasnorg/ui';",
+      "stories": {
+        "billing-paymentstatusalert--succeeded": {
+          "id": "billing-paymentstatusalert--succeeded",
+          "name": "Succeeded",
+          "snippet": "const Succeeded = () => (\n    <div className=\"w-[30rem]\">\n        <PaymentStatusAlert status=\"succeeded\" paymentId=\"pi_3N4xExample\" />\n    </div>\n);",
+          "template": [
+            "const Succeeded = () => (\n    <div className=\"w-[30rem]\">\n        <PaymentStatusAlert status=\"succeeded\" paymentId=\"pi_3N4xExample\" />\n    </div>\n);"
+          ]
+        },
+        "billing-paymentstatusalert--failed-with-retry": {
+          "id": "billing-paymentstatusalert--failed-with-retry",
+          "name": "Failed With Retry",
+          "snippet": "const FailedWithRetry = () => (\n    <div className=\"w-[30rem]\">\n        <PaymentStatusAlert status=\"failed\" onRetry={() => undefined} />\n    </div>\n);",
+          "template": [
+            "const FailedWithRetry = () => (\n    <div className=\"w-[30rem]\">\n        <PaymentStatusAlert status=\"failed\" onRetry={() => undefined} />\n    </div>\n);"
+          ]
+        },
+        "billing-paymentstatusalert--all-statuses": {
+          "id": "billing-paymentstatusalert--all-statuses",
+          "name": "All Statuses",
+          "snippet": "const AllStatuses = () => (\n    <div className=\"w-[30rem] space-y-3\">\n        <PaymentStatusAlert status=\"processing\" />\n        <PaymentStatusAlert status=\"requires_action\" />\n        <PaymentStatusAlert status=\"canceled\" />\n    </div>\n);",
+          "template": [
+            "const AllStatuses = () => (\n    <div className=\"w-[30rem] space-y-3\">\n        <PaymentStatusAlert status=\"processing\" />\n        <PaymentStatusAlert status=\"requires_action\" />\n        <PaymentStatusAlert status=\"canceled\" />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

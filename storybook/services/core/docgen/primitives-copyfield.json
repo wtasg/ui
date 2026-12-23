@@ -1,0 +1,15 @@
+{
+  "components": {
+    "primitives-copyfield": {
+      "id": "primitives-copyfield",
+      "path": "./src/packages/ui/src/primitives/CopyField.stories.tsx",
+      "name": "CopyField",
+      "description": "Read-only copyable field with clipboard feedback, optional masking, and\nreveal controls, suitable for API keys, webhook URLs, and connection strings.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"CopyField\" component.\nsrc/packages/ui/src/primitives/CopyField.stories.tsx: (5:0)\n> 5 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/CopyField.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport componentMeta from \"../component-meta.json\";\nimport { CopyField } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/CopyField\",\n    component: CopyField,\n    parameters: {\n        status: componentMeta.status.CopyField,\n        layout: \"centered\",\n    },\n} satisfies Meta<typeof CopyField>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n    args: {\n        label: \"API endpoint\",\n        value: \"https://api.example.com/v1/workspaces/ws_123\",\n        description: \"Use this endpoint for server-to-server requests.\",\n    },\n};\n\nexport const MaskedSecret: Story = {\n    args: {\n        label: \"Signing secret\",\n        value: \"whsec_1234567890abcdef\",\n        maskValue: true,\n        revealable: true,\n        copyLabel: \"Copy secret\",\n        description: \"Rotate the secret if it is exposed.\",\n    },\n};\n"
+      }
+    }
+  }
+}

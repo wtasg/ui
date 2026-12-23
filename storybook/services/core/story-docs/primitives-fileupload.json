@@ -1,0 +1,119 @@
+{
+  "components": {
+    "primitives-fileupload": {
+      "id": "primitives-fileupload",
+      "name": "FileUpload",
+      "path": "./src/packages/ui/src/primitives/FileUpload.stories.tsx",
+      "import": "import { Dropzone, FileUpload } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-fileupload--default": {
+          "id": "primitives-fileupload--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <FileUpload\n    label=\"Upload documents\"\n    description=\"Drag and drop files here, or click to browse.\"\n    hint=\"PDF or PNG up to 5 MB\"\n    accept=\".pdf,.png\"\n    multiple\n    maxFiles={3}\n    maxSize={5 * 1024 * 1024}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <FileUpload",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Upload documents\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Drag and drop files here, or click to browse.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hint",
+              "text": "\n    hint=\"PDF or PNG up to 5 MB\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accept",
+              "text": "\n    accept=\".pdf,.png\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "multiple",
+              "text": "\n    multiple",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxFiles",
+              "text": "\n    maxFiles={3}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxSize",
+              "text": "\n    maxSize={5 * 1024 * 1024}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "description",
+                "hint",
+                "accept",
+                "multiple",
+                "maxFiles",
+                "maxSize"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-fileupload--single-disabled": {
+          "id": "primitives-fileupload--single-disabled",
+          "name": "Single Disabled",
+          "snippet": "const SingleDisabled = () => (\n  <FileUpload\n    label=\"Company logo\"\n    disabled\n    defaultFiles={[new File([\"logo\"], \"logo.png\", { type: \"image/png\" })]}\n  />\n);",
+          "template": [
+            "const SingleDisabled = () => (\n  <FileUpload",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Company logo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultFiles",
+              "text": "\n    defaultFiles={[new File([\"logo\"], \"logo.png\", { type: \"image/png\" })]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "disabled",
+                "defaultFiles"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,6 +1,114 @@
 {
   "v": 1,
   "components": {
+    "auth-overview": {
+      "id": "auth-overview",
+      "name": "SignInForm",
+      "description": "Accessible sign-in form with `autocomplete=\"email\"` and `\"current-password\"`,\nbuilt-in client validation, loading state, and `role=\"alert\"` error feedback.",
+      "docgen": {
+        "$ref": "../services/core/docgen/auth-overview.json#/components/auth-overview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/auth-overview.json#/components/auth-overview"
+      }
+    },
+    "billing-billingformatters": {
+      "id": "billing-billingformatters",
+      "name": "BillingFormattersDemo",
+      "docgen": {
+        "$ref": "../services/core/docgen/billing-billingformatters.json#/components/billing-billingformatters"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/billing-billingformatters.json#/components/billing-billingformatters"
+      }
+    },
+    "billing-checkoutsummary": {
+      "id": "billing-checkoutsummary",
+      "name": "CheckoutSummary",
+      "description": "Stripe checkout order summary with line items, computed subtotal/discount/tax/\ntotal, and a checkout action that accepts a session URL or async callback.",
+      "docgen": {
+        "$ref": "../services/core/docgen/billing-checkoutsummary.json#/components/billing-checkoutsummary"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/billing-checkoutsummary.json#/components/billing-checkoutsummary"
+      }
+    },
+    "billing-invoicelist": {
+      "id": "billing-invoicelist",
+      "name": "InvoiceList",
+      "description": "Invoice history table with status badges, formatted amounts, safe hosted/PDF\nlinks, loading and empty states, and consumer-provided action fallbacks.",
+      "docgen": {
+        "$ref": "../services/core/docgen/billing-invoicelist.json#/components/billing-invoicelist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/billing-invoicelist.json#/components/billing-invoicelist"
+      }
+    },
+    "billing-paymentmethodcard": {
+      "id": "billing-paymentmethodcard",
+      "name": "PaymentMethodCard",
+      "description": "Payment method card for Stripe cards with brand recognition, default state,\nexpiry metadata, and set-default, edit, and remove actions.",
+      "docgen": {
+        "$ref": "../services/core/docgen/billing-paymentmethodcard.json#/components/billing-paymentmethodcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/billing-paymentmethodcard.json#/components/billing-paymentmethodcard"
+      }
+    },
+    "billing-paymentstatusalert": {
+      "id": "billing-paymentstatusalert",
+      "name": "PaymentStatusAlert",
+      "description": "Status banner for Stripe checkout return pages and payment feedback, with\nsemantic alert tones, icons, optional payment reference, and retry action.",
+      "docgen": {
+        "$ref": "../services/core/docgen/billing-paymentstatusalert.json#/components/billing-paymentstatusalert"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/billing-paymentstatusalert.json#/components/billing-paymentstatusalert"
+      }
+    },
+    "billing-pricingplans": {
+      "id": "billing-pricingplans",
+      "name": "PricingPlans",
+      "description": "Subscription plan selector with a monthly/annual billing toggle, optional\ncontrolled selection, and responsive plan cards.",
+      "docgen": {
+        "$ref": "../services/core/docgen/billing-pricingplans.json#/components/billing-pricingplans"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/billing-pricingplans.json#/components/billing-pricingplans"
+      }
+    },
+    "billing-stripeactions": {
+      "id": "billing-stripeactions",
+      "name": "StripeActionsDemo",
+      "docgen": {
+        "$ref": "../services/core/docgen/billing-stripeactions.json#/components/billing-stripeactions"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/billing-stripeactions.json#/components/billing-stripeactions"
+      }
+    },
+    "billing-subscriptionstatuscard": {
+      "id": "billing-subscriptionstatuscard",
+      "name": "SubscriptionStatusCard",
+      "description": "Summary card for the current subscription with Stripe lifecycle status,\nrenewal or cancellation messaging, billing period details, and actions.",
+      "docgen": {
+        "$ref": "../services/core/docgen/billing-subscriptionstatuscard.json#/components/billing-subscriptionstatuscard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/billing-subscriptionstatuscard.json#/components/billing-subscriptionstatuscard"
+      }
+    },
+    "billing-usagemeter": {
+      "id": "billing-usagemeter",
+      "name": "UsageMeter",
+      "description": "Usage metering panel for subscription quotas, API limits, and storage\nconsumption with warning and overage states.",
+      "docgen": {
+        "$ref": "../services/core/docgen/billing-usagemeter.json#/components/billing-usagemeter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/billing-usagemeter.json#/components/billing-usagemeter"
+      }
+    },
     "components-accordion": {
       "id": "components-accordion",
       "name": "Accordion",
@@ -10,6 +118,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/components-accordion.json#/components/components-accordion"
+      }
+    },
+    "components-confirmdialog": {
+      "id": "components-confirmdialog",
+      "name": "ConfirmDialog",
+      "description": "Accessible confirmation dialog built on the library Dialog with async\nconfirmation, busy state, error handling, and danger styling.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-confirmdialog.json#/components/components-confirmdialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-confirmdialog.json#/components/components-confirmdialog"
       }
     },
     "components-date-and-command": {
@@ -44,6 +163,17 @@
         "$ref": "../services/core/story-docs/components-dropdown-menu.json#/components/components-dropdown-menu"
       }
     },
+    "components-layerframe": {
+      "id": "components-layerframe",
+      "name": "LayerFrame",
+      "description": "Component-scoped layered container with centered Previous, Drawer, and Next\ncontrols in its top bar. Compatible with PanelFrame via the `panel` prop.\n\nLayer children are absolutely positioned and overlap, so the frame or stack\nneeds an explicit height (for example via `className=\"h-64\"`).",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-layerframe.json#/components/components-layerframe"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-layerframe.json#/components/components-layerframe"
+      }
+    },
     "components-navigation-menu": {
       "id": "components-navigation-menu",
       "name": "NavigationMenu",
@@ -62,6 +192,50 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/components-overlays-and-disclosure.json#/components/components-overlays-and-disclosure"
+      }
+    },
+    "components-paneldock": {
+      "id": "components-paneldock",
+      "name": "PanelDockProvider",
+      "description": "Provides a shared dock registry for PanelFrame instances so minimized and\nclosed panels appear as restore triggers in a floating footer menu.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-paneldock.json#/components/components-paneldock"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-paneldock.json#/components/components-paneldock"
+      }
+    },
+    "components-panelframe": {
+      "id": "components-panelframe",
+      "name": "PanelFrame",
+      "description": "Composable panel chrome wrapper adding opt-in floatable, left/right fixed,\nmaximizable, minimizable, and closeable capabilities via code flags.\n\nWhen no flags are enabled, renders `children` directly with zero extra DOM.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-panelframe.json#/components/components-panelframe"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-panelframe.json#/components/components-panelframe"
+      }
+    },
+    "components-panelworkspace": {
+      "id": "components-panelworkspace",
+      "name": "PanelWorkspace",
+      "description": "Declarative multi-slot workspace layout engine composing SplitPane, PanelFrame,\ntabbed slots, drag-and-drop reparenting, floating panels, undo/redo, presets,\nkeyboard window management, and optional CommandPalette integration.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-panelworkspace.json#/components/components-panelworkspace"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-panelworkspace.json#/components/components-panelworkspace"
+      }
+    },
+    "components-splitpane": {
+      "id": "components-splitpane",
+      "name": "SplitPane",
+      "description": "Resizable horizontal or vertical split container with keyboard-accessible\n`role=\"separator\"` handles, min/max constraints, collapsible panes, RTL-aware\ndrag direction, and Escape gesture cancel.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-splitpane.json#/components/components-splitpane"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-splitpane.json#/components/components-splitpane"
       }
     },
     "components-tabs": {
@@ -103,6 +277,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/features-compositions.json#/components/features-compositions"
+      }
+    },
+    "features-offering-comparison": {
+      "id": "features-offering-comparison",
+      "name": "OfferingComparison",
+      "description": "Horizontally scrollable comparison group for 2-5 or more offerings. The group\nowns the shared display title and minimum card height, stretches every card\nto the tallest card in the row, and gives the card list an accessible,\nkeyboard-focusable scroll region.",
+      "docgen": {
+        "$ref": "../services/core/docgen/features-offering-comparison.json#/components/features-offering-comparison"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/features-offering-comparison.json#/components/features-offering-comparison"
       }
     },
     "forms-contact-form": {
@@ -165,6 +350,26 @@
         "$ref": "../services/core/story-docs/hooks-usemediaquery.json#/components/hooks-usemediaquery"
       }
     },
+    "hooks-usepanelstate": {
+      "id": "hooks-usepanelstate",
+      "name": "PanelStateDemo",
+      "docgen": {
+        "$ref": "../services/core/docgen/hooks-usepanelstate.json#/components/hooks-usepanelstate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/hooks-usepanelstate.json#/components/hooks-usepanelstate"
+      }
+    },
+    "hooks-useworkspacelayout": {
+      "id": "hooks-useworkspacelayout",
+      "name": "WorkspaceLayoutDemo",
+      "docgen": {
+        "$ref": "../services/core/docgen/hooks-useworkspacelayout.json#/components/hooks-useworkspacelayout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/hooks-useworkspacelayout.json#/components/hooks-useworkspacelayout"
+      }
+    },
     "icons-icon": {
       "id": "icons-icon",
       "name": "Icon",
@@ -174,6 +379,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/icons-icon.json#/components/icons-icon"
+      }
+    },
+    "layouts-appshell": {
+      "id": "layouts-appshell",
+      "name": "AppShellWorkbench",
+      "description": "Authenticated application shell providing skip-to-content navigation,\nsemantic landmarks (`header`, `main`, `aside`), collapsible sidebar slot,\noptional inspector rail, and optional footer/dock slot.",
+      "docgen": {
+        "$ref": "../services/core/docgen/layouts-appshell.json#/components/layouts-appshell"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layouts-appshell.json#/components/layouts-appshell"
       }
     },
     "layouts-marketing-sections": {
@@ -227,6 +443,17 @@
         "$ref": "../services/core/story-docs/primitives-badge.json#/components/primitives-badge"
       }
     },
+    "primitives-breadcrumbs": {
+      "id": "primitives-breadcrumbs",
+      "name": "Breadcrumbs",
+      "description": "Accessible breadcrumb navigation with anchor, button, and current-page\nsemantics, plus optional collapsing for long trails.",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-breadcrumbs.json#/components/primitives-breadcrumbs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-breadcrumbs.json#/components/primitives-breadcrumbs"
+      }
+    },
     "primitives-button": {
       "id": "primitives-button",
       "name": "Button",
@@ -248,6 +475,17 @@
         "$ref": "../services/core/story-docs/primitives-card.json#/components/primitives-card"
       }
     },
+    "primitives-codeblock": {
+      "id": "primitives-codeblock",
+      "name": "CodeBlock",
+      "description": "Monospaced code block with optional header label, line numbers, highlighted\nlines, and accessible copy-to-clipboard feedback.",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-codeblock.json#/components/primitives-codeblock"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-codeblock.json#/components/primitives-codeblock"
+      }
+    },
     "primitives-container": {
       "id": "primitives-container",
       "name": "Container",
@@ -258,6 +496,28 @@
         "$ref": "../services/core/story-docs/primitives-container.json#/components/primitives-container"
       }
     },
+    "primitives-copyfield": {
+      "id": "primitives-copyfield",
+      "name": "CopyField",
+      "description": "Read-only copyable field with clipboard feedback, optional masking, and\nreveal controls, suitable for API keys, webhook URLs, and connection strings.",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-copyfield.json#/components/primitives-copyfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-copyfield.json#/components/primitives-copyfield"
+      }
+    },
+    "primitives-datagrid": {
+      "id": "primitives-datagrid",
+      "name": "DataGrid<AccountRow>",
+      "description": "Full-featured, accessible SaaS data grid composing `Table`, `Checkbox`,\n`Input`, `DropdownMenu`, `Pagination`, and `EmptyState` with filtering,\npinned columns, column visibility, row selection + bulk actions, density\nmodes, optional virtualization, and a unified server-side state contract.",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-datagrid.json#/components/primitives-datagrid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-datagrid.json#/components/primitives-datagrid"
+      }
+    },
     "primitives-divider": {
       "id": "primitives-divider",
       "name": "Divider",
@@ -266,6 +526,28 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/primitives-divider.json#/components/primitives-divider"
+      }
+    },
+    "primitives-emptystate": {
+      "id": "primitives-emptystate",
+      "name": "EmptyState",
+      "description": "Composable empty-state panel with an optional icon, description, and actions.",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-emptystate.json#/components/primitives-emptystate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-emptystate.json#/components/primitives-emptystate"
+      }
+    },
+    "primitives-fileupload": {
+      "id": "primitives-fileupload",
+      "name": "FileUpload",
+      "description": "Accessible file upload and drag-and-drop dropzone with optional validation,\ncontrolled/uncontrolled file state, and a removable file list.",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-fileupload.json#/components/primitives-fileupload"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-fileupload.json#/components/primitives-fileupload"
       }
     },
     "primitives-grid": {
@@ -299,6 +581,39 @@
         "$ref": "../services/core/story-docs/primitives-input.json#/components/primitives-input"
       }
     },
+    "primitives-multiselect": {
+      "id": "primitives-multiselect",
+      "name": "MultiSelect",
+      "description": "Accessible multi-select combobox with removable tags, filtering, keyboard\nnavigation, controlled/uncontrolled state, and disabled options.",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-multiselect.json#/components/primitives-multiselect"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-multiselect.json#/components/primitives-multiselect"
+      }
+    },
+    "primitives-pageheader": {
+      "id": "primitives-pageheader",
+      "name": "PageHeader",
+      "description": "Page-level header with optional breadcrumbs, badge, description, metadata,\nand action slots.",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-pageheader.json#/components/primitives-pageheader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-pageheader.json#/components/primitives-pageheader"
+      }
+    },
+    "primitives-pagination": {
+      "id": "primitives-pagination",
+      "name": "Pagination",
+      "description": "Accessible pagination navigation with first/previous/next/last controls,\ncompact page ranges, and current-page announcements.",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-pagination.json#/components/primitives-pagination"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-pagination.json#/components/primitives-pagination"
+      }
+    },
     "primitives-section": {
       "id": "primitives-section",
       "name": "Section",
@@ -319,6 +634,39 @@
         "$ref": "../services/core/story-docs/primitives-stack.json#/components/primitives-stack"
       }
     },
+    "primitives-statcard": {
+      "id": "primitives-statcard",
+      "name": "StatCard",
+      "description": "Compact metric card for dashboards, billing summaries, and analytics.",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-statcard.json#/components/primitives-statcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-statcard.json#/components/primitives-statcard"
+      }
+    },
+    "primitives-stepper": {
+      "id": "primitives-stepper",
+      "name": "Stepper",
+      "description": "Multi-step progress indicator with automatic complete/current/upcoming\nstates, error states, and optional interactive step navigation.",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-stepper.json#/components/primitives-stepper"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-stepper.json#/components/primitives-stepper"
+      }
+    },
+    "primitives-table": {
+      "id": "primitives-table",
+      "name": "Table",
+      "description": "Semantic table with a horizontally scrollable wrapper.",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-table.json#/components/primitives-table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-table.json#/components/primitives-table"
+      }
+    },
     "primitives-text": {
       "id": "primitives-text",
       "name": "Text",
@@ -337,6 +685,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/primitives-textarea.json#/components/primitives-textarea"
+      }
+    },
+    "primitives-timeline": {
+      "id": "primitives-timeline",
+      "name": "Timeline",
+      "description": "Vertical activity timeline for audit logs, deployment history, and\nnotification feeds.",
+      "docgen": {
+        "$ref": "../services/core/docgen/primitives-timeline.json#/components/primitives-timeline"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/primitives-timeline.json#/components/primitives-timeline"
       }
     },
     "theming-themeprovider": {

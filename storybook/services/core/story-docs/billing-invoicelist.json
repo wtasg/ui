@@ -1,0 +1,29 @@
+{
+  "components": {
+    "billing-invoicelist": {
+      "id": "billing-invoicelist",
+      "name": "InvoiceList",
+      "path": "./src/packages/ui/src/billing/InvoiceList.stories.tsx",
+      "import": "import { InvoiceList } from '@wtasnorg/ui';",
+      "stories": {
+        "billing-invoicelist--default": {
+          "id": "billing-invoicelist--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n    <div className=\"w-[52rem] max-w-full\">\n        <InvoiceList\n            invoices={invoices}\n            onDownload={() => undefined}\n            onView={() => undefined}\n        />\n    </div>\n);",
+          "template": [
+            "const Default = () => (\n    <div className=\"w-[52rem] max-w-full\">\n        <InvoiceList\n            invoices={invoices}\n            onDownload={() => undefined}\n            onView={() => undefined}\n        />\n    </div>\n);"
+          ]
+        },
+        "billing-invoicelist--empty-and-loading": {
+          "id": "billing-invoicelist--empty-and-loading",
+          "name": "Empty And Loading",
+          "snippet": "const EmptyAndLoading = () => (\n    <div className=\"w-[40rem] space-y-4\">\n        <InvoiceList invoices={[]} />\n        <InvoiceList invoices={invoices} loading />\n    </div>\n);",
+          "template": [
+            "const EmptyAndLoading = () => (\n    <div className=\"w-[40rem] space-y-4\">\n        <InvoiceList invoices={[]} />\n        <InvoiceList invoices={invoices} loading />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

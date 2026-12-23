@@ -1,1 +1,0 @@
-import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{M as n}from"./iframe-OvqikFhn.js";function r(e){let[t,n]=i.useState(!1);return i.useEffect(()=>{let t=window.matchMedia(e),r=e=>{n(e.matches)};return n(t.matches),t.addEventListener(`change`,r),()=>{t.removeEventListener(`change`,r)}},[e]),t}var i;function a(){return(a=t((()=>{i=e(n(),1)})))()}export{r as n,a as t};

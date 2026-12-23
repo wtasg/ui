@@ -1,0 +1,105 @@
+{
+  "components": {
+    "primitives-emptystate": {
+      "id": "primitives-emptystate",
+      "name": "EmptyState",
+      "path": "./src/packages/ui/src/primitives/EmptyState.stories.tsx",
+      "import": "import { Button, EmptyState } from '@wtasnorg/ui';\nimport { Inbox } from 'lucide-react';",
+      "stories": {
+        "primitives-emptystate--default": {
+          "id": "primitives-emptystate--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <EmptyState\n    icon={<Inbox aria-hidden=\"true\" className=\"h-5 w-5\" />}\n    title=\"No invoices yet\"\n    description=\"Create your first invoice to start collecting payments.\"\n    action={<Button>New invoice</Button>}\n    secondaryAction={<Button priority=\"secondary\">Import CSV</Button>}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <EmptyState",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon={<Inbox aria-hidden=\"true\" className=\"h-5 w-5\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"No invoices yet\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Create your first invoice to start collecting payments.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action={<Button>New invoice</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "secondaryAction",
+              "text": "\n    secondaryAction={<Button priority=\"secondary\">Import CSV</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "title",
+                "description",
+                "action",
+                "secondaryAction"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-emptystate--small": {
+          "id": "primitives-emptystate--small",
+          "name": "Small",
+          "snippet": "const Small = () => (\n  <EmptyState\n    size=\"sm\"\n    title=\"No results found\"\n    description=\"Try adjusting your search or filters.\"\n  />\n);",
+          "template": [
+            "const Small = () => (\n  <EmptyState",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"sm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"No results found\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Try adjusting your search or filters.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "title",
+                "description"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

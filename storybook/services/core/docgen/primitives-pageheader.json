@@ -1,0 +1,15 @@
+{
+  "components": {
+    "primitives-pageheader": {
+      "id": "primitives-pageheader",
+      "path": "./src/packages/ui/src/primitives/PageHeader.stories.tsx",
+      "name": "PageHeader",
+      "description": "Page-level header with optional breadcrumbs, badge, description, metadata,\nand action slots.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"PageHeader\" component.\nsrc/packages/ui/src/primitives/PageHeader.stories.tsx: (5:0)\n> 5 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/PageHeader.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport componentMeta from \"../component-meta.json\";\nimport { Badge, Breadcrumbs, Button, PageHeader } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/PageHeader\",\n    component: PageHeader,\n    parameters: {\n        status: componentMeta.status.PageHeader,\n        layout: \"fullscreen\",\n    },\n    args: {\n        title: \"Page title\",\n    },\n} satisfies Meta<typeof PageHeader>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n    render: () => (\n        <div className=\"mx-auto w-full max-w-4xl p-6\">\n            <PageHeader\n                breadcrumbs={\n                    <Breadcrumbs\n                        items={[\n                            { label: \"Workspace\", href: \"#workspace\" },\n                            { label: \"Settings\", href: \"#settings\" },\n                            { label: \"Team\" },\n                        ]}\n                    />\n                }\n                title=\"Team members\"\n                badge={<Badge variant=\"secondary\">12 seats</Badge>}\n                description=\"Invite teammates and manage their workspace roles.\"\n                metadata={<span>Last updated today</span>}\n                actions={\n                    <>\n                        <Button priority=\"secondary\">Export</Button>\n                        <Button>Invite member</Button>\n                    </>\n                }\n            />\n        </div>\n    ),\n};\n\nexport const HeadingTwo: Story = {\n    render: () => (\n        <div className=\"mx-auto w-full max-w-4xl p-6\">\n            <PageHeader titleAs=\"h2\" title=\"Usage\" description=\"Current billing period.\" />\n        </div>\n    ),\n};\n"
+      }
+    }
+  }
+}

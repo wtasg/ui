@@ -1,0 +1,15 @@
+{
+  "components": {
+    "billing-invoicelist": {
+      "id": "billing-invoicelist",
+      "path": "./src/packages/ui/src/billing/InvoiceList.stories.tsx",
+      "name": "InvoiceList",
+      "description": "Invoice history table with status badges, formatted amounts, safe hosted/PDF\nlinks, loading and empty states, and consumer-provided action fallbacks.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"InvoiceList\" component.\nsrc/packages/ui/src/billing/InvoiceList.stories.tsx: (32:0)\n> 32 | const meta = {\n     | ^\n\n./src/packages/ui/src/billing/InvoiceList.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { expect, userEvent, within } from \"storybook/test\";\nimport componentMeta from \"../component-meta.json\";\nimport { InvoiceList, type InvoiceRecord } from \"@repo/ui\";\n\nconst invoices: InvoiceRecord[] = [\n    {\n        id: \"in_003\",\n        number: \"INV-0042\",\n        date: \"2026-12-01\",\n        amount: 240,\n        status: \"paid\",\n        description: \"Team plan · 12 seats\",\n        pdfUrl: \"https://invoice.stripe.com/i/acct_example/pdf\",\n        hostedUrl: \"https://invoice.stripe.com/i/acct_example\",\n    },\n    {\n        id: \"in_002\",\n        number: \"INV-0041\",\n        date: \"2026-11-01\",\n        amount: 240,\n        status: \"open\",\n    },\n    {\n        id: \"in_001\",\n        date: \"2026-10-01\",\n        amount: 96,\n        status: \"void\",\n    },\n];\n\nconst meta = {\n    title: \"Billing/InvoiceList\",\n    component: InvoiceList,\n    parameters: {\n        status: componentMeta.status.InvoiceList,\n        layout: \"centered\",\n    },\n    args: {\n        invoices,\n    },\n} satisfies Meta<typeof InvoiceList>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n    render: () => (\n        <div className=\"w-[52rem] max-w-full\">\n            <InvoiceList\n                invoices={invoices}\n                onDownload={() => undefined}\n                onView={() => undefined}\n            />\n        </div>\n    ),\n    play: async ({ canvasElement }) => {\n        const canvas = within(canvasElement);\n        await expect(canvas.getByText(\"INV-0042\")).toBeVisible();\n        await expect(canvas.getByText(\"Paid\")).toBeVisible();\n        await expect(canvas.getByRole(\"link\", { name: \"Download invoice INV-0042\" })).toBeVisible();\n        await userEvent.click(canvas.getByRole(\"button\", { name: \"Download invoice INV-0041\" }));\n    },\n};\n\nexport const EmptyAndLoading: Story = {\n    render: () => (\n        <div className=\"w-[40rem] space-y-4\">\n            <InvoiceList invoices={[]} />\n            <InvoiceList invoices={invoices} loading />\n        </div>\n    ),\n};\n"
+      }
+    }
+  }
+}

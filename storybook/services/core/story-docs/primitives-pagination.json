@@ -1,0 +1,29 @@
+{
+  "components": {
+    "primitives-pagination": {
+      "id": "primitives-pagination",
+      "name": "Pagination",
+      "path": "./src/packages/ui/src/primitives/Pagination.stories.tsx",
+      "import": "import { Pagination } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-pagination--default": {
+          "id": "primitives-pagination--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PaginationDemo />;",
+          "template": [
+            "const Default = () => <PaginationDemo />;"
+          ]
+        },
+        "primitives-pagination--compact": {
+          "id": "primitives-pagination--compact",
+          "name": "Compact",
+          "snippet": "const Compact = () => (\n    <Pagination page={2} pageCount={6} showEdges={false} onPageChange={() => undefined} />\n);",
+          "template": [
+            "const Compact = () => (\n    <Pagination page={2} pageCount={6} showEdges={false} onPageChange={() => undefined} />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

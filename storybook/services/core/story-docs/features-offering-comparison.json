@@ -1,0 +1,77 @@
+{
+  "components": {
+    "features-offering-comparison": {
+      "id": "features-offering-comparison",
+      "name": "OfferingComparison",
+      "path": "./src/packages/ui/src/features/OfferingComparison.stories.tsx",
+      "import": "import {\n  Badge,\n  Button,\n  Container,\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  Heading,\n  Icon,\n  OfferingCard,\n  OfferingCardActions,\n  OfferingCardBody,\n  OfferingCardFooter,\n  OfferingCardMedia,\n  OfferingComparison,\n  Section,\n  Text,\n} from '@wtasnorg/ui';",
+      "stories": {
+        "features-offering-comparison--default": {
+          "id": "features-offering-comparison--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => (\n    <PlanShowcase items={[starterPlan, teamPlan, scalePlan]} {...showcaseArgs(args)} />\n);",
+          "template": [
+            "const Default = (args) => (\n    <PlanShowcase items={[starterPlan, teamPlan, scalePlan]} {...showcaseArgs(args)} />\n);"
+          ]
+        },
+        "features-offering-comparison--short": {
+          "id": "features-offering-comparison--short",
+          "name": "Short",
+          "snippet": "const Short = (args) => (\n    <PlanShowcase items={[starterPlan, teamPlan, scalePlan]} {...showcaseArgs(args)} />\n);",
+          "template": [
+            "const Short = (args) => (\n    <PlanShowcase items={[starterPlan, teamPlan, scalePlan]} {...showcaseArgs(args)} />\n);"
+          ]
+        },
+        "features-offering-comparison--long": {
+          "id": "features-offering-comparison--long",
+          "name": "Long",
+          "snippet": "const Long = (args) => (\n    <PlanShowcase\n        items={[\n            { ...starterPlan, media: true },\n            { ...teamPlan, media: true },\n            { ...scalePlan, media: true },\n        ]}\n        {...showcaseArgs(args)}\n    />\n);",
+          "template": [
+            "const Long = (args) => (\n    <PlanShowcase\n        items={[\n            { ...starterPlan, media: true },\n            { ...teamPlan, media: true },\n            { ...scalePlan, media: true },\n        ]}\n        {...showcaseArgs(args)}\n    />\n);"
+          ]
+        },
+        "features-offering-comparison--two-offerings": {
+          "id": "features-offering-comparison--two-offerings",
+          "name": "Two Offerings",
+          "snippet": "const TwoOfferings = (args) => <PlanShowcase items={[starterPlan, teamPlan]} {...showcaseArgs(args)} />;",
+          "template": [
+            "const TwoOfferings = (args) => <PlanShowcase items={[starterPlan, teamPlan]} {...showcaseArgs(args)} />;"
+          ]
+        },
+        "features-offering-comparison--five-offerings": {
+          "id": "features-offering-comparison--five-offerings",
+          "name": "Five Offerings",
+          "snippet": "const FiveOfferings = (args) => <PlanShowcase items={plans} {...showcaseArgs(args)} />;",
+          "template": [
+            "const FiveOfferings = (args) => <PlanShowcase items={plans} {...showcaseArgs(args)} />;"
+          ]
+        },
+        "features-offering-comparison--overlays-and-media": {
+          "id": "features-offering-comparison--overlays-and-media",
+          "name": "Overlays And Media",
+          "snippet": "const OverlaysAndMedia = (args) => (\n    <PlanShowcase\n        items={[\n            starterPlan,\n            { ...teamPlan, media: true, sale: \"Save 20%\" },\n            { ...scalePlan, media: true },\n        ]}\n        showOverlays\n        {...showcaseArgs(args)}\n    />\n);",
+          "template": [
+            "const OverlaysAndMedia = (args) => (\n    <PlanShowcase\n        items={[\n            starterPlan,\n            { ...teamPlan, media: true, sale: \"Save 20%\" },\n            { ...scalePlan, media: true },\n        ]}\n        showOverlays\n        {...showcaseArgs(args)}\n    />\n);"
+          ]
+        },
+        "features-offering-comparison--localized-recommended-label": {
+          "id": "features-offering-comparison--localized-recommended-label",
+          "name": "Localized Recommended Label",
+          "snippet": "const LocalizedRecommendedLabel = (args) => (\n    <PlanShowcase\n        items={[\n            starterPlan,\n            { ...teamPlan, recommendedLabel: \"Empfohlen\", tag: \"Beliebt\" },\n            scalePlan,\n        ]}\n        {...showcaseArgs(args)}\n    />\n);",
+          "template": [
+            "const LocalizedRecommendedLabel = (args) => (\n    <PlanShowcase\n        items={[\n            starterPlan,\n            { ...teamPlan, recommendedLabel: \"Empfohlen\", tag: \"Beliebt\" },\n            scalePlan,\n        ]}\n        {...showcaseArgs(args)}\n    />\n);"
+          ]
+        },
+        "features-offering-comparison--minimal-cards": {
+          "id": "features-offering-comparison--minimal-cards",
+          "name": "Minimal Cards",
+          "snippet": "const MinimalCards = (args) => (\n    <PlanShowcase\n        items={[\n            { ...starterPlan, media: true },\n            { ...teamPlan, sale: \"Includes a dedicated onboarding session.\" },\n            nonprofitPlan,\n        ]}\n        minimal\n        {...showcaseArgs(args)}\n    />\n);",
+          "template": [
+            "const MinimalCards = (args) => (\n    <PlanShowcase\n        items={[\n            { ...starterPlan, media: true },\n            { ...teamPlan, sale: \"Includes a dedicated onboarding session.\" },\n            nonprofitPlan,\n        ]}\n        minimal\n        {...showcaseArgs(args)}\n    />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

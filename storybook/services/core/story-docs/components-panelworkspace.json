@@ -1,0 +1,29 @@
+{
+  "components": {
+    "components-panelworkspace": {
+      "id": "components-panelworkspace",
+      "name": "PanelWorkspace",
+      "path": "./src/packages/ui/src/components/PanelWorkspace.stories.tsx",
+      "import": "import { PanelWorkspace } from '@wtasnorg/ui';\nimport { createWorkspaceLayout } from '@repo/ui';",
+      "stories": {
+        "components-panelworkspace--default": {
+          "id": "components-panelworkspace--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n    <div className=\"h-[34rem] w-full\">\n        <PanelWorkspace\n            panels={demoPanels}\n            defaultLayout={defaultLayout}\n            defaultPresets={[\n                { id: \"default\", name: \"Default\", layout: defaultLayout },\n                { id: \"focus\", name: \"Focus\", layout: focusLayout },\n            ]}\n        />\n    </div>\n);",
+          "template": [
+            "const Default = () => (\n    <div className=\"h-[34rem] w-full\">\n        <PanelWorkspace\n            panels={demoPanels}\n            defaultLayout={defaultLayout}\n            defaultPresets={[\n                { id: \"default\", name: \"Default\", layout: defaultLayout },\n                { id: \"focus\", name: \"Focus\", layout: focusLayout },\n            ]}\n        />\n    </div>\n);"
+          ]
+        },
+        "components-panelworkspace--minimal-no-toolbar": {
+          "id": "components-panelworkspace--minimal-no-toolbar",
+          "name": "Minimal No Toolbar",
+          "snippet": "const MinimalNoToolbar = () => (\n    <div className=\"h-80 w-full\">\n        <PanelWorkspace\n            panels={demoPanels.slice(0, 3)}\n            defaultLayout={createWorkspaceLayout({\n                slots: {\n                    left: [\"explorer\"],\n                    center: [\"editor\", \"preview\"],\n                    right: [],\n                    bottom: [],\n                },\n            })}\n            showToolbar={false}\n            enableCommandPalette={false}\n        />\n    </div>\n);",
+          "template": [
+            "const MinimalNoToolbar = () => (\n    <div className=\"h-80 w-full\">\n        <PanelWorkspace\n            panels={demoPanels.slice(0, 3)}\n            defaultLayout={createWorkspaceLayout({\n                slots: {\n                    left: [\"explorer\"],\n                    center: [\"editor\", \"preview\"],\n                    right: [],\n                    bottom: [],\n                },\n            })}\n            showToolbar={false}\n            enableCommandPalette={false}\n        />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

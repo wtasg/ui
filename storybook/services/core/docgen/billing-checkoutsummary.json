@@ -1,0 +1,15 @@
+{
+  "components": {
+    "billing-checkoutsummary": {
+      "id": "billing-checkoutsummary",
+      "path": "./src/packages/ui/src/billing/CheckoutSummary.stories.tsx",
+      "name": "CheckoutSummary",
+      "description": "Stripe checkout order summary with line items, computed subtotal/discount/tax/\ntotal, and a checkout action that accepts a session URL or async callback.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"CheckoutSummary\" component.\nsrc/packages/ui/src/billing/CheckoutSummary.stories.tsx: (6:0)\n> 6 | const meta = {\n    | ^\n\n./src/packages/ui/src/billing/CheckoutSummary.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { expect, userEvent, within } from \"storybook/test\";\nimport componentMeta from \"../component-meta.json\";\nimport { CheckoutSummary } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Billing/CheckoutSummary\",\n    component: CheckoutSummary,\n    parameters: {\n        status: componentMeta.status.CheckoutSummary,\n        layout: \"centered\",\n    },\n    args: {\n        planName: \"Team\",\n        interval: \"month\",\n        lineItems: [{ id: \"seats\", label: \"Team seats\", amount: 24, quantity: 3 }],\n        discount: 12,\n        tax: 5,\n    },\n} satisfies Meta<typeof CheckoutSummary>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n    render: () => (\n        <div className=\"w-[26rem] max-w-full\">\n            <CheckoutSummary\n                planName=\"Team\"\n                interval=\"month\"\n                lineItems={[{ id: \"seats\", label: \"Team seats\", amount: 24, quantity: 3 }]}\n                discount={12}\n                tax={5}\n                onCheckout={async () => {\n                    await Promise.resolve();\n                }}\n            />\n        </div>\n    ),\n    play: async ({ canvasElement }) => {\n        const canvas = within(canvasElement);\n        await expect(canvas.getAllByText(\"$72.00\")).toHaveLength(2);\n        await expect(canvas.getByText(\"$65.00\")).toBeVisible();\n        await userEvent.click(canvas.getByRole(\"button\", { name: \"Continue to secure checkout\" }));\n    },\n};\n\nexport const AnnualWithSessionUrl: Story = {\n    render: () => (\n        <div className=\"w-[26rem] max-w-full\">\n            <CheckoutSummary\n                planName=\"Scale\"\n                interval=\"year\"\n                lineItems={[\n                    {\n                        id: \"scale\",\n                        label: \"Scale plan\",\n                        description: \"Annual billing\",\n                        amount: 790,\n                    },\n                ]}\n                checkoutUrl=\"https://checkout.stripe.com/c/pay/cs_example\"\n                checkoutLabel=\"Pay with Stripe\"\n            />\n        </div>\n    ),\n};\n"
+      }
+    }
+  }
+}

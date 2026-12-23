@@ -1,0 +1,29 @@
+{
+  "components": {
+    "primitives-multiselect": {
+      "id": "primitives-multiselect",
+      "name": "MultiSelect",
+      "path": "./src/packages/ui/src/primitives/MultiSelect.stories.tsx",
+      "import": "import { MultiSelect } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-multiselect--default": {
+          "id": "primitives-multiselect--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n    <div className=\"w-80\">\n        <MultiSelect\n            inputLabel=\"Assign reviewers\"\n            placeholder=\"Select reviewers\"\n            defaultValue={[\"design\"]}\n            options={options}\n            allowClear\n        />\n    </div>\n);",
+          "template": [
+            "const Default = () => (\n    <div className=\"w-80\">\n        <MultiSelect\n            inputLabel=\"Assign reviewers\"\n            placeholder=\"Select reviewers\"\n            defaultValue={[\"design\"]}\n            options={options}\n            allowClear\n        />\n    </div>\n);"
+          ]
+        },
+        "primitives-multiselect--disabled": {
+          "id": "primitives-multiselect--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n    <div className=\"w-80\">\n        <MultiSelect\n            inputLabel=\"Unavailable teams\"\n            defaultValue={[\"design\"]}\n            options={options}\n            disabled\n        />\n    </div>\n);",
+          "template": [
+            "const Disabled = () => (\n    <div className=\"w-80\">\n        <MultiSelect\n            inputLabel=\"Unavailable teams\"\n            defaultValue={[\"design\"]}\n            options={options}\n            disabled\n        />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "primitives-timeline": {
+      "id": "primitives-timeline",
+      "name": "Timeline",
+      "path": "./src/packages/ui/src/primitives/Timeline.stories.tsx",
+      "import": "import { Button, Timeline } from '@wtasnorg/ui';\nimport { Rocket } from 'lucide-react';",
+      "stories": {
+        "primitives-timeline--deployment-history": {
+          "id": "primitives-timeline--deployment-history",
+          "name": "Deployment History",
+          "snippet": "const DeploymentHistory = () => (\n    <div className=\"w-[34rem]\">\n        <Timeline\n            items={[\n                {\n                    id: \"started\",\n                    title: \"Deployment started\",\n                    timestamp: \"10:00\",\n                    status: \"info\",\n                    description: \"Triggered by ada@example.com.\",\n                },\n                {\n                    id: \"build\",\n                    title: \"Build completed\",\n                    timestamp: \"10:02\",\n                    status: \"success\",\n                    description: \"All checks passed in 2 minutes.\",\n                },\n                {\n                    id: \"release\",\n                    title: \"Release promoted\",\n                    timestamp: \"10:04\",\n                    status: \"warning\",\n                    icon: <Rocket aria-hidden=\"true\" className=\"h-4 w-4\" />,\n                    action: <Button size=\"xs\">View release</Button>,\n                },\n                {\n                    id: \"rollback\",\n                    title: \"Rollback executed\",\n                    timestamp: \"10:08\",\n                    status: \"error\",\n                    description: \"Error rate exceeded the configured threshold.\",\n                },\n                {\n                    id: \"note\",\n                    title: \"Postmortem scheduled\",\n                },\n            ]}\n        />\n    </div>\n);",
+          "template": [
+            "const DeploymentHistory = () => (\n    <div className=\"w-[34rem]\">\n        <Timeline\n            items={[\n                {\n                    id: \"started\",\n                    title: \"Deployment started\",\n                    timestamp: \"10:00\",\n                    status: \"info\",\n                    description: \"Triggered by ada@example.com.\",\n                },\n                {\n                    id: \"build\",\n                    title: \"Build completed\",\n                    timestamp: \"10:02\",\n                    status: \"success\",\n                    description: \"All checks passed in 2 minutes.\",\n                },\n                {\n                    id: \"release\",\n                    title: \"Release promoted\",\n                    timestamp: \"10:04\",\n                    status: \"warning\",\n                    icon: <Rocket aria-hidden=\"true\" className=\"h-4 w-4\" />,\n                    action: <Button size=\"xs\">View release</Button>,\n                },\n                {\n                    id: \"rollback\",\n                    title: \"Rollback executed\",\n                    timestamp: \"10:08\",\n                    status: \"error\",\n                    description: \"Error rate exceeded the configured threshold.\",\n                },\n                {\n                    id: \"note\",\n                    title: \"Postmortem scheduled\",\n                },\n            ]}\n        />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

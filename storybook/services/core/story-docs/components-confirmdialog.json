@@ -1,0 +1,29 @@
+{
+  "components": {
+    "components-confirmdialog": {
+      "id": "components-confirmdialog",
+      "name": "ConfirmDialog",
+      "path": "./src/packages/ui/src/components/ConfirmDialog.stories.tsx",
+      "import": "import { Button, ConfirmDialog } from '@wtasnorg/ui';",
+      "stories": {
+        "components-confirmdialog--destructive": {
+          "id": "components-confirmdialog--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => <DestructiveDemo />;",
+          "template": [
+            "const Destructive = () => <DestructiveDemo />;"
+          ]
+        },
+        "components-confirmdialog--async-error": {
+          "id": "components-confirmdialog--async-error",
+          "name": "Async Error",
+          "snippet": "const AsyncError = () => (\n    <ConfirmDialog\n        defaultOpen\n        title=\"Publish changes?\"\n        description=\"Publish the current draft to production.\"\n        confirmLabel=\"Publish\"\n        onConfirm={async () => {\n            await Promise.resolve();\n            throw new Error(\"Network unavailable. Try again.\");\n        }}\n    >\n        <p>3 pages and 2 assets will be published.</p>\n    </ConfirmDialog>\n);",
+          "template": [
+            "const AsyncError = () => (\n    <ConfirmDialog\n        defaultOpen\n        title=\"Publish changes?\"\n        description=\"Publish the current draft to production.\"\n        confirmLabel=\"Publish\"\n        onConfirm={async () => {\n            await Promise.resolve();\n            throw new Error(\"Network unavailable. Try again.\");\n        }}\n    >\n        <p>3 pages and 2 assets will be published.</p>\n    </ConfirmDialog>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

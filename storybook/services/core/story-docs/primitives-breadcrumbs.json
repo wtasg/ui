@@ -1,0 +1,70 @@
+{
+  "components": {
+    "primitives-breadcrumbs": {
+      "id": "primitives-breadcrumbs",
+      "name": "Breadcrumbs",
+      "path": "./src/packages/ui/src/primitives/Breadcrumbs.stories.tsx",
+      "import": "import { Breadcrumbs } from '@wtasnorg/ui';\nimport { Home } from 'lucide-react';",
+      "stories": {
+        "primitives-breadcrumbs--default": {
+          "id": "primitives-breadcrumbs--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Breadcrumbs\n    items={[\n        {\n            label: \"Workspace\",\n            href: \"#workspace\",\n            icon: <Home aria-hidden=\"true\" className=\"h-3.5 w-3.5\" />,\n        },\n        { label: \"Settings\", href: \"#settings\" },\n        { label: \"Billing\" },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Breadcrumbs",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        {\n            label: \"Workspace\",\n            href: \"#workspace\",\n            icon: <Home aria-hidden=\"true\" className=\"h-3.5 w-3.5\" />,\n        },\n        { label: \"Settings\", href: \"#settings\" },\n        { label: \"Billing\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-breadcrumbs--collapsed": {
+          "id": "primitives-breadcrumbs--collapsed",
+          "name": "Collapsed",
+          "snippet": "const Collapsed = () => (\n  <Breadcrumbs\n    maxItems={3}\n    items={[\n        { label: \"Workspace\", href: \"#workspace\" },\n        { label: \"Team\", href: \"#team\" },\n        { label: \"Settings\", href: \"#settings\" },\n        { label: \"Billing\", href: \"#billing\" },\n        { label: \"Invoices\" },\n    ]}\n  />\n);",
+          "template": [
+            "const Collapsed = () => (\n  <Breadcrumbs",
+            {
+              "kind": "attr",
+              "arg": "maxItems",
+              "text": "\n    maxItems={3}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { label: \"Workspace\", href: \"#workspace\" },\n        { label: \"Team\", href: \"#team\" },\n        { label: \"Settings\", href: \"#settings\" },\n        { label: \"Billing\", href: \"#billing\" },\n        { label: \"Invoices\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "maxItems",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

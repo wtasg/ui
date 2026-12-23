@@ -1,0 +1,578 @@
+{
+  "components": {
+    "components-panelframe": {
+      "id": "components-panelframe",
+      "name": "PanelFrame",
+      "path": "./src/packages/ui/src/components/PanelFrame.stories.tsx",
+      "import": "import {\n  Alert,\n  AlertDescription,\n  AlertTitle,\n  Button,\n  Calendar,\n  Card,\n  CardContent,\n  CardDescription,\n  CardHeader,\n  CardTitle,\n  Grid,\n  LayerFrame,\n  LayerItem,\n  LayerStack,\n  PanelDockProvider,\n  PanelFrame,\n} from '@wtasnorg/ui';",
+      "stories": {
+        "components-panelframe--default": {
+          "id": "components-panelframe--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <PanelFrame\n    title=\"Inspector panel\"\n    floatable\n    maximizable\n    minimizable\n    closeable\n  >\n    <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n        Use the toolbar controls to float, maximize, minimize, or close this panel.\n    </div>\n  </PanelFrame>\n);",
+          "template": [
+            "const Default = () => (\n  <PanelFrame",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Inspector panel\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "floatable",
+              "text": "\n    floatable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maximizable",
+              "text": "\n    maximizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "minimizable",
+              "text": "\n    minimizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeable",
+              "text": "\n    closeable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "floatable",
+                "maximizable",
+                "minimizable",
+                "closeable",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n        Use the toolbar controls to float, maximize, minimize, or close this panel.\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </PanelFrame>\n);"
+          ]
+        },
+        "components-panelframe--floating": {
+          "id": "components-panelframe--floating",
+          "name": "Floating",
+          "snippet": "const Floating = () => (\n  <PanelFrame\n    title=\"Floating widget (drag header)\"\n    floatable\n    maximizable\n    minimizable\n    closeable\n    defaultPlacement=\"floating\"\n    defaultPosition={{ x: 48, y: 48 }}\n    frameClassName=\"w-80\"\n  >\n    <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n        Drag this header bar to move the panel anywhere inside the viewport.\n    </div>\n  </PanelFrame>\n);",
+          "template": [
+            "const Floating = () => (\n  <PanelFrame",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Floating widget (drag header)\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "floatable",
+              "text": "\n    floatable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maximizable",
+              "text": "\n    maximizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "minimizable",
+              "text": "\n    minimizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeable",
+              "text": "\n    closeable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultPlacement",
+              "text": "\n    defaultPlacement=\"floating\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultPosition",
+              "text": "\n    defaultPosition={{ x: 48, y: 48 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "frameClassName",
+              "text": "\n    frameClassName=\"w-80\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "floatable",
+                "maximizable",
+                "minimizable",
+                "closeable",
+                "defaultPlacement",
+                "defaultPosition",
+                "frameClassName",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n        Drag this header bar to move the panel anywhere inside the viewport.\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </PanelFrame>\n);"
+          ]
+        },
+        "components-panelframe--right-fixed": {
+          "id": "components-panelframe--right-fixed",
+          "name": "Right Fixed",
+          "snippet": "const RightFixed = () => (\n  <PanelFrame\n    title=\"Right sidebar\"\n    floatable\n    maximizable\n    minimizable\n    closeable\n    fixed=\"right\"\n    dockWidth={320}\n  >\n    <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n        Use the toolbar controls to float, maximize, minimize, or close this panel.\n    </div>\n  </PanelFrame>\n);",
+          "template": [
+            "const RightFixed = () => (\n  <PanelFrame",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Right sidebar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "floatable",
+              "text": "\n    floatable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maximizable",
+              "text": "\n    maximizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "minimizable",
+              "text": "\n    minimizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeable",
+              "text": "\n    closeable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fixed",
+              "text": "\n    fixed=\"right\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dockWidth",
+              "text": "\n    dockWidth={320}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "floatable",
+                "maximizable",
+                "minimizable",
+                "closeable",
+                "fixed",
+                "dockWidth",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n        Use the toolbar controls to float, maximize, minimize, or close this panel.\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </PanelFrame>\n);"
+          ]
+        },
+        "components-panelframe--left-fixed": {
+          "id": "components-panelframe--left-fixed",
+          "name": "Left Fixed",
+          "snippet": "const LeftFixed = () => (\n  <PanelFrame\n    title=\"Left navigation\"\n    floatable\n    maximizable\n    minimizable\n    closeable\n    fixed=\"left\"\n    dockWidth={280}\n  >\n    <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n        Use the toolbar controls to float, maximize, minimize, or close this panel.\n    </div>\n  </PanelFrame>\n);",
+          "template": [
+            "const LeftFixed = () => (\n  <PanelFrame",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Left navigation\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "floatable",
+              "text": "\n    floatable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maximizable",
+              "text": "\n    maximizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "minimizable",
+              "text": "\n    minimizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeable",
+              "text": "\n    closeable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fixed",
+              "text": "\n    fixed=\"left\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dockWidth",
+              "text": "\n    dockWidth={280}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "floatable",
+                "maximizable",
+                "minimizable",
+                "closeable",
+                "fixed",
+                "dockWidth",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n        Use the toolbar controls to float, maximize, minimize, or close this panel.\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </PanelFrame>\n);"
+          ]
+        },
+        "components-panelframe--minimized": {
+          "id": "components-panelframe--minimized",
+          "name": "Minimized",
+          "snippet": "const Minimized = () => (\n  <PanelFrame\n    title=\"Collapsed by default\"\n    floatable\n    maximizable\n    minimizable\n    closeable\n    defaultMinimized\n  >\n    <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n        Use the toolbar controls to float, maximize, minimize, or close this panel.\n    </div>\n  </PanelFrame>\n);",
+          "template": [
+            "const Minimized = () => (\n  <PanelFrame",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Collapsed by default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "floatable",
+              "text": "\n    floatable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maximizable",
+              "text": "\n    maximizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "minimizable",
+              "text": "\n    minimizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeable",
+              "text": "\n    closeable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultMinimized",
+              "text": "\n    defaultMinimized",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "floatable",
+                "maximizable",
+                "minimizable",
+                "closeable",
+                "defaultMinimized",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n        Use the toolbar controls to float, maximize, minimize, or close this panel.\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </PanelFrame>\n);"
+          ]
+        },
+        "components-panelframe--card-with-panel-prop": {
+          "id": "components-panelframe--card-with-panel-prop",
+          "name": "Card With Panel Prop",
+          "snippet": "const CardWithPanelProp = () => (\n    <Card\n        panel={{\n            title: \"Summary Card\",\n            floatable: true,\n            maximizable: true,\n            minimizable: true,\n            closeable: true,\n        }}\n        className=\"max-w-md border-0 shadow-none\"\n    >\n        <CardHeader>\n            <CardTitle>Weekly metrics</CardTitle>\n            <CardDescription>Detach, collapse, maximize, or hide this card.</CardDescription>\n        </CardHeader>\n        <CardContent className=\"pt-4\">\n            <p className=\"text-sm text-neutral-600 dark:text-neutral-300\">\n                Active users increased by 18% this week.\n            </p>\n        </CardContent>\n    </Card>\n);",
+          "template": [
+            "const CardWithPanelProp = () => (\n    <Card\n        panel={{\n            title: \"Summary Card\",\n            floatable: true,\n            maximizable: true,\n            minimizable: true,\n            closeable: true,\n        }}\n        className=\"max-w-md border-0 shadow-none\"\n    >\n        <CardHeader>\n            <CardTitle>Weekly metrics</CardTitle>\n            <CardDescription>Detach, collapse, maximize, or hide this card.</CardDescription>\n        </CardHeader>\n        <CardContent className=\"pt-4\">\n            <p className=\"text-sm text-neutral-600 dark:text-neutral-300\">\n                Active users increased by 18% this week.\n            </p>\n        </CardContent>\n    </Card>\n);"
+          ]
+        },
+        "components-panelframe--controlled-restore": {
+          "id": "components-panelframe--controlled-restore",
+          "name": "Controlled Restore",
+          "snippet": "const ControlledRestore = () => {\n    const [closed, setClosed] = React.useState(false);\n\n    return (\n        <div className=\"space-y-4\">\n            {closed ? (\n                <Button size=\"sm\" onClick={() => setClosed(false)}>\n                    Restore panel\n                </Button>\n            ) : null}\n\n            <PanelFrame\n                title=\"Controlled panel\"\n                floatable\n                maximizable\n                minimizable\n                closeable\n                closed={closed}\n                onClosedChange={setClosed}\n                frameClassName=\"max-w-md\"\n            >\n                <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n                    Close this panel using the <strong>×</strong> button, then bring it back\n                    with the external Restore button.\n                </div>\n            </PanelFrame>\n        </div>\n    );\n};",
+          "template": [
+            "const ControlledRestore = () => {\n    const [closed, setClosed] = React.useState(false);\n\n    return (\n        <div className=\"space-y-4\">\n            {closed ? (\n                <Button size=\"sm\" onClick={() => setClosed(false)}>\n                    Restore panel\n                </Button>\n            ) : null}\n\n            <PanelFrame\n                title=\"Controlled panel\"\n                floatable\n                maximizable\n                minimizable\n                closeable\n                closed={closed}\n                onClosedChange={setClosed}\n                frameClassName=\"max-w-md\"\n            >\n                <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n                    Close this panel using the <strong>×</strong> button, then bring it back\n                    with the external Restore button.\n                </div>\n            </PanelFrame>\n        </div>\n    );\n};"
+          ]
+        },
+        "components-panelframe--dashboard-board": {
+          "id": "components-panelframe--dashboard-board",
+          "name": "Board (Independent Panel Flags)",
+          "snippet": "const DashboardBoard = () => (\n    <PanelDockProvider>\n        <div className=\"space-y-4\">\n            <Alert\n                variant=\"info\"\n                panel={{ title: \"Status Notice\", minimizable: true, closeable: true }}\n            >\n                <AlertTitle>Per-instance panel controls</AlertTitle>\n                <AlertDescription>\n                    Minimize or close any widget to send its restore trigger to the floating\n                    footer dock.\n                </AlertDescription>\n            </Alert>\n\n            <Grid cols={3} gap=\"default\">\n                <Card\n                    panel={{\n                        title: \"Revenue (all flags)\",\n                        floatable: true,\n                        maximizable: true,\n                        minimizable: true,\n                        closeable: true,\n                    }}\n                    className=\"border-0 shadow-none\"\n                >\n                    <CardHeader>\n                        <CardTitle>$48,290</CardTitle>\n                        <CardDescription>Monthly recurring revenue</CardDescription>\n                    </CardHeader>\n                    <CardContent className=\"pt-2 text-sm text-neutral-600 dark:text-neutral-300\">\n                        Float, maximize, minimize, or hide this card.\n                    </CardContent>\n                </Card>\n\n                <Card className=\"h-full\">\n                    <CardHeader>\n                        <CardTitle>Static Card</CardTitle>\n                        <CardDescription>No panel prop — zero extra DOM</CardDescription>\n                    </CardHeader>\n                    <CardContent className=\"pt-2 text-sm text-neutral-600 dark:text-neutral-300\">\n                        Stays fixed inline with no toolbar chrome.\n                    </CardContent>\n                </Card>\n\n                <Calendar\n                    panel={{\n                        title: \"Schedule (minimizable + closeable)\",\n                        minimizable: true,\n                        closeable: true,\n                    }}\n                />\n            </Grid>\n        </div>\n    </PanelDockProvider>\n);",
+          "template": [
+            "const DashboardBoard = () => (\n    <PanelDockProvider>\n        <div className=\"space-y-4\">\n            <Alert\n                variant=\"info\"\n                panel={{ title: \"Status Notice\", minimizable: true, closeable: true }}\n            >\n                <AlertTitle>Per-instance panel controls</AlertTitle>\n                <AlertDescription>\n                    Minimize or close any widget to send its restore trigger to the floating\n                    footer dock.\n                </AlertDescription>\n            </Alert>\n\n            <Grid cols={3} gap=\"default\">\n                <Card\n                    panel={{\n                        title: \"Revenue (all flags)\",\n                        floatable: true,\n                        maximizable: true,\n                        minimizable: true,\n                        closeable: true,\n                    }}\n                    className=\"border-0 shadow-none\"\n                >\n                    <CardHeader>\n                        <CardTitle>$48,290</CardTitle>\n                        <CardDescription>Monthly recurring revenue</CardDescription>\n                    </CardHeader>\n                    <CardContent className=\"pt-2 text-sm text-neutral-600 dark:text-neutral-300\">\n                        Float, maximize, minimize, or hide this card.\n                    </CardContent>\n                </Card>\n\n                <Card className=\"h-full\">\n                    <CardHeader>\n                        <CardTitle>Static Card</CardTitle>\n                        <CardDescription>No panel prop — zero extra DOM</CardDescription>\n                    </CardHeader>\n                    <CardContent className=\"pt-2 text-sm text-neutral-600 dark:text-neutral-300\">\n                        Stays fixed inline with no toolbar chrome.\n                    </CardContent>\n                </Card>\n\n                <Calendar\n                    panel={{\n                        title: \"Schedule (minimizable + closeable)\",\n                        minimizable: true,\n                        closeable: true,\n                    }}\n                />\n            </Grid>\n        </div>\n    </PanelDockProvider>\n);"
+          ]
+        },
+        "components-panelframe--helper-utilities": {
+          "id": "components-panelframe--helper-utilities",
+          "name": "Helper Utilities",
+          "snippet": "const HelperUtilities = () => {\n    const config = resolvePanelConfig({ title: \"Wrapped helper\", minimizable: true });\n    return wrapWithPanelFrame(\n        config,\n        <div className={panelFrameVariants({ mode: \"normal\" })}>\n            <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n                Rendered via <code>resolvePanelConfig</code>, <code>panelFrameVariants</code>,\n                and <code>wrapWithPanelFrame</code>.\n            </div>\n        </div>,\n    );\n};",
+          "template": [
+            "const HelperUtilities = () => {\n    const config = resolvePanelConfig({ title: \"Wrapped helper\", minimizable: true });\n    return wrapWithPanelFrame(\n        config,\n        <div className={panelFrameVariants({ mode: \"normal\" })}>\n            <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n                Rendered via <code>resolvePanelConfig</code>, <code>panelFrameVariants</code>,\n                and <code>wrapWithPanelFrame</code>.\n            </div>\n        </div>,\n    );\n};"
+          ]
+        },
+        "components-panelframe--with-callbacks-and-error-toast": {
+          "id": "components-panelframe--with-callbacks-and-error-toast",
+          "name": "Callbacks & Error Toast",
+          "snippet": "const WithCallbacksAndErrorToast = () => (\n  <PanelFrame\n    title=\"Server-synced panel\"\n    floatable\n    maximizable\n    minimizable\n    closeable\n    errorToastTitle=\"Failed to save panel state\"\n    callbacks={{\n        onPanelMinimize: async () => {\n            throw new Error(\"Server returned 503 while saving minimized state.\");\n        },\n        onPanelClose: async () => {\n            throw new Error(\"Could not persist close event to server.\");\n        },\n    }}\n  >\n    <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n        Click <strong>Minimize</strong> or <strong>Close</strong> to trigger a simulated\n        async error and see the built-in destructive Toast notification.\n    </div>\n  </PanelFrame>\n);",
+          "template": [
+            "const WithCallbacksAndErrorToast = () => (\n  <PanelFrame",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Server-synced panel\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "floatable",
+              "text": "\n    floatable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maximizable",
+              "text": "\n    maximizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "minimizable",
+              "text": "\n    minimizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeable",
+              "text": "\n    closeable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "errorToastTitle",
+              "text": "\n    errorToastTitle=\"Failed to save panel state\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "callbacks",
+              "text": "\n    callbacks={{\n        onPanelMinimize: async () => {\n            throw new Error(\"Server returned 503 while saving minimized state.\");\n        },\n        onPanelClose: async () => {\n            throw new Error(\"Could not persist close event to server.\");\n        },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "floatable",
+                "maximizable",
+                "minimizable",
+                "closeable",
+                "errorToastTitle",
+                "callbacks",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n        Click <strong>Minimize</strong> or <strong>Close</strong> to trigger a simulated\n        async error and see the built-in destructive Toast notification.\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </PanelFrame>\n);"
+          ]
+        },
+        "components-panelframe--with-layers": {
+          "id": "components-panelframe--with-layers",
+          "name": "With Layers",
+          "snippet": "const WithLayers = () => (\n    <PanelDockProvider>\n        <LayerFrame\n            title=\"Layered Panel\"\n            panel={{\n                floatable: true,\n                fixed: \"right\",\n                defaultPlacement: \"normal\",\n                minimizable: true,\n                maximizable: true,\n                closeable: true,\n            }}\n            className=\"h-64 max-w-xl\"\n        >\n            <LayerStack>\n                <LayerItem layerId=\"layer-1\" label=\"Overview\" className=\"bg-sky-50 p-5\">\n                    <p className=\"text-sm font-semibold text-sky-900\">Overview</p>\n                    <p className=\"mt-1 text-xs text-sky-800\">\n                        Layer controls share the center of the PanelFrame top bar.\n                    </p>\n                </LayerItem>\n                <LayerItem layerId=\"layer-2\" label=\"Details\" className=\"bg-amber-50 p-5\">\n                    <p className=\"text-sm font-semibold text-amber-900\">Details</p>\n                    <p className=\"mt-1 text-xs text-amber-800\">\n                        Cycle layers with Next/Previous or jump directly from the Drawer.\n                    </p>\n                </LayerItem>\n            </LayerStack>\n        </LayerFrame>\n    </PanelDockProvider>\n);",
+          "template": [
+            "const WithLayers = () => (\n    <PanelDockProvider>\n        <LayerFrame\n            title=\"Layered Panel\"\n            panel={{\n                floatable: true,\n                fixed: \"right\",\n                defaultPlacement: \"normal\",\n                minimizable: true,\n                maximizable: true,\n                closeable: true,\n            }}\n            className=\"h-64 max-w-xl\"\n        >\n            <LayerStack>\n                <LayerItem layerId=\"layer-1\" label=\"Overview\" className=\"bg-sky-50 p-5\">\n                    <p className=\"text-sm font-semibold text-sky-900\">Overview</p>\n                    <p className=\"mt-1 text-xs text-sky-800\">\n                        Layer controls share the center of the PanelFrame top bar.\n                    </p>\n                </LayerItem>\n                <LayerItem layerId=\"layer-2\" label=\"Details\" className=\"bg-amber-50 p-5\">\n                    <p className=\"text-sm font-semibold text-amber-900\">Details</p>\n                    <p className=\"mt-1 text-xs text-amber-800\">\n                        Cycle layers with Next/Previous or jump directly from the Drawer.\n                    </p>\n                </LayerItem>\n            </LayerStack>\n        </LayerFrame>\n    </PanelDockProvider>\n);"
+          ]
+        },
+        "components-panelframe--resizable": {
+          "id": "components-panelframe--resizable",
+          "name": "Resizable",
+          "snippet": "const Resizable = () => (\n  <PanelFrame\n    title=\"Resizable Inspector\"\n    floatable\n    maximizable\n    minimizable\n    closeable\n    fixed=\"right\"\n    defaultPlacement=\"normal\"\n    resizable\n    frameClassName=\"w-80\"\n  >\n    <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n        Drag the inline-end edge, bottom edge, or bottom-end corner to resize. Focus a\n        resize separator and use Arrow keys, Shift+Arrow, Home, or End.\n    </div>\n  </PanelFrame>\n);",
+          "template": [
+            "const Resizable = () => (\n  <PanelFrame",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Resizable Inspector\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "floatable",
+              "text": "\n    floatable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maximizable",
+              "text": "\n    maximizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "minimizable",
+              "text": "\n    minimizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeable",
+              "text": "\n    closeable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fixed",
+              "text": "\n    fixed=\"right\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultPlacement",
+              "text": "\n    defaultPlacement=\"normal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "resizable",
+              "text": "\n    resizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "frameClassName",
+              "text": "\n    frameClassName=\"w-80\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "floatable",
+                "maximizable",
+                "minimizable",
+                "closeable",
+                "fixed",
+                "defaultPlacement",
+                "resizable",
+                "frameClassName",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm text-neutral-600 dark:text-neutral-300\">\n        Drag the inline-end edge, bottom edge, or bottom-end corner to resize. Focus a\n        resize separator and use Arrow keys, Shift+Arrow, Home, or End.\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </PanelFrame>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

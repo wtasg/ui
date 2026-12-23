@@ -1,0 +1,29 @@
+{
+  "components": {
+    "primitives-stepper": {
+      "id": "primitives-stepper",
+      "name": "Stepper",
+      "path": "./src/packages/ui/src/primitives/Stepper.stories.tsx",
+      "import": "import { Button, Stepper } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-stepper--interactive": {
+          "id": "primitives-stepper--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => <InteractiveStepper />;",
+          "template": [
+            "const Interactive = () => <InteractiveStepper />;"
+          ]
+        },
+        "primitives-stepper--vertical-with-error": {
+          "id": "primitives-stepper--vertical-with-error",
+          "name": "Vertical With Error",
+          "snippet": "const VerticalWithError = () => (\n    <div className=\"w-80\">\n        <Stepper\n            orientation=\"vertical\"\n            currentStep={1}\n            steps={[\n                { id: \"import\", label: \"Import data\", status: \"complete\" },\n                { id: \"validate\", label: \"Validate rows\", status: \"error\" },\n                { id: \"publish\", label: \"Publish\", status: \"upcoming\" },\n            ]}\n        />\n    </div>\n);",
+          "template": [
+            "const VerticalWithError = () => (\n    <div className=\"w-80\">\n        <Stepper\n            orientation=\"vertical\"\n            currentStep={1}\n            steps={[\n                { id: \"import\", label: \"Import data\", status: \"complete\" },\n                { id: \"validate\", label: \"Validate rows\", status: \"error\" },\n                { id: \"publish\", label: \"Publish\", status: \"upcoming\" },\n            ]}\n        />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

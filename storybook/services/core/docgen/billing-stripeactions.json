@@ -1,0 +1,14 @@
+{
+  "components": {
+    "billing-stripeactions": {
+      "id": "billing-stripeactions",
+      "path": "./src/packages/ui/src/billing/StripeActions.stories.tsx",
+      "name": "StripeActionsDemo",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"StripeActionsDemo\" component.\nsrc/packages/ui/src/billing/StripeActions.stories.tsx: (23:0)\n> 23 | const meta = {\n     | ^\n\n./src/packages/ui/src/billing/StripeActions.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { expect, userEvent, within } from \"storybook/test\";\nimport componentMeta from \"../component-meta.json\";\nimport { StripeCheckoutButton, StripePortalButton } from \"@repo/ui\";\n\nfunction StripeActionsDemo() {\n    return (\n        <div className=\"w-96 space-y-4\">\n            <StripeCheckoutButton\n                onCheckout={async () => {\n                    await Promise.resolve();\n                }}\n            />\n            <StripePortalButton\n                onOpenPortal={async () => {\n                    await Promise.resolve();\n                }}\n            />\n        </div>\n    );\n}\n\nconst meta = {\n    title: \"Billing/StripeActions\",\n    component: StripeActionsDemo,\n    parameters: {\n        status: componentMeta.status.StripeActions,\n        layout: \"centered\",\n    },\n} satisfies Meta<typeof StripeActionsDemo>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n    render: () => <StripeActionsDemo />,\n    play: async ({ canvasElement }) => {\n        const canvas = within(canvasElement);\n        await userEvent.click(canvas.getByRole(\"button\", { name: \"Continue to secure checkout\" }));\n        await userEvent.click(canvas.getByRole(\"button\", { name: \"Manage billing\" }));\n        await expect(canvas.getByRole(\"button\", { name: \"Manage billing\" })).toBeEnabled();\n    },\n};\n\nexport const LinksAndErrors: Story = {\n    render: () => (\n        <div className=\"w-96 space-y-4\">\n            <StripeCheckoutButton checkoutUrl=\"https://checkout.stripe.com/c/pay/cs_example\" />\n            <StripePortalButton portalUrl=\"https://billing.stripe.com/p/session_example\" />\n            <StripeCheckoutButton\n                onCheckout={async () => {\n                    throw new Error(\"Checkout session could not be created.\");\n                }}\n            />\n        </div>\n    ),\n};\n"
+      }
+    }
+  }
+}

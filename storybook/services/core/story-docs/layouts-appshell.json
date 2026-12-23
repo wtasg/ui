@@ -1,0 +1,46 @@
+{
+  "components": {
+    "layouts-appshell": {
+      "id": "layouts-appshell",
+      "name": "AppShellWorkbench",
+      "path": "./src/packages/ui/src/layouts/AppShell.stories.tsx",
+      "import": "import { AppShell, Button, NotificationCenter, Sidebar, WorkspaceSwitcher } from '@wtasnorg/ui';\nimport { CreditCard, Home, Settings, Users } from 'lucide-react';",
+      "stories": {
+        "layouts-appshell--default": {
+          "id": "layouts-appshell--default",
+          "name": "Default",
+          "snippet": "const Default = () => <AppShell />;",
+          "template": [
+            "const Default = () => <AppShell",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "layouts-appshell--sidebar-standalone": {
+          "id": "layouts-appshell--sidebar-standalone",
+          "name": "Sidebar Standalone",
+          "snippet": "const SidebarStandalone = () => (\n    <div className=\"flex h-80 border border-border\">\n        <Sidebar\n            groups={[\n                {\n                    id: \"demo\",\n                    label: \"Menu\",\n                    items: [\n                        {\n                            id: \"a\",\n                            label: \"Dashboard\",\n                            icon: <Home className=\"h-4 w-4\" />,\n                            active: true,\n                        },\n                        { id: \"b\", label: \"Settings\", icon: <Settings className=\"h-4 w-4\" /> },\n                    ],\n                },\n            ]}\n        />\n        <div className=\"flex-1 p-4 text-sm text-muted-foreground\">Content area</div>\n    </div>\n);",
+          "template": [
+            "const SidebarStandalone = () => (\n    <div className=\"flex h-80 border border-border\">\n        <Sidebar\n            groups={[\n                {\n                    id: \"demo\",\n                    label: \"Menu\",\n                    items: [\n                        {\n                            id: \"a\",\n                            label: \"Dashboard\",\n                            icon: <Home className=\"h-4 w-4\" />,\n                            active: true,\n                        },\n                        { id: \"b\", label: \"Settings\", icon: <Settings className=\"h-4 w-4\" /> },\n                    ],\n                },\n            ]}\n        />\n        <div className=\"flex-1 p-4 text-sm text-muted-foreground\">Content area</div>\n    </div>\n);"
+          ]
+        },
+        "layouts-appshell--switcher-and-notifications": {
+          "id": "layouts-appshell--switcher-and-notifications",
+          "name": "Switcher And Notifications",
+          "snippet": "const SwitcherAndNotifications = () => (\n    <div className=\"flex items-center gap-3 p-6\">\n        <div className=\"w-56\">\n            <WorkspaceSwitcher\n                workspaces={workspaces}\n                activeWorkspaceId=\"acme\"\n                onSelectWorkspace={() => undefined}\n                onCreateWorkspace={() => undefined}\n            />\n        </div>\n        <NotificationCenter\n            notifications={initialNotifications}\n            onMarkAsRead={() => undefined}\n            onMarkAllRead={() => undefined}\n        />\n    </div>\n);",
+          "template": [
+            "const SwitcherAndNotifications = () => (\n    <div className=\"flex items-center gap-3 p-6\">\n        <div className=\"w-56\">\n            <WorkspaceSwitcher\n                workspaces={workspaces}\n                activeWorkspaceId=\"acme\"\n                onSelectWorkspace={() => undefined}\n                onCreateWorkspace={() => undefined}\n            />\n        </div>\n        <NotificationCenter\n            notifications={initialNotifications}\n            onMarkAsRead={() => undefined}\n            onMarkAllRead={() => undefined}\n        />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

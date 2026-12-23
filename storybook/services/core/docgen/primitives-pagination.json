@@ -1,0 +1,15 @@
+{
+  "components": {
+    "primitives-pagination": {
+      "id": "primitives-pagination",
+      "path": "./src/packages/ui/src/primitives/Pagination.stories.tsx",
+      "name": "Pagination",
+      "description": "Accessible pagination navigation with first/previous/next/last controls,\ncompact page ranges, and current-page announcements.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Pagination\" component.\nsrc/packages/ui/src/primitives/Pagination.stories.tsx: (7:0)\n> 7 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/Pagination.stories.tsx:\nimport * as React from \"react\";\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { expect, userEvent, within } from \"storybook/test\";\nimport componentMeta from \"../component-meta.json\";\nimport { Pagination } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/Pagination\",\n    component: Pagination,\n    parameters: {\n        status: componentMeta.status.Pagination,\n        layout: \"centered\",\n    },\n    args: {\n        page: 1,\n        pageCount: 4,\n        onPageChange: () => undefined,\n    },\n} satisfies Meta<typeof Pagination>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nfunction PaginationDemo() {\n    const [page, setPage] = React.useState(4);\n\n    return (\n        <div className=\"space-y-3 text-center\">\n            <Pagination page={page} pageCount={12} onPageChange={setPage} />\n            <p className=\"text-sm text-neutral-600\">Page {page} of 12</p>\n        </div>\n    );\n}\n\nexport const Default: Story = {\n    render: () => <PaginationDemo />,\n    play: async ({ canvasElement }) => {\n        const canvas = within(canvasElement);\n        await expect(canvas.getByRole(\"button\", { name: \"Go to page 4\" })).toHaveAttribute(\n            \"aria-current\",\n            \"page\",\n        );\n        await userEvent.click(canvas.getByRole(\"button\", { name: \"Go to next page\" }));\n        await expect(canvas.getByText(\"Page 5 of 12\")).toBeVisible();\n    },\n};\n\nexport const Compact: Story = {\n    render: () => (\n        <Pagination page={2} pageCount={6} showEdges={false} onPageChange={() => undefined} />\n    ),\n};\n"
+      }
+    }
+  }
+}

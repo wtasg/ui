@@ -1,0 +1,151 @@
+{
+  "components": {
+    "primitives-codeblock": {
+      "id": "primitives-codeblock",
+      "name": "CodeBlock",
+      "path": "./src/packages/ui/src/primitives/CodeBlock.stories.tsx",
+      "import": "import { CodeBlock } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-codeblock--default": {
+          "id": "primitives-codeblock--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <CodeBlock\n    label=\"Install\"\n    language=\"bash\"\n    code={`npm install @wtasnorg/ui\nnpm install tailwindcss`}\n    showLineNumbers\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Install\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"bash\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code={`npm install @wtasnorg/ui\nnpm install tailwindcss`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLineNumbers",
+              "text": "\n    showLineNumbers",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "language",
+                "code",
+                "showLineNumbers"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-codeblock--highlighted-and-wrapped": {
+          "id": "primitives-codeblock--highlighted-and-wrapped",
+          "name": "Highlighted And Wrapped",
+          "snippet": "const HighlightedAndWrapped = () => (\n  <CodeBlock\n    label=\"Usage\"\n    language=\"tsx\"\n    code={`import { Button } from \"@wtasnorg/ui\";\n\nexport function SaveButton() {\n  return <Button>Save changes</Button>;\n}`}\n    showLineNumbers\n    highlightLines={[3, 4]}\n    wrap\n  />\n);",
+          "template": [
+            "const HighlightedAndWrapped = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Usage\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"tsx\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code={`import { Button } from \"@wtasnorg/ui\";\n\nexport function SaveButton() {\n  return <Button>Save changes</Button>;\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLineNumbers",
+              "text": "\n    showLineNumbers",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "highlightLines",
+              "text": "\n    highlightLines={[3, 4]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "wrap",
+              "text": "\n    wrap",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "language",
+                "code",
+                "showLineNumbers",
+                "highlightLines",
+                "wrap"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-codeblock--minimal": {
+          "id": "primitives-codeblock--minimal",
+          "name": "Minimal",
+          "snippet": "const Minimal = () => (\n  <CodeBlock code=\"console.log('hello')\" copyable={false} />\n);",
+          "template": [
+            "const Minimal = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": " code=\"console.log('hello')\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "copyable",
+              "text": " copyable={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "copyable"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,29 @@
+{
+  "components": {
+    "billing-paymentmethodcard": {
+      "id": "billing-paymentmethodcard",
+      "name": "PaymentMethodCard",
+      "path": "./src/packages/ui/src/billing/PaymentMethodCard.stories.tsx",
+      "import": "import { PaymentMethodCard } from '@wtasnorg/ui';",
+      "stories": {
+        "billing-paymentmethodcard--default": {
+          "id": "billing-paymentmethodcard--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n    <div className=\"w-[26rem] max-w-full\">\n        <PaymentMethodCard\n            paymentMethod={paymentMethod}\n            onEdit={() => undefined}\n            onRemove={() => undefined}\n        />\n    </div>\n);",
+          "template": [
+            "const Default = () => (\n    <div className=\"w-[26rem] max-w-full\">\n        <PaymentMethodCard\n            paymentMethod={paymentMethod}\n            onEdit={() => undefined}\n            onRemove={() => undefined}\n        />\n    </div>\n);"
+          ]
+        },
+        "billing-paymentmethodcard--set-as-default": {
+          "id": "billing-paymentmethodcard--set-as-default",
+          "name": "Set As Default",
+          "snippet": "const SetAsDefault = () => (\n    <div className=\"w-[26rem] max-w-full\">\n        <PaymentMethodCard\n            paymentMethod={{\n                id: \"pm_456\",\n                brand: \"mastercard\",\n                last4: \"4444\",\n                expMonth: 4,\n                expYear: 2029,\n            }}\n            onSetDefault={() => undefined}\n            onRemove={() => undefined}\n        />\n    </div>\n);",
+          "template": [
+            "const SetAsDefault = () => (\n    <div className=\"w-[26rem] max-w-full\">\n        <PaymentMethodCard\n            paymentMethod={{\n                id: \"pm_456\",\n                brand: \"mastercard\",\n                last4: \"4444\",\n                expMonth: 4,\n                expYear: 2029,\n            }}\n            onSetDefault={() => undefined}\n            onRemove={() => undefined}\n        />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

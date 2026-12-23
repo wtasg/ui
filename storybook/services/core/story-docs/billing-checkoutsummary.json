@@ -1,0 +1,29 @@
+{
+  "components": {
+    "billing-checkoutsummary": {
+      "id": "billing-checkoutsummary",
+      "name": "CheckoutSummary",
+      "path": "./src/packages/ui/src/billing/CheckoutSummary.stories.tsx",
+      "import": "import { CheckoutSummary } from '@wtasnorg/ui';",
+      "stories": {
+        "billing-checkoutsummary--default": {
+          "id": "billing-checkoutsummary--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n    <div className=\"w-[26rem] max-w-full\">\n        <CheckoutSummary\n            planName=\"Team\"\n            interval=\"month\"\n            lineItems={[{ id: \"seats\", label: \"Team seats\", amount: 24, quantity: 3 }]}\n            discount={12}\n            tax={5}\n            onCheckout={async () => {\n                await Promise.resolve();\n            }}\n        />\n    </div>\n);",
+          "template": [
+            "const Default = () => (\n    <div className=\"w-[26rem] max-w-full\">\n        <CheckoutSummary\n            planName=\"Team\"\n            interval=\"month\"\n            lineItems={[{ id: \"seats\", label: \"Team seats\", amount: 24, quantity: 3 }]}\n            discount={12}\n            tax={5}\n            onCheckout={async () => {\n                await Promise.resolve();\n            }}\n        />\n    </div>\n);"
+          ]
+        },
+        "billing-checkoutsummary--annual-with-session-url": {
+          "id": "billing-checkoutsummary--annual-with-session-url",
+          "name": "Annual With Session Url",
+          "snippet": "const AnnualWithSessionUrl = () => (\n    <div className=\"w-[26rem] max-w-full\">\n        <CheckoutSummary\n            planName=\"Scale\"\n            interval=\"year\"\n            lineItems={[\n                {\n                    id: \"scale\",\n                    label: \"Scale plan\",\n                    description: \"Annual billing\",\n                    amount: 790,\n                },\n            ]}\n            checkoutUrl=\"https://checkout.stripe.com/c/pay/cs_example\"\n            checkoutLabel=\"Pay with Stripe\"\n        />\n    </div>\n);",
+          "template": [
+            "const AnnualWithSessionUrl = () => (\n    <div className=\"w-[26rem] max-w-full\">\n        <CheckoutSummary\n            planName=\"Scale\"\n            interval=\"year\"\n            lineItems={[\n                {\n                    id: \"scale\",\n                    label: \"Scale plan\",\n                    description: \"Annual billing\",\n                    amount: 790,\n                },\n            ]}\n            checkoutUrl=\"https://checkout.stripe.com/c/pay/cs_example\"\n            checkoutLabel=\"Pay with Stripe\"\n        />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

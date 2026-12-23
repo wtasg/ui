@@ -1,0 +1,29 @@
+import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{M as n,N as r,P as i}from"./iframe-Dpyg3pUJ.js";import{t as a}from"./jsx-runtime-tLXMZmm6.js";import{n as o,t as s}from"./component-meta-CJ1Aa4d6.js";import{n as c,t as l}from"./cn-Cz78dBHe.js";import{o as u,t as d}from"./Button-B4fj5dfb.js";import{n as f,t as p}from"./createLucideIcon-HBUN_n5a.js";import{n as m,t as h}from"./check-B-dtOjRs.js";var g,_;function v(){return(v=t((()=>{f(),(g={name:`circle-exclamation-point`,size:24,node:[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`1mglay`}],[`line`,{x1:`12`,x2:`12`,y1:`8`,y2:`12`,key:`1pkeuh`}],[`line`,{x1:`12`,x2:`12.01`,y1:`16`,y2:`16`,key:`4dfq90`}]],aliases:[`alert-circle`,`circle-alert`]}).node,_=p(g)})))()}var y,b,x,S,C;function w(){return(w=t((()=>{y=e(n(),1),v(),m(),c(),b=a(),x={upcoming:`border-border bg-surface text-muted-foreground`,current:`border-primary-600 bg-primary-600 text-white`,complete:`border-primary-600 bg-primary-50 text-primary-700 dark:bg-primary-950 dark:text-primary-300`,error:`border-red-600 bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300`},S={upcoming:`Upcoming step`,current:`Current step`,complete:`Completed step`,error:`Step has an error`},C=y.forwardRef(({steps:e,currentStep:t,onStepChange:n,orientation:r=`horizontal`,ariaLabel:i=`Progress steps`,className:a,...o},s)=>{let c=r===`horizontal`;return b.jsx(`ol`,{ref:s,"aria-label":i,className:l(`flex`,c?`flex-col gap-4 sm:flex-row sm:items-start`:`flex-col gap-0`,a),...o,children:e.map((r,i)=>{let a=r.status??(i<t?`complete`:i===t?`current`:`upcoming`),o=!!n&&!r.disabled,s=b.jsxs(b.Fragment,{children:[b.jsx(`span`,{"aria-hidden":`true`,className:l(`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-semibold`,x[a]),children:a===`complete`?b.jsx(h,{className:`h-4 w-4`}):a===`error`?b.jsx(_,{className:`h-4 w-4`}):i+1}),b.jsxs(`span`,{className:`min-w-0 text-start`,children:[b.jsxs(`span`,{className:`block text-sm font-medium text-foreground`,children:[b.jsx(`span`,{className:`sr-only`,children:`${S[a]}: `}),r.label]}),r.description?b.jsx(`span`,{className:`mt-0.5 block text-xs text-muted-foreground`,children:r.description}):null]})]});return b.jsxs(`li`,{"aria-current":!o&&a===`current`?`step`:void 0,className:l(`relative flex min-w-0 gap-3`,c?`flex-1`:`pb-8 last:pb-0`),children:[i<e.length-1?b.jsx(`span`,{"aria-hidden":`true`,className:l(`absolute bg-border`,c?`start-8 top-4 hidden h-px w-[calc(100%-2rem)] sm:block`:`start-4 top-8 h-[calc(100%-2rem)] w-px`)}):null,o?b.jsx(`button`,{type:`button`,onClick:()=>n?.(i),"aria-current":a===`current`?`step`:void 0,className:`flex min-w-0 flex-1 cursor-pointer items-start gap-3 rounded-md text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2`,children:s}):b.jsx(`div`,{className:`flex min-w-0 flex-1 items-start gap-3`,children:s})]},r.id)})})}),C.displayName=`Stepper`})))()}function T(){let[e,t]=E.useState(1);return D.jsxs(`div`,{className:`w-[44rem] space-y-6`,children:[D.jsx(C,{steps:M,currentStep:e,onStepChange:t}),D.jsxs(`div`,{className:`flex gap-2`,children:[D.jsx(d,{priority:`secondary`,disabled:e<=0,onClick:()=>t(e=>e-1),children:`Back`}),D.jsx(d,{disabled:e>=M.length-1,onClick:()=>t(e=>e+1),children:`Next`})]})]})}var E,D,O,k,A,j,M,N,P,F;function I(){return(I=t((()=>{r(),E=e(n(),1),o(),u(),w(),D=a(),i(),{expect:O,userEvent:k,within:A}=__STORYBOOK_MODULE_TEST__,j={title:`Primitives/Stepper`,component:C,parameters:{status:s.status.Stepper,layout:`centered`},args:{steps:[{id:`one`,label:`Step one`},{id:`two`,label:`Step two`}],currentStep:0}},M=[{id:`account`,label:`Account`,description:`Create your login`},{id:`workspace`,label:`Workspace`,description:`Name your team`},{id:`billing`,label:`Billing`,description:`Add a payment method`}],N={render:()=>D.jsx(T,{}),play:async({canvasElement:e})=>{let t=A(e);await O(t.getByRole(`button`,{name:/Workspace/})).toHaveAttribute(`aria-current`,`step`),await k.click(t.getByRole(`button`,{name:`Next`})),await O(t.getByRole(`button`,{name:/Billing/})).toHaveAttribute(`aria-current`,`step`)}},P={render:()=>D.jsx(`div`,{className:`w-80`,children:D.jsx(C,{orientation:`vertical`,currentStep:1,steps:[{id:`import`,label:`Import data`,status:`complete`},{id:`validate`,label:`Validate rows`,status:`error`},{id:`publish`,label:`Publish`,status:`upcoming`}]})})},F=[`Interactive`,`VerticalWithError`],N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
+    render: () => <InteractiveStepper />,
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        await expect(canvas.getByRole("button", { name: /Workspace/ })).toHaveAttribute(
+            "aria-current",
+            "step",
+        );
+        await userEvent.click(canvas.getByRole("button", { name: "Next" }));
+        await expect(canvas.getByRole("button", { name: /Billing/ })).toHaveAttribute(
+            "aria-current",
+            "step",
+        );
+    },
+}`,...N.parameters?.docs?.source}}},P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+    render: () => (
+        <div className="w-80">
+            <Stepper
+                orientation="vertical"
+                currentStep={1}
+                steps={[
+                    { id: "import", label: "Import data", status: "complete" },
+                    { id: "validate", label: "Validate rows", status: "error" },
+                    { id: "publish", label: "Publish", status: "upcoming" },
+                ]}
+            />
+        </div>
+    ),
+}`,...P.parameters?.docs?.source}}}})))()}I();export{N as Interactive,P as VerticalWithError,F as __namedExportsOrder,j as default};

@@ -1,0 +1,37 @@
+{
+  "components": {
+    "billing-subscriptionstatuscard": {
+      "id": "billing-subscriptionstatuscard",
+      "name": "SubscriptionStatusCard",
+      "path": "./src/packages/ui/src/billing/SubscriptionStatusCard.stories.tsx",
+      "import": "import { SubscriptionStatusCard } from '@wtasnorg/ui';",
+      "stories": {
+        "billing-subscriptionstatuscard--active": {
+          "id": "billing-subscriptionstatuscard--active",
+          "name": "Active",
+          "snippet": "const Active = () => (\n    <div className=\"w-[28rem] max-w-full\">\n        <SubscriptionStatusCard\n            subscription={{\n                status: \"active\",\n                planName: \"Team\",\n                price: 24,\n                currentPeriodStart: \"2026-12-01\",\n                currentPeriodEnd: \"2027-01-01\",\n                seats: 12,\n            }}\n            onManage={() => undefined}\n            onCancel={() => undefined}\n        />\n    </div>\n);",
+          "template": [
+            "const Active = () => (\n    <div className=\"w-[28rem] max-w-full\">\n        <SubscriptionStatusCard\n            subscription={{\n                status: \"active\",\n                planName: \"Team\",\n                price: 24,\n                currentPeriodStart: \"2026-12-01\",\n                currentPeriodEnd: \"2027-01-01\",\n                seats: 12,\n            }}\n            onManage={() => undefined}\n            onCancel={() => undefined}\n        />\n    </div>\n);"
+          ]
+        },
+        "billing-subscriptionstatuscard--cancellation-scheduled": {
+          "id": "billing-subscriptionstatuscard--cancellation-scheduled",
+          "name": "Cancellation Scheduled",
+          "snippet": "const CancellationScheduled = () => (\n    <div className=\"w-[28rem] max-w-full\">\n        <SubscriptionStatusCard\n            subscription={{\n                status: \"active\",\n                planName: \"Team\",\n                price: 240,\n                interval: \"year\",\n                currentPeriodEnd: \"2027-12-01\",\n                cancelAtPeriodEnd: true,\n            }}\n            onResume={() => undefined}\n        />\n    </div>\n);",
+          "template": [
+            "const CancellationScheduled = () => (\n    <div className=\"w-[28rem] max-w-full\">\n        <SubscriptionStatusCard\n            subscription={{\n                status: \"active\",\n                planName: \"Team\",\n                price: 240,\n                interval: \"year\",\n                currentPeriodEnd: \"2027-12-01\",\n                cancelAtPeriodEnd: true,\n            }}\n            onResume={() => undefined}\n        />\n    </div>\n);"
+          ]
+        },
+        "billing-subscriptionstatuscard--trialing": {
+          "id": "billing-subscriptionstatuscard--trialing",
+          "name": "Trialing",
+          "snippet": "const Trialing = () => (\n    <div className=\"w-[28rem] max-w-full\">\n        <SubscriptionStatusCard\n            subscription={{\n                status: \"trialing\",\n                planName: \"Scale\",\n                interval: \"month\",\n                intervalCount: 3,\n                price: 79,\n                trialEnd: \"2026-12-29\",\n            }}\n            actions={<span className=\"text-xs text-neutral-500\">Trial terms apply.</span>}\n        />\n    </div>\n);",
+          "template": [
+            "const Trialing = () => (\n    <div className=\"w-[28rem] max-w-full\">\n        <SubscriptionStatusCard\n            subscription={{\n                status: \"trialing\",\n                planName: \"Scale\",\n                interval: \"month\",\n                intervalCount: 3,\n                price: 79,\n                trialEnd: \"2026-12-29\",\n            }}\n            actions={<span className=\"text-xs text-neutral-500\">Trial terms apply.</span>}\n        />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

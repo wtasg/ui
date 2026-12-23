@@ -1,0 +1,30 @@
+{
+  "components": {
+    "hooks-useworkspacelayout": {
+      "id": "hooks-useworkspacelayout",
+      "name": "WorkspaceLayoutDemo",
+      "path": "./src/packages/ui/src/hooks/useWorkspaceLayout.stories.tsx",
+      "import": "import { Button } from '@wtasnorg/ui';",
+      "stories": {
+        "hooks-useworkspacelayout--default": {
+          "id": "hooks-useworkspacelayout--default",
+          "name": "Default",
+          "snippet": "const Default = () => <WorkspaceLayoutDemo />;",
+          "template": [
+            "const Default = () => <WorkspaceLayoutDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

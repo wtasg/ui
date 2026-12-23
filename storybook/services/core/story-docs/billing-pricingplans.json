@@ -1,0 +1,29 @@
+{
+  "components": {
+    "billing-pricingplans": {
+      "id": "billing-pricingplans",
+      "name": "PricingPlans",
+      "path": "./src/packages/ui/src/billing/PricingPlans.stories.tsx",
+      "import": "import { PricingPlanCard, PricingPlans } from '@wtasnorg/ui';",
+      "stories": {
+        "billing-pricingplans--default": {
+          "id": "billing-pricingplans--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n    <div className=\"w-[64rem] max-w-full\">\n        <PricingPlans\n            title=\"Choose a plan\"\n            description=\"Switch between monthly and annual billing to compare prices.\"\n            plans={plans}\n            defaultSelectedPlanId=\"team\"\n        />\n    </div>\n);",
+          "template": [
+            "const Default = () => (\n    <div className=\"w-[64rem] max-w-full\">\n        <PricingPlans\n            title=\"Choose a plan\"\n            description=\"Switch between monthly and annual billing to compare prices.\"\n            plans={plans}\n            defaultSelectedPlanId=\"team\"\n        />\n    </div>\n);"
+          ]
+        },
+        "billing-pricingplans--single-plan-card": {
+          "id": "billing-pricingplans--single-plan-card",
+          "name": "Single Plan Card",
+          "snippet": "const SinglePlanCard = () => (\n    <div className={planCardVariants({ className: \"w-80\" })}>\n        <PricingPlanCard plan={plans[1]!} interval=\"year\" selected />\n    </div>\n);",
+          "template": [
+            "const SinglePlanCard = () => (\n    <div className={planCardVariants({ className: \"w-80\" })}>\n        <PricingPlanCard plan={plans[1]!} interval=\"year\" selected />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

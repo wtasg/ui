@@ -1,0 +1,15 @@
+{
+  "components": {
+    "primitives-codeblock": {
+      "id": "primitives-codeblock",
+      "path": "./src/packages/ui/src/primitives/CodeBlock.stories.tsx",
+      "name": "CodeBlock",
+      "description": "Monospaced code block with optional header label, line numbers, highlighted\nlines, and accessible copy-to-clipboard feedback.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"CodeBlock\" component.\nsrc/packages/ui/src/primitives/CodeBlock.stories.tsx: (5:0)\n> 5 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/CodeBlock.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport componentMeta from \"../component-meta.json\";\nimport { CodeBlock } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/CodeBlock\",\n    component: CodeBlock,\n    parameters: {\n        status: componentMeta.status.CodeBlock,\n        layout: \"centered\",\n    },\n} satisfies Meta<typeof CodeBlock>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nconst installCode = `npm install @wtasnorg/ui\nnpm install tailwindcss`;\n\nexport const Default: Story = {\n    args: {\n        label: \"Install\",\n        language: \"bash\",\n        code: installCode,\n        showLineNumbers: true,\n    },\n};\n\nexport const HighlightedAndWrapped: Story = {\n    args: {\n        label: \"Usage\",\n        language: \"tsx\",\n        code: `import { Button } from \"@wtasnorg/ui\";\n\nexport function SaveButton() {\n  return <Button>Save changes</Button>;\n}`,\n        showLineNumbers: true,\n        highlightLines: [3, 4],\n        wrap: true,\n    },\n};\n\nexport const Minimal: Story = {\n    args: {\n        code: \"console.log('hello')\",\n        copyable: false,\n    },\n};\n"
+      }
+    }
+  }
+}

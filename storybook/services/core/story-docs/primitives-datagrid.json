@@ -1,0 +1,112 @@
+{
+  "components": {
+    "primitives-datagrid": {
+      "id": "primitives-datagrid",
+      "name": "DataGrid<AccountRow>",
+      "path": "./src/packages/ui/src/primitives/DataGrid.stories.tsx",
+      "import": "import { Badge, DataGrid } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-datagrid--default": {
+          "id": "primitives-datagrid--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DataGrid\n    columns={[\n        { key: \"name\", header: \"Account\", sortable: true, pinned: \"start\", hideable: false },\n        {\n            key: \"plan\",\n            header: \"Plan\",\n            sortable: true,\n            filter: {\n                type: \"select\",\n                options: [\n                    { label: \"Starter\", value: \"Starter\" },\n                    { label: \"Pro\", value: \"Pro\" },\n                    { label: \"Enterprise\", value: \"Enterprise\" },\n                ],\n            },\n        },\n        {\n            key: \"status\",\n            header: \"Status\",\n            sortable: true,\n            cell: (row) => (\n                <Badge\n                    variant={\n                        row.status === \"Active\"\n                            ? \"success\"\n                            : row.status === \"Trial\"\n                              ? \"warning\"\n                              : \"secondary\"\n                    }\n                >\n                    {row.status}\n                </Badge>\n            ),\n            filter: {\n                type: \"select\",\n                options: [\n                    { label: \"Active\", value: \"Active\" },\n                    { label: \"Trial\", value: \"Trial\" },\n                    { label: \"Paused\", value: \"Paused\" },\n                ],\n            },\n        },\n        { key: \"seats\", header: \"Seats\", sortable: true, align: \"end\" },\n    ]}\n    data={[\n        { id: \"acc-1\", name: \"Acme Corp\", plan: \"Enterprise\", status: \"Active\", seats: 120 },\n        { id: \"acc-2\", name: \"Northwind\", plan: \"Pro\", status: \"Active\", seats: 34 },\n        { id: \"acc-3\", name: \"Globex\", plan: \"Starter\", status: \"Trial\", seats: 8 },\n        { id: \"acc-4\", name: \"Initech\", plan: \"Pro\", status: \"Paused\", seats: 19 },\n        { id: \"acc-5\", name: \"Umbrella\", plan: \"Enterprise\", status: \"Active\", seats: 240 },\n        { id: \"acc-6\", name: \"Hooli\", plan: \"Starter\", status: \"Active\", seats: 5 },\n    ]}\n    rowKey=\"id\"\n    selectable\n    bulkActions={[\n        {\n            id: \"export\",\n            label: \"Export CSV\",\n            onAction: () => undefined,\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n        { key: \"name\", header: \"Account\", sortable: true, pinned: \"start\", hideable: false },\n        {\n            key: \"plan\",\n            header: \"Plan\",\n            sortable: true,\n            filter: {\n                type: \"select\",\n                options: [\n                    { label: \"Starter\", value: \"Starter\" },\n                    { label: \"Pro\", value: \"Pro\" },\n                    { label: \"Enterprise\", value: \"Enterprise\" },\n                ],\n            },\n        },\n        {\n            key: \"status\",\n            header: \"Status\",\n            sortable: true,\n            cell: (row) => (\n                <Badge\n                    variant={\n                        row.status === \"Active\"\n                            ? \"success\"\n                            : row.status === \"Trial\"\n                              ? \"warning\"\n                              : \"secondary\"\n                    }\n                >\n                    {row.status}\n                </Badge>\n            ),\n            filter: {\n                type: \"select\",\n                options: [\n                    { label: \"Active\", value: \"Active\" },\n                    { label: \"Trial\", value: \"Trial\" },\n                    { label: \"Paused\", value: \"Paused\" },\n                ],\n            },\n        },\n        { key: \"seats\", header: \"Seats\", sortable: true, align: \"end\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n        { id: \"acc-1\", name: \"Acme Corp\", plan: \"Enterprise\", status: \"Active\", seats: 120 },\n        { id: \"acc-2\", name: \"Northwind\", plan: \"Pro\", status: \"Active\", seats: 34 },\n        { id: \"acc-3\", name: \"Globex\", plan: \"Starter\", status: \"Trial\", seats: 8 },\n        { id: \"acc-4\", name: \"Initech\", plan: \"Pro\", status: \"Paused\", seats: 19 },\n        { id: \"acc-5\", name: \"Umbrella\", plan: \"Enterprise\", status: \"Active\", seats: 240 },\n        { id: \"acc-6\", name: \"Hooli\", plan: \"Starter\", status: \"Active\", seats: 5 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rowKey",
+              "text": "\n    rowKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": "\n    selectable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bulkActions",
+              "text": "\n    bulkActions={[\n        {\n            id: \"export\",\n            label: \"Export CSV\",\n            onAction: () => undefined,\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "columns",
+                "data",
+                "rowKey",
+                "selectable",
+                "bulkActions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "primitives-datagrid--compact-density": {
+          "id": "primitives-datagrid--compact-density",
+          "name": "Compact Density",
+          "snippet": "const CompactDensity = () => (\n  <DataGrid\n    columns={[\n        { key: \"name\", header: \"Account\", sortable: true, pinned: \"start\", hideable: false },\n        {\n            key: \"plan\",\n            header: \"Plan\",\n            sortable: true,\n            filter: {\n                type: \"select\",\n                options: [\n                    { label: \"Starter\", value: \"Starter\" },\n                    { label: \"Pro\", value: \"Pro\" },\n                    { label: \"Enterprise\", value: \"Enterprise\" },\n                ],\n            },\n        },\n        {\n            key: \"status\",\n            header: \"Status\",\n            sortable: true,\n            cell: (row) => (\n                <Badge\n                    variant={\n                        row.status === \"Active\"\n                            ? \"success\"\n                            : row.status === \"Trial\"\n                              ? \"warning\"\n                              : \"secondary\"\n                    }\n                >\n                    {row.status}\n                </Badge>\n            ),\n            filter: {\n                type: \"select\",\n                options: [\n                    { label: \"Active\", value: \"Active\" },\n                    { label: \"Trial\", value: \"Trial\" },\n                    { label: \"Paused\", value: \"Paused\" },\n                ],\n            },\n        },\n        { key: \"seats\", header: \"Seats\", sortable: true, align: \"end\" },\n    ]}\n    data={[\n        { id: \"acc-1\", name: \"Acme Corp\", plan: \"Enterprise\", status: \"Active\", seats: 120 },\n        { id: \"acc-2\", name: \"Northwind\", plan: \"Pro\", status: \"Active\", seats: 34 },\n        { id: \"acc-3\", name: \"Globex\", plan: \"Starter\", status: \"Trial\", seats: 8 },\n        { id: \"acc-4\", name: \"Initech\", plan: \"Pro\", status: \"Paused\", seats: 19 },\n        { id: \"acc-5\", name: \"Umbrella\", plan: \"Enterprise\", status: \"Active\", seats: 240 },\n        { id: \"acc-6\", name: \"Hooli\", plan: \"Starter\", status: \"Active\", seats: 5 },\n    ]}\n    rowKey=\"id\"\n    defaultState={{ density: \"compact\", pagination: { page: 1, pageSize: 4 } }}\n  />\n);",
+          "template": [
+            "const CompactDensity = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n        { key: \"name\", header: \"Account\", sortable: true, pinned: \"start\", hideable: false },\n        {\n            key: \"plan\",\n            header: \"Plan\",\n            sortable: true,\n            filter: {\n                type: \"select\",\n                options: [\n                    { label: \"Starter\", value: \"Starter\" },\n                    { label: \"Pro\", value: \"Pro\" },\n                    { label: \"Enterprise\", value: \"Enterprise\" },\n                ],\n            },\n        },\n        {\n            key: \"status\",\n            header: \"Status\",\n            sortable: true,\n            cell: (row) => (\n                <Badge\n                    variant={\n                        row.status === \"Active\"\n                            ? \"success\"\n                            : row.status === \"Trial\"\n                              ? \"warning\"\n                              : \"secondary\"\n                    }\n                >\n                    {row.status}\n                </Badge>\n            ),\n            filter: {\n                type: \"select\",\n                options: [\n                    { label: \"Active\", value: \"Active\" },\n                    { label: \"Trial\", value: \"Trial\" },\n                    { label: \"Paused\", value: \"Paused\" },\n                ],\n            },\n        },\n        { key: \"seats\", header: \"Seats\", sortable: true, align: \"end\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n        { id: \"acc-1\", name: \"Acme Corp\", plan: \"Enterprise\", status: \"Active\", seats: 120 },\n        { id: \"acc-2\", name: \"Northwind\", plan: \"Pro\", status: \"Active\", seats: 34 },\n        { id: \"acc-3\", name: \"Globex\", plan: \"Starter\", status: \"Trial\", seats: 8 },\n        { id: \"acc-4\", name: \"Initech\", plan: \"Pro\", status: \"Paused\", seats: 19 },\n        { id: \"acc-5\", name: \"Umbrella\", plan: \"Enterprise\", status: \"Active\", seats: 240 },\n        { id: \"acc-6\", name: \"Hooli\", plan: \"Starter\", status: \"Active\", seats: 5 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rowKey",
+              "text": "\n    rowKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultState",
+              "text": "\n    defaultState={{ density: \"compact\", pagination: { page: 1, pageSize: 4 } }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "columns",
+                "data",
+                "rowKey",
+                "defaultState"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

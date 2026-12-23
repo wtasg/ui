@@ -1,0 +1,29 @@
+{
+  "components": {
+    "primitives-pageheader": {
+      "id": "primitives-pageheader",
+      "name": "PageHeader",
+      "path": "./src/packages/ui/src/primitives/PageHeader.stories.tsx",
+      "import": "import { Badge, Breadcrumbs, Button, PageHeader } from '@wtasnorg/ui';",
+      "stories": {
+        "primitives-pageheader--default": {
+          "id": "primitives-pageheader--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n    <div className=\"mx-auto w-full max-w-4xl p-6\">\n        <PageHeader\n            breadcrumbs={\n                <Breadcrumbs\n                    items={[\n                        { label: \"Workspace\", href: \"#workspace\" },\n                        { label: \"Settings\", href: \"#settings\" },\n                        { label: \"Team\" },\n                    ]}\n                />\n            }\n            title=\"Team members\"\n            badge={<Badge variant=\"secondary\">12 seats</Badge>}\n            description=\"Invite teammates and manage their workspace roles.\"\n            metadata={<span>Last updated today</span>}\n            actions={\n                <>\n                    <Button priority=\"secondary\">Export</Button>\n                    <Button>Invite member</Button>\n                </>\n            }\n        />\n    </div>\n);",
+          "template": [
+            "const Default = () => (\n    <div className=\"mx-auto w-full max-w-4xl p-6\">\n        <PageHeader\n            breadcrumbs={\n                <Breadcrumbs\n                    items={[\n                        { label: \"Workspace\", href: \"#workspace\" },\n                        { label: \"Settings\", href: \"#settings\" },\n                        { label: \"Team\" },\n                    ]}\n                />\n            }\n            title=\"Team members\"\n            badge={<Badge variant=\"secondary\">12 seats</Badge>}\n            description=\"Invite teammates and manage their workspace roles.\"\n            metadata={<span>Last updated today</span>}\n            actions={\n                <>\n                    <Button priority=\"secondary\">Export</Button>\n                    <Button>Invite member</Button>\n                </>\n            }\n        />\n    </div>\n);"
+          ]
+        },
+        "primitives-pageheader--heading-two": {
+          "id": "primitives-pageheader--heading-two",
+          "name": "Heading Two",
+          "snippet": "const HeadingTwo = () => (\n    <div className=\"mx-auto w-full max-w-4xl p-6\">\n        <PageHeader titleAs=\"h2\" title=\"Usage\" description=\"Current billing period.\" />\n    </div>\n);",
+          "template": [
+            "const HeadingTwo = () => (\n    <div className=\"mx-auto w-full max-w-4xl p-6\">\n        <PageHeader titleAs=\"h2\" title=\"Usage\" description=\"Current billing period.\" />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

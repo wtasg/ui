@@ -1,0 +1,15 @@
+{
+  "components": {
+    "billing-usagemeter": {
+      "id": "billing-usagemeter",
+      "path": "./src/packages/ui/src/billing/UsageMeter.stories.tsx",
+      "name": "UsageMeter",
+      "description": "Usage metering panel for subscription quotas, API limits, and storage\nconsumption with warning and overage states.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"UsageMeter\" component.\nsrc/packages/ui/src/billing/UsageMeter.stories.tsx: (5:0)\n> 5 | const meta = {\n    | ^\n\n./src/packages/ui/src/billing/UsageMeter.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport componentMeta from \"../component-meta.json\";\nimport { UsageMeter } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Billing/UsageMeter\",\n    component: UsageMeter,\n    parameters: {\n        status: componentMeta.status.UsageMeter,\n        layout: \"centered\",\n    },\n    args: {\n        label: \"API requests\",\n        used: 6400,\n        limit: 10000,\n        unit: \"requests\",\n    },\n} satisfies Meta<typeof UsageMeter>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {};\n\nexport const WarningAndOverage: Story = {\n    render: () => (\n        <div className=\"w-[28rem] space-y-4\">\n            <UsageMeter\n                label=\"API requests\"\n                description=\"Resets on the first of the month.\"\n                used={8600}\n                limit={10000}\n                unit=\"requests\"\n            />\n            <UsageMeter label=\"Storage\" used={128} limit={100} unit=\"GB\" warningThreshold={75} />\n            <UsageMeter label=\"Seats\" used={12} unit=\"seats\" />\n        </div>\n    ),\n};\n"
+      }
+    }
+  }
+}

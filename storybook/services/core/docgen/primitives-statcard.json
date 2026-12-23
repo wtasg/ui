@@ -1,0 +1,15 @@
+{
+  "components": {
+    "primitives-statcard": {
+      "id": "primitives-statcard",
+      "path": "./src/packages/ui/src/primitives/StatCard.stories.tsx",
+      "name": "StatCard",
+      "description": "Compact metric card for dashboards, billing summaries, and analytics.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"StatCard\" component.\nsrc/packages/ui/src/primitives/StatCard.stories.tsx: (6:0)\n> 6 | const meta = {\n    | ^\n\n./src/packages/ui/src/primitives/StatCard.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { DollarSign, Users } from \"lucide-react\";\nimport componentMeta from \"../component-meta.json\";\nimport { StatCard } from \"@repo/ui\";\n\nconst meta = {\n    title: \"Primitives/StatCard\",\n    component: StatCard,\n    parameters: {\n        status: componentMeta.status.StatCard,\n        layout: \"centered\",\n    },\n    args: {\n        label: \"Metric\",\n        value: \"0\",\n    },\n} satisfies Meta<typeof StatCard>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const DashboardCards: Story = {\n    render: () => (\n        <div className=\"grid w-[42rem] gap-4 sm:grid-cols-2\">\n            <StatCard\n                label=\"Monthly recurring revenue\"\n                value=\"$48,290\"\n                icon={<DollarSign aria-hidden=\"true\" className=\"h-4 w-4\" />}\n                trend={{ value: \"+12.5%\", direction: \"up\", label: \"vs last month\" }}\n                description=\"Active subscriptions across all plans.\"\n                footer=\"Updated 5 minutes ago\"\n            />\n            <StatCard\n                label=\"Active seats\"\n                value=\"1,248\"\n                icon={<Users aria-hidden=\"true\" className=\"h-4 w-4\" />}\n                trend={{ value: \"-2.1%\", direction: \"down\", label: \"vs last month\" }}\n            />\n        </div>\n    ),\n};\n\nexport const Loading: Story = {\n    args: {\n        label: \"Churn rate\",\n        value: \"2.4%\",\n        loading: true,\n    },\n};\n"
+      }
+    }
+  }
+}
