@@ -3,6 +3,7 @@
 import * as React from "react";
 import { KeyRound, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { cn } from "../utils/cn";
+import { Alert, AlertDescription } from "../primitives/Alert";
 import { Badge } from "../primitives/Badge";
 import { Button } from "../primitives/Button";
 import { CopyField } from "../primitives/CopyField";
@@ -49,6 +50,35 @@ function ApiKeysPanel({
     className,
 }: ApiKeysPanelProps) {
     const [pendingRevoke, setPendingRevoke] = React.useState<ApiKeyItem | null>(null);
+    const [creating, setCreating] = React.useState(false);
+    const [rotatingId, setRotatingId] = React.useState<string | null>(null);
+    const [actionError, setActionError] = React.useState<string | null>(null);
+
+    const handleCreateKey = async () => {
+        if (!onCreateKey || creating) return;
+        setActionError(null);
+        setCreating(true);
+        try {
+            await onCreateKey();
+        } catch (err) {
+            setActionError(err instanceof Error ? err.message : "Failed to create API key.");
+        } finally {
+            setCreating(false);
+        }
+    };
+
+    const handleRotateKey = async (keyId: string) => {
+        if (!onRotateKey || rotatingId !== null) return;
+        setActionError(null);
+        setRotatingId(keyId);
+        try {
+            await onRotateKey(keyId);
+        } catch (err) {
+            setActionError(err instanceof Error ? err.message : "Failed to rotate API key.");
+        } finally {
+            setRotatingId(null);
+        }
+    };
 
     const columns: DataTableColumn<ApiKeyItem>[] = [
         {
@@ -97,7 +127,9 @@ function ApiKeysPanel({
                             <Button
                                 size="xs"
                                 priority="ghost"
-                                onClick={() => onRotateKey(row.id)}
+                                loading={rotatingId === row.id}
+                                disabled={rotatingId !== null && rotatingId !== row.id}
+                                onClick={() => void handleRotateKey(row.id)}
                                 aria-label={`Rotate ${row.name}`}
                             >
                                 <RefreshCw aria-hidden="true" className="me-1 h-3 w-3" />
@@ -130,12 +162,24 @@ function ApiKeysPanel({
                     </p>
                 </div>
                 {onCreateKey && (
-                    <Button size="sm" priority="primary" onClick={onCreateKey}>
+                    <Button
+                        size="sm"
+                        priority="primary"
+                        loading={creating}
+                        disabled={creating}
+                        onClick={() => void handleCreateKey()}
+                    >
                         <Plus aria-hidden="true" className="me-1.5 h-4 w-4" />
                         Create key
                     </Button>
                 )}
             </div>
+
+            {actionError && (
+                <Alert variant="destructive" role="alert">
+                    <AlertDescription>{actionError}</AlertDescription>
+                </Alert>
+            )}
 
             {newlyCreatedSecret && (
                 <CopyField

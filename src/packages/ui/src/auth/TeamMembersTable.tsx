@@ -12,6 +12,13 @@ import { Label } from "../primitives/Label";
 import { DataTable, type DataTableColumn } from "../primitives/Table";
 import { Alert, AlertDescription } from "../primitives/Alert";
 import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "../primitives/Select";
+import {
     Dialog,
     DialogContent,
     DialogDescription,
@@ -54,6 +61,16 @@ function InviteMemberDialog({
     const [submitting, setSubmitting] = React.useState(false);
     const [error, setError] = React.useState<string | null>(null);
 
+    // Reset form state when dialog closes so cancelled errors do not persist.
+    React.useEffect(() => {
+        if (!open) {
+            setEmail("");
+            setRole(roles[0] ?? "Member");
+            setError(null);
+            setSubmitting(false);
+        }
+    }, [open, roles]);
+
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -82,7 +99,7 @@ function InviteMemberDialog({
                         Send an email invitation to join this workspace.
                     </DialogDescription>
                 </DialogHeader>
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} noValidate className="space-y-4">
                     {error && (
                         <Alert variant="destructive" role="alert">
                             <AlertDescription>{error}</AlertDescription>
@@ -104,18 +121,18 @@ function InviteMemberDialog({
                     </div>
                     <div className="space-y-1.5">
                         <Label htmlFor={`${id}-role`}>Role</Label>
-                        <select
-                            id={`${id}-role`}
-                            value={role}
-                            onChange={(event) => setRole(event.target.value)}
-                            className="h-10 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-                        >
-                            {roles.map((r) => (
-                                <option key={r} value={r}>
-                                    {r}
-                                </option>
-                            ))}
-                        </select>
+                        <Select value={role} onValueChange={setRole}>
+                            <SelectTrigger id={`${id}-role`} className="w-full">
+                                <SelectValue placeholder="Select a role" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {roles.map((r) => (
+                                    <SelectItem key={r} value={r}>
+                                        {r}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
                     </div>
                     <DialogFooter>
                         <Button type="button" priority="ghost" onClick={() => onOpenChange(false)}>
@@ -180,18 +197,24 @@ function TeamMembersTable({
             header: "Role",
             cell: (row) =>
                 onRoleChange ? (
-                    <select
-                        aria-label={`Role for ${row.name}`}
+                    <Select
                         value={row.role}
-                        onChange={(event) => onRoleChange(row.id, event.target.value)}
-                        className="h-8 rounded-md border border-border bg-surface px-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                        onValueChange={(nextRole) => onRoleChange(row.id, nextRole)}
                     >
-                        {roles.map((r) => (
-                            <option key={r} value={r}>
-                                {r}
-                            </option>
-                        ))}
-                    </select>
+                        <SelectTrigger
+                            aria-label={`Role for ${row.name}`}
+                            className="h-8 w-32 text-xs"
+                        >
+                            <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {(roles.includes(row.role) ? roles : [row.role, ...roles]).map((r) => (
+                                <SelectItem key={r} value={r}>
+                                    {r}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
                 ) : (
                     <Badge size="sm" variant="secondary">
                         {row.role}

@@ -26,6 +26,15 @@ describe("OtpInput", () => {
 
         expect(onComplete).toHaveBeenCalledWith("1234");
     });
+
+    it("replaces an already-filled digit without overwriting the next slot", () => {
+        const onChange = vi.fn();
+        render(<OtpInput length={4} defaultValue="1234" onChange={onChange} />);
+
+        const first = screen.getByLabelText("Verification code digit 1 of 4");
+        fireEvent.change(first, { target: { value: "19" } });
+        expect(onChange).toHaveBeenLastCalledWith("9234");
+    });
 });
 
 describe("AuthForms", () => {
@@ -114,6 +123,7 @@ describe("OAuthButtons and PasskeyButton", () => {
 describe("ApiKeysPanel, TeamMembersTable, and OnboardingChecklist", () => {
     it("renders API keys and confirms revocation", async () => {
         const onRevokeKey = vi.fn();
+        const onCreateKey = vi.fn().mockRejectedValueOnce(new Error("Rate limited"));
         render(
             <ApiKeysPanel
                 keys={[
@@ -126,8 +136,14 @@ describe("ApiKeysPanel, TeamMembersTable, and OnboardingChecklist", () => {
                     },
                 ]}
                 newlyCreatedSecret="sk_live_secret_value"
+                onCreateKey={onCreateKey}
                 onRevokeKey={onRevokeKey}
             />,
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Create key" }));
+        await waitFor(() =>
+            expect(screen.getByRole("alert").textContent).toContain("Rate limited"),
         );
 
         expect(screen.getByText("Production")).toBeTruthy();

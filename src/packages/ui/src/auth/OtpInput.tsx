@@ -67,6 +67,23 @@ function OtpInput({
         const clean = sanitizeChar(raw);
         if (!clean) return;
         const nextChars = [...chars];
+        const prev = chars[index] ?? "";
+
+        // When typing into an already-filled slot (e.g. "1" -> "19"), keep only the newly typed char.
+        if (prev && clean.length === 2) {
+            const replacement = clean.startsWith(prev)
+                ? clean[1]
+                : clean.endsWith(prev)
+                  ? clean[0]
+                  : clean[clean.length - 1];
+            nextChars[index] = replacement ?? "";
+            commit(nextChars.join(""));
+            if (index < length - 1) {
+                inputRefs.current[index + 1]?.focus();
+            }
+            return;
+        }
+
         if (clean.length > 1) {
             clean
                 .slice(0, length - index)
@@ -143,6 +160,7 @@ function OtpInput({
                     disabled={disabled}
                     aria-label={`${ariaLabel} digit ${index + 1} of ${length}`}
                     aria-invalid={invalid || undefined}
+                    onFocus={(event) => event.currentTarget.select()}
                     onChange={(event) => handleChange(index, event.target.value)}
                     onKeyDown={(event) => handleKeyDown(index, event)}
                     onPaste={(event) => handlePaste(index, event)}

@@ -230,6 +230,7 @@ export interface ForgotPasswordFormProps {
     onSubmit: (email: string) => void | Promise<void>;
     submitLabel?: string;
     successMessage?: string;
+    fallbackErrorMessage?: string;
     className?: string;
 }
 
@@ -240,6 +241,7 @@ function ForgotPasswordForm({
     onSubmit,
     submitLabel = "Send reset link",
     successMessage = "If an account matches that email, a reset link has been sent.",
+    fallbackErrorMessage = "Unable to send reset link.",
     className,
 }: ForgotPasswordFormProps) {
     const id = React.useId();
@@ -250,6 +252,7 @@ function ForgotPasswordForm({
 
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
+        setSent(false);
         if (!isValidEmail(email)) {
             setError("Please enter a valid email address.");
             return;
@@ -260,7 +263,7 @@ function ForgotPasswordForm({
             await onSubmit(email.trim());
             setSent(true);
         } catch (err) {
-            setError(err instanceof Error ? err.message : "Unable to send reset link.");
+            setError(err instanceof Error ? err.message : fallbackErrorMessage);
         } finally {
             setSubmitting(false);
         }
@@ -287,7 +290,10 @@ function ForgotPasswordForm({
                     type="email"
                     autoComplete="email"
                     value={email}
-                    onChange={(event) => setEmail(event.target.value)}
+                    onChange={(event) => {
+                        setEmail(event.target.value);
+                        if (sent) setSent(false);
+                    }}
                     placeholder="you@company.com"
                     required
                 />
@@ -405,6 +411,7 @@ function MagicLinkForm({
             onSubmit={onSubmit}
             submitLabel={submitLabel}
             successMessage={successMessage}
+            fallbackErrorMessage="Unable to send magic link."
             className={className}
         />
     );

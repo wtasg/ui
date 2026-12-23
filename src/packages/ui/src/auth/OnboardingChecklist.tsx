@@ -133,7 +133,12 @@ function OnboardingChecklist({
                                 </span>
                             </button>
                             {!task.completed && task.onAction && (
-                                <Button size="xs" priority="secondary" onClick={task.onAction}>
+                                <Button
+                                    size="xs"
+                                    priority="secondary"
+                                    aria-label={`${task.title}: ${task.actionLabel ?? "Start"}`}
+                                    onClick={task.onAction}
+                                >
                                     {task.actionLabel ?? "Start"}
                                 </Button>
                             )}
