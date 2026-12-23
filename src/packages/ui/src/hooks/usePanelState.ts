@@ -86,6 +86,8 @@ export interface PanelStateOptions extends PanelFlags {
     onClosedChange?: (closed: boolean) => void;
 
     defaultPosition?: PanelPosition;
+    /** Optional initial size when floating or inline resizable. */
+    defaultSize?: PanelSize;
     /** Optional localStorage key to persist panel state across reloads. */
     persistenceKey?: string;
 }
@@ -193,10 +195,7 @@ export function clampPanelDimension(value: number, min: number, max: number): nu
 /**
  * Clamp a panel size object within optional min/max constraints.
  */
-export function clampPanelSize(
-    size: PanelSize,
-    constraints: PanelSizeConstraints = {},
-): PanelSize {
+export function clampPanelSize(size: PanelSize, constraints: PanelSizeConstraints = {}): PanelSize {
     const next: PanelSize = {};
     if (size.width !== undefined) {
         const minW = constraints.minWidth ?? DEFAULT_MIN_PANEL_WIDTH;
@@ -252,6 +251,7 @@ export function usePanelState(options: PanelStateOptions = {}) {
         defaultClosed = false,
         onClosedChange,
         defaultPosition = DEFAULT_POSITION,
+        defaultSize,
         persistenceKey,
     } = options;
 
@@ -266,7 +266,9 @@ export function usePanelState(options: PanelStateOptions = {}) {
         React.useState<boolean>(defaultMinimized);
     const [uncontrolledClosed, setUncontrolledClosed] = React.useState<boolean>(defaultClosed);
     const [position, setPositionState] = React.useState<PanelPosition>(defaultPosition);
-    const [size, setSizeState] = React.useState<PanelSize>({});
+    const [size, setSizeState] = React.useState<PanelSize>(() =>
+        defaultSize ? { ...defaultSize } : {},
+    );
     const [rehydratedKey, setRehydratedKey] = React.useState<string | undefined>(undefined);
 
     // Rehydrate persisted state after mount to avoid SSR/client hydration mismatches.

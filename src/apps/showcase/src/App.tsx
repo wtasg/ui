@@ -5,6 +5,7 @@ const BillingDemoPage = React.lazy(() => import("./BillingDemoPage"));
 const OfferingComparisonDemoPage = React.lazy(() => import("./OfferingComparisonDemoPage"));
 const PanelsDemoPage = React.lazy(() => import("./PanelsDemoPage"));
 const SaasPrimitivesDemoPage = React.lazy(() => import("./SaasPrimitivesDemoPage"));
+const WorkspaceDemoPage = React.lazy(() => import("./WorkspaceDemoPage"));
 
 type PropRow = {
     name: string;
@@ -65,7 +66,8 @@ type Route =
     | { page: "panels" }
     | { page: "features" }
     | { page: "saas" }
-    | { page: "billing" };
+    | { page: "billing" }
+    | { page: "workspace" };
 
 const catalog = catalogJson as Catalog;
 const categoryById = new Map(catalog.categories.map((category) => [category.id, category]));
@@ -114,6 +116,9 @@ export function parseRoute(hash: string): Route {
     }
     if (segments[0] === "billing") {
         return { page: "billing" };
+    }
+    if (segments[0] === "workspace") {
+        return { page: "workspace" };
     }
     if (segments[0] === "category" && segments[1]) {
         return { page: "category", category: segments[1], query };
@@ -377,6 +382,12 @@ export function Example() {
                         className="rounded-lg border border-primary-200 bg-primary-50 px-5 py-2.5 text-sm font-semibold text-primary-700 transition hover:bg-primary-100"
                     >
                         Billing demo
+                    </a>
+                    <a
+                        href="#/workspace"
+                        className="rounded-lg border border-primary-200 bg-primary-50 px-5 py-2.5 text-sm font-semibold text-primary-700 transition hover:bg-primary-100"
+                    >
+                        Workspace demo
                     </a>
                 </div>
 
@@ -970,6 +981,17 @@ export default function App() {
                         }
                     >
                         <BillingDemoPage />
+                    </React.Suspense>
+                )}
+                {route.page === "workspace" && (
+                    <React.Suspense
+                        fallback={
+                            <div className="py-12 text-center text-sm text-neutral-500">
+                                Loading workspace demo...
+                            </div>
+                        }
+                    >
+                        <WorkspaceDemoPage />
                     </React.Suspense>
                 )}
                 {(route.page === "panels" || route.page === "features") && (
