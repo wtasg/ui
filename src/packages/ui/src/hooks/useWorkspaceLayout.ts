@@ -67,6 +67,7 @@ export interface UseWorkspaceLayoutOptions {
 }
 
 const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+const MAX_LAYOUT_JSON_BYTES = 512 * 1024;
 
 function isSafeRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -76,18 +77,23 @@ function isSafeId(value: unknown): value is string {
     return typeof value === "string" && value.length > 0 && !UNSAFE_KEYS.has(value);
 }
 
-function cloneLayout(layout: WorkspaceLayoutSchema): WorkspaceLayoutSchema {
+function cloneFloatingMap(
+    source: Record<string, WorkspaceFloatingPanelState>,
+): Record<string, WorkspaceFloatingPanelState> {
     const floating: Record<string, WorkspaceFloatingPanelState> = {};
-    for (const key of Object.keys(layout.floating)) {
+    for (const key of Object.keys(source)) {
         if (UNSAFE_KEYS.has(key)) continue;
-        const entry = layout.floating[key];
+        const entry = source[key];
         if (!entry) continue;
         floating[key] = {
             position: { x: entry.position.x, y: entry.position.y },
             ...(entry.size ? { size: { ...entry.size } } : {}),
         };
     }
+    return floating;
+}
 
+function cloneLayout(layout: WorkspaceLayoutSchema): WorkspaceLayoutSchema {
     return {
         version: layout.version,
         slots: {
@@ -102,7 +108,7 @@ function cloneLayout(layout: WorkspaceLayoutSchema): WorkspaceLayoutSchema {
             right: layout.activeTabs.right,
             bottom: layout.activeTabs.bottom,
         },
-        floating,
+        floating: cloneFloatingMap(layout.floating),
         minimized: [...layout.minimized],
         closed: [...layout.closed],
         maximizedId: layout.maximizedId,
@@ -272,7 +278,7 @@ export function createWorkspaceLayout(
             right: partial.activeTabs?.right ?? slots.right[0],
             bottom: partial.activeTabs?.bottom ?? slots.bottom[0],
         },
-        floating: partial.floating ? { ...partial.floating } : {},
+        floating: partial.floating ? cloneFloatingMap(partial.floating) : {},
         minimized: [...(partial.minimized ?? [])],
         closed: [...(partial.closed ?? [])],
         maximizedId: partial.maximizedId ?? null,
@@ -584,6 +590,9 @@ export function useWorkspaceLayout(options: UseWorkspaceLayoutOptions) {
         (
             json: string,
         ): { ok: true; layout: WorkspaceLayoutSchema } | { ok: false; error: string } => {
+            if (typeof json !== "string" || json.length > MAX_LAYOUT_JSON_BYTES) {
+                return { ok: false, error: "Workspace layout JSON exceeds maximum allowed size." };
+            }
             try {
                 const parsed = JSON.parse(json) as unknown;
                 const validated = parseAndMigrate(parsed);

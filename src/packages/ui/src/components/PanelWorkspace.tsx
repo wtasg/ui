@@ -71,6 +71,16 @@ function getVisiblePanelIds(layout: WorkspaceLayoutSchema, slotId: WorkspaceSlot
     );
 }
 
+function mapHorizontalSizesToSchema(
+    sizes: number[],
+    columnCount: number,
+    leftVisible: boolean,
+): number[] {
+    if (columnCount === 3) return sizes;
+    if (leftVisible) return [sizes[0] ?? 22, sizes[1] ?? 78, 0];
+    return [0, sizes[0] ?? 78, sizes[1] ?? 22];
+}
+
 /**
  * Declarative multi-slot workspace layout engine composing SplitPane, PanelFrame,
  * tabbed slots, drag-and-drop reparenting, floating panels, undo/redo, presets,
@@ -133,7 +143,8 @@ function PanelWorkspace({
     });
 
     const workspace = externalWorkspace ?? internalWorkspace;
-    const { layout } = workspace;
+    const { layout, maximizePanel, getWorkspaceCommandItems } = workspace;
+    const instanceId = React.useId();
 
     const panelById = React.useMemo(() => {
         const map = new Map<string, WorkspacePanelDefinition>();
@@ -148,7 +159,12 @@ function PanelWorkspace({
     const [commandOpen, setCommandOpen] = React.useState(false);
     const [presetName, setPresetName] = React.useState("");
     const [showPresetInput, setShowPresetInput] = React.useState(false);
+    const [announcement, setAnnouncement] = React.useState("");
     const workspaceRef = React.useRef<HTMLDivElement | null>(null);
+
+    const announce = React.useCallback((message: string) => {
+        setAnnouncement(message);
+    }, []);
 
     // Keyboard shortcuts: Cmd/Ctrl+K command palette, Escape exits maximize, Alt+[/] cycles panels.
     React.useEffect(() => {
@@ -164,7 +180,8 @@ function PanelWorkspace({
             }
             if (event.key === "Escape" && layout.maximizedId) {
                 event.preventDefault();
-                workspace.maximizePanel(layout.maximizedId);
+                maximizePanel(layout.maximizedId);
+                announce("Restored maximized panel.");
                 return;
             }
             if (event.altKey && (event.key === "[" || event.key === "]")) {
@@ -184,14 +201,12 @@ function PanelWorkspace({
         };
         window.addEventListener("keydown", onKeyDown);
         return () => window.removeEventListener("keydown", onKeyDown);
-    }, [enableCommandPalette, layout.maximizedId, workspace]);
+    }, [announce, enableCommandPalette, layout.maximizedId, maximizePanel]);
 
     const commandItems = React.useMemo(
         () =>
-            workspace.getWorkspaceCommandItems(
-                panels.map((panel) => ({ id: panel.id, title: panel.title })),
-            ),
-        [panels, workspace],
+            getWorkspaceCommandItems(panels.map((panel) => ({ id: panel.id, title: panel.title }))),
+        [getWorkspaceCommandItems, panels],
     );
 
     const handleDragStart = (event: React.DragEvent<HTMLElement>, panelId: string) => {
@@ -260,37 +275,51 @@ function PanelWorkspace({
                             const panel = panelById.get(panelId);
                             if (!panel) return null;
                             const isSelected = panelId === activeId;
+                            const tabId = `${instanceId}-tab-${slotId}-${panelId}`;
+                            const panelDomId = `${instanceId}-panel-${slotId}-${panelId}`;
                             return (
                                 <button
                                     key={panelId}
                                     type="button"
                                     role="tab"
-                                    id={`ws-tab-${slotId}-${panelId}`}
+                                    id={tabId}
                                     aria-selected={isSelected}
-                                    aria-controls={`ws-panel-${slotId}-${panelId}`}
+                                    aria-controls={panelDomId}
                                     tabIndex={isSelected ? 0 : -1}
                                     draggable
                                     onDragStart={(event) => handleDragStart(event, panelId)}
                                     onDragEnd={handleDragEnd}
                                     onClick={() => workspace.setActiveTab(slotId, panelId)}
                                     onKeyDown={(event) => {
-                                        if (
-                                            event.key === "ArrowRight" ||
-                                            event.key === "ArrowLeft"
-                                        ) {
-                                            event.preventDefault();
-                                            const delta = event.key === "ArrowRight" ? 1 : -1;
-                                            const nextId =
+                                        const isRtl =
+                                            typeof window !== "undefined" &&
+                                            workspaceRef.current !== null &&
+                                            window.getComputedStyle(workspaceRef.current)
+                                                .direction === "rtl";
+                                        const nextKey = isRtl ? "ArrowLeft" : "ArrowRight";
+                                        const prevKey = isRtl ? "ArrowRight" : "ArrowLeft";
+                                        let nextId: string | undefined;
+                                        if (event.key === nextKey) {
+                                            nextId = visibleIds[(index + 1) % visibleIds.length];
+                                        } else if (event.key === prevKey) {
+                                            nextId =
                                                 visibleIds[
-                                                    (index + delta + visibleIds.length) %
+                                                    (index - 1 + visibleIds.length) %
                                                         visibleIds.length
                                                 ];
-                                            if (nextId) {
-                                                workspace.setActiveTab(slotId, nextId);
-                                                document
-                                                    .getElementById(`ws-tab-${slotId}-${nextId}`)
-                                                    ?.focus();
-                                            }
+                                        } else if (event.key === "Home") {
+                                            nextId = visibleIds[0];
+                                        } else if (event.key === "End") {
+                                            nextId = visibleIds[visibleIds.length - 1];
+                                        }
+                                        if (nextId) {
+                                            event.preventDefault();
+                                            workspace.setActiveTab(slotId, nextId);
+                                            document
+                                                .getElementById(
+                                                    `${instanceId}-tab-${slotId}-${nextId}`,
+                                                )
+                                                ?.focus();
                                         }
                                     }}
                                     className={cn(
@@ -365,8 +394,8 @@ function PanelWorkspace({
                 {activePanel ? (
                     <div
                         role="tabpanel"
-                        id={`ws-panel-${slotId}-${activePanel.id}`}
-                        aria-labelledby={`ws-tab-${slotId}-${activePanel.id}`}
+                        id={`${instanceId}-panel-${slotId}-${activePanel.id}`}
+                        aria-labelledby={`${instanceId}-tab-${slotId}-${activePanel.id}`}
                         className="min-h-0 flex-1 overflow-auto p-3"
                     >
                         {activePanel.content}
@@ -571,38 +600,26 @@ function PanelWorkspace({
                         orientation="horizontal"
                         sizes={activeHorizontalSizes}
                         onSizesChange={(sizes) => {
-                            if (horizontalColumns.length === 3) {
-                                workspace.setSplitSizes("horizontal", sizes, false);
-                            } else if (leftVisible) {
-                                workspace.setSplitSizes(
-                                    "horizontal",
-                                    [sizes[0] ?? 22, sizes[1] ?? 78, 0],
-                                    false,
-                                );
-                            } else {
-                                workspace.setSplitSizes(
-                                    "horizontal",
-                                    [0, sizes[0] ?? 78, sizes[1] ?? 22],
-                                    false,
-                                );
-                            }
+                            workspace.setSplitSizes(
+                                "horizontal",
+                                mapHorizontalSizesToSchema(
+                                    sizes,
+                                    horizontalColumns.length,
+                                    leftVisible,
+                                ),
+                                false,
+                            );
                         }}
                         onResizeEnd={(sizes) => {
-                            if (horizontalColumns.length === 3) {
-                                workspace.setSplitSizes("horizontal", sizes, true);
-                            } else if (leftVisible) {
-                                workspace.setSplitSizes(
-                                    "horizontal",
-                                    [sizes[0] ?? 22, sizes[1] ?? 78, 0],
-                                    true,
-                                );
-                            } else {
-                                workspace.setSplitSizes(
-                                    "horizontal",
-                                    [0, sizes[0] ?? 78, sizes[1] ?? 22],
-                                    true,
-                                );
-                            }
+                            workspace.setSplitSizes(
+                                "horizontal",
+                                mapHorizontalSizesToSchema(
+                                    sizes,
+                                    horizontalColumns.length,
+                                    leftVisible,
+                                ),
+                                true,
+                            );
                         }}
                         handleAriaLabel="Resize horizontal workspace pane"
                         className="gap-1"
@@ -699,6 +716,9 @@ function PanelWorkspace({
                     placeholder="Run a workspace command..."
                 />
             )}
+            <div role="status" aria-live="polite" className="sr-only">
+                {announcement}
+            </div>
         </div>
     );
 }
