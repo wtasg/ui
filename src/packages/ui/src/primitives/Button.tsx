@@ -91,7 +91,16 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             <>
                 {loading && <Spinner />}
                 {leftIcon}
-                {children ? <span className={cn(loading && "opacity-70")}>{children}</span> : null}
+                {children ? (
+                    <span
+                        className={cn(
+                            "inline-flex items-center justify-center gap-1.5 whitespace-nowrap [&>svg]:shrink-0",
+                            loading && "opacity-70",
+                        )}
+                    >
+                        {children}
+                    </span>
+                ) : null}
                 {rightIcon}
             </>
         );
