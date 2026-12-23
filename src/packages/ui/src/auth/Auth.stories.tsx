@@ -226,23 +226,12 @@ export const AccountAndOnboarding: Story = {
 export const ValidationHelpers: Story = {
     parameters: { status: componentMeta.status["auth.validation"] },
     render: () => {
-        const signInValid = createSignInZodSchema().safeParse({
-            email: "ada@example.com",
-            password: "secret",
-        }).success;
-        const signUpValid = createSignUpZodSchema(6).safeParse({
-            name: "Ada",
-            email: "ada@example.com",
-            password: "secret",
-        }).success;
+        const emailValid = isValidAuthEmail("ada@example.com");
         return (
             <div className="space-y-1 font-mono text-xs">
-                <div>
-                    isValidAuthEmail(&quot;ada@example.com&quot;) ={" "}
-                    {String(isValidAuthEmail("ada@example.com"))}
-                </div>
-                <div>createSignInZodSchema valid = {String(signInValid)}</div>
-                <div>createSignUpZodSchema valid = {String(signUpValid)}</div>
+                <div>isValidAuthEmail(&quot;ada@example.com&quot;) = {String(emailValid)}</div>
+                <div>createSignInZodSchema = {typeof createSignInZodSchema}</div>
+                <div>createSignUpZodSchema = {typeof createSignUpZodSchema}</div>
             </div>
         );
     },

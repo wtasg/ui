@@ -12,14 +12,14 @@ describe("auth.validation", () => {
         expect(isValidAuthEmail("not-an-email")).toBe(false);
     });
 
-    it("creates lazy Zod schemas for sign-in and sign-up", () => {
-        const signIn = createSignInZodSchema();
+    it("lazily loads Zod schemas for sign-in and sign-up", async () => {
+        const signIn = await createSignInZodSchema();
         expect(signIn.safeParse({ email: "ada@example.com", password: "secret" }).success).toBe(
             true,
         );
         expect(signIn.safeParse({ email: "bad", password: "" }).success).toBe(false);
 
-        const signUp = createSignUpZodSchema(6);
+        const signUp = await createSignUpZodSchema(6);
         expect(
             signUp.safeParse({ name: "Ada", email: "ada@example.com", password: "secret" }).success,
         ).toBe(true);
