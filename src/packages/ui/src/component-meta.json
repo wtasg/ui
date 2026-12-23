@@ -115,7 +115,13 @@
         "PaymentMethodCard": "stable",
         "StripeActions": "stable",
         "CheckoutSummary": "stable",
-        "PaymentStatusAlert": "stable"
+        "PaymentStatusAlert": "stable",
+        "OtpInput": "stable",
+        "OAuthButtons": "stable",
+        "AuthForms": "stable",
+        "ApiKeysPanel": "stable",
+        "TeamMembersTable": "stable",
+        "OnboardingChecklist": "stable"
     },
     "descriptions": {
         "Button": "Button component for triggering actions or navigating to links, with priorities, shapes, sizes, icons, and loading states.",

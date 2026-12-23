@@ -17,6 +17,9 @@ export * from "./features/index";
 // Billing
 export * from "./billing/index";
 
+// Auth & Account
+export * from "./auth/index";
+
 // Forms
 export * from "./forms/index";
 

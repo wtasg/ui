@@ -43,6 +43,12 @@ export const CATEGORY_INFO = [
             "Subscription pricing, subscription status, usage metering, invoices, payment methods, checkout summaries, and Stripe action/status handling.",
     },
     {
+        id: "auth",
+        label: "Auth and account",
+        description:
+            "Authentication forms, OTP verification, OAuth/passkey actions, API keys management, team member administration, and onboarding checklists.",
+    },
+    {
         id: "forms",
         label: "Forms and validation",
         description:

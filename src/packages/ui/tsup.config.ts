@@ -14,6 +14,7 @@ const CATEGORIES = [
     "layouts",
     "features",
     "billing",
+    "auth",
     "forms",
     "theming",
     "icons",
