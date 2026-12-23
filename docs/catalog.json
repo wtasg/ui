@@ -1159,6 +1159,234 @@
       "storyFile": "primitives/CopyField.stories.tsx"
     },
     {
+      "key": "DataGrid",
+      "docName": "DataGrid",
+      "category": "primitives",
+      "status": "stable",
+      "description": "Full-featured, accessible SaaS data grid composing `Table`, `Checkbox`, `Input`, `DropdownMenu`, `Pagination`, and `EmptyState` with filtering, pinned columns, column visibility, row selection + bulk actions, density modes, optional virtualization, and a unified server-side state contract.",
+      "example": null,
+      "exports": [
+        {
+          "name": "DataGrid",
+          "kind": "component",
+          "description": "Full-featured, accessible SaaS data grid composing `Table`, `Checkbox`, `Input`, `DropdownMenu`, `Pagination`, and `EmptyState` with filtering, pinned columns, column visibility, row selection + bulk actions, density modes, optional virtualization, and a unified server-side state contract."
+        }
+      ],
+      "types": [
+        {
+          "name": "DataGridBulkAction",
+          "description": "Bulk action rendered in the contextual selection bar when rows are selected."
+        },
+        {
+          "name": "DataGridColumn",
+          "description": "Column definition for {@link DataGrid}."
+        },
+        {
+          "name": "DataGridColumnFilter",
+          "description": "Per-column filter definition for {@link DataGrid}."
+        },
+        {
+          "name": "DataGridDensity",
+          "description": "Display density options for {@link DataGrid}."
+        },
+        {
+          "name": "DataGridFilterOption",
+          "description": "Filter option used by select-based column filters in {@link DataGrid}."
+        },
+        {
+          "name": "DataGridPaginationState",
+          "description": "Pagination state for {@link DataGrid}."
+        },
+        {
+          "name": "DataGridProps",
+          "description": null
+        },
+        {
+          "name": "DataGridState",
+          "description": "Single serializable state contract for {@link DataGrid}, designed for easy persistence as saved views or wiring to TanStack Query, tRPC, or REST APIs."
+        }
+      ],
+      "props": [
+        {
+          "name": "DataGrid",
+          "props": [
+            {
+              "name": "columns",
+              "type": "DataGridColumn<Row>[]",
+              "required": true,
+              "description": "Column definitions in display order."
+            },
+            {
+              "name": "data",
+              "type": "Row[]",
+              "required": true,
+              "description": "Rows to display (or current page rows when `manual` is true)."
+            },
+            {
+              "name": "rowKey",
+              "type": "keyof Row | ((row: Row, rowIndex: number) => string | number)",
+              "required": true,
+              "description": "Stable row key accessor or property name."
+            },
+            {
+              "name": "caption",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional table caption."
+            },
+            {
+              "name": "state",
+              "type": "Partial<DataGridState>",
+              "required": false,
+              "description": "Controlled unified grid state (for server-side or saved-view wiring)."
+            },
+            {
+              "name": "defaultState",
+              "type": "Partial<DataGridState>",
+              "required": false,
+              "description": "Initial state when uncontrolled."
+            },
+            {
+              "name": "onStateChange",
+              "type": "((state: DataGridState) => void)",
+              "required": false,
+              "description": "Called whenever sorting, search, filters, visibility, density, or pagination change."
+            },
+            {
+              "name": "manual",
+              "type": "boolean",
+              "required": false,
+              "description": "When true, skips client-side filtering, sorting, and pagination so the consumer can fulfill `state` from a server endpoint."
+            },
+            {
+              "name": "totalRows",
+              "type": "number",
+              "required": false,
+              "description": "Total row count (used for pagination when `manual` is true)."
+            },
+            {
+              "name": "searchable",
+              "type": "boolean",
+              "required": false,
+              "description": "Enable debounced global search input in the toolbar. Defaults to true."
+            },
+            {
+              "name": "searchPlaceholder",
+              "type": "string",
+              "required": false,
+              "description": "Search input placeholder."
+            },
+            {
+              "name": "searchDebounceMs",
+              "type": "number",
+              "required": false,
+              "description": "Debounce delay in ms for search input. Defaults to 150."
+            },
+            {
+              "name": "selectable",
+              "type": "boolean",
+              "required": false,
+              "description": "Enable row selection checkboxes (supports Shift+click range selection)."
+            },
+            {
+              "name": "selectedRowIds",
+              "type": "string[]",
+              "required": false,
+              "description": "Controlled selected row IDs."
+            },
+            {
+              "name": "defaultSelectedRowIds",
+              "type": "string[]",
+              "required": false,
+              "description": "Default selected row IDs when uncontrolled."
+            },
+            {
+              "name": "onSelectedRowIdsChange",
+              "type": "((ids: string[], selectedRows: Row[]) => void)",
+              "required": false,
+              "description": "Called whenever row selection changes."
+            },
+            {
+              "name": "bulkActions",
+              "type": "DataGridBulkAction<Row>[]",
+              "required": false,
+              "description": "Contextual actions shown when one or more rows are selected."
+            },
+            {
+              "name": "showColumnToggle",
+              "type": "boolean",
+              "required": false,
+              "description": "Enable column visibility toggle menu. Defaults to true."
+            },
+            {
+              "name": "showDensityToggle",
+              "type": "boolean",
+              "required": false,
+              "description": "Enable density selector (`compact` / `default` / `comfortable`). Defaults to true."
+            },
+            {
+              "name": "showPagination",
+              "type": "boolean",
+              "required": false,
+              "description": "Enable pagination footer. Defaults to true."
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "description": "Loading state."
+            },
+            {
+              "name": "loadingLabel",
+              "type": "string",
+              "required": false,
+              "description": "Loading label."
+            },
+            {
+              "name": "emptyState",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Custom empty state when zero rows match."
+            },
+            {
+              "name": "virtualized",
+              "type": "boolean",
+              "required": false,
+              "description": "Enable optional client-side row windowing for large datasets."
+            },
+            {
+              "name": "estimateRowHeight",
+              "type": "number",
+              "required": false,
+              "description": "Estimated row height in px when `virtualized` is enabled. Defaults to 44."
+            },
+            {
+              "name": "viewportHeight",
+              "type": "number",
+              "required": false,
+              "description": "Scroll container height in px when `virtualized` is enabled. Defaults to 420."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": "Optional className on the outer container."
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible label for the grid region."
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Primitives/DataGrid",
+      "storyId": "primitives-datagrid--docs",
+      "storyFile": "primitives/DataGrid.stories.tsx"
+    },
+    {
       "key": "Divider",
       "docName": "Divider",
       "category": "primitives",

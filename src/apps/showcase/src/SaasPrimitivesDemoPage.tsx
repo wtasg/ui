@@ -5,6 +5,7 @@ import {
     Button,
     ConfirmDialog,
     CopyField,
+    DataGrid,
     DataTable,
     EmptyState,
     FileUpload,
@@ -281,6 +282,60 @@ export default function SaasPrimitivesDemoPage() {
                     <Timeline items={timelineItems} ariaLabel="Workspace activity" />
                 </section>
             </div>
+
+            <section
+                aria-label="SaaS Data Grid"
+                className="rounded-xl border border-neutral-200 bg-white p-5 shadow-subtle"
+            >
+                <div className="mb-4">
+                    <h2 className="text-lg font-bold text-neutral-900">DataGrid</h2>
+                    <p className="text-sm text-neutral-600">
+                        Search, per-column filters, column visibility, pinned columns, selection
+                        with bulk actions, density modes, and pagination.
+                    </p>
+                </div>
+                <DataGrid
+                    data={workspaces}
+                    rowKey="id"
+                    selectable
+                    bulkActions={[
+                        {
+                            id: "export",
+                            label: "Export selected",
+                            onAction: (_rows, ids) =>
+                                setConfirmation(`Exported ${ids.length} workspace(s).`),
+                        },
+                    ]}
+                    columns={[
+                        { key: "name", header: "Workspace", sortable: true, pinned: "start" },
+                        {
+                            key: "plan",
+                            header: "Plan",
+                            sortable: true,
+                            filter: {
+                                type: "select",
+                                options: [
+                                    { label: "Starter", value: "Starter" },
+                                    { label: "Team", value: "Team" },
+                                    { label: "Scale", value: "Scale" },
+                                ],
+                            },
+                        },
+                        {
+                            key: "status",
+                            header: "Status",
+                            sortable: true,
+                            cell: (row) => (
+                                <Badge variant={row.status === "Active" ? "success" : "warning"}>
+                                    {row.status}
+                                </Badge>
+                            ),
+                        },
+                        { key: "seats", header: "Seats", sortable: true, align: "end" },
+                        { key: "mrr", header: "MRR", align: "end" },
+                    ]}
+                />
+            </section>
 
             <div className="grid gap-6 lg:grid-cols-2">
                 <section aria-label="Empty state example">
