@@ -27,6 +27,11 @@
       "description": "Subscription pricing, subscription status, usage metering, invoices, payment methods, checkout summaries, and Stripe action/status handling."
     },
     {
+      "id": "auth",
+      "label": "Auth and account",
+      "description": "Authentication forms, OTP verification, OAuth/passkey actions, API keys management, team member administration, and onboarding checklists."
+    },
+    {
       "id": "forms",
       "label": "Forms and validation",
       "description": "Composable accessible form primitives, submission controls, the contact form composition, and validation helpers."
@@ -11015,6 +11020,724 @@
       "storyTitle": "Billing/UsageMeter",
       "storyId": "billing-usagemeter--docs",
       "storyFile": "billing/UsageMeter.stories.tsx"
+    },
+    {
+      "key": "ApiKeysPanel",
+      "docName": "ApiKeysPanel",
+      "category": "auth",
+      "status": "stable",
+      "description": "Composable API keys management panel combining `CopyField`, `DataTable`, `ConfirmDialog`, and `CodeBlock`.",
+      "example": null,
+      "exports": [
+        {
+          "name": "ApiKeysPanel",
+          "kind": "component",
+          "description": "Composable API keys management panel combining `CopyField`, `DataTable`, `ConfirmDialog`, and `CodeBlock`."
+        }
+      ],
+      "types": [
+        {
+          "name": "ApiKeyItem",
+          "description": null
+        },
+        {
+          "name": "ApiKeysPanelProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "ApiKeysPanel",
+          "props": [
+            {
+              "name": "keys",
+              "type": "ApiKeyItem[]",
+              "required": true,
+              "description": "Existing API keys to display."
+            },
+            {
+              "name": "newlyCreatedSecret",
+              "type": "string | null",
+              "required": false,
+              "description": "Newly created full secret value shown once with a masked CopyField."
+            },
+            {
+              "name": "exampleCode",
+              "type": "string",
+              "required": false,
+              "description": "Optional usage snippet rendered below the table."
+            },
+            {
+              "name": "onCreateKey",
+              "type": "(() => void | Promise<void>)",
+              "required": false,
+              "description": "Callback invoked when the user requests creating a new key."
+            },
+            {
+              "name": "onRotateKey",
+              "type": "((keyId: string) => void | Promise<void>)",
+              "required": false,
+              "description": "Callback invoked when the user rotates a key."
+            },
+            {
+              "name": "onRevokeKey",
+              "type": "((keyId: string) => void | Promise<void>)",
+              "required": false,
+              "description": "Callback invoked when the user confirms revoking a key."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Auth/Overview",
+      "storyId": "auth-overview--docs",
+      "storyFile": "auth/Auth.stories.tsx"
+    },
+    {
+      "key": "AuthForms",
+      "docName": "AuthForms",
+      "category": "auth",
+      "status": "stable",
+      "description": "Accessible sign-in form with `autocomplete=\"email\"` and `\"current-password\"`, built-in client validation, loading state, and `role=\"alert\"` error feedback.",
+      "example": null,
+      "exports": [
+        {
+          "name": "SignInForm",
+          "kind": "component",
+          "description": "Accessible sign-in form with `autocomplete=\"email\"` and `\"current-password\"`, built-in client validation, loading state, and `role=\"alert\"` error feedback."
+        },
+        {
+          "name": "SignUpForm",
+          "kind": "component",
+          "description": "Accessible sign-up form with `autocomplete=\"name\"`, `\"email\"`, and `\"new-password\"`."
+        },
+        {
+          "name": "ForgotPasswordForm",
+          "kind": "component",
+          "description": "Accessible password-reset request form."
+        },
+        {
+          "name": "ResetPasswordForm",
+          "kind": "component",
+          "description": "Accessible password reset form with confirmation matching."
+        },
+        {
+          "name": "MagicLinkForm",
+          "kind": "component",
+          "description": "Accessible passwordless magic-link sign-in form."
+        }
+      ],
+      "types": [
+        {
+          "name": "ForgotPasswordFormProps",
+          "description": null
+        },
+        {
+          "name": "MagicLinkFormProps",
+          "description": null
+        },
+        {
+          "name": "ResetPasswordFormProps",
+          "description": null
+        },
+        {
+          "name": "SignInFormProps",
+          "description": null
+        },
+        {
+          "name": "SignInFormValues",
+          "description": null
+        },
+        {
+          "name": "SignUpFormProps",
+          "description": null
+        },
+        {
+          "name": "SignUpFormValues",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "SignInForm",
+          "props": [
+            {
+              "name": "onSubmit",
+              "type": "(values: SignInFormValues) => void | Promise<void>",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "providersSlot",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional slot for OAuthButtons / PasskeyButton above or below the form."
+            },
+            {
+              "name": "footer",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional footer slot (e.g., \"Forgot password?\" or \"Create account\" links)."
+            },
+            {
+              "name": "submitLabel",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        },
+        {
+          "name": "SignUpForm",
+          "props": [
+            {
+              "name": "onSubmit",
+              "type": "(values: SignUpFormValues) => void | Promise<void>",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "minPasswordLength",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "providersSlot",
+              "type": "ReactNode",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "footer",
+              "type": "ReactNode",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "submitLabel",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        },
+        {
+          "name": "ForgotPasswordForm",
+          "props": [
+            {
+              "name": "onSubmit",
+              "type": "(email: string) => void | Promise<void>",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "submitLabel",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "successMessage",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        },
+        {
+          "name": "ResetPasswordForm",
+          "props": [
+            {
+              "name": "onSubmit",
+              "type": "(password: string) => void | Promise<void>",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "minPasswordLength",
+              "type": "number",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "submitLabel",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        },
+        {
+          "name": "MagicLinkForm",
+          "props": [
+            {
+              "name": "onSubmit",
+              "type": "(email: string) => void | Promise<void>",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "submitLabel",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "successMessage",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Auth/Overview",
+      "storyId": "auth-overview--docs",
+      "storyFile": "auth/Auth.stories.tsx"
+    },
+    {
+      "key": "OAuthButtons",
+      "docName": "OAuthButtons",
+      "category": "auth",
+      "status": "stable",
+      "description": "Accessible OAuth/SSO provider button group with loading and error feedback.",
+      "example": null,
+      "exports": [
+        {
+          "name": "OAuthButtons",
+          "kind": "component",
+          "description": "Accessible OAuth/SSO provider button group with loading and error feedback."
+        },
+        {
+          "name": "PasskeyButton",
+          "kind": "component",
+          "description": "Passkey / WebAuthn-ready action button."
+        }
+      ],
+      "types": [
+        {
+          "name": "OAuthButtonsProps",
+          "description": null
+        },
+        {
+          "name": "OAuthProviderOption",
+          "description": null
+        },
+        {
+          "name": "PasskeyButtonProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "OAuthButtons",
+          "props": [
+            {
+              "name": "providers",
+              "type": "OAuthProviderOption[]",
+              "required": true,
+              "description": "Provider definitions to render."
+            },
+            {
+              "name": "onProviderSelect",
+              "type": "(providerId: string) => void | Promise<void>",
+              "required": true,
+              "description": "Called when a user clicks a provider button."
+            },
+            {
+              "name": "loadingProviderId",
+              "type": "string | null",
+              "required": false,
+              "description": "ID of a provider currently in a loading state."
+            },
+            {
+              "name": "error",
+              "type": "string | null",
+              "required": false,
+              "description": "Optional error message shown above the buttons."
+            },
+            {
+              "name": "layout",
+              "type": "\"grid\" | \"stack\"",
+              "required": false,
+              "description": "Layout direction of provider buttons."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": "Optional className on the container."
+            }
+          ],
+          "inheritsDomAttributes": false
+        },
+        {
+          "name": "PasskeyButton",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onClick",
+              "type": "() => void | Promise<void>",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Auth/Overview",
+      "storyId": "auth-overview--docs",
+      "storyFile": "auth/Auth.stories.tsx"
+    },
+    {
+      "key": "OnboardingChecklist",
+      "docName": "OnboardingChecklist",
+      "category": "auth",
+      "status": "stable",
+      "description": "Interactive onboarding checklist built on `Progress` with completable tasks, optional task actions, dismiss button, and completion feedback.",
+      "example": null,
+      "exports": [
+        {
+          "name": "OnboardingChecklist",
+          "kind": "component",
+          "description": "Interactive onboarding checklist built on `Progress` with completable tasks, optional task actions, dismiss button, and completion feedback."
+        }
+      ],
+      "types": [
+        {
+          "name": "OnboardingChecklistProps",
+          "description": null
+        },
+        {
+          "name": "OnboardingTask",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "OnboardingChecklist",
+          "props": [
+            {
+              "name": "title",
+              "type": "string",
+              "required": false,
+              "description": "Heading shown at the top of the checklist."
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": false,
+              "description": "Optional short subtitle."
+            },
+            {
+              "name": "tasks",
+              "type": "OnboardingTask[]",
+              "required": true,
+              "description": "Onboarding tasks."
+            },
+            {
+              "name": "onToggleTask",
+              "type": "((taskId: string, completed: boolean) => void)",
+              "required": false,
+              "description": "Called when a user toggles a task's completed state."
+            },
+            {
+              "name": "onDismiss",
+              "type": "(() => void)",
+              "required": false,
+              "description": "Optional dismiss/skip callback."
+            },
+            {
+              "name": "completedMessage",
+              "type": "string",
+              "required": false,
+              "description": "Message displayed when all tasks are complete."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Auth/Overview",
+      "storyId": "auth-overview--docs",
+      "storyFile": "auth/Auth.stories.tsx"
+    },
+    {
+      "key": "OtpInput",
+      "docName": "OtpInput",
+      "category": "auth",
+      "status": "stable",
+      "description": "Accessible, paste-friendly, keyboard-navigable one-time passcode (OTP) input with `autoComplete=\"one-time-code\"` and Arrow/Backspace navigation.",
+      "example": null,
+      "exports": [
+        {
+          "name": "OtpInput",
+          "kind": "component",
+          "description": "Accessible, paste-friendly, keyboard-navigable one-time passcode (OTP) input with `autoComplete=\"one-time-code\"` and Arrow/Backspace navigation."
+        }
+      ],
+      "types": [
+        {
+          "name": "OtpInputProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "OtpInput",
+          "props": [
+            {
+              "name": "length",
+              "type": "number",
+              "required": false,
+              "description": "Number of verification code digits/characters. Defaults to 6."
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": false,
+              "description": "Controlled value string."
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "required": false,
+              "description": "Initial value when uncontrolled."
+            },
+            {
+              "name": "onChange",
+              "type": "((value: string) => void)",
+              "required": false,
+              "description": "Called whenever the OTP value changes."
+            },
+            {
+              "name": "onComplete",
+              "type": "((value: string) => void)",
+              "required": false,
+              "description": "Called when all `length` slots are filled."
+            },
+            {
+              "name": "type",
+              "type": "\"numeric\" | \"alphanumeric\"",
+              "required": false,
+              "description": "Input mode: `\"numeric\"` restricts to 0-9; `\"alphanumeric\"` allows A-Z/0-9."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "Disables all inputs."
+            },
+            {
+              "name": "invalid",
+              "type": "boolean",
+              "required": false,
+              "description": "Marks the group invalid for styling and aria-invalid."
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible label for the OTP input group."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": "Optional className on the outer group wrapper."
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Auth/Overview",
+      "storyId": "auth-overview--docs",
+      "storyFile": "auth/Auth.stories.tsx"
+    },
+    {
+      "key": "TeamMembersTable",
+      "docName": "TeamMembersTable",
+      "category": "auth",
+      "status": "stable",
+      "description": "Team members & roles administration table combining `DataTable`, `Avatar`, `Badge`, `InviteMemberDialog`, and destructive removal `ConfirmDialog`.",
+      "example": null,
+      "exports": [
+        {
+          "name": "TeamMembersTable",
+          "kind": "component",
+          "description": "Team members & roles administration table combining `DataTable`, `Avatar`, `Badge`, `InviteMemberDialog`, and destructive removal `ConfirmDialog`."
+        },
+        {
+          "name": "InviteMemberDialog",
+          "kind": "component",
+          "description": "Accessible dialog for inviting a new team member with email and role selection."
+        }
+      ],
+      "types": [
+        {
+          "name": "InviteMemberDialogProps",
+          "description": null
+        },
+        {
+          "name": "TeamMember",
+          "description": null
+        },
+        {
+          "name": "TeamMemberStatus",
+          "description": null
+        },
+        {
+          "name": "TeamMembersTableProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "TeamMembersTable",
+          "props": [
+            {
+              "name": "members",
+              "type": "TeamMember[]",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "roles",
+              "type": "string[]",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onRoleChange",
+              "type": "((memberId: string, role: string) => void | Promise<void>)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onRemoveMember",
+              "type": "((memberId: string) => void | Promise<void>)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onInviteMember",
+              "type": "((payload: { email: string; role: string; }) => void | Promise<void>)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        },
+        {
+          "name": "InviteMemberDialog",
+          "props": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "onOpenChange",
+              "type": "(open: boolean) => void",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "roles",
+              "type": "string[]",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onInvite",
+              "type": "(payload: { email: string; role: string; }) => void | Promise<void>",
+              "required": true,
+              "description": ""
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Auth/Overview",
+      "storyId": "auth-overview--docs",
+      "storyFile": "auth/Auth.stories.tsx"
     },
     {
       "key": "ContactForm",

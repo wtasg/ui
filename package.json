@@ -142,6 +142,26 @@
                 "default": "./dist/billing/*.cjs"
             }
         },
+        "./auth": {
+            "import": {
+                "types": "./dist/auth/index.d.ts",
+                "default": "./dist/auth/index.js"
+            },
+            "require": {
+                "types": "./dist/auth/index.d.cts",
+                "default": "./dist/auth/index.cjs"
+            }
+        },
+        "./auth/*": {
+            "import": {
+                "types": "./dist/auth/*.d.ts",
+                "default": "./dist/auth/*.js"
+            },
+            "require": {
+                "types": "./dist/auth/*.d.cts",
+                "default": "./dist/auth/*.cjs"
+            }
+        },
         "./forms": {
             "import": {
                 "types": "./dist/forms/index.d.ts",

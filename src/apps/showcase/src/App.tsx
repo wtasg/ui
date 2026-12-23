@@ -2,6 +2,7 @@ import * as React from "react";
 import catalogJson from "../../../../docs/catalog.json";
 
 const AppShellDemoPage = React.lazy(() => import("./AppShellDemoPage"));
+const AuthDemoPage = React.lazy(() => import("./AuthDemoPage"));
 const BillingDemoPage = React.lazy(() => import("./BillingDemoPage"));
 const OfferingComparisonDemoPage = React.lazy(() => import("./OfferingComparisonDemoPage"));
 const PanelsDemoPage = React.lazy(() => import("./PanelsDemoPage"));
@@ -69,7 +70,8 @@ type Route =
     | { page: "saas" }
     | { page: "billing" }
     | { page: "workspace" }
-    | { page: "app-shell" };
+    | { page: "app-shell" }
+    | { page: "auth" };
 
 const catalog = catalogJson as Catalog;
 const categoryById = new Map(catalog.categories.map((category) => [category.id, category]));
@@ -124,6 +126,9 @@ export function parseRoute(hash: string): Route {
     }
     if (segments[0] === "app-shell") {
         return { page: "app-shell" };
+    }
+    if (segments[0] === "auth") {
+        return { page: "auth" };
     }
     if (segments[0] === "category" && segments[1]) {
         return { page: "category", category: segments[1], query };
@@ -399,6 +404,12 @@ export function Example() {
                         className="rounded-lg border border-primary-200 bg-primary-50 px-5 py-2.5 text-sm font-semibold text-primary-700 transition hover:bg-primary-100"
                     >
                         App shell demo
+                    </a>
+                    <a
+                        href="#/auth"
+                        className="rounded-lg border border-primary-200 bg-primary-50 px-5 py-2.5 text-sm font-semibold text-primary-700 transition hover:bg-primary-100"
+                    >
+                        Auth demo
                     </a>
                 </div>
 
@@ -1014,6 +1025,17 @@ export default function App() {
                         }
                     >
                         <AppShellDemoPage />
+                    </React.Suspense>
+                )}
+                {route.page === "auth" && (
+                    <React.Suspense
+                        fallback={
+                            <div className="py-12 text-center text-sm text-neutral-500">
+                                Loading auth demo...
+                            </div>
+                        }
+                    >
+                        <AuthDemoPage />
                     </React.Suspense>
                 )}
                 {(route.page === "panels" || route.page === "features") && (
