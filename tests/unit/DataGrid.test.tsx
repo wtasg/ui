@@ -273,7 +273,7 @@ describe("DataGrid", () => {
         }
         const events: EventRow[] = [
             { id: "e1", name: "Alpha", role: "Admin", createdAt: "2026-01-10" },
-            { id: "e2", name: "Beta", role: "Editor", createdAt: "2026-05-15" },
+            { id: "e2", name: "Beta", role: "Editor", createdAt: "2026-06-01T14:30:00Z" },
             { id: "e3", name: "Gamma", role: "Viewer", createdAt: "2026-11-20" },
         ];
         const eventCols: DataGridColumn<EventRow>[] = [

@@ -477,8 +477,14 @@ function DataGrid<Row>({
                             if (!Number.isNaN(startTime) && rowTime < startTime) return false;
                         }
                         if (endRaw) {
-                            const endTime = Date.parse(endRaw);
-                            if (!Number.isNaN(endTime) && rowTime > endTime) return false;
+                            const parsedEnd = Date.parse(endRaw);
+                            if (!Number.isNaN(parsedEnd)) {
+                                // Make bare YYYY-MM-DD end dates inclusive of the entire day.
+                                const endTime = /^\d{4}-\d{2}-\d{2}$/.test(endRaw.trim())
+                                    ? parsedEnd + 86_399_999
+                                    : parsedEnd;
+                                if (rowTime > endTime) return false;
+                            }
                         }
                     } else if (!cellText.includes(expected)) {
                         return false;
