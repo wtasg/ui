@@ -16,6 +16,9 @@ import {
     SignInForm,
     SignUpForm,
     TeamMembersTable,
+    createSignInZodSchema,
+    createSignUpZodSchema,
+    isValidAuthEmail,
     type OnboardingTask,
 } from "@repo/ui";
 
@@ -167,7 +170,9 @@ export const AccountAndOnboarding: Story = {
                 onCreateKey={() => {
                     throw new Error("Simulated create error");
                 }}
-                onRotateKey={() => undefined}
+                onRotateKey={() => {
+                    throw new Error("Simulated rotate error");
+                }}
                 onRevokeKey={() => undefined}
             />
             <TeamMembersTable
@@ -196,9 +201,11 @@ export const AccountAndOnboarding: Story = {
     ),
     play: async ({ canvasElement }) => {
         const canvas = within(canvasElement);
-        // Exercise async error feedback on ApiKeysPanel
+        // Exercise async create & rotate error feedback on ApiKeysPanel
         await userEvent.click(canvas.getByRole("button", { name: "Create key" }));
         await expect(canvas.getByText("Simulated create error")).toBeVisible();
+        await userEvent.click(canvas.getByRole("button", { name: "Rotate Production" }));
+        await expect(canvas.getByText("Simulated rotate error")).toBeVisible();
 
         // Exercise revoke confirmation dialog on ApiKeysPanel
         await userEvent.click(canvas.getByRole("button", { name: "Revoke Production" }));
@@ -213,5 +220,30 @@ export const AccountAndOnboarding: Story = {
         // Exercise opening InviteMemberDialog
         await userEvent.click(canvas.getByRole("button", { name: "Invite member" }));
         await expect(body.getByRole("dialog")).toBeVisible();
+    },
+};
+
+export const ValidationHelpers: Story = {
+    parameters: { status: componentMeta.status["auth.validation"] },
+    render: () => {
+        const signInValid = createSignInZodSchema().safeParse({
+            email: "ada@example.com",
+            password: "secret",
+        }).success;
+        const signUpValid = createSignUpZodSchema(6).safeParse({
+            name: "Ada",
+            email: "ada@example.com",
+            password: "secret",
+        }).success;
+        return (
+            <div className="space-y-1 font-mono text-xs">
+                <div>
+                    isValidAuthEmail(&quot;ada@example.com&quot;) ={" "}
+                    {String(isValidAuthEmail("ada@example.com"))}
+                </div>
+                <div>createSignInZodSchema valid = {String(signInValid)}</div>
+                <div>createSignUpZodSchema valid = {String(signUpValid)}</div>
+            </div>
+        );
     },
 };

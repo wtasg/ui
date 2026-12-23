@@ -11100,6 +11100,36 @@
       "storyFile": "auth/Auth.stories.tsx"
     },
     {
+      "key": "auth.validation",
+      "docName": "auth.validation",
+      "category": "auth",
+      "status": "stable",
+      "description": "Lightweight email validator with zero runtime Zod dependency.",
+      "example": null,
+      "exports": [
+        {
+          "name": "isValidAuthEmail",
+          "kind": "utility",
+          "description": "Lightweight email validator with zero runtime Zod dependency."
+        },
+        {
+          "name": "createSignInZodSchema",
+          "kind": "utility",
+          "description": "Lazily construct a Zod schema for sign-in forms. Keeps `zod` out of module evaluation until explicitly called."
+        },
+        {
+          "name": "createSignUpZodSchema",
+          "kind": "utility",
+          "description": "Lazily construct a Zod schema for sign-up forms."
+        }
+      ],
+      "types": [],
+      "props": [],
+      "storyTitle": "Auth/Overview",
+      "storyId": "auth-overview--docs",
+      "storyFile": "auth/Auth.stories.tsx"
+    },
+    {
       "key": "AuthForms",
       "docName": "AuthForms",
       "category": "auth",

@@ -121,7 +121,8 @@
         "AuthForms": "stable",
         "ApiKeysPanel": "stable",
         "TeamMembersTable": "stable",
-        "OnboardingChecklist": "stable"
+        "OnboardingChecklist": "stable",
+        "auth.validation": "stable"
     },
     "descriptions": {
         "Button": "Button component for triggering actions or navigating to links, with priorities, shapes, sizes, icons, and loading states.",
