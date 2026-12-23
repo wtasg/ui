@@ -181,4 +181,38 @@ describe("AppShell and createAppCommandItems", () => {
         fireEvent.keyDown(window, { key: "k", ctrlKey: true });
         expect(screen.getByRole("combobox", { name: "Command palette" })).toBeTruthy();
     });
+
+    it("runs both onSelect and onNavigate when a nav item has both", () => {
+        const onSelect = vi.fn();
+        const onNavigate = vi.fn();
+        const commands = createAppCommandItems({
+            navGroups: [
+                {
+                    id: "both",
+                    items: [{ id: "docs", label: "Docs", href: "/docs", onSelect }],
+                },
+            ],
+            onNavigate,
+        });
+
+        commands[0]?.onSelect?.();
+        expect(onSelect).toHaveBeenCalledTimes(1);
+        expect(onNavigate).toHaveBeenCalledWith("/docs");
+    });
+
+    it("unmounts desktop aside when inspector drawer opens and hides inspector-only header at xl+", () => {
+        render(
+            <AppShell inspector={<div data-testid="inspector-content">Inspector Body</div>}>
+                <p>Main</p>
+            </AppShell>,
+        );
+
+        const header = screen.getByRole("banner");
+        expect(header.className).toContain("xl:hidden");
+        expect(screen.getAllByTestId("inspector-content")).toHaveLength(1);
+
+        fireEvent.click(screen.getByRole("button", { name: "Toggle Inspector" }));
+        expect(screen.queryByRole("complementary", { name: "Inspector" })).toBeNull();
+        expect(screen.getAllByTestId("inspector-content")).toHaveLength(1);
+    });
 });
