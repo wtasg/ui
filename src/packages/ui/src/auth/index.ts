@@ -34,3 +34,4 @@ export {
     type OnboardingChecklistProps,
     type OnboardingTask,
 } from "./OnboardingChecklist";
+export { isValidAuthEmail, createSignInZodSchema, createSignUpZodSchema } from "./auth.validation";
