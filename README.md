@@ -95,7 +95,7 @@ import { ContactForm } from "@wtasnorg/ui/forms/ContactForm";
 Package exports cover:
 
 - `@wtasnorg/ui` — the root ESM/CommonJS entry and every public component, hook, utility, and type.
-- `@wtasnorg/ui/<category>` — category barrels at `@wtasnorg/ui/primitives`, `@wtasnorg/ui/components`, `@wtasnorg/ui/layouts`, `@wtasnorg/ui/features`, `@wtasnorg/ui/billing`, `@wtasnorg/ui/forms`, `@wtasnorg/ui/theming`, `@wtasnorg/ui/icons`, `@wtasnorg/ui/hooks`, and `@wtasnorg/ui/utils`.
+- `@wtasnorg/ui/<category>` — category barrels at `@wtasnorg/ui/primitives`, `@wtasnorg/ui/components`, `@wtasnorg/ui/layouts`, `@wtasnorg/ui/features`, `@wtasnorg/ui/billing`, `@wtasnorg/ui/auth`, `@wtasnorg/ui/forms`, `@wtasnorg/ui/theming`, `@wtasnorg/ui/icons`, `@wtasnorg/ui/hooks`, and `@wtasnorg/ui/utils`.
 - `@wtasnorg/ui/<category>/<Module>` — per-module subpaths such as `@wtasnorg/ui/primitives/Button` or `@wtasnorg/ui/forms/form.validation`.
 - `@wtasnorg/ui/styles.css` — the compiled Tailwind CSS v4 stylesheet and design tokens.
 - `@wtasnorg/ui/package.json` — package metadata for tooling.

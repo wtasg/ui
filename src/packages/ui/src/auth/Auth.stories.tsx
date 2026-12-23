@@ -1,8 +1,10 @@
+import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 import componentMeta from "../component-meta.json";
 import {
     ApiKeysPanel,
+    Button,
     ForgotPasswordForm,
     InviteMemberDialog,
     MagicLinkForm,
@@ -14,6 +16,7 @@ import {
     SignInForm,
     SignUpForm,
     TeamMembersTable,
+    type OnboardingTask,
 } from "@repo/ui";
 
 const meta = {
@@ -78,9 +81,63 @@ export const VerificationOtp: Story = {
     render: () => (
         <div className="space-y-2 p-4">
             <p className="text-sm font-medium">Enter 6-digit code</p>
-            <OtpInput length={6} />
+            <OtpInput length={6} defaultValue="123456" />
         </div>
     ),
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        const digit1 = canvas.getByLabelText("Verification code digit 1 of 6");
+        await userEvent.clear(digit1);
+        await userEvent.type(digit1, "9");
+        await expect(digit1).toHaveValue("9");
+    },
+};
+
+function InteractiveOnboarding() {
+    const [tasks, setTasks] = React.useState<OnboardingTask[]>([
+        { id: "1", title: "Verify email", completed: true },
+        {
+            id: "2",
+            title: "Create API key",
+            completed: false,
+            actionLabel: "Create",
+            onAction: () => undefined,
+        },
+    ]);
+    return (
+        <OnboardingChecklist
+            tasks={tasks}
+            onToggleTask={(id, completed) =>
+                setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, completed } : t)))
+            }
+            onDismiss={() => undefined}
+        />
+    );
+}
+
+function InviteDialogDemo() {
+    const [open, setOpen] = React.useState(false);
+    return (
+        <div className="p-4">
+            <Button size="sm" onClick={() => setOpen(true)}>
+                Open invite dialog
+            </Button>
+            <InviteMemberDialog open={open} onOpenChange={setOpen} onInvite={() => undefined} />
+        </div>
+    );
+}
+
+export const InviteDialog: Story = {
+    parameters: { status: componentMeta.status.TeamMembersTable },
+    render: () => <InviteDialogDemo />,
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        await userEvent.click(canvas.getByRole("button", { name: "Open invite dialog" }));
+        const body = within(canvasElement.ownerDocument.body);
+        await expect(body.getByRole("dialog")).toBeVisible();
+        await userEvent.click(body.getByRole("button", { name: "Send invite" }));
+        await expect(body.getByRole("alert")).toBeVisible();
+    },
 };
 
 export const AccountAndOnboarding: Story = {
@@ -100,7 +157,9 @@ export const AccountAndOnboarding: Story = {
                 ]}
                 newlyCreatedSecret="sk_live_example_123456"
                 exampleCode='curl -H "Authorization: Bearer $API_KEY" https://api.example.com/v1/me'
-                onCreateKey={() => undefined}
+                onCreateKey={() => {
+                    throw new Error("Simulated create error");
+                }}
                 onRotateKey={() => undefined}
                 onRevokeKey={() => undefined}
             />
@@ -125,26 +184,22 @@ export const AccountAndOnboarding: Story = {
                 onRemoveMember={() => undefined}
                 onInviteMember={() => undefined}
             />
-            <InviteMemberDialog
-                open={false}
-                onOpenChange={() => undefined}
-                onInvite={() => undefined}
-            />
-            <OnboardingChecklist
-                tasks={[
-                    { id: "1", title: "Verify email", completed: true },
-                    {
-                        id: "2",
-                        title: "Create API key",
-                        completed: false,
-                        actionLabel: "Create",
-                        onAction: () => undefined,
-                    },
-                    { id: "3", title: "Invite teammates", completed: false },
-                ]}
-                onToggleTask={() => undefined}
-                onDismiss={() => undefined}
-            />
+            <InteractiveOnboarding />
         </div>
     ),
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        // Exercise async error feedback on ApiKeysPanel
+        await userEvent.click(canvas.getByRole("button", { name: "Create key" }));
+        await expect(canvas.getByText("Simulated create error")).toBeVisible();
+
+        // Exercise interactive onboarding completion
+        await userEvent.click(canvas.getByRole("button", { name: "Create API key" }));
+        await expect(canvas.getByText(/All set!/i)).toBeVisible();
+
+        // Exercise opening InviteMemberDialog
+        await userEvent.click(canvas.getByRole("button", { name: "Invite member" }));
+        const body = within(canvasElement.ownerDocument.body);
+        await expect(body.getByRole("dialog")).toBeVisible();
+    },
 };

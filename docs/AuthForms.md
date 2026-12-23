@@ -34,6 +34,7 @@ Accessible sign-in form with \`autocomplete="email"\` and \`"current-password"\`
 | `onSubmit` | `(email: string) => void \| Promise<void>` | Yes | — |
 | `submitLabel` | `string` | No | — |
 | `successMessage` | `string` | No | — |
+| `fallbackErrorMessage` | `string` | No | — |
 | `className` | `string` | No | — |
 
 ### `ResetPasswordForm`
