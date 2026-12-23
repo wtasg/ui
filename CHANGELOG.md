@@ -8,6 +8,25 @@ the versioning policy and release checklist.
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-24
+
+### Added
+
+- **`DataGrid` filter slots and `getRowId` alias** (#69, #79): added `multi-select` (reusing
+  `MultiSelect`), inclusive `date-range` (`start..end`), and `custom` (`renderFilter`) column
+  filter slots, plus the `getRowId` alias alongside `rowKey`.
+- **Lazy auth Zod validation helpers** (#74, #80): added `auth.validation` (`isValidAuthEmail`,
+  `createSignInZodSchema`, `createSignUpZodSchema`) using dynamic `import("zod")` so `zod` remains
+  a strictly optional peer dependency, plus expanded Storybook `play` coverage for `ApiKeysPanel`
+  rotate errors.
+
+### Fixed
+
+- **`Button` inline icons alignment** (#81): updated the `Button` children wrapper to
+  `inline-flex items-center justify-center gap-1.5 whitespace-nowrap [&>svg]:shrink-0` so icons
+  passed inside `children` stay horizontally aligned to the left of the label instead of stacking
+  above it.
+
 ## [0.8.0] - 2026-12-23
 
 ### Added
