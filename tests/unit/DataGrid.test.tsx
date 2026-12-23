@@ -263,4 +263,75 @@ describe("DataGrid", () => {
             [expect.objectContaining({ id: "u3" })],
         );
     });
+
+    it("supports multi-select, date-range, custom filter slots, and getRowId alias", () => {
+        interface EventRow {
+            id: string;
+            name: string;
+            role: string;
+            createdAt: string;
+        }
+        const events: EventRow[] = [
+            { id: "e1", name: "Alpha", role: "Admin", createdAt: "2026-01-10" },
+            { id: "e2", name: "Beta", role: "Editor", createdAt: "2026-05-15" },
+            { id: "e3", name: "Gamma", role: "Viewer", createdAt: "2026-11-20" },
+        ];
+        const eventCols: DataGridColumn<EventRow>[] = [
+            {
+                key: "name",
+                header: "Name",
+                filter: {
+                    type: "custom",
+                    renderFilter: ({ value, onChange }) => (
+                        <input
+                            aria-label="Custom name filter"
+                            value={value}
+                            onChange={(e) => onChange(e.target.value)}
+                        />
+                    ),
+                },
+            },
+            {
+                key: "role",
+                header: "Role",
+                filter: {
+                    type: "multi-select",
+                    options: [
+                        { label: "Admin", value: "Admin" },
+                        { label: "Editor", value: "Editor" },
+                        { label: "Viewer", value: "Viewer" },
+                    ],
+                },
+            },
+            {
+                key: "createdAt",
+                header: "Created",
+                filter: { type: "date-range" },
+            },
+        ];
+
+        render(
+            <DataGrid
+                columns={eventCols}
+                data={events}
+                rowKey="id"
+                getRowId={(r) => `gid-${r.id}`}
+                defaultState={{
+                    filters: { role: "Admin,Editor", createdAt: "2026-01-01..2026-06-01" },
+                }}
+                selectable
+            />,
+        );
+
+        expect(screen.getByText("Alpha")).toBeTruthy();
+        expect(screen.getByText("Beta")).toBeTruthy();
+        expect(screen.queryByText("Gamma")).toBeNull();
+        expect(screen.getByRole("checkbox", { name: "Select row gid-e1" })).toBeTruthy();
+
+        fireEvent.change(screen.getByLabelText("Custom name filter"), {
+            target: { value: "Alpha" },
+        });
+        expect(screen.getByText("Alpha")).toBeTruthy();
+        expect(screen.queryByText("Beta")).toBeNull();
+    });
 });

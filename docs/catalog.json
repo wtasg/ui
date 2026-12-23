@@ -1234,6 +1234,12 @@
               "description": "Stable row key accessor or property name. In `manual` (server-side) mode, prefer deriving IDs from stable row fields rather than the array index so keys stay unique across pages."
             },
             {
+              "name": "getRowId",
+              "type": "((row: Row, rowIndex: number) => string | number)",
+              "required": false,
+              "description": "Optional alias for function-based `rowKey` (takes precedence when provided)."
+            },
+            {
               "name": "caption",
               "type": "ReactNode",
               "required": false,

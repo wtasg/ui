@@ -18,6 +18,7 @@ import { Button } from "./Button";
 import { Badge } from "./Badge";
 import { Checkbox } from "./Checkbox";
 import { Input } from "./Input";
+import { MultiSelect } from "./MultiSelect";
 import { Pagination } from "./Pagination";
 import { EmptyState } from "./EmptyState";
 import {
@@ -40,9 +41,15 @@ export interface DataGridFilterOption {
 
 /** Per-column filter definition for {@link DataGrid}. */
 export interface DataGridColumnFilter {
-    type: "text" | "select";
+    type: "text" | "select" | "multi-select" | "date-range" | "custom";
     placeholder?: string;
     options?: DataGridFilterOption[];
+    /** Custom filter renderer invoked when `type` is `"custom"`. */
+    renderFilter?: (context: {
+        value: string;
+        onChange: (value: string) => void;
+        columnKey: string;
+    }) => React.ReactNode;
 }
 
 /** Column definition for {@link DataGrid}. */
@@ -98,6 +105,8 @@ export interface DataGridProps<Row> {
      * fields rather than the array index so keys stay unique across pages.
      */
     rowKey: keyof Row | ((row: Row, rowIndex: number) => string | number);
+    /** Optional alias for function-based `rowKey` (takes precedence when provided). */
+    getRowId?: (row: Row, rowIndex: number) => string | number;
     /** Optional table caption. */
     caption?: React.ReactNode;
     /** Controlled unified grid state (for server-side or saved-view wiring). */
@@ -218,6 +227,7 @@ function DataGrid<Row>({
     columns,
     data,
     rowKey,
+    getRowId,
     caption,
     state: controlledState,
     defaultState,
@@ -341,6 +351,9 @@ function DataGrid<Row>({
     const resolveRowId = React.useCallback(
         (row: Row, fallbackIndex: number): string => {
             const stableIndex = originalIndexMap.get(row) ?? fallbackIndex;
+            if (getRowId) {
+                return String(getRowId(row, stableIndex));
+            }
             if (typeof rowKey === "function") {
                 return String(rowKey(row, stableIndex));
             }
@@ -349,7 +362,7 @@ function DataGrid<Row>({
                 ? String(value)
                 : String(stableIndex);
         },
-        [originalIndexMap, rowKey],
+        [getRowId, originalIndexMap, rowKey],
     );
 
     const visibleColumns = React.useMemo(
@@ -448,6 +461,25 @@ function DataGrid<Row>({
                     const expected = filterVal.trim().toLowerCase();
                     if (col.filter?.type === "select") {
                         if (cellText !== expected) return false;
+                    } else if (col.filter?.type === "multi-select") {
+                        const selected = expected
+                            .split(",")
+                            .map((s) => s.trim())
+                            .filter(Boolean);
+                        if (selected.length > 0 && !selected.includes(cellText)) return false;
+                    } else if (col.filter?.type === "date-range") {
+                        const [startRaw = "", endRaw = ""] = filterVal.split("..");
+                        const rowTime =
+                            raw instanceof Date ? raw.getTime() : Date.parse(String(raw ?? ""));
+                        if (Number.isNaN(rowTime)) return false;
+                        if (startRaw) {
+                            const startTime = Date.parse(startRaw);
+                            if (!Number.isNaN(startTime) && rowTime < startTime) return false;
+                        }
+                        if (endRaw) {
+                            const endTime = Date.parse(endRaw);
+                            if (!Number.isNaN(endTime) && rowTime > endTime) return false;
+                        }
                     } else if (!cellText.includes(expected)) {
                         return false;
                     }
@@ -645,6 +677,99 @@ function DataGrid<Row>({
                         const filter = col.filter!;
                         const colLabel = typeof col.header === "string" ? col.header : col.key;
                         const currentVal = activeState.filters[col.key] ?? "";
+
+                        if (filter.type === "multi-select") {
+                            const selectedValues = currentVal
+                                ? currentVal.split(",").filter(Boolean)
+                                : [];
+                            return (
+                                <div key={col.key} className="w-48">
+                                    <MultiSelect
+                                        options={filter.options ?? []}
+                                        value={selectedValues}
+                                        placeholder={filter.placeholder ?? `Filter ${colLabel}...`}
+                                        inputLabel={`Filter by ${colLabel}`}
+                                        onChange={(nextValues) => {
+                                            updateState({
+                                                filters: {
+                                                    ...activeState.filters,
+                                                    [col.key]: nextValues.join(","),
+                                                },
+                                                pagination: {
+                                                    ...activeState.pagination,
+                                                    page: 1,
+                                                },
+                                            });
+                                        }}
+                                    />
+                                </div>
+                            );
+                        }
+
+                        if (filter.type === "date-range") {
+                            const [startVal = "", endVal = ""] = currentVal.split("..");
+                            const updateRange = (nextStart: string, nextEnd: string) => {
+                                const encoded =
+                                    nextStart || nextEnd ? `${nextStart}..${nextEnd}` : "";
+                                updateState({
+                                    filters: {
+                                        ...activeState.filters,
+                                        [col.key]: encoded,
+                                    },
+                                    pagination: { ...activeState.pagination, page: 1 },
+                                });
+                            };
+                            return (
+                                <div
+                                    key={col.key}
+                                    role="group"
+                                    aria-label={`Filter by ${colLabel} date range`}
+                                    className="flex items-center gap-1"
+                                >
+                                    <input
+                                        type="date"
+                                        aria-label={`${colLabel} start date`}
+                                        value={startVal}
+                                        onChange={(event) =>
+                                            updateRange(event.target.value, endVal)
+                                        }
+                                        className="h-8 rounded-md border border-border bg-surface px-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                                    />
+                                    <span className="text-xs text-muted-foreground">–</span>
+                                    <input
+                                        type="date"
+                                        aria-label={`${colLabel} end date`}
+                                        value={endVal}
+                                        onChange={(event) =>
+                                            updateRange(startVal, event.target.value)
+                                        }
+                                        className="h-8 rounded-md border border-border bg-surface px-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                                    />
+                                </div>
+                            );
+                        }
+
+                        if (filter.type === "custom" && filter.renderFilter) {
+                            return (
+                                <React.Fragment key={col.key}>
+                                    {filter.renderFilter({
+                                        value: currentVal,
+                                        columnKey: col.key,
+                                        onChange: (nextVal) =>
+                                            updateState({
+                                                filters: {
+                                                    ...activeState.filters,
+                                                    [col.key]: nextVal,
+                                                },
+                                                pagination: {
+                                                    ...activeState.pagination,
+                                                    page: 1,
+                                                },
+                                            }),
+                                    })}
+                                </React.Fragment>
+                            );
+                        }
 
                         if (filter.type === "select") {
                             return (
