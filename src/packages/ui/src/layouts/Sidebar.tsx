@@ -7,7 +7,7 @@ import { cn } from "../utils/cn";
 import { getSafeLinkRel, sanitizeLinkHref } from "../utils/url";
 import { Badge } from "../primitives/Badge";
 import { IconButton } from "../primitives/Button";
-import { Sheet, SheetContent, SheetTitle } from "../components/Sheet";
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "../components/Sheet";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../components/Tooltip";
 
 export interface SidebarNavItem {
@@ -325,6 +325,9 @@ function Sidebar({
             <Sheet open={mobileOpen} onOpenChange={onMobileOpenChange}>
                 <SheetContent side="left" className="w-72 max-w-[85vw] p-0">
                     <SheetTitle className="sr-only">{ariaLabel}</SheetTitle>
+                    <SheetDescription className="sr-only">
+                        Navigation menu drawer
+                    </SheetDescription>
                     <SidebarNavContent
                         groups={groups}
                         collapsed={false}

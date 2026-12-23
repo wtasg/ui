@@ -6,7 +6,7 @@ import { cn } from "../utils/cn";
 import { sanitizeLinkHref } from "../utils/url";
 import { IconButton } from "../primitives/Button";
 import { CommandPalette, type CommandPaletteItem } from "../components/CommandPalette";
-import { Sheet, SheetContent, SheetTitle } from "../components/Sheet";
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "../components/Sheet";
 import type { SidebarNavGroup } from "./Sidebar";
 import type { WorkspaceOption } from "./WorkspaceSwitcher";
 
@@ -65,18 +65,18 @@ export function createAppCommandItems({
         for (const nav of group.items) {
             if (nav.disabled) continue;
             const safeHref = sanitizeLinkHref(nav.href);
-            const handleSelect =
-                nav.onSelect ??
-                (safeHref
-                    ? () => {
-                          if (onNavigate) {
-                              onNavigate(safeHref);
-                          } else if (typeof window !== "undefined") {
-                              window.location.assign(safeHref);
-                          }
-                      }
-                    : undefined);
-            if (!handleSelect) continue;
+            if (!nav.onSelect && !safeHref) continue;
+
+            const handleSelect = () => {
+                nav.onSelect?.();
+                if (safeHref) {
+                    if (onNavigate) {
+                        onNavigate(safeHref);
+                    } else if (typeof window !== "undefined") {
+                        window.location.assign(safeHref);
+                    }
+                }
+            };
 
             items.push({
                 id: `nav-${group.id}-${nav.id}`,
@@ -180,7 +180,12 @@ function AppShell({
 
             <div className="flex min-w-0 flex-1 flex-col">
                 {(header || onOpenMobileNav || inspector) && (
-                    <header className="sticky top-0 z-20 flex min-h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-surface px-4">
+                    <header
+                        className={cn(
+                            "sticky top-0 z-20 flex min-h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-surface px-4",
+                            !header && !onOpenMobileNav && "xl:hidden",
+                        )}
+                    >
                         <div className="flex min-w-0 flex-1 items-center gap-2">
                             {onOpenMobileNav && (
                                 <IconButton
@@ -215,7 +220,7 @@ function AppShell({
                     >
                         {children}
                     </main>
-                    {inspector && (
+                    {inspector && !inspectorOpen && (
                         <aside
                             aria-label={inspectorAriaLabel}
                             className="hidden w-72 shrink-0 border-s border-border bg-surface p-4 xl:block"
@@ -234,6 +239,9 @@ function AppShell({
                 <Sheet open={inspectorOpen} onOpenChange={setInspectorOpen}>
                     <SheetContent side="right" className="w-80 max-w-[85vw]">
                         <SheetTitle className="mb-3">{inspectorAriaLabel}</SheetTitle>
+                        <SheetDescription className="sr-only">
+                            {inspectorAriaLabel} panel
+                        </SheetDescription>
                         {inspector}
                     </SheetContent>
                 </Sheet>
