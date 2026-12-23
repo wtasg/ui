@@ -332,6 +332,23 @@ describe("Button system", () => {
         expect(button.querySelector("span span")).toBeNull();
     });
 
+    it("keeps icons passed as children horizontally aligned with text", () => {
+        render(
+            <Button size="xs" priority="ghost">
+                <svg aria-hidden="true" data-testid="inline-icon" />
+                Reset
+            </Button>,
+        );
+
+        const button = screen.getByRole("button", { name: "Reset" });
+        const wrapper = screen.getByTestId("inline-icon").parentElement;
+        expect(wrapper).toBeTruthy();
+        expect(wrapper?.className).toContain("inline-flex");
+        expect(wrapper?.className).toContain("items-center");
+        expect(wrapper?.className).toContain("[&>svg]:shrink-0");
+        expect(button.contains(wrapper)).toBe(true);
+    });
+
     it("supports legacy variants, sizes, and radii", () => {
         render(
             <>
