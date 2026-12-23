@@ -90,6 +90,7 @@
         "Icon": "stable",
         "form.integrations": "stable",
         "Table": "stable",
+        "DataGrid": "stable",
         "Pagination": "stable",
         "EmptyState": "stable",
         "Breadcrumbs": "stable",

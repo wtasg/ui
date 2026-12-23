@@ -58,6 +58,17 @@ export { Skeleton, skeletonVariants, type SkeletonProps } from "./Skeleton";
 export { Alert, AlertDescription, AlertTitle, alertVariants, type AlertProps } from "./Alert";
 export { Spinner, spinnerVariants, type SpinnerProps } from "./Spinner";
 export {
+    DataGrid,
+    type DataGridBulkAction,
+    type DataGridColumn,
+    type DataGridColumnFilter,
+    type DataGridDensity,
+    type DataGridFilterOption,
+    type DataGridPaginationState,
+    type DataGridProps,
+    type DataGridState,
+} from "./DataGrid";
+export {
     Table,
     TableHeader,
     TableBody,
