@@ -8,8 +8,13 @@ import {
     getExportDescription,
     getModuleDescription,
     getModuleExample,
+    getModuleImportPaths,
     getModuleStatus,
+    getPackageInfo,
 } from "./public-api.js";
+import { CATALOG_SCHEMA_VERSION } from "./catalog-schema.js";
+import { RECIPES } from "./recipes.js";
+import { loadThemeTokens } from "./tokens.js";
 
 export const CATEGORY_INFO = [
     {
@@ -247,13 +252,81 @@ function pickStoryForModule(moduleRecord, stories) {
     return scored[0]?.story ?? null;
 }
 
+function buildModuleKeywords(moduleRecord, docName, meta) {
+    const keywords = new Set([moduleRecord.category]);
+    const splitWords = (value) =>
+        value
+            .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+            .split(/[^a-zA-Z0-9]+/)
+            .map((part) => part.trim().toLowerCase())
+            .filter((part) => part.length > 1);
+
+    for (const word of splitWords(moduleRecord.key)) {
+        keywords.add(word);
+    }
+    for (const word of splitWords(docName)) {
+        keywords.add(word);
+    }
+    const metaKeywords = meta.keywords?.[moduleRecord.key] ?? meta.keywords?.[docName];
+    if (Array.isArray(metaKeywords)) {
+        for (const word of metaKeywords) {
+            if (typeof word === "string" && word.trim()) {
+                keywords.add(word.trim().toLowerCase());
+            }
+        }
+    }
+    return [...keywords].sort();
+}
+
+function buildModulePeerDeps(moduleRecord, pkgInfo) {
+    const deps = [];
+    const optionalSet = new Set(
+        Object.entries(pkgInfo.peerDependenciesMeta)
+            .filter(([, entry]) => Boolean(entry?.optional))
+            .map(([name]) => name),
+    );
+    const pushIfDeclared = (name) => {
+        if (Object.prototype.hasOwnProperty.call(pkgInfo.peerDependencies, name)) {
+            deps.push({ name, optional: optionalSet.has(name) });
+        }
+    };
+
+    pushIfDeclared("react");
+    pushIfDeclared("react-dom");
+    pushIfDeclared("tailwindcss");
+    if (moduleRecord.usesLucide) {
+        pushIfDeclared("lucide-react");
+    }
+    if (moduleRecord.usesZod) {
+        pushIfDeclared("zod");
+    }
+
+    return deps;
+}
+
 export function buildCatalog(modules, meta, propsByModule, stories = loadStoryPages()) {
+    const pkgInfo = getPackageInfo();
     const categoryOrder = new Map(CATEGORIES.map((category, index) => [category, index]));
     const catalogModules = [];
 
     for (const moduleRecord of modules.values()) {
         const docName = getDocName(moduleRecord);
         const story = pickStoryForModule(moduleRecord, stories);
+        const { importPath, categoryImportPath } = getModuleImportPaths(
+            moduleRecord,
+            pkgInfo.exports,
+        );
+        const primaryComponent =
+            moduleRecord.runtimeExports.find(
+                (entry) => entry.kind === "component" && entry.name === docName,
+            ) ?? moduleRecord.runtimeExports.find((entry) => entry.kind === "component");
+        const subcomponents = primaryComponent
+            ? moduleRecord.runtimeExports
+                  .filter(
+                      (entry) => entry.kind === "component" && entry.name !== primaryComponent.name,
+                  )
+                  .map((entry) => entry.name)
+            : [];
 
         catalogModules.push({
             key: moduleRecord.key,
@@ -262,6 +335,17 @@ export function buildCatalog(modules, meta, propsByModule, stories = loadStoryPa
             status: getModuleStatus(moduleRecord, meta),
             description: getModuleDescription(moduleRecord, meta),
             example: getModuleExample(moduleRecord, meta),
+            importPath,
+            categoryImportPath,
+            clientBoundary: Boolean(moduleRecord.clientBoundary),
+            peerDependencies: buildModulePeerDeps(moduleRecord, pkgInfo),
+            subcomponents,
+            tokens: moduleRecord.usedTokens ?? [],
+            a11y: meta.a11y?.[moduleRecord.key] ?? meta.a11y?.[docName] ?? null,
+            keywords: buildModuleKeywords(moduleRecord, docName, meta),
+            docsUrl: `docs/${docName}.md`,
+            apiUrl: `api/v1/modules/${docName}.json`,
+            storybookUrl: story ? `storybook/?path=/docs/${story.storyId}` : null,
             exports: moduleRecord.runtimeExports.map((entry) => ({
                 name: entry.name,
                 kind: entry.kind,
@@ -284,9 +368,23 @@ export function buildCatalog(modules, meta, propsByModule, stories = loadStoryPa
             left.docName.localeCompare(right.docName),
     );
 
+    const peerDependencies = Object.entries(pkgInfo.peerDependencies)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([name, version]) => ({
+            name,
+            version,
+            optional: Boolean(pkgInfo.peerDependenciesMeta[name]?.optional),
+        }));
+
     return {
         version: 1,
+        schemaVersion: CATALOG_SCHEMA_VERSION,
+        packageName: pkgInfo.name,
+        packageVersion: pkgInfo.version,
+        peerDependencies,
         categories: CATEGORY_INFO,
         modules: catalogModules,
+        tokens: loadThemeTokens(),
+        recipes: RECIPES,
     };
 }

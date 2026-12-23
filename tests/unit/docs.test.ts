@@ -9,6 +9,8 @@ import { DOCS_DIR, generateDocs } from "../../scripts/generate-docs.js";
 import { loadPublicModules } from "../../scripts/lib/public-api.js";
 // @ts-expect-error - docs tooling is plain ESM JavaScript
 import { loadComponentProps } from "../../scripts/lib/props.js";
+// @ts-expect-error - docs tooling is plain ESM JavaScript
+import { buildCatalogSchema, validateCatalog } from "../../scripts/lib/catalog-schema.js";
 
 type ExtractedProp = {
     name: string;
@@ -161,4 +163,66 @@ describe("documentation generator", () => {
         expect(result.differences).toEqual([]);
         expect(result.generated).toBeGreaterThan(20);
     }, 60000);
+});
+
+describe("enriched catalog metadata and schema", () => {
+    it("produces a valid enriched catalog with import paths, tokens, and recipes", () => {
+        const catalogPath = path.join(DOCS_DIR, "catalog.json");
+        const schemaPath = path.join(DOCS_DIR, "catalog.schema.json");
+        const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+        const schema = JSON.parse(fs.readFileSync(schemaPath, "utf8"));
+
+        expect(validateCatalog(catalog)).toEqual([]);
+        expect(schema).toEqual(buildCatalogSchema());
+        expect(schema.$schema).toBe("https://json-schema.org/draft/2020-12/schema");
+        expect(catalog.schemaVersion).toBe("1.1.0");
+        expect(catalog.packageName).toBe("@wtasnorg/ui");
+        expect(catalog.recipes.length).toBeGreaterThanOrEqual(5);
+        expect(Object.keys(catalog.tokens.modes)).toEqual([
+            "light",
+            "dark",
+            "highContrast",
+            "darkHighContrast",
+        ]);
+
+        const button = catalog.modules.find((mod: { docName: string }) => mod.docName === "Button");
+        expect(button).toMatchObject({
+            importPath: "@wtasnorg/ui/primitives/Button",
+            categoryImportPath: "@wtasnorg/ui/primitives",
+            docsUrl: "docs/Button.md",
+            apiUrl: "api/v1/modules/Button.json",
+        });
+
+        const authValidation = catalog.modules.find(
+            (mod: { docName: string }) => mod.docName === "auth.validation",
+        );
+        expect(authValidation?.peerDependencies).toContainEqual({
+            name: "zod",
+            optional: true,
+        });
+
+        const dialog = catalog.modules.find((mod: { docName: string }) => mod.docName === "Dialog");
+        expect(dialog?.clientBoundary).toBe(true);
+        expect(dialog?.subcomponents.length).toBeGreaterThan(0);
+    });
+
+    it("rejects unsafe URLs and unknown recipe module references", () => {
+        const catalog = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, "catalog.json"), "utf8"));
+        const mutated = structuredClone(catalog);
+        mutated.modules[0].docsUrl = "../secrets.md";
+        mutated.modules[0].apiUrl = ["javascript", "alert(1)"].join(":");
+        mutated.recipes.push({
+            id: "bad-recipe",
+            title: "Bad",
+            description: "Invalid ref",
+            modules: ["DoesNotExist"],
+            importPath: "@wtasnorg/ui/primitives",
+            code: "",
+        });
+
+        const errors = validateCatalog(mutated);
+        expect(errors.some((msg: string) => msg.includes("unsafe docsUrl"))).toBe(true);
+        expect(errors.some((msg: string) => msg.includes("unsafe apiUrl"))).toBe(true);
+        expect(errors.some((msg: string) => msg.includes("DoesNotExist"))).toBe(true);
+    });
 });

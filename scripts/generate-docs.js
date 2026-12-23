@@ -13,6 +13,7 @@ import {
 } from "./lib/public-api.js";
 import { loadComponentProps } from "./lib/props.js";
 import { buildCatalog } from "./lib/catalog.js";
+import { buildCatalogSchema } from "./lib/catalog-schema.js";
 import { escapeMarkdownText, escapeTableCell, formatCodeSpan } from "./lib/markdown.js";
 
 export const DOCS_DIR = path.join(ROOT_DIR, "docs");
@@ -162,7 +163,12 @@ export function generateDocs({
         );
     }
     const catalogContents = `${JSON.stringify(catalog, null, 2)}\n`;
-    const expectedFiles = new Map([...generated.entries(), ["catalog.json", catalogContents]]);
+    const schemaContents = `${JSON.stringify(buildCatalogSchema(), null, 2)}\n`;
+    const expectedFiles = new Map([
+        ...generated.entries(),
+        ["catalog.json", catalogContents],
+        ["catalog.schema.json", schemaContents],
+    ]);
     const outputPathFor = (fileName) =>
         fileName === "catalog.json" ? catalogPath : path.join(docsDir, fileName);
     const formatProjectPath = (filePath) => path.relative(ROOT_DIR, filePath) || filePath;

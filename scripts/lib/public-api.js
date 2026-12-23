@@ -132,6 +132,68 @@ export function loadComponentMeta() {
     return meta;
 }
 
+function hasUseClientDirective(sourceFile) {
+    for (const statement of sourceFile.statements) {
+        if (ts.isExpressionStatement(statement) && ts.isStringLiteral(statement.expression)) {
+            if (statement.expression.text === "use client") {
+                return true;
+            }
+            continue;
+        }
+        break;
+    }
+    return false;
+}
+
+function collectUsedTokens(sourceText) {
+    const tokens = new Set();
+    const matches = sourceText.matchAll(
+        /var\(\s*(--(?:ui|color|shadow|animate)-[a-z0-9-]+)\s*[,)]/g,
+    );
+    for (const match of matches) {
+        tokens.add(match[1]);
+    }
+    return [...tokens].sort();
+}
+
+function detectPeerUsage(sourceText) {
+    return {
+        usesLucide: /from\s+["']lucide-react["']/.test(sourceText),
+        usesZod:
+            /from\s+["']zod["']/.test(sourceText) ||
+            /import\s*\(\s*["']zod["']\s*\)/.test(sourceText),
+    };
+}
+
+function loadPackageInfo() {
+    const pkgPath = path.join(ROOT_DIR, "package.json");
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8"));
+    return {
+        name: pkg.name ?? "@wtasnorg/ui",
+        version: pkg.version ?? "0.0.0",
+        exports: pkg.exports ?? {},
+        peerDependencies: pkg.peerDependencies ?? {},
+        peerDependenciesMeta: pkg.peerDependenciesMeta ?? {},
+    };
+}
+
+export function getPackageInfo() {
+    return loadPackageInfo();
+}
+
+export function getModuleImportPaths(moduleRecord, packageExports = loadPackageInfo().exports) {
+    const categoryImportPath = `@wtasnorg/ui/${moduleRecord.category}`;
+    const exactSubpathKey = `./${moduleRecord.category}/${moduleRecord.key}`;
+    const wildcardSubpathKey = `./${moduleRecord.category}/*`;
+    const hasSubpathExport =
+        Object.prototype.hasOwnProperty.call(packageExports, exactSubpathKey) ||
+        Object.prototype.hasOwnProperty.call(packageExports, wildcardSubpathKey);
+    const importPath = hasSubpathExport
+        ? `@wtasnorg/ui/${moduleRecord.category}/${moduleRecord.key}`
+        : categoryImportPath;
+    return { importPath, categoryImportPath };
+}
+
 export function loadPublicModules() {
     const modules = new Map();
 
@@ -189,16 +251,22 @@ export function loadPublicModules() {
     }
 
     for (const record of modules.values()) {
+        const sourceText = fs.readFileSync(record.file, "utf-8");
         const sourceFile = ts.createSourceFile(
             record.file,
-            fs.readFileSync(record.file, "utf-8"),
+            sourceText,
             ts.ScriptTarget.Latest,
             true,
             record.file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
         );
+        const peerUsage = detectPeerUsage(sourceText);
         record.descriptions = collectDeclarations(sourceFile);
         record.runtimeExports = record.exports.filter((entry) => !entry.typeOnly);
         record.typeExports = record.exports.filter((entry) => entry.typeOnly);
+        record.clientBoundary = hasUseClientDirective(sourceFile);
+        record.usedTokens = collectUsedTokens(sourceText);
+        record.usesLucide = peerUsage.usesLucide;
+        record.usesZod = peerUsage.usesZod;
     }
 
     return modules;

@@ -1,0 +1,296 @@
+export const CATALOG_SCHEMA_VERSION = "1.1.0";
+
+export function buildCatalogSchema() {
+    return {
+        $schema: "https://json-schema.org/draft/2020-12/schema",
+        $id: "https://wtasg.github.io/ui/docs/catalog.schema.json",
+        title: "@wtasnorg/ui Component Catalog",
+        description:
+            "Single-source-of-truth catalog describing public modules, props, imports, tokens, and recipes for @wtasnorg/ui.",
+        type: "object",
+        additionalProperties: false,
+        required: [
+            "version",
+            "schemaVersion",
+            "packageName",
+            "packageVersion",
+            "peerDependencies",
+            "categories",
+            "modules",
+            "tokens",
+            "recipes",
+        ],
+        properties: {
+            version: { type: "integer", const: 1 },
+            schemaVersion: { type: "string", pattern: "^\\d+\\.\\d+\\.\\d+$" },
+            packageName: { type: "string", minLength: 1 },
+            packageVersion: { type: "string", minLength: 1 },
+            peerDependencies: {
+                type: "array",
+                items: { $ref: "#/$defs/peerDependency" },
+            },
+            categories: {
+                type: "array",
+                items: { $ref: "#/$defs/category" },
+            },
+            modules: {
+                type: "array",
+                items: { $ref: "#/$defs/module" },
+            },
+            tokens: { $ref: "#/$defs/tokens" },
+            recipes: {
+                type: "array",
+                items: { $ref: "#/$defs/recipe" },
+            },
+        },
+        $defs: {
+            peerDependency: {
+                type: "object",
+                additionalProperties: false,
+                required: ["name", "optional"],
+                properties: {
+                    name: { type: "string", minLength: 1 },
+                    version: { type: ["string", "null"] },
+                    optional: { type: "boolean" },
+                },
+            },
+            category: {
+                type: "object",
+                additionalProperties: false,
+                required: ["id", "label", "description"],
+                properties: {
+                    id: { type: "string", minLength: 1 },
+                    label: { type: "string", minLength: 1 },
+                    description: { type: "string", minLength: 1 },
+                },
+            },
+            exportEntry: {
+                type: "object",
+                additionalProperties: false,
+                required: ["name", "kind", "description"],
+                properties: {
+                    name: { type: "string", minLength: 1 },
+                    kind: { enum: ["component", "hook", "utility", "type"] },
+                    description: { type: ["string", "null"] },
+                },
+            },
+            typeEntry: {
+                type: "object",
+                additionalProperties: false,
+                required: ["name", "description"],
+                properties: {
+                    name: { type: "string", minLength: 1 },
+                    description: { type: ["string", "null"] },
+                },
+            },
+            propEntry: {
+                type: "object",
+                required: ["name", "type", "required", "description"],
+                properties: {
+                    name: { type: "string", minLength: 1 },
+                    type: { type: "string", minLength: 1 },
+                    required: { type: "boolean" },
+                    description: { type: ["string", "null"] },
+                },
+            },
+            componentProps: {
+                type: "object",
+                required: ["name", "props", "inheritsDomAttributes"],
+                properties: {
+                    name: { type: "string", minLength: 1 },
+                    props: { type: "array", items: { $ref: "#/$defs/propEntry" } },
+                    inheritsDomAttributes: { type: "boolean" },
+                },
+            },
+            module: {
+                type: "object",
+                additionalProperties: false,
+                required: [
+                    "key",
+                    "docName",
+                    "category",
+                    "status",
+                    "description",
+                    "example",
+                    "importPath",
+                    "categoryImportPath",
+                    "clientBoundary",
+                    "peerDependencies",
+                    "subcomponents",
+                    "tokens",
+                    "a11y",
+                    "keywords",
+                    "docsUrl",
+                    "apiUrl",
+                    "storybookUrl",
+                    "exports",
+                    "types",
+                    "props",
+                    "storyTitle",
+                    "storyId",
+                    "storyFile",
+                ],
+                properties: {
+                    key: { type: "string", minLength: 1 },
+                    docName: { type: "string", minLength: 1 },
+                    category: { type: "string", minLength: 1 },
+                    status: { enum: ["stable", "experimental", "deprecated"] },
+                    description: { type: "string", minLength: 1 },
+                    example: { type: ["string", "null"] },
+                    importPath: { type: "string", pattern: "^@wtasnorg/ui/" },
+                    categoryImportPath: { type: "string", pattern: "^@wtasnorg/ui/" },
+                    clientBoundary: { type: "boolean" },
+                    peerDependencies: {
+                        type: "array",
+                        items: {
+                            type: "object",
+                            additionalProperties: false,
+                            required: ["name", "optional"],
+                            properties: {
+                                name: { type: "string", minLength: 1 },
+                                optional: { type: "boolean" },
+                            },
+                        },
+                    },
+                    subcomponents: { type: "array", items: { type: "string" } },
+                    tokens: { type: "array", items: { type: "string", pattern: "^--" } },
+                    a11y: { type: ["string", "null"] },
+                    keywords: { type: "array", items: { type: "string" } },
+                    docsUrl: { type: "string", pattern: "^docs/[^/\\\\]+\\.md$" },
+                    apiUrl: { type: "string", pattern: "^api/v1/modules/[^/\\\\]+\\.json$" },
+                    storybookUrl: { type: ["string", "null"] },
+                    exports: { type: "array", items: { $ref: "#/$defs/exportEntry" } },
+                    types: { type: "array", items: { $ref: "#/$defs/typeEntry" } },
+                    props: { type: "array", items: { $ref: "#/$defs/componentProps" } },
+                    storyTitle: { type: ["string", "null"] },
+                    storyId: { type: ["string", "null"] },
+                    storyFile: { type: ["string", "null"] },
+                },
+            },
+            tokens: {
+                type: "object",
+                required: ["source", "modes", "semanticColors", "palette", "shadows", "animations"],
+                properties: {
+                    source: { type: "string" },
+                    modes: { type: "object" },
+                    semanticColors: { type: "object" },
+                    palette: { type: "object" },
+                    shadows: { type: "object" },
+                    animations: { type: "object" },
+                },
+            },
+            recipe: {
+                type: "object",
+                additionalProperties: false,
+                required: ["id", "title", "description", "modules", "importPath", "code"],
+                properties: {
+                    id: { type: "string", pattern: "^[a-z0-9-]+$" },
+                    title: { type: "string", minLength: 1 },
+                    description: { type: "string", minLength: 1 },
+                    modules: { type: "array", items: { type: "string" } },
+                    importPath: { type: "string", pattern: "^@wtasnorg/ui/" },
+                    code: { type: "string", minLength: 1 },
+                },
+            },
+        },
+    };
+}
+
+function isSafeRelativePath(value) {
+    if (typeof value !== "string" || value.length === 0) {
+        return false;
+    }
+    if (value.includes("..") || value.includes("\\")) {
+        return false;
+    }
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value) || value.startsWith("/")) {
+        return false;
+    }
+    return true;
+}
+
+/**
+ * Lightweight, dependency-free validator enforcing the core structural and
+ * path-safety invariants of `docs/catalog.json`.
+ */
+export function validateCatalog(catalog) {
+    const errors = [];
+
+    if (!catalog || typeof catalog !== "object") {
+        return ["catalog must be an object"];
+    }
+    if (catalog.version !== 1) {
+        errors.push(`version must be 1 (got ${String(catalog.version)})`);
+    }
+    if (!/^\d+\.\d+\.\d+$/.test(String(catalog.schemaVersion ?? ""))) {
+        errors.push(`schemaVersion must be semver (got ${String(catalog.schemaVersion)})`);
+    }
+    if (!Array.isArray(catalog.categories) || catalog.categories.length === 0) {
+        errors.push("categories must be a non-empty array");
+    }
+    if (!Array.isArray(catalog.modules) || catalog.modules.length === 0) {
+        errors.push("modules must be a non-empty array");
+    }
+    if (!catalog.tokens || typeof catalog.tokens !== "object") {
+        errors.push("tokens must be an object");
+    }
+    if (!Array.isArray(catalog.recipes)) {
+        errors.push("recipes must be an array");
+    }
+
+    const moduleKeys = new Set();
+    const docNames = new Set();
+    const categoryIds = new Set((catalog.categories ?? []).map((cat) => cat.id));
+
+    for (const mod of catalog.modules ?? []) {
+        if (moduleKeys.has(mod.key)) {
+            errors.push(`duplicate module key: ${mod.key}`);
+        }
+        moduleKeys.add(mod.key);
+        docNames.add(mod.docName);
+
+        if (!categoryIds.has(mod.category)) {
+            errors.push(`${mod.docName}: unknown category "${mod.category}"`);
+        }
+        if (typeof mod.importPath !== "string" || !mod.importPath.startsWith("@wtasnorg/ui/")) {
+            errors.push(`${mod.docName}: invalid importPath "${String(mod.importPath)}"`);
+        }
+        if (typeof mod.clientBoundary !== "boolean") {
+            errors.push(`${mod.docName}: clientBoundary must be boolean`);
+        }
+        if (!Array.isArray(mod.peerDependencies)) {
+            errors.push(`${mod.docName}: peerDependencies must be an array`);
+        }
+        if (!Array.isArray(mod.subcomponents)) {
+            errors.push(`${mod.docName}: subcomponents must be an array`);
+        }
+        if (!Array.isArray(mod.tokens)) {
+            errors.push(`${mod.docName}: tokens must be an array`);
+        }
+        if (!Array.isArray(mod.keywords)) {
+            errors.push(`${mod.docName}: keywords must be an array`);
+        }
+        if (!isSafeRelativePath(mod.docsUrl)) {
+            errors.push(`${mod.docName}: unsafe docsUrl "${String(mod.docsUrl)}"`);
+        }
+        if (!isSafeRelativePath(mod.apiUrl)) {
+            errors.push(`${mod.docName}: unsafe apiUrl "${String(mod.apiUrl)}"`);
+        }
+        if (mod.storybookUrl !== null && !isSafeRelativePath(mod.storybookUrl)) {
+            errors.push(`${mod.docName}: unsafe storybookUrl "${String(mod.storybookUrl)}"`);
+        }
+    }
+
+    for (const recipe of catalog.recipes ?? []) {
+        if (!recipe.id || !/^[a-z0-9-]+$/.test(recipe.id)) {
+            errors.push(`recipe has invalid id "${String(recipe.id)}"`);
+        }
+        for (const ref of recipe.modules ?? []) {
+            if (!moduleKeys.has(ref) && !docNames.has(ref)) {
+                errors.push(`recipe "${recipe.id}" references unknown module "${ref}"`);
+            }
+        }
+    }
+
+    return errors;
+}
