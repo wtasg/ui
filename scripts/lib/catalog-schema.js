@@ -260,6 +260,18 @@ export function validateCatalog(catalog) {
         }
         if (!Array.isArray(mod.peerDependencies)) {
             errors.push(`${mod.docName}: peerDependencies must be an array`);
+        } else {
+            for (const dep of mod.peerDependencies) {
+                if (
+                    !dep ||
+                    typeof dep !== "object" ||
+                    typeof dep.name !== "string" ||
+                    dep.name.length === 0 ||
+                    typeof dep.optional !== "boolean"
+                ) {
+                    errors.push(`${mod.docName}: invalid peerDependency entry`);
+                }
+            }
         }
         if (!Array.isArray(mod.subcomponents)) {
             errors.push(`${mod.docName}: subcomponents must be an array`);
@@ -281,9 +293,36 @@ export function validateCatalog(catalog) {
         }
     }
 
+    const runtimeExports = new Set();
+    for (const mod of catalog.modules ?? []) {
+        for (const entry of mod.exports ?? []) {
+            runtimeExports.add(entry.name);
+        }
+    }
+
     for (const recipe of catalog.recipes ?? []) {
         if (!recipe.id || !/^[a-z0-9-]+$/.test(recipe.id)) {
             errors.push(`recipe has invalid id "${String(recipe.id)}"`);
+        }
+        if (typeof recipe.code !== "string" || recipe.code.trim().length === 0) {
+            errors.push(`recipe "${recipe.id}" has empty code`);
+        } else {
+            const importMatches = recipe.code.matchAll(
+                /import\s*\{([^}]+)\}\s*from\s*["']@wtasnorg\/ui[^"']*["']/g,
+            );
+            for (const match of importMatches) {
+                for (const rawName of match[1].split(",")) {
+                    const symbol = rawName
+                        .replace(/\btype\s+/, "")
+                        .split(/\s+as\s+/)[0]
+                        .trim();
+                    if (symbol && !runtimeExports.has(symbol)) {
+                        errors.push(
+                            `recipe "${recipe.id}" imports unknown symbol "${symbol}" from @wtasnorg/ui`,
+                        );
+                    }
+                }
+            }
         }
         for (const ref of recipe.modules ?? []) {
             if (!moduleKeys.has(ref) && !docNames.has(ref)) {

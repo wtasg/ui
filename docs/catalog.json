@@ -116,7 +116,11 @@
         "AlertDescription",
         "AlertTitle"
       ],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-surface"
+      ],
       "a11y": null,
       "keywords": [
         "alert",
@@ -300,7 +304,10 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-primary-500",
+        "--color-primary-600"
+      ],
       "a11y": null,
       "keywords": [
         "badge",
@@ -380,7 +387,11 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500"
+      ],
       "a11y": null,
       "keywords": [
         "breadcrumbs",
@@ -934,7 +945,10 @@
         "CardDescription",
         "CardContent"
       ],
-      "tokens": [],
+      "tokens": [
+        "--shadow-medium",
+        "--shadow-soft"
+      ],
       "a11y": null,
       "keywords": [
         "card",
@@ -1070,7 +1084,15 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-surface",
+        "--shadow-subtle"
+      ],
       "a11y": null,
       "keywords": [
         "checkbox",
@@ -1181,7 +1203,11 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-primary-400",
+        "--color-primary-500",
+        "--shadow-subtle"
+      ],
       "a11y": null,
       "keywords": [
         "block",
@@ -1387,7 +1413,13 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface-muted"
+      ],
       "a11y": null,
       "keywords": [
         "copy",
@@ -1523,7 +1555,21 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-100",
+        "--color-primary-200",
+        "--color-primary-300",
+        "--color-primary-50",
+        "--color-primary-500",
+        "--color-primary-700",
+        "--color-primary-800",
+        "--color-primary-900",
+        "--color-primary-950",
+        "--color-surface"
+      ],
       "a11y": null,
       "keywords": [
         "data",
@@ -1867,7 +1913,11 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface-muted"
+      ],
       "a11y": null,
       "keywords": [
         "empty",
@@ -1969,7 +2019,18 @@
       "subcomponents": [
         "Dropzone"
       ],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-400",
+        "--color-primary-50",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-primary-950",
+        "--color-surface",
+        "--color-surface-muted"
+      ],
       "a11y": null,
       "keywords": [
         "file",
@@ -2396,7 +2457,9 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-primary-500"
+      ],
       "a11y": null,
       "keywords": [
         "input",
@@ -2472,7 +2535,9 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-foreground"
+      ],
       "a11y": null,
       "keywords": [
         "label",
@@ -2547,7 +2612,16 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-surface",
+        "--color-surface-muted",
+        "--shadow-medium"
+      ],
       "a11y": null,
       "keywords": [
         "multi",
@@ -2683,7 +2757,11 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground"
+      ],
       "a11y": null,
       "keywords": [
         "header",
@@ -2789,7 +2867,15 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-surface",
+        "--color-surface-muted"
+      ],
       "a11y": null,
       "keywords": [
         "pagination",
@@ -2890,7 +2976,10 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--animate-progress-indeterminate",
+        "--color-primary-600"
+      ],
       "a11y": null,
       "keywords": [
         "primitives",
@@ -2981,7 +3070,14 @@
       "subcomponents": [
         "RadioGroupItem"
       ],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--shadow-subtle"
+      ],
       "a11y": null,
       "keywords": [
         "group",
@@ -3164,7 +3260,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-accent-50",
+        "--color-accent-950",
+        "--color-primary-50",
+        "--color-primary-950"
+      ],
       "a11y": null,
       "keywords": [
         "primitives",
@@ -3264,7 +3365,14 @@
         "SelectTrigger",
         "SelectValue"
       ],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface",
+        "--shadow-medium"
+      ],
       "a11y": null,
       "keywords": [
         "primitives",
@@ -3711,7 +3819,13 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-surface",
+        "--shadow-soft"
+      ],
       "a11y": null,
       "keywords": [
         "primitives",
@@ -4074,7 +4188,14 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface",
+        "--color-surface-muted",
+        "--shadow-subtle"
+      ],
       "a11y": null,
       "keywords": [
         "card",
@@ -4192,7 +4313,18 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-300",
+        "--color-primary-50",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-primary-700",
+        "--color-primary-950",
+        "--color-surface"
+      ],
       "a11y": null,
       "keywords": [
         "primitives",
@@ -4289,7 +4421,13 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--shadow-soft"
+      ],
       "a11y": null,
       "keywords": [
         "primitives",
@@ -4409,7 +4547,13 @@
         "TableCaption",
         "DataTable"
       ],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface-muted"
+      ],
       "a11y": null,
       "keywords": [
         "primitives",
@@ -4649,7 +4793,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-accent-400",
+        "--color-accent-600",
+        "--color-primary-400",
+        "--color-primary-600"
+      ],
       "a11y": null,
       "keywords": [
         "primitives",
@@ -4749,7 +4898,9 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-primary-500"
+      ],
       "a11y": null,
       "keywords": [
         "primitives",
@@ -4823,7 +4974,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface"
+      ],
       "a11y": null,
       "keywords": [
         "primitives",
@@ -4906,7 +5062,11 @@
         "AccordionTrigger",
         "AccordionContent"
       ],
-      "tokens": [],
+      "tokens": [
+        "--animate-accordion-down",
+        "--animate-accordion-up",
+        "--color-border"
+      ],
       "a11y": null,
       "keywords": [
         "accordion",
@@ -5171,7 +5331,14 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-surface"
+      ],
       "a11y": null,
       "keywords": [
         "calendar",
@@ -5299,7 +5466,10 @@
         "CollapsibleContent",
         "CollapsibleTrigger"
       ],
-      "tokens": [],
+      "tokens": [
+        "--animate-accordion-down",
+        "--animate-accordion-up"
+      ],
       "a11y": null,
       "keywords": [
         "collapsible",
@@ -5427,7 +5597,14 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface",
+        "--shadow-medium"
+      ],
       "a11y": null,
       "keywords": [
         "combobox",
@@ -5578,7 +5755,14 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--animate-fade-in",
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface",
+        "--shadow-heavy"
+      ],
       "a11y": null,
       "keywords": [
         "command",
@@ -5724,7 +5908,10 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-muted-foreground",
+        "--color-surface-muted"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -5900,7 +6087,13 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -6036,7 +6229,17 @@
         "DialogTitle",
         "DialogDescription"
       ],
-      "tokens": [],
+      "tokens": [
+        "--animate-fade-in",
+        "--animate-fade-out",
+        "--animate-scale-in",
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface",
+        "--shadow-heavy"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -6340,7 +6543,13 @@
         "DropdownMenuSubTrigger",
         "DropdownMenuRadioGroup"
       ],
-      "tokens": [],
+      "tokens": [
+        "--animate-scale-in",
+        "--color-border",
+        "--color-foreground",
+        "--color-surface",
+        "--shadow-medium"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -7025,7 +7234,13 @@
         "HoverCardContent",
         "HoverCardTrigger"
       ],
-      "tokens": [],
+      "tokens": [
+        "--animate-fade-in",
+        "--color-border",
+        "--color-foreground",
+        "--color-surface",
+        "--shadow-medium"
+      ],
       "a11y": null,
       "keywords": [
         "card",
@@ -7259,7 +7474,10 @@
         "LayerStack",
         "LayerItem"
       ],
-      "tokens": [],
+      "tokens": [
+        "--shadow-medium",
+        "--shadow-soft"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -7504,7 +7722,15 @@
         "NavigationMenuIndicator",
         "NavigationMenuViewport"
       ],
-      "tokens": [],
+      "tokens": [
+        "--animate-fade-in",
+        "--animate-fade-out",
+        "--animate-scale-in",
+        "--color-border",
+        "--color-foreground",
+        "--color-surface",
+        "--shadow-medium"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -7809,7 +8035,9 @@
       "subcomponents": [
         "PanelDockTray"
       ],
-      "tokens": [],
+      "tokens": [
+        "--shadow-medium"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -7931,7 +8159,11 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-primary-500",
+        "--shadow-medium",
+        "--shadow-soft"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -8212,7 +8444,13 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-primary-300",
+        "--color-primary-400",
+        "--color-primary-500",
+        "--color-primary-700",
+        "--shadow-subtle"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -8381,7 +8619,13 @@
         "PopoverContent",
         "PopoverTrigger"
       ],
-      "tokens": [],
+      "tokens": [
+        "--animate-fade-in",
+        "--color-border",
+        "--color-foreground",
+        "--color-surface",
+        "--shadow-medium"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -8661,7 +8905,9 @@
       "subcomponents": [
         "ScrollBar"
       ],
-      "tokens": [],
+      "tokens": [
+        "--color-border"
+      ],
       "a11y": null,
       "keywords": [
         "area",
@@ -8800,7 +9046,16 @@
         "SheetTitle",
         "SheetTrigger"
       ],
-      "tokens": [],
+      "tokens": [
+        "--animate-fade-in",
+        "--animate-fade-out",
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface",
+        "--shadow-heavy"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -9107,7 +9362,9 @@
       "subcomponents": [
         "SplitPanePanel"
       ],
-      "tokens": [],
+      "tokens": [
+        "--color-primary-500"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -9302,7 +9559,13 @@
         "TabsTrigger",
         "TabsContent"
       ],
-      "tokens": [],
+      "tokens": [
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface",
+        "--color-surface-muted"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -9486,7 +9749,16 @@
         "ToastClose",
         "ToastAction"
       ],
-      "tokens": [],
+      "tokens": [
+        "--animate-fade-out",
+        "--animate-slide-in-from-right",
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface",
+        "--shadow-medium"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -9792,7 +10064,11 @@
       "subcomponents": [
         "ToggleGroupItem"
       ],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-primary-500",
+        "--color-primary-600"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -9977,7 +10253,13 @@
         "TooltipContent",
         "TooltipProvider"
       ],
-      "tokens": [],
+      "tokens": [
+        "--animate-fade-in",
+        "--color-border",
+        "--color-foreground",
+        "--color-surface",
+        "--shadow-medium"
+      ],
       "a11y": null,
       "keywords": [
         "components",
@@ -10236,7 +10518,14 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-primary-400",
+        "--color-primary-600",
+        "--color-surface",
+        "--color-surface-muted"
+      ],
       "a11y": null,
       "keywords": [
         "app",
@@ -10377,7 +10666,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-primary-400",
+        "--color-primary-600",
+        "--shadow-medium",
+        "--shadow-soft"
+      ],
       "a11y": null,
       "keywords": [
         "blog",
@@ -10568,7 +10862,10 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-accent-600",
+        "--color-primary-600"
+      ],
       "a11y": null,
       "keywords": [
         "ctasection",
@@ -10668,7 +10965,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-primary-100",
+        "--color-primary-400",
+        "--color-primary-600",
+        "--color-primary-900"
+      ],
       "a11y": null,
       "keywords": [
         "feature",
@@ -10973,7 +11275,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface"
+      ],
       "a11y": null,
       "keywords": [
         "layouts",
@@ -11070,7 +11377,14 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-primary-500",
+        "--color-primary-700",
+        "--color-surface",
+        "--color-surface-muted"
+      ],
       "a11y": null,
       "keywords": [
         "center",
@@ -11170,7 +11484,10 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-primary-500",
+        "--color-primary-600"
+      ],
       "a11y": null,
       "keywords": [
         "layouts",
@@ -11292,7 +11609,18 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-300",
+        "--color-primary-50",
+        "--color-primary-500",
+        "--color-primary-700",
+        "--color-primary-950",
+        "--color-surface",
+        "--color-surface-muted"
+      ],
       "a11y": null,
       "keywords": [
         "layouts",
@@ -11431,7 +11759,14 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface",
+        "--shadow-soft",
+        "--shadow-subtle"
+      ],
       "a11y": null,
       "keywords": [
         "header",
@@ -11551,7 +11886,9 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--shadow-soft"
+      ],
       "a11y": null,
       "keywords": [
         "layouts",
@@ -11643,7 +11980,19 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-300",
+        "--color-primary-50",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-primary-700",
+        "--color-primary-950",
+        "--color-surface",
+        "--color-surface-muted"
+      ],
       "a11y": null,
       "keywords": [
         "layouts",
@@ -11755,7 +12104,10 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-primary-50",
+        "--color-primary-950"
+      ],
       "a11y": null,
       "keywords": [
         "beverage",
@@ -11972,7 +12324,9 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-primary-600"
+      ],
       "a11y": null,
       "keywords": [
         "chip",
@@ -12245,7 +12599,9 @@
         "OfferingCardFooter",
         "OfferingCardActions"
       ],
-      "tokens": [],
+      "tokens": [
+        "--color-primary-600"
+      ],
       "a11y": null,
       "keywords": [
         "comparison",
@@ -12635,7 +12991,11 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground"
+      ],
       "a11y": null,
       "keywords": [
         "billing",
@@ -12801,7 +13161,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface"
+      ],
       "a11y": null,
       "keywords": [
         "billing",
@@ -12927,7 +13292,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface-muted"
+      ],
       "a11y": null,
       "keywords": [
         "billing",
@@ -13143,7 +13513,16 @@
       "subcomponents": [
         "PricingPlanCard"
       ],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-surface",
+        "--color-surface-muted",
+        "--shadow-medium"
+      ],
       "a11y": null,
       "keywords": [
         "billing",
@@ -13584,7 +13963,10 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-foreground",
+        "--color-muted-foreground"
+      ],
       "a11y": null,
       "keywords": [
         "billing",
@@ -13713,7 +14095,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface"
+      ],
       "a11y": null,
       "keywords": [
         "billing",
@@ -13837,7 +14224,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface-muted"
+      ],
       "a11y": null,
       "keywords": [
         "api",
@@ -14436,7 +14828,14 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface",
+        "--shadow-subtle"
+      ],
       "a11y": null,
       "keywords": [
         "auth",
@@ -14542,7 +14941,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-primary-500",
+        "--color-surface"
+      ],
       "a11y": null,
       "keywords": [
         "auth",
@@ -14668,7 +15072,11 @@
       "subcomponents": [
         "InviteMemberDialog"
       ],
-      "tokens": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground"
+      ],
       "a11y": null,
       "keywords": [
         "auth",
@@ -15198,7 +15606,10 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-primary-500",
+        "--color-primary-600"
+      ],
       "a11y": null,
       "keywords": [
         "checkbox",
@@ -15506,7 +15917,9 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-primary-500"
+      ],
       "a11y": null,
       "keywords": [
         "form",
@@ -16062,7 +16475,10 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--color-background",
+        "--color-foreground"
+      ],
       "a11y": null,
       "keywords": [
         "provider",
@@ -16775,20 +17191,21 @@
         "PageHeader"
       ],
       "importPath": "@wtasnorg/ui/layouts",
-      "code": "import { AppShell, Sidebar, WorkspaceSwitcher, NotificationCenter } from \"@wtasnorg/ui/layouts\";\nimport { PageHeader } from \"@wtasnorg/ui/primitives/PageHeader\";\n\nexport function DashboardLayout({ children }: { children: React.ReactNode }) {\n    return (\n        <AppShell\n            sidebar={\n                <Sidebar\n                    header={<WorkspaceSwitcher workspaces={workspaces} activeId={activeId} onSelect={setActiveId} />}\n                    items={navItems}\n                />\n            }\n            topbar={<NotificationCenter notifications={notifications} onMarkAllRead={handleReadAll} />}\n        >\n            <PageHeader title=\"Overview\" description=\"Workspace metrics and activity.\" />\n            {children}\n        </AppShell>\n    );\n}"
+      "code": "import { AppShell, Sidebar, WorkspaceSwitcher, NotificationCenter } from \"@wtasnorg/ui/layouts\";\nimport { PageHeader } from \"@wtasnorg/ui/primitives/PageHeader\";\n\nexport function DashboardLayout({ children }: { children: React.ReactNode }) {\n    return (\n        <AppShell\n            sidebar={\n                <Sidebar\n                    header={\n                        <WorkspaceSwitcher\n                            workspaces={workspaces}\n                            activeWorkspaceId={activeWorkspaceId}\n                            onSelectWorkspace={setActiveWorkspaceId}\n                        />\n                    }\n                    groups={navGroups}\n                />\n            }\n            header={\n                <NotificationCenter\n                    notifications={notifications}\n                    onMarkAllRead={handleReadAll}\n                />\n            }\n        >\n            <PageHeader title=\"Overview\" description=\"Workspace metrics and activity.\" />\n            {children}\n        </AppShell>\n    );\n}"
     },
     {
       "id": "auth-flow",
       "title": "Authentication & Verification Flow",
-      "description": "Sign-in form with OAuth/passkey triggers and 6-digit OTP verification using @wtasnorg/ui/auth.",
+      "description": "Sign-in form with OAuth triggers and 6-digit OTP verification using @wtasnorg/ui/auth and Card.",
       "modules": [
+        "Card",
         "AuthForms",
         "OAuthButtons",
         "OtpInput",
         "auth.validation"
       ],
       "importPath": "@wtasnorg/ui/auth",
-      "code": "import { AuthCard, SignInForm, OAuthButtons, OtpInput } from \"@wtasnorg/ui/auth\";\n\nexport function LoginView() {\n    return (\n        <AuthCard title=\"Sign in\" description=\"Continue to your workspace.\">\n            <OAuthButtons providers={providers} onSelect={handleOAuth} />\n            <SignInForm onSubmit={handleSignIn} />\n            <OtpInput length={6} value={code} onChange={setCode} />\n        </AuthCard>\n    );\n}"
+      "code": "import { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@wtasnorg/ui/primitives/Card\";\nimport { SignInForm, OAuthButtons, OtpInput } from \"@wtasnorg/ui/auth\";\n\nexport function LoginView() {\n    return (\n        <Card>\n            <CardHeader>\n                <CardTitle>Sign in</CardTitle>\n                <CardDescription>Continue to your workspace.</CardDescription>\n            </CardHeader>\n            <CardContent className=\"space-y-4\">\n                <OAuthButtons providers={providers} onProviderSelect={handleOAuth} />\n                <SignInForm onSubmit={handleSignIn} />\n                <OtpInput length={6} value={code} onChange={setCode} />\n            </CardContent>\n        </Card>\n    );\n}"
     },
     {
       "id": "billing-settings",
@@ -16801,7 +17218,7 @@
         "InvoiceList"
       ],
       "importPath": "@wtasnorg/ui/billing",
-      "code": "import { PricingPlans, SubscriptionStatusCard, UsageMeter, InvoiceList } from \"@wtasnorg/ui/billing\";\n\nexport function BillingSettings() {\n    return (\n        <div className=\"space-y-6\">\n            <SubscriptionStatusCard planName=\"Pro\" status=\"active\" />\n            <UsageMeter label=\"API Requests\" used={42000} limit={100000} />\n            <PricingPlans plans={plans} onSelectPlan={handleSelectPlan} />\n            <InvoiceList invoices={invoices} />\n        </div>\n    );\n}"
+      "code": "import { PricingPlans, SubscriptionStatusCard, UsageMeter, InvoiceList } from \"@wtasnorg/ui/billing\";\n\nexport function BillingSettings() {\n    return (\n        <div className=\"space-y-6\">\n            <SubscriptionStatusCard subscription={subscription} />\n            <UsageMeter label=\"API Requests\" used={42000} limit={100000} />\n            <PricingPlans plans={plans} onPlanSelect={handlePlanSelect} />\n            <InvoiceList invoices={invoices} />\n        </div>\n    );\n}"
     },
     {
       "id": "data-grid-filters",
@@ -16812,7 +17229,7 @@
         "Badge"
       ],
       "importPath": "@wtasnorg/ui/primitives/DataGrid",
-      "code": "import { DataGrid } from \"@wtasnorg/ui/primitives/DataGrid\";\nimport { Badge } from \"@wtasnorg/ui/primitives/Badge\";\n\nexport function AccountsGrid({ rows }: { rows: AccountRow[] }) {\n    return (\n        <DataGrid\n            data={rows}\n            getRowId={(row) => row.id}\n            columns={[\n                { id: \"name\", header: \"Account\", accessorKey: \"name\", sortable: true },\n                {\n                    id: \"status\",\n                    header: \"Status\",\n                    accessorKey: \"status\",\n                    filterType: \"multi-select\",\n                    cell: (row) => <Badge>{row.status}</Badge>,\n                },\n                { id: \"createdAt\", header: \"Created\", accessorKey: \"createdAt\", filterType: \"date-range\" },\n            ]}\n        />\n    );\n}"
+      "code": "import { DataGrid } from \"@wtasnorg/ui/primitives/DataGrid\";\nimport { Badge } from \"@wtasnorg/ui/primitives/Badge\";\n\nexport function AccountsGrid({ rows }: { rows: AccountRow[] }) {\n    return (\n        <DataGrid\n            data={rows}\n            rowKey={(row) => row.id}\n            columns={[\n                { key: \"name\", header: \"Account\", sortable: true },\n                {\n                    key: \"status\",\n                    header: \"Status\",\n                    filter: { type: \"multi-select\", options: statusOptions },\n                    cell: (row) => <Badge>{row.status}</Badge>,\n                },\n                {\n                    key: \"createdAt\",\n                    header: \"Created\",\n                    filter: { type: \"date-range\" },\n                },\n            ]}\n        />\n    );\n}"
     },
     {
       "id": "panel-workspace",
@@ -16824,7 +17241,7 @@
         "useWorkspaceLayout"
       ],
       "importPath": "@wtasnorg/ui/components/PanelWorkspace",
-      "code": "import { PanelWorkspace } from \"@wtasnorg/ui/components/PanelWorkspace\";\nimport { useWorkspaceLayout } from \"@wtasnorg/ui/hooks/useWorkspaceLayout\";\n\nexport function StudioWorkspace() {\n    const layout = useWorkspaceLayout({ storageKey: \"studio-layout\" });\n    return <PanelWorkspace layout={layout} panels={panels} />;\n}"
+      "code": "import { PanelWorkspace } from \"@wtasnorg/ui/components/PanelWorkspace\";\nimport { useWorkspaceLayout } from \"@wtasnorg/ui/hooks/useWorkspaceLayout\";\n\nexport function StudioWorkspace() {\n    const workspace = useWorkspaceLayout({ defaultLayout, persistenceKey: \"studio-layout\" });\n    return <PanelWorkspace workspace={workspace} panels={panels} />;\n}"
     }
   ]
 }

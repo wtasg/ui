@@ -204,9 +204,12 @@ describe("enriched catalog metadata and schema", () => {
         const dialog = catalog.modules.find((mod: { docName: string }) => mod.docName === "Dialog");
         expect(dialog?.clientBoundary).toBe(true);
         expect(dialog?.subcomponents.length).toBeGreaterThan(0);
+        expect(catalog.modules.some((mod: { tokens: string[] }) => mod.tokens.length > 0)).toBe(
+            true,
+        );
     });
 
-    it("rejects unsafe URLs and unknown recipe module references", () => {
+    it("rejects unsafe URLs, empty/invalid recipe code, and unknown module references", () => {
         const catalog = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, "catalog.json"), "utf8"));
         const mutated = structuredClone(catalog);
         mutated.modules[0].docsUrl = "../secrets.md";
@@ -219,10 +222,20 @@ describe("enriched catalog metadata and schema", () => {
             importPath: "@wtasnorg/ui/primitives",
             code: "",
         });
+        mutated.recipes.push({
+            id: "hallucinated-import",
+            title: "Hallucinated",
+            description: "Invalid import symbol",
+            modules: ["Button"],
+            importPath: "@wtasnorg/ui/primitives",
+            code: 'import { NonExistentWidget } from "@wtasnorg/ui/primitives";',
+        });
 
         const errors = validateCatalog(mutated);
         expect(errors.some((msg: string) => msg.includes("unsafe docsUrl"))).toBe(true);
         expect(errors.some((msg: string) => msg.includes("unsafe apiUrl"))).toBe(true);
         expect(errors.some((msg: string) => msg.includes("DoesNotExist"))).toBe(true);
+        expect(errors.some((msg: string) => msg.includes("empty code"))).toBe(true);
+        expect(errors.some((msg: string) => msg.includes("NonExistentWidget"))).toBe(true);
     });
 });

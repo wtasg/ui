@@ -1,8 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
-import { SRC_DIR } from "./public-api.js";
+import { fileURLToPath } from "node:url";
 
-const GLOBALS_CSS_PATH = path.join(SRC_DIR, "styles", "globals.css");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_GLOBALS_CSS_PATH = path.resolve(
+    __dirname,
+    "../../src/packages/ui/src/styles/globals.css",
+);
 
 function extractBlock(css, selector) {
     const start = css.indexOf(`${selector} {`);
@@ -33,7 +37,7 @@ function parseCustomProperties(block) {
  * Extract design tokens directly from `src/packages/ui/src/styles/globals.css`
  * using linear block/line parsing so catalog metadata never drifts from CSS.
  */
-export function loadThemeTokens(cssPath = GLOBALS_CSS_PATH) {
+export function loadThemeTokens(cssPath = DEFAULT_GLOBALS_CSS_PATH) {
     const css = fs.readFileSync(cssPath, "utf-8");
 
     const light = parseCustomProperties(extractBlock(css, ":root"));
@@ -78,4 +82,51 @@ export function loadThemeTokens(cssPath = GLOBALS_CSS_PATH) {
         shadows,
         animations,
     };
+}
+
+/**
+ * Extract design tokens referenced by a module's source text, covering both
+ * literal `var(--...)` usages and Tailwind v4 semantic utility classes
+ * derived from `globals.css`.
+ */
+export function extractUsedTokens(sourceText, themeTokens) {
+    const tokens = new Set();
+
+    for (const match of sourceText.matchAll(
+        /var\(\s*(--(?:ui|color|shadow|animate)-[a-z0-9-]+)\s*[,)]/g,
+    )) {
+        tokens.add(match[1]);
+    }
+
+    const colorNames = new Set([
+        ...Object.keys(themeTokens.semanticColors ?? {}),
+        ...Object.keys(themeTokens.palette?.primary ?? {}),
+        ...Object.keys(themeTokens.palette?.accent ?? {}),
+    ]);
+    for (const match of sourceText.matchAll(
+        /(?:bg|text|border|ring|outline|fill|stroke|from|via|to|divide|placeholder)-([a-z][a-z0-9-]*)/g,
+    )) {
+        const cssVar = `--color-${match[1]}`;
+        if (colorNames.has(cssVar)) {
+            tokens.add(cssVar);
+        }
+    }
+
+    const shadowNames = new Set(Object.keys(themeTokens.shadows ?? {}));
+    for (const match of sourceText.matchAll(/\bshadow-([a-z][a-z0-9-]*)\b/g)) {
+        const cssVar = `--shadow-${match[1]}`;
+        if (shadowNames.has(cssVar)) {
+            tokens.add(cssVar);
+        }
+    }
+
+    const animationNames = new Set(Object.keys(themeTokens.animations ?? {}));
+    for (const match of sourceText.matchAll(/\banimate-([a-z][a-z0-9-]*)\b/g)) {
+        const cssVar = `--animate-${match[1]}`;
+        if (animationNames.has(cssVar)) {
+            tokens.add(cssVar);
+        }
+    }
+
+    return [...tokens].sort();
 }

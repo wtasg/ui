@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { extractUsedTokens, loadThemeTokens } from "./tokens.js";
 import ts from "typescript";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -145,15 +146,8 @@ function hasUseClientDirective(sourceFile) {
     return false;
 }
 
-function collectUsedTokens(sourceText) {
-    const tokens = new Set();
-    const matches = sourceText.matchAll(
-        /var\(\s*(--(?:ui|color|shadow|animate)-[a-z0-9-]+)\s*[,)]/g,
-    );
-    for (const match of matches) {
-        tokens.add(match[1]);
-    }
-    return [...tokens].sort();
+function collectUsedTokens(sourceText, themeTokens) {
+    return extractUsedTokens(sourceText, themeTokens);
 }
 
 function detectPeerUsage(sourceText) {
@@ -250,6 +244,7 @@ export function loadPublicModules() {
         }
     }
 
+    const themeTokens = loadThemeTokens();
     for (const record of modules.values()) {
         const sourceText = fs.readFileSync(record.file, "utf-8");
         const sourceFile = ts.createSourceFile(
@@ -264,7 +259,7 @@ export function loadPublicModules() {
         record.runtimeExports = record.exports.filter((entry) => !entry.typeOnly);
         record.typeExports = record.exports.filter((entry) => entry.typeOnly);
         record.clientBoundary = hasUseClientDirective(sourceFile);
-        record.usedTokens = collectUsedTokens(sourceText);
+        record.usedTokens = collectUsedTokens(sourceText, themeTokens);
         record.usesLucide = peerUsage.usesLucide;
         record.usesZod = peerUsage.usesZod;
     }

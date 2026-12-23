@@ -146,6 +146,7 @@ export function renderModule(moduleRecord, meta, componentProps) {
 export function generateDocs({
     docsDir = DOCS_DIR,
     catalogPath = path.join(docsDir, "catalog.json"),
+    schemaPath = path.join(docsDir, "catalog.schema.json"),
     check = false,
 } = {}) {
     const meta = loadComponentMeta();
@@ -169,8 +170,15 @@ export function generateDocs({
         ["catalog.json", catalogContents],
         ["catalog.schema.json", schemaContents],
     ]);
-    const outputPathFor = (fileName) =>
-        fileName === "catalog.json" ? catalogPath : path.join(docsDir, fileName);
+    const outputPathFor = (fileName) => {
+        if (fileName === "catalog.json") {
+            return catalogPath;
+        }
+        if (fileName === "catalog.schema.json") {
+            return schemaPath;
+        }
+        return path.join(docsDir, fileName);
+    };
     const formatProjectPath = (filePath) => path.relative(ROOT_DIR, filePath) || filePath;
 
     if (check) {
@@ -204,6 +212,7 @@ export function generateDocs({
 
     fs.mkdirSync(docsDir, { recursive: true });
     fs.mkdirSync(path.dirname(catalogPath), { recursive: true });
+    fs.mkdirSync(path.dirname(schemaPath), { recursive: true });
 
     for (const [fileName, contents] of expectedFiles) {
         fs.writeFileSync(outputPathFor(fileName), contents, "utf-8");
