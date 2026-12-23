@@ -266,6 +266,10 @@ function DataGrid<Row>({
     const lastClickedRowIndexRef = React.useRef<number | null>(null);
     const shiftClickRef = React.useRef(false);
     const scrollContainerRef = React.useRef<HTMLDivElement | null>(null);
+    const headerRefs = React.useRef<Record<string, HTMLTableCellElement | null>>({});
+    const [measuredPinnedWidths, setMeasuredPinnedWidths] = React.useState<Record<string, number>>(
+        {},
+    );
     const hasMountedRef = React.useRef(false);
 
     const [announcement, setAnnouncement] = React.useState("");
@@ -353,11 +357,40 @@ function DataGrid<Row>({
         [activeState.columnVisibility, columns],
     );
 
+    // Measure actual rendered widths of pinned columns so multiple auto-sized pins align without overlapping.
+    React.useLayoutEffect(() => {
+        const pinnedCols = visibleColumns.filter(
+            (col) => col.pinned === "start" || col.pinned === "end",
+        );
+        if (pinnedCols.length === 0) return;
+
+        const nextMeasured: Record<string, number> = {};
+        let changed = false;
+        for (const col of pinnedCols) {
+            const el = headerRefs.current[col.key];
+            if (!el) continue;
+            const rectWidth = el.getBoundingClientRect().width;
+            if (rectWidth > 0) {
+                const rounded = Math.round(rectWidth);
+                nextMeasured[col.key] = rounded;
+                if (measuredPinnedWidths[col.key] !== rounded) {
+                    changed = true;
+                }
+            }
+        }
+        if (changed) {
+            setMeasuredPinnedWidths((prev) => ({ ...prev, ...nextMeasured }));
+        }
+    }, [activeState.density, measuredPinnedWidths, visibleColumns]);
+
     // Compute cumulative logical offsets for pinned columns (RTL-safe).
     const pinnedOffsets = React.useMemo(() => {
         const SELECTION_COL_WIDTH = 40;
         const DEFAULT_PINNED_WIDTH = 160;
-        const toPx = (w: number | string | undefined): number => {
+        const toPx = (col: DataGridColumn<Row>): number => {
+            const measured = measuredPinnedWidths[col.key];
+            if (measured !== undefined && measured > 0) return measured;
+            const w = col.width;
             if (typeof w === "number" && Number.isFinite(w) && w > 0) return w;
             if (typeof w === "string") {
                 const parsed = Number.parseFloat(w);
@@ -373,7 +406,7 @@ function DataGrid<Row>({
         for (const col of visibleColumns) {
             if (col.pinned === "start") {
                 startOffsets[col.key] = startCursor;
-                startCursor += toPx(col.width);
+                startCursor += toPx(col);
             }
         }
 
@@ -383,11 +416,11 @@ function DataGrid<Row>({
             const col = visibleColumns[i];
             if (col?.pinned === "end") {
                 endOffsets[col.key] = endCursor;
-                endCursor += toPx(col.width);
+                endCursor += toPx(col);
             }
         }
         return { startOffsets, endOffsets };
-    }, [selectable, visibleColumns]);
+    }, [measuredPinnedWidths, selectable, visibleColumns]);
 
     const filterableColumns = React.useMemo(
         () => columns.filter((col) => col.filter !== undefined),
@@ -876,6 +909,13 @@ function DataGrid<Row>({
                                 return (
                                     <TableHead
                                         key={column.key}
+                                        ref={
+                                            column.pinned === "start" || column.pinned === "end"
+                                                ? (el) => {
+                                                      headerRefs.current[column.key] = el;
+                                                  }
+                                                : undefined
+                                        }
                                         aria-sort={ariaSort}
                                         style={{
                                             ...(column.width !== undefined
