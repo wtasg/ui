@@ -125,4 +125,19 @@ export {
     type LayerStackProps,
     type LayerItemProps,
 } from "./LayerFrame";
+export {
+    SplitPane,
+    SplitPanePanel,
+    normalizeSplitSizes,
+    resizeAdjacentPanes,
+    type SplitPaneOrientation,
+    type SplitPanePanelProps,
+    type SplitPaneProps,
+} from "./SplitPane";
+export {
+    PanelWorkspace,
+    type PanelWorkspaceProps,
+    type WorkspaceController,
+    type WorkspacePanelDefinition,
+} from "./PanelWorkspace";
 export { ConfirmDialog, type ConfirmDialogProps, type ConfirmDialogVariant } from "./ConfirmDialog";

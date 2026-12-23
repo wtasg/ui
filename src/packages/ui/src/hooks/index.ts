@@ -20,3 +20,15 @@ export {
     type LayerCallbacks,
     type LayerStateOptions,
 } from "./useLayerState";
+export {
+    useWorkspaceLayout,
+    createWorkspaceLayout,
+    validateWorkspaceLayout,
+    WORKSPACE_SLOT_IDS,
+    type UseWorkspaceLayoutOptions,
+    type WorkspaceCommandPanelMeta,
+    type WorkspaceFloatingPanelState,
+    type WorkspaceLayoutSchema,
+    type WorkspacePreset,
+    type WorkspaceSlotId,
+} from "./useWorkspaceLayout";

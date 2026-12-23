@@ -6343,6 +6343,142 @@
       "storyFile": "components/PanelFrame.stories.tsx"
     },
     {
+      "key": "PanelWorkspace",
+      "docName": "PanelWorkspace",
+      "category": "components",
+      "status": "stable",
+      "description": "Declarative multi-slot workspace layout engine composing SplitPane, PanelFrame, tabbed slots, drag-and-drop reparenting, floating panels, undo/redo, presets, keyboard window management, and optional CommandPalette integration.",
+      "example": null,
+      "exports": [
+        {
+          "name": "PanelWorkspace",
+          "kind": "component",
+          "description": "Declarative multi-slot workspace layout engine composing SplitPane, PanelFrame, tabbed slots, drag-and-drop reparenting, floating panels, undo/redo, presets, keyboard window management, and optional CommandPalette integration."
+        }
+      ],
+      "types": [
+        {
+          "name": "PanelWorkspaceProps",
+          "description": null
+        },
+        {
+          "name": "WorkspaceController",
+          "description": null
+        },
+        {
+          "name": "WorkspacePanelDefinition",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "PanelWorkspace",
+          "props": [
+            {
+              "name": "panels",
+              "type": "WorkspacePanelDefinition[]",
+              "required": true,
+              "description": "Definitions of all panels that can appear in the workspace."
+            },
+            {
+              "name": "workspace",
+              "type": "{ readonly layout: WorkspaceLayoutSchema; readonly presets: WorkspacePreset[]; readonly canUndo: boolean; readonly canRedo: boolean; readonly movePanel: (panelId: string, targetSlot: WorkspaceSlotId, targetIndex?: number | undefined) => void; ... 18 more ...; readonly getWorkspaceCommandItems: (panels?: WorkspaceCom...",
+              "required": false,
+              "description": "Optional externally managed controller returned by useWorkspaceLayout()."
+            },
+            {
+              "name": "showToolbar",
+              "type": "boolean",
+              "required": false,
+              "description": "Show the built-in workspace toolbar (presets, undo/redo, reset, command palette)."
+            },
+            {
+              "name": "showDockTray",
+              "type": "boolean",
+              "required": false,
+              "description": "Show the floating dock tray for minimized and closed panels."
+            },
+            {
+              "name": "enableCommandPalette",
+              "type": "boolean",
+              "required": false,
+              "description": "Enable Ctrl/Cmd+K command palette shortcut for workspace actions."
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible label for the workspace region."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": "Extra className for the outer workspace container."
+            },
+            {
+              "name": "defaultLayout",
+              "type": "WorkspaceLayoutSchema",
+              "required": false,
+              "description": "Default layout used on first load and by resetLayout()."
+            },
+            {
+              "name": "schemaVersion",
+              "type": "number",
+              "required": false,
+              "description": "Schema version expected by the application. Defaults to defaultLayout.version."
+            },
+            {
+              "name": "migrate",
+              "type": "((raw: unknown, fromVersion: number) => WorkspaceLayoutSchema)",
+              "required": false,
+              "description": "Optional migration function invoked when persisted/imported layout version differs."
+            },
+            {
+              "name": "persistenceKey",
+              "type": "string",
+              "required": false,
+              "description": "Optional localStorage key for layout persistence."
+            },
+            {
+              "name": "presetsPersistenceKey",
+              "type": "string",
+              "required": false,
+              "description": "Optional localStorage key for named presets persistence."
+            },
+            {
+              "name": "defaultPresets",
+              "type": "WorkspacePreset[]",
+              "required": false,
+              "description": "Initial named presets registered with the workspace."
+            },
+            {
+              "name": "layout",
+              "type": "WorkspaceLayoutSchema",
+              "required": false,
+              "description": "Controlled layout object."
+            },
+            {
+              "name": "onLayoutChange",
+              "type": "((layout: WorkspaceLayoutSchema) => void)",
+              "required": false,
+              "description": "Callback invoked whenever the layout changes."
+            },
+            {
+              "name": "maxHistory",
+              "type": "number",
+              "required": false,
+              "description": "Maximum undo/redo history entries. Defaults to 30."
+            }
+          ],
+          "inheritsDomAttributes": false
+        }
+      ],
+      "storyTitle": "Components/PanelWorkspace",
+      "storyId": "components-panelworkspace--docs",
+      "storyFile": "components/PanelWorkspace.stories.tsx"
+    },
+    {
       "key": "Popover",
       "docName": "Popover",
       "category": "components",
@@ -6967,6 +7103,169 @@
       "storyTitle": "Components/Overlays and disclosure",
       "storyId": "components-overlays-and-disclosure--docs",
       "storyFile": "components/Overlays.stories.tsx"
+    },
+    {
+      "key": "SplitPane",
+      "docName": "SplitPane",
+      "category": "components",
+      "status": "stable",
+      "description": "Resizable horizontal or vertical split container with keyboard-accessible `role=\"separator\"` handles, min/max constraints, collapsible panes, RTL-aware drag direction, and Escape gesture cancel.",
+      "example": null,
+      "exports": [
+        {
+          "name": "SplitPane",
+          "kind": "component",
+          "description": "Resizable horizontal or vertical split container with keyboard-accessible `role=\"separator\"` handles, min/max constraints, collapsible panes, RTL-aware drag direction, and Escape gesture cancel."
+        },
+        {
+          "name": "SplitPanePanel",
+          "kind": "component",
+          "description": null
+        },
+        {
+          "name": "normalizeSplitSizes",
+          "kind": "utility",
+          "description": "Normalize an array of pane sizes so they sum to 100% and remain finite/non-negative."
+        },
+        {
+          "name": "resizeAdjacentPanes",
+          "kind": "utility",
+          "description": "Adjust adjacent panes (index, index + 1) by delta percentage points while respecting min/max constraints and optional collapsing."
+        }
+      ],
+      "types": [
+        {
+          "name": "SplitPaneOrientation",
+          "description": null
+        },
+        {
+          "name": "SplitPanePanelProps",
+          "description": null
+        },
+        {
+          "name": "SplitPaneProps",
+          "description": null
+        }
+      ],
+      "props": [
+        {
+          "name": "SplitPane",
+          "props": [
+            {
+              "name": "orientation",
+              "type": "SplitPaneOrientation",
+              "required": false,
+              "description": "Layout direction of panes. Horizontal places panes side by side; vertical stacks them."
+            },
+            {
+              "name": "sizes",
+              "type": "number[]",
+              "required": false,
+              "description": "Controlled pane sizes as percentages (summing to ~100)."
+            },
+            {
+              "name": "defaultSizes",
+              "type": "number[]",
+              "required": false,
+              "description": "Uncontrolled initial pane sizes as percentages."
+            },
+            {
+              "name": "onSizesChange",
+              "type": "((sizes: number[]) => void)",
+              "required": false,
+              "description": "Fired continuously while dragging or adjusting via keyboard."
+            },
+            {
+              "name": "onResizeEnd",
+              "type": "((sizes: number[]) => void)",
+              "required": false,
+              "description": "Fired when a resize gesture finishes (pointer up or keyboard adjustment)."
+            },
+            {
+              "name": "keyboardStep",
+              "type": "number",
+              "required": false,
+              "description": "Step size in percent for Arrow key resizing. Defaults to 2."
+            },
+            {
+              "name": "keyboardStepLarge",
+              "type": "number",
+              "required": false,
+              "description": "Large step size in percent for Shift+Arrow resizing. Defaults to 10."
+            },
+            {
+              "name": "handleAriaLabel",
+              "type": "string",
+              "required": false,
+              "description": "Accessible label prefix for resize handles."
+            },
+            {
+              "name": "handleClassName",
+              "type": "string",
+              "required": false,
+              "description": "Extra className applied to each resize handle separator."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "Whether resizing is disabled."
+            }
+          ],
+          "inheritsDomAttributes": true
+        },
+        {
+          "name": "SplitPanePanel",
+          "props": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "description": "Optional unique identifier for the pane."
+            },
+            {
+              "name": "minSize",
+              "type": "number",
+              "required": false,
+              "description": "Minimum size of the pane as a percentage (0-100). Defaults to 10."
+            },
+            {
+              "name": "maxSize",
+              "type": "number",
+              "required": false,
+              "description": "Maximum size of the pane as a percentage (0-100). Defaults to 100."
+            },
+            {
+              "name": "defaultSize",
+              "type": "number",
+              "required": false,
+              "description": "Default size of the pane as a percentage when uncontrolled."
+            },
+            {
+              "name": "collapsible",
+              "type": "boolean",
+              "required": false,
+              "description": "Whether the pane can be collapsed to 0% when dragged past threshold or toggled."
+            },
+            {
+              "name": "collapseThreshold",
+              "type": "number",
+              "required": false,
+              "description": "Size threshold (0-100) below which a collapsible pane collapses. Defaults to minSize / 2."
+            },
+            {
+              "name": "collapsed",
+              "type": "boolean",
+              "required": false,
+              "description": "Whether the pane is collapsed (for initial/controlled state via SplitPane)."
+            }
+          ],
+          "inheritsDomAttributes": true
+        }
+      ],
+      "storyTitle": "Components/SplitPane",
+      "storyId": "components-splitpane--docs",
+      "storyFile": "components/SplitPane.stories.tsx"
     },
     {
       "key": "Tabs",
@@ -11188,6 +11487,66 @@
       "storyTitle": "Hooks/usePanelState",
       "storyId": "hooks-usepanelstate--docs",
       "storyFile": "hooks/usePanelState.stories.tsx"
+    },
+    {
+      "key": "useWorkspaceLayout",
+      "docName": "useWorkspaceLayout",
+      "category": "hooks",
+      "status": "stable",
+      "description": "Manages serializable workspace layout state with persistence, schema migration, named presets, undo/redo history, and CommandPalette action helpers.",
+      "example": null,
+      "exports": [
+        {
+          "name": "useWorkspaceLayout",
+          "kind": "hook",
+          "description": "Manages serializable workspace layout state with persistence, schema migration, named presets, undo/redo history, and CommandPalette action helpers."
+        },
+        {
+          "name": "createWorkspaceLayout",
+          "kind": "utility",
+          "description": "Helper to create a clean WorkspaceLayoutSchema with sensible defaults."
+        },
+        {
+          "name": "validateWorkspaceLayout",
+          "kind": "utility",
+          "description": "Validate and normalize an untrusted parsed value into a safe WorkspaceLayoutSchema. Returns null if the shape is invalid."
+        },
+        {
+          "name": "WORKSPACE_SLOT_IDS",
+          "kind": "component",
+          "description": null
+        }
+      ],
+      "types": [
+        {
+          "name": "UseWorkspaceLayoutOptions",
+          "description": null
+        },
+        {
+          "name": "WorkspaceCommandPanelMeta",
+          "description": null
+        },
+        {
+          "name": "WorkspaceFloatingPanelState",
+          "description": null
+        },
+        {
+          "name": "WorkspaceLayoutSchema",
+          "description": null
+        },
+        {
+          "name": "WorkspacePreset",
+          "description": null
+        },
+        {
+          "name": "WorkspaceSlotId",
+          "description": null
+        }
+      ],
+      "props": [],
+      "storyTitle": "Components/PanelWorkspace",
+      "storyId": "components-panelworkspace--docs",
+      "storyFile": "components/PanelWorkspace.stories.tsx"
     },
     {
       "key": "cn",
