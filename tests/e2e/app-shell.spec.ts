@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { openStory } from "./story";
-import { expectNoA11yViolations } from "./axe";
+import { expectNoAccessibilityViolations } from "./axe";
 
 test.describe("AppShell kit", () => {
     test("navigates sidebar, switches workspaces, opens notifications, and passes axe", async ({
@@ -19,6 +19,6 @@ test.describe("AppShell kit", () => {
         await expect(page.getByText("Deployment completed")).toBeVisible();
         await page.keyboard.press("Escape");
 
-        await expectNoA11yViolations(page, "#storybook-root");
+        await expectNoAccessibilityViolations(page);
     });
 });

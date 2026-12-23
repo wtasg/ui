@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { openStory } from "./story";
-import { expectNoA11yViolations } from "./axe";
+import { expectNoAccessibilityViolations } from "./axe";
 
 test.describe("PanelWorkspace and SplitPane", () => {
     test("SplitPane horizontal resizes via keyboard and passes axe", async ({ page }) => {
@@ -14,7 +14,7 @@ test.describe("PanelWorkspace and SplitPane", () => {
         const updated = Number(await separator.getAttribute("aria-valuenow"));
         expect(updated).toBeGreaterThan(initial);
 
-        await expectNoA11yViolations(page, "#storybook-root");
+        await expectNoAccessibilityViolations(page);
     });
 
     test("PanelWorkspace switches tabs, toggles presets, opens command palette, and passes axe", async ({
@@ -36,6 +36,6 @@ test.describe("PanelWorkspace and SplitPane", () => {
         await expect(page.getByRole("combobox", { name: "Workspace commands" })).toBeVisible();
         await page.keyboard.press("Escape");
 
-        await expectNoA11yViolations(page, "#storybook-root");
+        await expectNoAccessibilityViolations(page);
     });
 });

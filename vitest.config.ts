@@ -5,19 +5,22 @@ import react from "@vitejs/plugin-react";
 
 const rootDirectory = fileURLToPath(new URL(".", import.meta.url));
 
+const sharedResolve = {
+    alias: {
+        "@repo/ui": resolve(rootDirectory, "src/packages/ui/src"),
+        "@wtasnorg/ui": resolve(rootDirectory, "src/packages/ui/src/index.ts"),
+    },
+    dedupe: ["react", "react-dom"],
+};
+
 export default defineConfig({
     plugins: [react()],
     test: {
         // Keep Vitest's default per-file isolation: several unit tests mutate
         // window.matchMedia and DOM globals, so sharing module state between
-        // files can hide order-dependent leaks. Tests that do not use DOM APIs
-        // opt into the node environment with `// @vitest-environment node` to
-        // skip jsdom startup; tests/setup.ts guards its DOM mocks accordingly.
-        environment: "jsdom",
+        // files can hide order-dependent leaks.
         globals: true,
         globalSetup: ["./tests/global-setup.ts"],
-        setupFiles: ["./tests/setup.ts"],
-        include: ["tests/unit/**/*.test.ts", "tests/unit/**/*.test.tsx"],
         coverage: {
             provider: "v8",
             reporter: ["text", "html"],
@@ -39,12 +42,37 @@ export default defineConfig({
                 },
             },
         },
+        projects: [
+            {
+                extends: true,
+                test: {
+                    name: "unit-vm",
+                    // Reuse jsdom once per worker while keeping per-file isolation.
+                    pool: "vmThreads",
+                    environment: "jsdom",
+                    globals: true,
+                    setupFiles: ["./tests/setup.ts"],
+                    include: ["tests/unit/**/*.test.ts", "tests/unit/**/*.test.tsx"],
+                    exclude: [
+                        // Rolldown N-API rejects VM-realm Array instances.
+                        "tests/unit/performance.test.ts",
+                        // Stubs globalThis.window to undefined (non-configurable in vmThreads).
+                        "tests/unit/usePanelState.test.ts",
+                    ],
+                },
+            },
+            {
+                extends: true,
+                test: {
+                    name: "unit-forks",
+                    pool: "forks",
+                    environment: "jsdom",
+                    globals: true,
+                    setupFiles: ["./tests/setup.ts"],
+                    include: ["tests/unit/performance.test.ts", "tests/unit/usePanelState.test.ts"],
+                },
+            },
+        ],
     },
-    resolve: {
-        alias: {
-            "@repo/ui": resolve(rootDirectory, "src/packages/ui/src"),
-            "@wtasnorg/ui": resolve(rootDirectory, "src/packages/ui/src/index.ts"),
-        },
-        dedupe: ["react", "react-dom"],
-    },
+    resolve: sharedResolve,
 });

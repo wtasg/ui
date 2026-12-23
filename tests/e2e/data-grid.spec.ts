@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { openStory } from "./story";
-import { expectNoA11yViolations } from "./axe";
+import { expectNoAccessibilityViolations } from "./axe";
 
 test.describe("DataGrid", () => {
     test("filters, selects rows, switches density, and passes axe", async ({ page }) => {
@@ -20,6 +20,6 @@ test.describe("DataGrid", () => {
         await page.getByRole("button", { name: "compact" }).click();
         await expect(page.locator("[data-data-grid]")).toHaveAttribute("data-density", "compact");
 
-        await expectNoA11yViolations(page, "#storybook-root");
+        await expectNoAccessibilityViolations(page);
     });
 });
