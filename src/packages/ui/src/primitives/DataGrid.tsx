@@ -92,7 +92,11 @@ export interface DataGridProps<Row> {
     columns: DataGridColumn<Row>[];
     /** Rows to display (or current page rows when `manual` is true). */
     data: Row[];
-    /** Stable row key accessor or property name. */
+    /**
+     * Stable row key accessor or property name.
+     * In `manual` (server-side) mode, prefer deriving IDs from stable row
+     * fields rather than the array index so keys stay unique across pages.
+     */
     rowKey: keyof Row | ((row: Row, rowIndex: number) => string | number);
     /** Optional table caption. */
     caption?: React.ReactNode;
@@ -525,7 +529,15 @@ function DataGrid<Row>({
                 scrollContainerRef.current.scrollTop = 0;
             }
         }
-    }, [activeState.filters, activeState.search, activeState.sort, safePage, virtualized]);
+    }, [
+        activeState.filters,
+        activeState.pagination.pageSize,
+        activeState.search,
+        activeState.sort,
+        pagedData.length,
+        safePage,
+        virtualized,
+    ]);
 
     // Announce filter/search result count changes to screen readers.
     React.useEffect(() => {
@@ -810,7 +822,10 @@ function DataGrid<Row>({
                     <TableHeader className={cn(virtualized && "sticky top-0 z-10 bg-surface")}>
                         <TableRow>
                             {selectable && (
-                                <TableHead className="w-10 sticky start-0 z-10 bg-surface">
+                                <TableHead
+                                    style={{ width: 40, minWidth: 40 }}
+                                    className="w-10 sticky start-0 z-20 bg-surface"
+                                >
                                     <Checkbox
                                         aria-label="Select all rows on current page"
                                         checked={
@@ -966,8 +981,9 @@ function DataGrid<Row>({
                                         >
                                             {selectable && (
                                                 <TableCell
+                                                    style={{ width: 40, minWidth: 40 }}
                                                     className={cn(
-                                                        "w-10 sticky start-0 bg-surface",
+                                                        "w-10 sticky start-0 z-10 bg-surface",
                                                         DENSITY_CELL_CLASS[activeState.density],
                                                     )}
                                                 >
