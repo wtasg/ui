@@ -71,7 +71,11 @@ function WorkspaceSwitcher({
             <PopoverTrigger asChild>
                 <button
                     type="button"
-                    aria-label={ariaLabel}
+                    aria-label={
+                        activeWorkspace
+                            ? `${ariaLabel}, current: ${activeWorkspace.name}`
+                            : ariaLabel
+                    }
                     className={cn(
                         "flex w-full items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-1.5 text-start text-sm transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
                         className,
@@ -112,11 +116,7 @@ function WorkspaceSwitcher({
                         className="ps-8"
                     />
                 </div>
-                <ul
-                    role="listbox"
-                    aria-label="Workspaces"
-                    className="max-h-56 space-y-0.5 overflow-y-auto"
-                >
+                <ul aria-label="Workspaces" className="max-h-56 space-y-0.5 overflow-y-auto">
                     {filtered.length === 0 ? (
                         <li className="px-2 py-4 text-center text-xs text-muted-foreground">
                             No workspaces found.
@@ -125,9 +125,10 @@ function WorkspaceSwitcher({
                         filtered.map((ws) => {
                             const isActive = ws.id === activeWorkspace?.id;
                             return (
-                                <li key={ws.id} role="option" aria-selected={isActive}>
+                                <li key={ws.id}>
                                     <button
                                         type="button"
+                                        aria-current={isActive ? "true" : undefined}
                                         onClick={() => {
                                             onSelectWorkspace(ws);
                                             setOpen(false);

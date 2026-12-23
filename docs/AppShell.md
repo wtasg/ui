@@ -16,6 +16,9 @@ Authenticated application shell providing skip-to-content navigation, semantic l
 | `footer` | `ReactNode` | No | Optional footer or PanelDockTray slot. |
 | `children` | `ReactNode` | Yes | Main application content. |
 | `onOpenMobileNav` | `(() => void)` | No | Optional callback for opening mobile sidebar navigation. |
+| `commandItems` | `CommandPaletteItem[]` | No | Optional CommandPalette items; enables global Cmd/Ctrl+K shortcut automatically. |
+| `commandOpen` | `boolean` | No | Controlled CommandPalette open state. |
+| `onCommandOpenChange` | `((open: boolean) => void)` | No | Callback invoked when CommandPalette open state changes. |
 | `skipLinkLabel` | `string` | No | Label for the skip-to-content link. |
 | `inspectorAriaLabel` | `string` | No | Accessible label for the inspector aside landmark. |
 | `className` | `string` | No | Optional className on the outer shell container. |
@@ -26,7 +29,7 @@ Authenticated application shell providing skip-to-content navigation, semantic l
 
 _Utility_
 
-Helper that builds \`CommandPaletteItem\[\]\` from sidebar routes, workspaces, theme toggle, and custom actions for zero-boilerplate \`Cmd/Ctrl+K\` wiring.
+Helper that builds \`CommandPaletteItem\[\]\` from sidebar routes (supporting both \`onSelect\` and sanitized \`href\` links), workspaces, theme toggle, and custom actions for zero-boilerplate \`Cmd/Ctrl+K\` wiring.
 
 
 ## Types

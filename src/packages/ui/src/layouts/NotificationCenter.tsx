@@ -7,6 +7,7 @@ import { getSafeLinkRel, sanitizeLinkHref } from "../utils/url";
 import { Badge } from "../primitives/Badge";
 import { Button } from "../primitives/Button";
 import { EmptyState } from "../primitives/EmptyState";
+import { Timeline, type TimelineItemData } from "../primitives/Timeline";
 import { Popover, PopoverContent, PopoverTrigger } from "../components/Popover";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/Tabs";
 
@@ -68,55 +69,45 @@ function NotificationCenter({
             );
         }
 
-        return (
-            <ul className="max-h-72 divide-y divide-border overflow-y-auto">
-                {items.map((item) => {
-                    const safeHref = sanitizeLinkHref(item.href);
-                    const safeRel = safeHref ? getSafeLinkRel(item.target, item.rel) : undefined;
+        const timelineItems: TimelineItemData[] = items.map((item) => {
+            const safeHref = sanitizeLinkHref(item.href);
+            const safeRel = safeHref ? getSafeLinkRel(item.target, item.rel) : undefined;
 
-                    return (
-                        <li
-                            key={item.id}
-                            className={cn(
-                                "flex items-start justify-between gap-2 px-3 py-2.5 text-sm",
-                                !item.read && "bg-primary-50/50 dark:bg-primary-950/20",
-                            )}
+            return {
+                id: item.id,
+                status: item.read ? "default" : "info",
+                title: safeHref ? (
+                    <a
+                        href={safeHref}
+                        target={item.target}
+                        rel={safeRel}
+                        className="font-medium text-foreground hover:text-primary-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                    >
+                        {item.title}
+                    </a>
+                ) : (
+                    item.title
+                ),
+                description: item.description,
+                timestamp: item.timestamp,
+                action:
+                    !item.read && onMarkAsRead ? (
+                        <Button
+                            size="xs"
+                            priority="ghost"
+                            aria-label={`Mark ${item.title} as read`}
+                            onClick={() => onMarkAsRead(item.id)}
                         >
-                            <div className="min-w-0 flex-1 space-y-0.5">
-                                {safeHref ? (
-                                    <a
-                                        href={safeHref}
-                                        target={item.target}
-                                        rel={safeRel}
-                                        className="font-medium text-foreground hover:text-primary-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-                                    >
-                                        {item.title}
-                                    </a>
-                                ) : (
-                                    <p className="font-medium text-foreground">{item.title}</p>
-                                )}
-                                {item.description && (
-                                    <p className="text-xs text-muted-foreground">
-                                        {item.description}
-                                    </p>
-                                )}
-                                <p className="text-[11px] text-muted-foreground">
-                                    {item.timestamp}
-                                </p>
-                            </div>
-                            {!item.read && onMarkAsRead && (
-                                <Button
-                                    size="xs"
-                                    priority="ghost"
-                                    onClick={() => onMarkAsRead(item.id)}
-                                >
-                                    Mark read
-                                </Button>
-                            )}
-                        </li>
-                    );
-                })}
-            </ul>
+                            Mark read
+                        </Button>
+                    ) : undefined,
+            };
+        });
+
+        return (
+            <div className="max-h-72 overflow-y-auto px-3 py-3">
+                <Timeline items={timelineItems} ariaLabel="Notification feed" />
+            </div>
         );
     };
 

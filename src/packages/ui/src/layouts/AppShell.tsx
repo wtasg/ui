@@ -1,10 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { Menu } from "lucide-react";
+import { Menu, PanelRight } from "lucide-react";
 import { cn } from "../utils/cn";
+import { sanitizeLinkHref } from "../utils/url";
 import { IconButton } from "../primitives/Button";
-import type { CommandPaletteItem } from "../components/CommandPalette";
+import { CommandPalette, type CommandPaletteItem } from "../components/CommandPalette";
+import { Sheet, SheetContent, SheetTitle } from "../components/Sheet";
 import type { SidebarNavGroup } from "./Sidebar";
 import type { WorkspaceOption } from "./WorkspaceSwitcher";
 
@@ -21,6 +23,12 @@ export interface AppShellProps {
     children: React.ReactNode;
     /** Optional callback for opening mobile sidebar navigation. */
     onOpenMobileNav?: () => void;
+    /** Optional CommandPalette items; enables global Cmd/Ctrl+K shortcut automatically. */
+    commandItems?: CommandPaletteItem[];
+    /** Controlled CommandPalette open state. */
+    commandOpen?: boolean;
+    /** Callback invoked when CommandPalette open state changes. */
+    onCommandOpenChange?: (open: boolean) => void;
     /** Label for the skip-to-content link. */
     skipLinkLabel?: string;
     /** Accessible label for the inspector aside landmark. */
@@ -33,18 +41,21 @@ export interface CreateAppCommandItemsOptions {
     navGroups?: SidebarNavGroup[];
     workspaces?: WorkspaceOption[];
     onSelectWorkspace?: (workspace: WorkspaceOption) => void;
+    onNavigate?: (href: string) => void;
     onToggleTheme?: () => void;
     extraItems?: CommandPaletteItem[];
 }
 
 /**
- * Helper that builds `CommandPaletteItem[]` from sidebar routes, workspaces,
- * theme toggle, and custom actions for zero-boilerplate `Cmd/Ctrl+K` wiring.
+ * Helper that builds `CommandPaletteItem[]` from sidebar routes (supporting
+ * both `onSelect` and sanitized `href` links), workspaces, theme toggle, and
+ * custom actions for zero-boilerplate `Cmd/Ctrl+K` wiring.
  */
 export function createAppCommandItems({
     navGroups = [],
     workspaces = [],
     onSelectWorkspace,
+    onNavigate,
     onToggleTheme,
     extraItems = [],
 }: CreateAppCommandItemsOptions): CommandPaletteItem[] {
@@ -53,12 +64,26 @@ export function createAppCommandItems({
     for (const group of navGroups) {
         for (const nav of group.items) {
             if (nav.disabled) continue;
+            const safeHref = sanitizeLinkHref(nav.href);
+            const handleSelect =
+                nav.onSelect ??
+                (safeHref
+                    ? () => {
+                          if (onNavigate) {
+                              onNavigate(safeHref);
+                          } else if (typeof window !== "undefined") {
+                              window.location.assign(safeHref);
+                          }
+                      }
+                    : undefined);
+            if (!handleSelect) continue;
+
             items.push({
                 id: `nav-${group.id}-${nav.id}`,
                 label: nav.label,
                 group: group.label ?? "Navigation",
                 icon: nav.icon,
-                onSelect: nav.onSelect,
+                onSelect: handleSelect,
             });
         }
     }
@@ -100,11 +125,41 @@ function AppShell({
     footer,
     children,
     onOpenMobileNav,
+    commandItems,
+    commandOpen: controlledCommandOpen,
+    onCommandOpenChange,
     skipLinkLabel = "Skip to main content",
     inspectorAriaLabel = "Inspector",
     className,
 }: AppShellProps) {
     const mainId = React.useId();
+    const [inspectorOpen, setInspectorOpen] = React.useState(false);
+    const [uncontrolledCommandOpen, setUncontrolledCommandOpen] = React.useState(false);
+
+    const hasCommandPalette = Boolean(commandItems && commandItems.length > 0);
+    const commandOpen = controlledCommandOpen ?? uncontrolledCommandOpen;
+    const setCommandOpen = React.useCallback(
+        (open: boolean) => {
+            if (controlledCommandOpen === undefined) {
+                setUncontrolledCommandOpen(open);
+            }
+            onCommandOpenChange?.(open);
+        },
+        [controlledCommandOpen, onCommandOpenChange],
+    );
+
+    // Global Cmd/Ctrl+K shortcut when commandItems are registered.
+    React.useEffect(() => {
+        if (!hasCommandPalette) return;
+        const onKeyDown = (event: KeyboardEvent) => {
+            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+                event.preventDefault();
+                setCommandOpen(!commandOpen);
+            }
+        };
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, [commandOpen, hasCommandPalette, setCommandOpen]);
 
     return (
         <div
@@ -124,7 +179,7 @@ function AppShell({
             {sidebar}
 
             <div className="flex min-w-0 flex-1 flex-col">
-                {(header || onOpenMobileNav) && (
+                {(header || onOpenMobileNav || inspector) && (
                     <header className="sticky top-0 z-20 flex min-h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-surface px-4">
                         <div className="flex min-w-0 flex-1 items-center gap-2">
                             {onOpenMobileNav && (
@@ -139,6 +194,16 @@ function AppShell({
                             )}
                             {header}
                         </div>
+                        {inspector && (
+                            <IconButton
+                                ariaLabel={`Toggle ${inspectorAriaLabel}`}
+                                size="sm"
+                                priority="ghost"
+                                className="xl:hidden"
+                                icon={<PanelRight className="h-4 w-4 rtl:rotate-180" />}
+                                onClick={() => setInspectorOpen(true)}
+                            />
+                        )}
                     </header>
                 )}
 
@@ -164,6 +229,23 @@ function AppShell({
                     <footer className="shrink-0 border-t border-border bg-surface">{footer}</footer>
                 )}
             </div>
+
+            {inspector && (
+                <Sheet open={inspectorOpen} onOpenChange={setInspectorOpen}>
+                    <SheetContent side="right" className="w-80 max-w-[85vw]">
+                        <SheetTitle className="mb-3">{inspectorAriaLabel}</SheetTitle>
+                        {inspector}
+                    </SheetContent>
+                </Sheet>
+            )}
+
+            {hasCommandPalette && commandItems && (
+                <CommandPalette
+                    open={commandOpen}
+                    onOpenChange={setCommandOpen}
+                    items={commandItems}
+                />
+            )}
         </div>
     );
 }

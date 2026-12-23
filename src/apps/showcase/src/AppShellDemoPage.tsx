@@ -3,7 +3,6 @@ import { CreditCard, Home, Settings, Users } from "lucide-react";
 import {
     AppShell,
     Button,
-    CommandPalette,
     NotificationCenter,
     Sidebar,
     WorkspaceSwitcher,
@@ -108,10 +107,13 @@ export default function AppShellDemoPage() {
                 </p>
             </header>
 
-            <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-subtle">
+            <div className="rounded-xl border border-neutral-200 bg-white shadow-subtle">
                 <AppShell
                     className="min-h-[30rem]"
                     onOpenMobileNav={() => setMobileOpen(true)}
+                    commandItems={commandItems}
+                    commandOpen={commandOpen}
+                    onCommandOpenChange={setCommandOpen}
                     sidebar={
                         <Sidebar
                             groups={navGroups}
@@ -177,8 +179,6 @@ export default function AppShellDemoPage() {
                     </div>
                 </AppShell>
             </div>
-
-            <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} items={commandItems} />
         </div>
     );
 }

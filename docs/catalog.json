@@ -8325,7 +8325,7 @@
         {
           "name": "createAppCommandItems",
           "kind": "utility",
-          "description": "Helper that builds `CommandPaletteItem[]` from sidebar routes, workspaces, theme toggle, and custom actions for zero-boilerplate `Cmd/Ctrl+K` wiring."
+          "description": "Helper that builds `CommandPaletteItem[]` from sidebar routes (supporting both `onSelect` and sanitized `href` links), workspaces, theme toggle, and custom actions for zero-boilerplate `Cmd/Ctrl+K` wiring."
         }
       ],
       "types": [
@@ -8377,6 +8377,24 @@
               "type": "(() => void)",
               "required": false,
               "description": "Optional callback for opening mobile sidebar navigation."
+            },
+            {
+              "name": "commandItems",
+              "type": "CommandPaletteItem[]",
+              "required": false,
+              "description": "Optional CommandPalette items; enables global Cmd/Ctrl+K shortcut automatically."
+            },
+            {
+              "name": "commandOpen",
+              "type": "boolean",
+              "required": false,
+              "description": "Controlled CommandPalette open state."
+            },
+            {
+              "name": "onCommandOpenChange",
+              "type": "((open: boolean) => void)",
+              "required": false,
+              "description": "Callback invoked when CommandPalette open state changes."
             },
             {
               "name": "skipLinkLabel",

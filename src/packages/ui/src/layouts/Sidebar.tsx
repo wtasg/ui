@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { useDirection } from "@radix-ui/react-direction";
 import { cn } from "../utils/cn";
 import { getSafeLinkRel, sanitizeLinkHref } from "../utils/url";
 import { Badge } from "../primitives/Badge";
@@ -74,6 +75,9 @@ function SidebarNavContent({
     onNavigate?: () => void;
     ariaLabel: string;
 }) {
+    const direction = useDirection();
+    const tooltipSide = direction === "rtl" ? "left" : "right";
+
     return (
         <TooltipProvider delayDuration={150}>
             <div className="flex h-full min-h-0 flex-col">
@@ -200,7 +204,7 @@ function SidebarNavContent({
                                                         <TooltipTrigger asChild>
                                                             {node}
                                                         </TooltipTrigger>
-                                                        <TooltipContent side="right">
+                                                        <TooltipContent side={tooltipSide}>
                                                             {item.label}
                                                         </TooltipContent>
                                                     </Tooltip>
@@ -299,7 +303,9 @@ function Sidebar({
                 data-sidebar=""
                 data-collapsed={collapsed ? "true" : "false"}
                 className={cn(
-                    "hidden shrink-0 border-e border-border bg-surface transition-[width] duration-200 motion-reduce:transition-none lg:flex lg:flex-col",
+                    "hidden shrink-0 border-e border-border bg-surface lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col",
+                    (!persistenceKey || rehydratedKey === persistenceKey) &&
+                        "transition-[width] duration-200 motion-reduce:transition-none",
                     collapsed ? "w-16" : "w-64",
                     className,
                 )}

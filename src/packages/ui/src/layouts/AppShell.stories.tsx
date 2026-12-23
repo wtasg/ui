@@ -5,7 +5,6 @@ import { Home, CreditCard, Settings, Users } from "lucide-react";
 import componentMeta from "../component-meta.json";
 import {
     AppShell,
-    CommandPalette,
     NotificationCenter,
     Sidebar,
     WorkspaceSwitcher,
@@ -99,8 +98,11 @@ function AppShellWorkbench() {
     return (
         <>
             <AppShell
-                className="min-h-[30rem] rounded-xl border border-border overflow-hidden"
+                className="min-h-[30rem] rounded-xl border border-border"
                 onOpenMobileNav={() => setMobileOpen(true)}
+                commandItems={commandItems}
+                commandOpen={commandOpen}
+                onCommandOpenChange={setCommandOpen}
                 sidebar={
                     <Sidebar
                         groups={navGroups}
@@ -160,7 +162,6 @@ function AppShellWorkbench() {
                     </p>
                 </div>
             </AppShell>
-            <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} items={commandItems} />
         </>
     );
 }

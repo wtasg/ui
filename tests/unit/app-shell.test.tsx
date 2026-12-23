@@ -92,14 +92,18 @@ describe("WorkspaceSwitcher", () => {
             />,
         );
 
-        fireEvent.click(screen.getByRole("button", { name: "Switch workspace" }));
+        fireEvent.click(
+            screen.getByRole("button", { name: "Switch workspace, current: Acme Corp" }),
+        );
         fireEvent.change(screen.getByLabelText("Search workspaces..."), {
             target: { value: "Globex" },
         });
         fireEvent.click(screen.getByRole("button", { name: /Globex/i }));
         expect(onSelectWorkspace).toHaveBeenCalledWith(workspaces[1]);
 
-        fireEvent.click(screen.getByRole("button", { name: "Switch workspace" }));
+        fireEvent.click(
+            screen.getByRole("button", { name: "Switch workspace, current: Acme Corp" }),
+        );
         fireEvent.click(screen.getByRole("button", { name: "Create workspace" }));
         expect(onCreateWorkspace).toHaveBeenCalledTimes(1);
     });
@@ -122,7 +126,7 @@ describe("NotificationCenter", () => {
         expect(screen.getByRole("link", { name: "Build succeeded" })).toBeTruthy();
         expect(screen.queryByRole("link", { name: "Unsafe link" })).toBeNull();
 
-        fireEvent.click(screen.getByRole("button", { name: "Mark read" }));
+        fireEvent.click(screen.getByRole("button", { name: "Mark Build succeeded as read" }));
         expect(onMarkAsRead).toHaveBeenCalledWith("n1");
 
         fireEvent.click(screen.getByRole("button", { name: "Mark all read" }));
@@ -134,6 +138,15 @@ describe("AppShell and createAppCommandItems", () => {
     it("renders semantic landmarks, skip link, and command items helper", () => {
         const onSelectWorkspace = vi.fn();
         const onToggleTheme = vi.fn();
+        const onNavigate = vi.fn();
+
+        const commands = createAppCommandItems({
+            navGroups,
+            workspaces,
+            onSelectWorkspace,
+            onNavigate,
+            onToggleTheme,
+        });
 
         render(
             <AppShell
@@ -142,6 +155,7 @@ describe("AppShell and createAppCommandItems", () => {
                 inspector={<div>Inspector Panel</div>}
                 footer={<div>Dock Footer</div>}
                 onOpenMobileNav={vi.fn()}
+                commandItems={commands}
             >
                 <h1>Main View</h1>
             </AppShell>,
@@ -153,14 +167,18 @@ describe("AppShell and createAppCommandItems", () => {
         expect(screen.getByRole("complementary", { name: "Inspector" })).toBeTruthy();
         expect(screen.getByRole("contentinfo")).toBeTruthy();
 
-        const commands = createAppCommandItems({
-            navGroups,
-            workspaces,
-            onSelectWorkspace,
-            onToggleTheme,
-        });
-        expect(commands.some((c) => c.label === "Dashboard")).toBe(true);
+        // href-only item navigates via onNavigate; unsafe javascript: URL is dropped
+        const billingCmd = commands.find((c) => c.label === "Billing");
+        expect(billingCmd).toBeTruthy();
+        billingCmd?.onSelect?.();
+        expect(onNavigate).toHaveBeenCalledWith("/billing");
+        expect(commands.find((c) => c.label === "Unsafe")).toBeUndefined();
+
         expect(commands.some((c) => c.label === "Switch workspace: Globex")).toBe(true);
         expect(commands.some((c) => c.label === "Toggle color theme")).toBe(true);
+
+        // Global Cmd/Ctrl+K opens CommandPalette
+        fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+        expect(screen.getByRole("combobox", { name: "Command palette" })).toBeTruthy();
     });
 });
