@@ -75,4 +75,33 @@ describe("PanelWorkspace", () => {
         fireEvent.click(screen.getByRole("button", { name: "Commands" }));
         expect(screen.getByRole("combobox", { name: "Workspace commands" })).toBeTruthy();
     });
+
+    it("omits aria-controls on inactive tabs and preserves hidden slot size on resize", () => {
+        render(<PanelWorkspace panels={panels} defaultLayout={defaultLayout} />);
+
+        const editorTab = screen.getByRole("tab", { name: "Editor" });
+        const previewTab = screen.getByRole("tab", { name: "Preview" });
+        expect(editorTab.getAttribute("aria-controls")).toBeTruthy();
+        expect(previewTab.getAttribute("aria-controls")).toBeNull();
+
+        // Resize in 2-column mode (right slot is hidden)
+        const horizontalSeparator = screen.getByRole("separator", {
+            name: /Resize horizontal workspace pane/i,
+        });
+        fireEvent.keyDown(horizontalSeparator, { key: "ArrowRight" });
+
+        // Move preview to right slot and ensure it is NOT stuck at 0% width
+        fireEvent.click(screen.getByRole("button", { name: "Commands" }));
+        fireEvent.change(screen.getByRole("combobox", { name: "Workspace commands" }), {
+            target: { value: "Dock right: Preview" },
+        });
+        fireEvent.click(screen.getByRole("option", { name: /Dock right: Preview/i }));
+
+        const separators = screen.getAllByRole("separator", {
+            name: /Resize horizontal workspace pane/i,
+        });
+        expect(separators).toHaveLength(2);
+        const rightSlot = document.querySelector('[data-split-pane-slot="right"]');
+        expect(rightSlot?.getAttribute("data-collapsed")).toBeNull();
+    });
 });

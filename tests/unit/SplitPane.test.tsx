@@ -102,4 +102,30 @@ describe("SplitPane component", () => {
         fireEvent.keyDown(separator, { key: "ArrowUp" });
         expect(separator.getAttribute("aria-valuenow")).toBe("40");
     });
+
+    it("supports initial collapsed prop and Enter/Space toggle on collapsible panes", () => {
+        render(
+            <SplitPane orientation="horizontal" defaultSizes={[30, 70]}>
+                <SplitPanePanel id="side" minSize={15} collapsible collapsed>
+                    Side
+                </SplitPanePanel>
+                <SplitPanePanel id="main" minSize={30}>
+                    Main
+                </SplitPanePanel>
+            </SplitPane>,
+        );
+
+        const separator = screen.getByRole("separator");
+        expect(separator.getAttribute("aria-valuenow")).toBe("0");
+
+        fireEvent.keyDown(separator, { key: "Enter" });
+        expect(Number(separator.getAttribute("aria-valuenow"))).toBeGreaterThan(0);
+
+        const expandedValue = separator.getAttribute("aria-valuenow");
+        fireEvent.keyDown(separator, { key: " " });
+        expect(separator.getAttribute("aria-valuenow")).toBe("0");
+
+        fireEvent.keyDown(separator, { key: "Enter" });
+        expect(separator.getAttribute("aria-valuenow")).toBe(expandedValue);
+    });
 });

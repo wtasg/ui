@@ -6293,6 +6293,12 @@
               "description": ""
             },
             {
+              "name": "defaultSize",
+              "type": "PanelSize",
+              "required": false,
+              "description": "Optional initial size when floating or inline resizable."
+            },
+            {
               "name": "persistenceKey",
               "type": "string",
               "required": false,
@@ -11544,9 +11550,9 @@
         }
       ],
       "props": [],
-      "storyTitle": "Components/PanelWorkspace",
-      "storyId": "components-panelworkspace--docs",
-      "storyFile": "components/PanelWorkspace.stories.tsx"
+      "storyTitle": "Hooks/useWorkspaceLayout",
+      "storyId": "hooks-useworkspacelayout--docs",
+      "storyFile": "hooks/useWorkspaceLayout.stories.tsx"
     },
     {
       "key": "cn",

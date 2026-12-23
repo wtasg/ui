@@ -73,12 +73,39 @@ function getVisiblePanelIds(layout: WorkspaceLayoutSchema, slotId: WorkspaceSlot
 
 function mapHorizontalSizesToSchema(
     sizes: number[],
+    previous: number[],
     columnCount: number,
     leftVisible: boolean,
 ): number[] {
     if (columnCount === 3) return sizes;
-    if (leftVisible) return [sizes[0] ?? 22, sizes[1] ?? 78, 0];
-    return [0, sizes[0] ?? 78, sizes[1] ?? 22];
+    if (leftVisible) {
+        const preservedRight = (previous[2] ?? 0) > 0 ? (previous[2] ?? 22) : 22;
+        const available = Math.max(10, 100 - preservedRight);
+        const total = (sizes[0] ?? 22) + (sizes[1] ?? 78) || 100;
+        const nextLeft = Math.round(((sizes[0] ?? 22) / total) * available * 100) / 100;
+        const nextCenter = Math.round((available - nextLeft) * 100) / 100;
+        return [nextLeft, nextCenter, preservedRight];
+    }
+    const preservedLeft = (previous[0] ?? 0) > 0 ? (previous[0] ?? 22) : 22;
+    const available = Math.max(10, 100 - preservedLeft);
+    const total = (sizes[0] ?? 78) + (sizes[1] ?? 22) || 100;
+    const nextRight = Math.round(((sizes[1] ?? 22) / total) * available * 100) / 100;
+    const nextCenter = Math.round((available - nextRight) * 100) / 100;
+    return [preservedLeft, nextCenter, nextRight];
+}
+
+function getActiveHorizontalSizes(
+    stored: number[],
+    leftVisible: boolean,
+    rightVisible: boolean,
+): number[] {
+    const safeLeft = (stored[0] ?? 0) > 0 ? (stored[0] ?? 22) : 22;
+    const safeCenter = (stored[1] ?? 0) > 0 ? (stored[1] ?? 56) : 56;
+    const safeRight = (stored[2] ?? 0) > 0 ? (stored[2] ?? 22) : 22;
+    if (leftVisible && rightVisible) return [safeLeft, safeCenter, safeRight];
+    if (leftVisible) return [safeLeft, safeCenter + safeRight];
+    if (rightVisible) return [safeLeft + safeCenter, safeRight];
+    return [100];
 }
 
 /**
@@ -134,11 +161,12 @@ function PanelWorkspace({
         defaultLayout: fallbackLayout,
         schemaVersion,
         migrate,
-        persistenceKey,
-        presetsPersistenceKey,
+        // Disable internal persistence & callbacks when an external controller is supplied.
+        persistenceKey: externalWorkspace ? undefined : persistenceKey,
+        presetsPersistenceKey: externalWorkspace ? undefined : presetsPersistenceKey,
         defaultPresets,
-        layout: controlledLayout,
-        onLayoutChange,
+        layout: externalWorkspace ? undefined : controlledLayout,
+        onLayoutChange: externalWorkspace ? undefined : onLayoutChange,
         maxHistory,
     });
 
@@ -284,7 +312,7 @@ function PanelWorkspace({
                                     role="tab"
                                     id={tabId}
                                     aria-selected={isSelected}
-                                    aria-controls={panelDomId}
+                                    aria-controls={isSelected ? panelDomId : undefined}
                                     tabIndex={isSelected ? 0 : -1}
                                     draggable
                                     onDragStart={(event) => handleDragStart(event, panelId)}
@@ -442,21 +470,11 @@ function PanelWorkspace({
         horizontalColumns.push({ id: "right", node: renderSlot("right"), minSize: 12 });
     }
 
-    const activeHorizontalSizes = (() => {
-        if (horizontalColumns.length === 3) return layout.horizontalSizes;
-        if (horizontalColumns.length === 2) {
-            if (leftVisible)
-                return [
-                    layout.horizontalSizes[0] ?? 24,
-                    (layout.horizontalSizes[1] ?? 56) + (layout.horizontalSizes[2] ?? 20),
-                ];
-            return [
-                (layout.horizontalSizes[0] ?? 20) + (layout.horizontalSizes[1] ?? 56),
-                layout.horizontalSizes[2] ?? 24,
-            ];
-        }
-        return [100];
-    })();
+    const activeHorizontalSizes = getActiveHorizontalSizes(
+        layout.horizontalSizes,
+        leftVisible,
+        rightVisible,
+    );
 
     const maximizedPanel = layout.maximizedId ? panelById.get(layout.maximizedId) : undefined;
     const dockItems = [...layout.minimized, ...layout.closed].filter(
@@ -604,6 +622,7 @@ function PanelWorkspace({
                                 "horizontal",
                                 mapHorizontalSizesToSchema(
                                     sizes,
+                                    layout.horizontalSizes,
                                     horizontalColumns.length,
                                     leftVisible,
                                 ),
@@ -615,6 +634,7 @@ function PanelWorkspace({
                                 "horizontal",
                                 mapHorizontalSizesToSchema(
                                     sizes,
+                                    layout.horizontalSizes,
                                     horizontalColumns.length,
                                     leftVisible,
                                 ),
@@ -649,6 +669,7 @@ function PanelWorkspace({
                         closeable={panel.closable ?? true}
                         placement="floating"
                         defaultPosition={floatingState.position}
+                        defaultSize={floatingState.size}
                         onPlacementChange={(nextPlacement) => {
                             if (nextPlacement === "normal") {
                                 workspace.movePanel(panelId, "center");

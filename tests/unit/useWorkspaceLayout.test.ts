@@ -163,4 +163,61 @@ describe("useWorkspaceLayout", () => {
         );
         expect(second.result.current.layout.slots.right).toContain("explorer");
     });
+
+    it("composes back-to-back mutations and batched undo calls in one tick", () => {
+        const onLayoutChange = vi.fn();
+        const { result } = renderHook(() =>
+            useWorkspaceLayout({ defaultLayout: baseLayout, onLayoutChange }),
+        );
+
+        act(() => {
+            result.current.movePanel("explorer", "right");
+            result.current.floatPanel("terminal", { x: 40, y: 50 });
+        });
+
+        expect(result.current.layout.slots.right).toContain("explorer");
+        expect(result.current.layout.floating.terminal?.position).toEqual({ x: 40, y: 50 });
+
+        act(() => {
+            result.current.undo();
+            result.current.undo();
+        });
+
+        expect(result.current.layout.slots.left).toContain("explorer");
+        expect(result.current.layout.slots.bottom).toContain("terminal");
+        expect(result.current.layout.floating.terminal).toBeUndefined();
+    });
+
+    it("rejects mismatched schema version without migrate and enforces maxHistory", () => {
+        const v2Default = createWorkspaceLayout({ version: 2, slots: baseLayout.slots });
+        const { result } = renderHook(() =>
+            useWorkspaceLayout({ defaultLayout: v2Default, maxHistory: 2 }),
+        );
+
+        let importResult: ReturnType<typeof result.current.importLayout>;
+        act(() => {
+            importResult = result.current.importLayout(JSON.stringify(baseLayout));
+        });
+        expect(importResult!.ok).toBe(false);
+
+        act(() => {
+            result.current.movePanel("explorer", "right");
+            result.current.movePanel("explorer", "bottom");
+            result.current.movePanel("explorer", "center");
+        });
+
+        let undoCount = 0;
+        while (result.current.canUndo && undoCount < 5) {
+            act(() => {
+                result.current.undo();
+            });
+            undoCount += 1;
+        }
+        expect(undoCount).toBe(2);
+
+        const commands = result.current.getWorkspaceCommandItems([
+            { id: "editor", title: "Editor" },
+        ]);
+        expect(commands.some((c) => c.label === "Dock bottom: Editor")).toBe(true);
+    });
 });

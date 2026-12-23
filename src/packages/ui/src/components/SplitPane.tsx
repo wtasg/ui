@@ -51,6 +51,7 @@ interface PaneMeta {
     defaultSize?: number;
     collapsible: boolean;
     collapseThreshold?: number;
+    collapsed?: boolean;
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -234,25 +235,37 @@ const SplitPane = React.forwardRef<HTMLDivElement, SplitPaneProps>(
                     defaultSize: pane.props.defaultSize,
                     collapsible: Boolean(pane.props.collapsible),
                     collapseThreshold: pane.props.collapseThreshold,
+                    collapsed: pane.props.collapsed,
                 })),
             [panes],
         );
 
         const computeInitialSizes = React.useCallback((): number[] => {
             const count = panes.length;
+            let base: number[];
             if (defaultSizes && defaultSizes.length === count) {
-                return normalizeSplitSizes(defaultSizes, count);
-            }
-            const hasExplicitDefaults = paneMeta.some((meta) => meta.defaultSize !== undefined);
-            if (hasExplicitDefaults) {
+                base = normalizeSplitSizes(defaultSizes, count);
+            } else if (paneMeta.some((meta) => meta.defaultSize !== undefined)) {
                 const raw = paneMeta.map((meta) => meta.defaultSize ?? 100 / count);
-                return normalizeSplitSizes(raw, count);
+                base = normalizeSplitSizes(raw, count);
+            } else {
+                base = normalizeSplitSizes([], count);
             }
-            return normalizeSplitSizes([], count);
+
+            // Apply initial `collapsed` prop on collapsible panes.
+            const hasCollapsed = paneMeta.some((meta) => meta.collapsible && meta.collapsed);
+            if (hasCollapsed && count > 1) {
+                const collapsedApplied = base.map((size, idx) =>
+                    paneMeta[idx]?.collapsible && paneMeta[idx]?.collapsed ? 0 : size,
+                );
+                return normalizeSplitSizes(collapsedApplied, count);
+            }
+            return base;
         }, [defaultSizes, paneMeta, panes.length]);
 
         const [uncontrolledSizes, setUncontrolledSizes] =
             React.useState<number[]>(computeInitialSizes);
+        const lastExpandedSizesRef = React.useRef<Record<number, number>>({});
 
         // Keep uncontrolled sizes aligned if pane count changes.
         React.useEffect(() => {
@@ -268,6 +281,15 @@ const SplitPane = React.forwardRef<HTMLDivElement, SplitPaneProps>(
             }
             return normalizeSplitSizes(uncontrolledSizes, panes.length);
         }, [controlledSizes, uncontrolledSizes, panes.length]);
+
+        // Remember non-zero sizes so Enter/Space toggles can restore collapsed panes.
+        React.useEffect(() => {
+            currentSizes.forEach((size, idx) => {
+                if (size > 0) {
+                    lastExpandedSizesRef.current[idx] = size;
+                }
+            });
+        }, [currentSizes]);
 
         const commitSizes = React.useCallback(
             (next: number[], final = false) => {
@@ -394,6 +416,34 @@ const SplitPane = React.forwardRef<HTMLDivElement, SplitPaneProps>(
                 next = resizeAdjacentPanes(currentSizes, handleIndex, -100, paneMeta);
             } else if (event.key === "End") {
                 next = resizeAdjacentPanes(currentSizes, handleIndex, 100, paneMeta);
+            } else if (event.key === "Enter" || event.key === " ") {
+                const leftMeta = paneMeta[handleIndex];
+                const rightMeta = paneMeta[handleIndex + 1];
+                const leftSize = currentSizes[handleIndex] ?? 0;
+                const rightSize = currentSizes[handleIndex + 1] ?? 0;
+                if (leftMeta?.collapsible) {
+                    if (leftSize > 0) {
+                        lastExpandedSizesRef.current[handleIndex] = leftSize;
+                        next = resizeAdjacentPanes(currentSizes, handleIndex, -leftSize, paneMeta);
+                    } else {
+                        const restore =
+                            lastExpandedSizesRef.current[handleIndex] ??
+                            leftMeta.defaultSize ??
+                            Math.max(leftMeta.minSize, 20);
+                        next = resizeAdjacentPanes(currentSizes, handleIndex, restore, paneMeta);
+                    }
+                } else if (rightMeta?.collapsible) {
+                    if (rightSize > 0) {
+                        lastExpandedSizesRef.current[handleIndex + 1] = rightSize;
+                        next = resizeAdjacentPanes(currentSizes, handleIndex, rightSize, paneMeta);
+                    } else {
+                        const restore =
+                            lastExpandedSizesRef.current[handleIndex + 1] ??
+                            rightMeta.defaultSize ??
+                            Math.max(rightMeta.minSize, 20);
+                        next = resizeAdjacentPanes(currentSizes, handleIndex, -restore, paneMeta);
+                    }
+                }
             }
 
             if (next) {

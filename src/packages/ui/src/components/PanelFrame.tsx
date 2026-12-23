@@ -242,6 +242,7 @@ function PanelFrame({
     defaultClosed,
     onClosedChange,
     defaultPosition,
+    defaultSize,
     persistenceKey,
     callbacks,
     errorToastTitle = "Panel action failed",
@@ -275,6 +276,7 @@ function PanelFrame({
         defaultClosed,
         onClosedChange,
         defaultPosition,
+        defaultSize,
         persistenceKey,
     });
 

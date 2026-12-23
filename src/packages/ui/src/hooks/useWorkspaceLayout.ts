@@ -319,7 +319,13 @@ export function useWorkspaceLayout(options: UseWorkspaceLayoutOptions) {
 
     const layout = controlledLayout ?? uncontrolledLayout;
     const layoutRef = React.useRef(layout);
-    layoutRef.current = layout;
+    const pastRef = React.useRef(past);
+    const futureRef = React.useRef(future);
+
+    // Keep refs synchronized with externally controlled layout changes.
+    if (controlledLayout !== undefined) {
+        layoutRef.current = controlledLayout;
+    }
 
     const parseAndMigrate = React.useCallback(
         (raw: unknown): WorkspaceLayoutSchema | null => {
@@ -349,6 +355,7 @@ export function useWorkspaceLayout(options: UseWorkspaceLayoutOptions) {
         const raw = safeReadJson(persistenceKey);
         const restored = parseAndMigrate(raw);
         if (restored && controlledLayout === undefined) {
+            layoutRef.current = restored;
             setUncontrolledLayout(restored);
         }
         setRehydratedKey(persistenceKey);
@@ -388,12 +395,16 @@ export function useWorkspaceLayout(options: UseWorkspaceLayoutOptions) {
         (next: WorkspaceLayoutSchema, options?: { recordHistory?: boolean }) => {
             const recordHistory = options?.recordHistory ?? true;
             if (recordHistory) {
-                setPast((prev) => [
-                    ...prev.slice(-(maxHistory - 1)),
+                const nextPast = [
+                    ...pastRef.current.slice(-(maxHistory - 1)),
                     cloneLayout(layoutRef.current),
-                ]);
+                ];
+                pastRef.current = nextPast;
+                futureRef.current = [];
+                setPast(nextPast);
                 setFuture([]);
             }
+            layoutRef.current = next;
             if (controlledLayout === undefined) {
                 setUncontrolledLayout(next);
             }
@@ -590,7 +601,14 @@ export function useWorkspaceLayout(options: UseWorkspaceLayoutOptions) {
         (
             json: string,
         ): { ok: true; layout: WorkspaceLayoutSchema } | { ok: false; error: string } => {
-            if (typeof json !== "string" || json.length > MAX_LAYOUT_JSON_BYTES) {
+            if (typeof json !== "string") {
+                return { ok: false, error: "Workspace layout JSON must be a string." };
+            }
+            const byteLength =
+                typeof TextEncoder !== "undefined"
+                    ? new TextEncoder().encode(json).length
+                    : json.length * 3;
+            if (byteLength > MAX_LAYOUT_JSON_BYTES) {
                 return { ok: false, error: "Workspace layout JSON exceeds maximum allowed size." };
             }
             try {
@@ -652,29 +670,47 @@ export function useWorkspaceLayout(options: UseWorkspaceLayoutOptions) {
     }, []);
 
     const undo = React.useCallback(() => {
-        setPast((prev) => {
-            if (prev.length === 0) return prev;
-            const previous = prev[prev.length - 1]!;
-            setFuture((f) => [cloneLayout(layoutRef.current), ...f.slice(0, maxHistory - 1)]);
-            if (controlledLayout === undefined) {
-                setUncontrolledLayout(cloneLayout(previous));
-            }
-            onLayoutChange?.(cloneLayout(previous));
-            return prev.slice(0, -1);
-        });
+        const currentPast = pastRef.current;
+        if (currentPast.length === 0) return;
+        const previous = cloneLayout(currentPast[currentPast.length - 1]!);
+        const nextPast = currentPast.slice(0, -1);
+        const nextFuture = [
+            cloneLayout(layoutRef.current),
+            ...futureRef.current.slice(0, maxHistory - 1),
+        ];
+
+        pastRef.current = nextPast;
+        futureRef.current = nextFuture;
+        layoutRef.current = previous;
+
+        setPast(nextPast);
+        setFuture(nextFuture);
+        if (controlledLayout === undefined) {
+            setUncontrolledLayout(previous);
+        }
+        onLayoutChange?.(previous);
     }, [controlledLayout, maxHistory, onLayoutChange]);
 
     const redo = React.useCallback(() => {
-        setFuture((prev) => {
-            if (prev.length === 0) return prev;
-            const next = prev[0]!;
-            setPast((p) => [...p.slice(-(maxHistory - 1)), cloneLayout(layoutRef.current)]);
-            if (controlledLayout === undefined) {
-                setUncontrolledLayout(cloneLayout(next));
-            }
-            onLayoutChange?.(cloneLayout(next));
-            return prev.slice(1);
-        });
+        const currentFuture = futureRef.current;
+        if (currentFuture.length === 0) return;
+        const next = cloneLayout(currentFuture[0]!);
+        const nextFuture = currentFuture.slice(1);
+        const nextPast = [
+            ...pastRef.current.slice(-(maxHistory - 1)),
+            cloneLayout(layoutRef.current),
+        ];
+
+        pastRef.current = nextPast;
+        futureRef.current = nextFuture;
+        layoutRef.current = next;
+
+        setPast(nextPast);
+        setFuture(nextFuture);
+        if (controlledLayout === undefined) {
+            setUncontrolledLayout(next);
+        }
+        onLayoutChange?.(next);
     }, [controlledLayout, maxHistory, onLayoutChange]);
 
     const getWorkspaceCommandItems = React.useCallback(
@@ -746,6 +782,12 @@ export function useWorkspaceLayout(options: UseWorkspaceLayoutOptions) {
                         label: `Dock center: ${panel.title}`,
                         group: "Panels",
                         onSelect: () => movePanel(panel.id, "center"),
+                    },
+                    {
+                        id: `workspace-panel-dock-bottom-${panel.id}`,
+                        label: `Dock bottom: ${panel.title}`,
+                        group: "Panels",
+                        onSelect: () => movePanel(panel.id, "bottom"),
                     },
                     {
                         id: `workspace-panel-maximize-${panel.id}`,

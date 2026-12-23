@@ -72,6 +72,7 @@ function Example() {
 | `defaultClosed` | `boolean` | No | — |
 | `onClosedChange` | `((closed: boolean) => void)` | No | — |
 | `defaultPosition` | `PanelPosition` | No | — |
+| `defaultSize` | `PanelSize` | No | Optional initial size when floating or inline resizable. |
 | `persistenceKey` | `string` | No | Optional localStorage key to persist panel state across reloads. |
 | `floatable` | `boolean` | No | Allow detaching into a fixed-position draggable floating panel. |
 | `fixed` | `false \| "right" \| "left"` | No | Pin to the left or right viewport edge (also enables dock toggle). |
