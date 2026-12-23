@@ -87,9 +87,16 @@ export const VerificationOtp: Story = {
     play: async ({ canvasElement }) => {
         const canvas = within(canvasElement);
         const digit1 = canvas.getByLabelText("Verification code digit 1 of 6");
-        await userEvent.clear(digit1);
+        // Click selects existing "1", typing "9" replaces it without overwriting digit 2
+        await userEvent.click(digit1);
         await userEvent.type(digit1, "9");
         await expect(digit1).toHaveValue("9");
+        await expect(canvas.getByLabelText("Verification code digit 2 of 6")).toHaveValue("2");
+        // Paste full code
+        await userEvent.click(digit1);
+        await userEvent.paste("654321");
+        await expect(digit1).toHaveValue("6");
+        await expect(canvas.getByLabelText("Verification code digit 6 of 6")).toHaveValue("1");
     },
 };
 
@@ -193,13 +200,18 @@ export const AccountAndOnboarding: Story = {
         await userEvent.click(canvas.getByRole("button", { name: "Create key" }));
         await expect(canvas.getByText("Simulated create error")).toBeVisible();
 
+        // Exercise revoke confirmation dialog on ApiKeysPanel
+        await userEvent.click(canvas.getByRole("button", { name: "Revoke Production" }));
+        const body = within(canvasElement.ownerDocument.body);
+        await expect(body.getByRole("dialog")).toBeVisible();
+        await userEvent.keyboard("{Escape}");
+
         // Exercise interactive onboarding completion
         await userEvent.click(canvas.getByRole("button", { name: "Create API key" }));
         await expect(canvas.getByText(/All set!/i)).toBeVisible();
 
         // Exercise opening InviteMemberDialog
         await userEvent.click(canvas.getByRole("button", { name: "Invite member" }));
-        const body = within(canvasElement.ownerDocument.body);
         await expect(body.getByRole("dialog")).toBeVisible();
     },
 };
