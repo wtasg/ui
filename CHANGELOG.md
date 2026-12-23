@@ -8,8 +8,15 @@ the versioning policy and release checklist.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-23
+
 ### Added
 
+- **Live Theme Builder & Token Studio** (`#/theme-studio` in the Vite showcase): presets, custom
+  brand/surface color pickers, border-radius and font-scale sliders, live `ThemeProvider` scopes
+  (light/dark, high-contrast, LTR/RTL), real-time WCAG contrast ratio calculator (AA/AAA badges),
+  tabbed live previews, and copy-ready Tailwind v4 `@theme` CSS export. Zero core library bundle
+  impact.
 - **Auth, account, and onboarding flows** in the new `auth` category (`@wtasnorg/ui/auth`):
   `SignInForm`, `SignUpForm`, `ForgotPasswordForm`, `ResetPasswordForm`, `MagicLinkForm`,
   `OtpInput`, `OAuthButtons`/`PasskeyButton`, `ApiKeysPanel`, `TeamMembersTable`/
