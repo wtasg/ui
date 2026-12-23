@@ -117,16 +117,17 @@ describe("showcase SaaS primitives demo", () => {
 
         expect(screen.getByRole("heading", { level: 1, name: "SaaS primitives" })).toBeTruthy();
         expect(screen.getByText("$6,986")).toBeTruthy();
-        expect(screen.getByText("Acme Inc.")).toBeTruthy();
+        const directory = within(screen.getByRole("region", { name: "Workspace directory" }));
+        expect(directory.getByText("Acme Inc.")).toBeTruthy();
         expect(screen.getByText("No archived workspaces")).toBeTruthy();
         expect(screen.getByText(/Workspace created/)).toBeTruthy();
         expect(screen.getByText(/import \{ DataTable/)).toBeTruthy();
 
-        fireEvent.click(screen.getByRole("button", { name: "Go to next page" }));
-        expect(screen.getByText("Umbrella Labs")).toBeTruthy();
-        expect(screen.queryByText("Acme Inc.")).toBeNull();
-        fireEvent.click(screen.getByRole("button", { name: "Go to previous page" }));
-        expect(screen.getByText("Acme Inc.")).toBeTruthy();
+        fireEvent.click(directory.getByRole("button", { name: "Go to next page" }));
+        expect(directory.getByText("Umbrella Labs")).toBeTruthy();
+        expect(directory.queryByText("Acme Inc.")).toBeNull();
+        fireEvent.click(directory.getByRole("button", { name: "Go to previous page" }));
+        expect(directory.getByText("Acme Inc.")).toBeTruthy();
 
         const checklist = screen.getByRole("region", { name: "Onboarding checklist" });
         fireEvent.click(within(checklist).getByRole("button", { name: "Next" }));

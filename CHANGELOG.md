@@ -10,6 +10,23 @@ the versioning policy and release checklist.
 
 ### Added
 
+- **Auth, account, and onboarding flows** in the new `auth` category (`@wtasnorg/ui/auth`):
+  `SignInForm`, `SignUpForm`, `ForgotPasswordForm`, `ResetPasswordForm`, `MagicLinkForm`,
+  `OtpInput`, `OAuthButtons`/`PasskeyButton`, `ApiKeysPanel`, `TeamMembersTable`/
+  `InviteMemberDialog`, and `OnboardingChecklist`, plus generated docs, Storybook stories with
+  `play` interaction tests, unit tests, and the code-split `#/auth` showcase demo.
+- **App Shell & Navigation Kit** under `layouts`: `AppShell`, `Sidebar`, `WorkspaceSwitcher`,
+  `NotificationCenter`, and `createAppCommandItems` with global `Cmd/Ctrl+K` wiring, sticky
+  collapsible desktop rail, mobile `Sheet` drawer fallback, responsive inspector drawer, `Timeline`
+  notification feed, RTL tooltip direction, and `#/app-shell` showcase demo.
+- **SaaS Data Grid** (`DataGrid` primitive): debounced search, column filters, column visibility,
+  RTL-safe measured pinned columns, `Shift+click` range selection, bulk actions, density modes,
+  serializable `DataGridState` with `manual` server-side mode, optional row windowing, and demo in
+  `#/saas`.
+- **Workspace Layout Engine**: `SplitPane`/`SplitPanePanel`, `useWorkspaceLayout`, and
+  `PanelWorkspace` with resizable keyboard-accessible splits, collapsible panes, drag-and-drop
+  tabbed slots, presets, undo/redo, JSON import/export with migration, `CommandPalette` actions,
+  and `#/workspace` showcase demo.
 - **Billing and subscription UI** in the new `billing` category: `PricingPlans`/`PricingPlanCard`,
   `SubscriptionStatusCard`, `UsageMeter`, `InvoiceList`, `PaymentMethodCard`, `CheckoutSummary`,
   `PaymentStatusAlert`, and Stripe handling actions `StripeCheckoutButton`/`StripePortalButton`,

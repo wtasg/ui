@@ -95,7 +95,7 @@ import { ContactForm } from "@wtasnorg/ui/forms/ContactForm";
 Package exports cover:
 
 - `@wtasnorg/ui` — the root ESM/CommonJS entry and every public component, hook, utility, and type.
-- `@wtasnorg/ui/<category>` — category barrels at `@wtasnorg/ui/primitives`, `@wtasnorg/ui/components`, `@wtasnorg/ui/layouts`, `@wtasnorg/ui/features`, `@wtasnorg/ui/billing`, `@wtasnorg/ui/forms`, `@wtasnorg/ui/theming`, `@wtasnorg/ui/icons`, `@wtasnorg/ui/hooks`, and `@wtasnorg/ui/utils`.
+- `@wtasnorg/ui/<category>` — category barrels at `@wtasnorg/ui/primitives`, `@wtasnorg/ui/components`, `@wtasnorg/ui/layouts`, `@wtasnorg/ui/features`, `@wtasnorg/ui/billing`, `@wtasnorg/ui/auth`, `@wtasnorg/ui/forms`, `@wtasnorg/ui/theming`, `@wtasnorg/ui/icons`, `@wtasnorg/ui/hooks`, and `@wtasnorg/ui/utils`.
 - `@wtasnorg/ui/<category>/<Module>` — per-module subpaths such as `@wtasnorg/ui/primitives/Button` or `@wtasnorg/ui/forms/form.validation`.
 - `@wtasnorg/ui/styles.css` — the compiled Tailwind CSS v4 stylesheet and design tokens.
 - `@wtasnorg/ui/package.json` — package metadata for tooling.
@@ -295,6 +295,17 @@ export function ContactPage() {
 | [StripeActions](https://wtasg.github.io/ui/storybook/?path=/docs/billing-stripeactions--docs)                   | `StripeCheckoutButton`, `StripePortalButton`                                                                        | Stripe Checkout and Customer Portal action buttons accepting server-created session URLs or async callbacks with loading, sanitized links, and error feedback.   |
 | [CheckoutSummary](https://wtasg.github.io/ui/storybook/?path=/docs/billing-checkoutsummary--docs)               | `CheckoutSummary`                                                                                                   | Stripe checkout order summary with line items, computed subtotal/discount/tax/total, secure payment notice, and integrated checkout action.                      |
 | [PaymentStatusAlert](https://wtasg.github.io/ui/storybook/?path=/docs/billing-paymentstatusalert--docs)         | `PaymentStatusAlert`                                                                                                | Stripe checkout and payment status alert with semantic tones, icons, optional payment reference, custom actions, and retry handling.                             |
+
+### Auth and Account
+
+| Component                                                                                                     | Exports                                                                                | Description                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| [AuthForms](https://wtasg.github.io/ui/storybook/?path=/docs/auth-overview--docs)                             | `SignInForm`, `SignUpForm`, `ForgotPasswordForm`, `ResetPasswordForm`, `MagicLinkForm` | Accessible auth forms with proper `autocomplete` attributes, validation, loading states, and `role="alert"` error feedback.         |
+| [OtpInput](https://wtasg.github.io/ui/storybook/?path=/docs/auth-overview--verification-otp)                  | `OtpInput`                                                                             | Configurable paste-friendly, keyboard-navigable OTP input (`autoComplete="one-time-code"`).                                         |
+| [OAuthButtons](https://wtasg.github.io/ui/storybook/?path=/docs/auth-overview--sign-in)                       | `OAuthButtons`, `PasskeyButton`                                                        | Accessible OAuth/SSO provider button group with loading/error states and passkey-ready action button.                               |
+| [ApiKeysPanel](https://wtasg.github.io/ui/storybook/?path=/docs/auth-overview--account-and-onboarding)        | `ApiKeysPanel`                                                                         | API keys table combining `CopyField` (masked/revealable), `DataTable`, `ConfirmDialog`, async busy/error handling, and `CodeBlock`. |
+| [TeamMembersTable](https://wtasg.github.io/ui/storybook/?path=/docs/auth-overview--invite-dialog)             | `TeamMembersTable`, `InviteMemberDialog`                                               | Team members and roles table using `Select`, `Avatar`, `Badge`, invite dialog, and removal `ConfirmDialog`.                         |
+| [OnboardingChecklist](https://wtasg.github.io/ui/storybook/?path=/docs/auth-overview--account-and-onboarding) | `OnboardingChecklist`                                                                  | Interactive onboarding progress checklist built on `Progress` with task toggling, dismiss action, and completion banner.            |
 
 Example:
 
