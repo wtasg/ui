@@ -45,7 +45,7 @@
     "--color-primary-950",
     "--color-surface"
   ],
-  "a11y": null,
+  "a11y": "Semantic table markup, sortable column headers, keyboard-accessible toolbar controls, and axe-verified WCAG AA contrast.",
   "keywords": [
     "data",
     "grid",

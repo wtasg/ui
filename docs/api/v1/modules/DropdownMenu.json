@@ -48,7 +48,7 @@
     "--color-surface",
     "--shadow-medium"
   ],
-  "a11y": null,
+  "a11y": "Radix roving tabindex, arrow-key navigation, Escape to close, and typeahead selection.",
   "keywords": [
     "components",
     "dropdown",

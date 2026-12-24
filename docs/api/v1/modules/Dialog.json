@@ -47,7 +47,7 @@
     "--color-surface",
     "--shadow-heavy"
   ],
-  "a11y": null,
+  "a11y": "Radix Dialog focus trap, Escape to close, aria-labelledby/aria-describedby wiring, and background aria-hidden while open.",
   "keywords": [
     "components",
     "dialog"

@@ -42,7 +42,7 @@
     "--color-surface-muted",
     "--shadow-medium"
   ],
-  "a11y": null,
+  "a11y": "Accessible billing interval toggle and labeled plan comparison cards.",
   "keywords": [
     "billing",
     "plans",

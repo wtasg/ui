@@ -30,7 +30,7 @@
     "--color-primary-500",
     "--color-primary-600"
   ],
-  "a11y": null,
+  "a11y": "Success (bg-green-700/white, 4.95:1) and warning (bg-amber-700/white, 5.05:1) variants meet WCAG AA contrast; mark decorative count badges aria-hidden when paired with sr-only labels.",
   "keywords": [
     "badge",
     "primitives"

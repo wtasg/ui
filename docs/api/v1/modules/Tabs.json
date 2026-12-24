@@ -37,7 +37,7 @@
     "--color-surface",
     "--color-surface-muted"
   ],
-  "a11y": null,
+  "a11y": "WAI-ARIA Tabs pattern with arrow-key navigation, disabled tab skipping, and aria-controls/aria-labelledby wiring.",
   "keywords": [
     "components",
     "tabs"

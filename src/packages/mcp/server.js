@@ -107,7 +107,7 @@ const TOOL_DEFINITIONS = [
     {
         name: "validate_imports",
         description:
-            "Linear O(n) validator for @wtasnorg/ui static imports/re-exports (named, type, default, namespace, side-effect), static zod imports, and deprecated Button-family JSX props.",
+            "Lightweight zero-dependency heuristic check (maxLength: 200,000) for @wtasnorg/ui static imports/re-exports (named, type, default, namespace, side-effect, package.json exports), static zod imports, and common deprecated Button-family JSX props. For full TS/JSX parsing run `tsc --noEmit`.",
         inputSchema: {
             type: "object",
             additionalProperties: false,

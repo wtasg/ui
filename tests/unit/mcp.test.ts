@@ -219,9 +219,10 @@ describe("MCP server protocol handler", () => {
             method: "tools/call",
             params: { name: "get_component", arguments: { name: "Button" } },
         });
-        expect(JSON.parse(comp.result.content[0].text).importPath).toBe(
-            "@wtasnorg/ui/primitives/Button",
-        );
+        const buttonPayload = JSON.parse(comp.result.content[0].text);
+        expect(buttonPayload.importPath).toBe("@wtasnorg/ui/primitives/Button");
+        expect(typeof buttonPayload.a11y).toBe("string");
+        expect(buttonPayload.a11y.length).toBeGreaterThan(10);
 
         const categories = handleMessage({
             jsonrpc: "2.0",

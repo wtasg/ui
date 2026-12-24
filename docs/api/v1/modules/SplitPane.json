@@ -31,7 +31,7 @@
   "tokens": [
     "--color-primary-500"
   ],
-  "a11y": null,
+  "a11y": "Keyboard-resizable separator role with arrow-key adjustment and ARIA value attributes.",
   "keywords": [
     "components",
     "pane",

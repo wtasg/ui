@@ -43,7 +43,7 @@
     "--color-surface",
     "--shadow-medium"
   ],
-  "a11y": null,
+  "a11y": "Live-region notification announcements with accessible close and action controls.",
   "keywords": [
     "components",
     "toast"

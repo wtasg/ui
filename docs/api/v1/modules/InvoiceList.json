@@ -32,7 +32,7 @@
     "--color-muted-foreground",
     "--color-surface"
   ],
-  "a11y": null,
+  "a11y": "Semantic table caption and WCAG AA status badges.",
   "keywords": [
     "billing",
     "invoice",

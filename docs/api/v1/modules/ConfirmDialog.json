@@ -34,7 +34,7 @@
     "--color-muted-foreground",
     "--color-surface-muted"
   ],
-  "a11y": null,
+  "a11y": "Alert-style modal dialog with focus trap, Escape dismissal, and explicit confirm/cancel actions.",
   "keywords": [
     "components",
     "confirm",
