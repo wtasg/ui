@@ -358,6 +358,7 @@ export function searchDocsIndex(entries, { q = "", category = "", status = "", l
             const nameLower = entry.docName.toLowerCase();
             const summaryLower = entry.summary.toLowerCase();
             const keywords = entry.keywords ?? [];
+            const propNames = entry.propNames ?? [];
 
             if (nameLower === normalizedQuery) {
                 score = 100;
@@ -367,8 +368,12 @@ export function searchDocsIndex(entries, { q = "", category = "", status = "", l
                 score = 50;
             } else if (keywords.some((kw) => kw === normalizedQuery)) {
                 score = 40;
+            } else if (propNames.some((prop) => prop.toLowerCase() === normalizedQuery)) {
+                score = 35;
             } else if (keywords.some((kw) => kw.includes(normalizedQuery))) {
                 score = 25;
+            } else if (propNames.some((prop) => prop.toLowerCase().includes(normalizedQuery))) {
+                score = 20;
             } else if (summaryLower.includes(normalizedQuery)) {
                 score = 10;
             } else {

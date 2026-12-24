@@ -1,6 +1,8 @@
-# `@wtasnorg/ui` MCP Server (`stdio`)
+# `@wtasnorg/ui` MCP Server (`stdio`, repo-local)
 
 Zero-dependency Model Context Protocol (MCP) server backed directly by the generated `docs/catalog.json`, `docs/llms.txt`, and `docs/*.md` artifacts.
+
+> **Note:** Currently repo-local (runs from a clone of `wtasg/ui` with zero runtime or dev dependencies — `typescript` is not imported). Publishing as a standalone `@wtasnorg/ui-mcp` npm package is left for a follow-up.
 
 ## Run Locally
 

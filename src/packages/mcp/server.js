@@ -2,22 +2,92 @@ import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline";
 import { fileURLToPath } from "node:url";
-import { ROOT_DIR } from "../../../scripts/lib/public-api.js";
 import { searchDocsIndex } from "../../../scripts/lib/docs-api.js";
 
 const ENTRY_PATH = fileURLToPath(import.meta.url);
+const ROOT_DIR = path.resolve(path.dirname(ENTRY_PATH), "../../..");
 const DEFAULT_DOCS_DIR = path.join(ROOT_DIR, "docs");
-const PROTOCOL_VERSION = "2024-11-05";
+
+const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
+const DEFAULT_PROTOCOL_VERSION = "2024-11-05";
+
+/**
+ * Curated Theme Studio presets matching `src/apps/showcase/src/ThemeStudioPage.tsx`.
+ */
+const THEME_PRESETS = Object.freeze({
+    ocean: {
+        name: "Ocean",
+        primary: "#2563eb",
+        primaryHover: "#1d4ed8",
+        accent: "#c026d3",
+        background: "#ffffff",
+        foreground: "#171717",
+        surface: "#ffffff",
+        border: "#e5e5e5",
+        radiusPx: 8,
+        fontScale: 100,
+    },
+    emerald: {
+        name: "Emerald",
+        primary: "#059669",
+        primaryHover: "#047857",
+        accent: "#0284c7",
+        background: "#f8fafc",
+        foreground: "#0f172a",
+        surface: "#ffffff",
+        border: "#e2e8f0",
+        radiusPx: 10,
+        fontScale: 100,
+    },
+    violet: {
+        name: "Violet",
+        primary: "#7c3aed",
+        primaryHover: "#6d28d9",
+        accent: "#db2777",
+        background: "#faf5ff",
+        foreground: "#1e1b4b",
+        surface: "#ffffff",
+        border: "#e9d5ff",
+        radiusPx: 12,
+        fontScale: 100,
+    },
+    amber: {
+        name: "Amber",
+        primary: "#b45309",
+        primaryHover: "#92400e",
+        accent: "#0f766e",
+        background: "#fffbeb",
+        foreground: "#1c1917",
+        surface: "#ffffff",
+        border: "#fde68a",
+        radiusPx: 6,
+        fontScale: 100,
+    },
+});
+
+const DEPRECATED_COMPONENT_PROPS = [
+    {
+        component: "Button",
+        prop: "variant",
+        replacement: "priority (run `npm run codemod:button -- <path>` to migrate)",
+    },
+    {
+        component: "Button",
+        prop: "radius",
+        replacement: "rounded",
+    },
+];
 
 const TOOL_DEFINITIONS = [
     {
         name: "search_components",
         description:
-            "Search @wtasnorg/ui components, hooks, and utilities by keyword, category, or status.",
+            "Search @wtasnorg/ui components, hooks, and utilities by name, description, keyword, or prop name.",
         inputSchema: {
             type: "object",
+            additionalProperties: false,
             properties: {
-                query: { type: "string", description: "Search keyword or component name." },
+                query: { type: "string", description: "Search keyword, component, or prop name." },
                 category: { type: "string", description: "Optional category id filter." },
                 status: {
                     type: "string",
@@ -40,6 +110,7 @@ const TOOL_DEFINITIONS = [
             "Return full metadata, import path, client boundary, props, types, exports, example, and links for a @wtasnorg/ui module.",
         inputSchema: {
             type: "object",
+            additionalProperties: false,
             properties: {
                 name: { type: "string", description: "Component/module docName or key." },
             },
@@ -49,19 +120,29 @@ const TOOL_DEFINITIONS = [
     {
         name: "list_categories",
         description: "List all @wtasnorg/ui categories with descriptions and module counts.",
-        inputSchema: { type: "object", properties: {} },
+        inputSchema: {
+            type: "object",
+            additionalProperties: false,
+            properties: {},
+        },
     },
     {
         name: "get_tokens",
         description:
-            "Return design tokens extracted from globals.css, optionally filtered to a single theme mode.",
+            "Return design tokens extracted from globals.css and Theme Studio presets, optionally filtered by `preset` and/or `mode`.",
         inputSchema: {
             type: "object",
+            additionalProperties: false,
             properties: {
                 mode: {
                     type: "string",
                     enum: ["light", "dark", "highContrast", "darkHighContrast"],
                     description: "Optional color mode filter.",
+                },
+                preset: {
+                    type: "string",
+                    enum: ["Ocean", "Emerald", "Violet", "Amber"],
+                    description: "Optional Theme Studio preset name.",
                 },
             },
         },
@@ -72,6 +153,7 @@ const TOOL_DEFINITIONS = [
             "Return a curated multi-component SaaS recipe with copy-paste TSX by recipe id.",
         inputSchema: {
             type: "object",
+            additionalProperties: false,
             properties: {
                 name: {
                     type: "string",
@@ -85,9 +167,10 @@ const TOOL_DEFINITIONS = [
     {
         name: "validate_imports",
         description:
-            "Statically validate @wtasnorg/ui named imports against real subpath exports and flag static zod imports.",
+            "Statically validate @wtasnorg/ui named & type imports against real subpath exports, flag static zod imports, and detect known deprecated props.",
         inputSchema: {
             type: "object",
+            additionalProperties: false,
             properties: {
                 code: { type: "string", description: "TypeScript/TSX snippet to validate." },
             },
@@ -97,16 +180,19 @@ const TOOL_DEFINITIONS = [
     {
         name: "get_migration_guide",
         description:
-            "Return available codemods and recent changelog highlights for upgrading @wtasnorg/ui.",
+            "Return available codemods and matching CHANGELOG.md highlights for upgrading @wtasnorg/ui.",
         inputSchema: {
             type: "object",
+            additionalProperties: false,
             properties: {
-                from: { type: "string", description: "Optional current version." },
-                to: { type: "string", description: "Optional target version." },
+                from: { type: "string", description: "Optional current version (e.g. 0.7.0)." },
+                to: { type: "string", description: "Optional target version (e.g. 0.8.1)." },
             },
         },
     },
 ];
+
+const TOOL_BY_NAME = new Map(TOOL_DEFINITIONS.map((tool) => [tool.name, tool]));
 
 function isSafeDocName(name) {
     if (typeof name !== "string" || name.length === 0) {
@@ -116,6 +202,154 @@ function isSafeDocName(name) {
         return false;
     }
     return /^[A-Za-z0-9._-]+$/.test(name);
+}
+
+function validateToolArgs(schema, rawArgs) {
+    if (rawArgs === undefined) {
+        if ((schema.required ?? []).length > 0) {
+            return {
+                ok: false,
+                message: `Missing required arguments: ${schema.required.join(", ")}.`,
+            };
+        }
+        return { ok: true, args: {} };
+    }
+    if (!rawArgs || typeof rawArgs !== "object" || Array.isArray(rawArgs)) {
+        return { ok: false, message: "Tool arguments must be a JSON object." };
+    }
+
+    const properties = schema.properties ?? {};
+    for (const key of Object.keys(rawArgs)) {
+        if (!Object.hasOwn(properties, key)) {
+            return { ok: false, message: `Unknown argument "${key}".` };
+        }
+    }
+
+    for (const reqKey of schema.required ?? []) {
+        if (!Object.hasOwn(rawArgs, reqKey) || rawArgs[reqKey] === undefined) {
+            return { ok: false, message: `Missing required argument "${reqKey}".` };
+        }
+    }
+
+    for (const [key, value] of Object.entries(rawArgs)) {
+        if (value === undefined) {
+            continue;
+        }
+        const propSchema = properties[key];
+        if (propSchema.type === "string" && typeof value !== "string") {
+            return { ok: false, message: `Argument "${key}" must be a string.` };
+        }
+        if (propSchema.type === "integer") {
+            if (typeof value !== "number" || !Number.isInteger(value)) {
+                return { ok: false, message: `Argument "${key}" must be an integer.` };
+            }
+            if (propSchema.minimum !== undefined && value < propSchema.minimum) {
+                return {
+                    ok: false,
+                    message: `Argument "${key}" must be >= ${propSchema.minimum}.`,
+                };
+            }
+            if (propSchema.maximum !== undefined && value > propSchema.maximum) {
+                return {
+                    ok: false,
+                    message: `Argument "${key}" must be <= ${propSchema.maximum}.`,
+                };
+            }
+        }
+        if (Array.isArray(propSchema.enum) && !propSchema.enum.includes(value)) {
+            return {
+                ok: false,
+                message: `Argument "${key}" must be one of: ${propSchema.enum.join(", ")}.`,
+            };
+        }
+    }
+
+    return { ok: true, args: rawArgs };
+}
+
+function stripComments(code) {
+    let out = "";
+    let i = 0;
+    while (i < code.length) {
+        const ch = code[i];
+        const next = code[i + 1];
+        if (ch === "/" && next === "/") {
+            while (i < code.length && code[i] !== "\n") {
+                i += 1;
+            }
+            continue;
+        }
+        if (ch === "/" && next === "*") {
+            i += 2;
+            while (i < code.length && !(code[i] === "*" && code[i + 1] === "/")) {
+                i += 1;
+            }
+            i += 2;
+            continue;
+        }
+        out += ch;
+        i += 1;
+    }
+    return out;
+}
+
+function compareSemver(a, b) {
+    const pa = String(a)
+        .replace(/^v/, "")
+        .split(".")
+        .map((n) => Number.parseInt(n, 10) || 0);
+    const pb = String(b)
+        .replace(/^v/, "")
+        .split(".")
+        .map((n) => Number.parseInt(n, 10) || 0);
+    for (let i = 0; i < 3; i += 1) {
+        if ((pa[i] ?? 0) !== (pb[i] ?? 0)) {
+            return (pa[i] ?? 0) - (pb[i] ?? 0);
+        }
+    }
+    return 0;
+}
+
+function extractChangelogExcerpt(changelogText, fromVersion, toVersion) {
+    if (!changelogText) {
+        return "";
+    }
+    if (!fromVersion && !toVersion) {
+        return changelogText.split(/\r?\n/).slice(0, 60).join("\n");
+    }
+
+    const lines = changelogText.split(/\r?\n/);
+    const sections = [];
+    let current = null;
+    for (const line of lines) {
+        const match = /^##\s+\[?v?(\d+\.\d+\.\d+)\]?/.exec(line);
+        if (match) {
+            if (current) {
+                sections.push(current);
+            }
+            current = { version: match[1], lines: [line] };
+        } else if (current) {
+            current.lines.push(line);
+        }
+    }
+    if (current) {
+        sections.push(current);
+    }
+
+    const filtered = sections.filter((section) => {
+        if (fromVersion && compareSemver(section.version, fromVersion) <= 0) {
+            return false;
+        }
+        if (toVersion && compareSemver(section.version, toVersion) > 0) {
+            return false;
+        }
+        return true;
+    });
+
+    if (filtered.length === 0) {
+        return "";
+    }
+    return filtered.map((s) => s.lines.join("\n").trim()).join("\n\n");
 }
 
 function buildExportsByPath(catalog) {
@@ -138,6 +372,18 @@ function buildExportsByPath(catalog) {
         }
     }
     return map;
+}
+
+function collectPropNames(mod) {
+    const names = new Set();
+    for (const comp of mod.props ?? []) {
+        for (const prop of comp.props ?? []) {
+            if (prop?.name) {
+                names.add(prop.name);
+            }
+        }
+    }
+    return [...names].sort();
 }
 
 function textResult(data) {
@@ -163,8 +409,8 @@ function jsonRpcError(id, code, message) {
 }
 
 /**
- * Create a pure, read-only MCP JSON-RPC 2.0 request handler backed by `docs/`.
- * Zero shell execution, zero network calls, zero external dependencies.
+ * Create a pure, zero-dependency, read-only MCP JSON-RPC 2.0 request handler
+ * backed by `docs/`. Zero shell execution, zero network calls, zero devDeps.
  */
 export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
     const resolvedDocsDir = path.resolve(docsDir);
@@ -176,24 +422,23 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
         }
         const catalogPath = path.join(resolvedDocsDir, "catalog.json");
         const llmsPath = path.join(resolvedDocsDir, "llms.txt");
-        const searchIndexPath = path.join(resolvedDocsDir, "api", "v1", "search-index.json");
 
         const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf-8"));
         const llmsTxt = fs.existsSync(llmsPath) ? fs.readFileSync(llmsPath, "utf-8") : "";
-        const searchEntries = fs.existsSync(searchIndexPath)
-            ? (JSON.parse(fs.readFileSync(searchIndexPath, "utf-8")).entries ?? [])
-            : catalog.modules.map((mod) => ({
-                  docName: mod.docName,
-                  category: mod.category,
-                  status: mod.status,
-                  importPath: mod.importPath,
-                  clientBoundary: mod.clientBoundary,
-                  keywords: mod.keywords,
-                  summary: mod.description,
-                  apiUrl: mod.apiUrl,
-                  docsUrl: mod.docsUrl,
-                  storybookUrl: mod.storybookUrl,
-              }));
+
+        const searchEntries = catalog.modules.map((mod) => ({
+            docName: mod.docName,
+            category: mod.category,
+            status: mod.status,
+            importPath: mod.importPath,
+            clientBoundary: mod.clientBoundary,
+            keywords: mod.keywords,
+            propNames: collectPropNames(mod),
+            summary: mod.description.replace(/\s+/g, " ").trim(),
+            apiUrl: mod.apiUrl,
+            docsUrl: mod.docsUrl,
+            storybookUrl: mod.storybookUrl,
+        }));
 
         const modulesByName = new Map();
         for (const mod of catalog.modules) {
@@ -209,14 +454,20 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
     };
 
     const callTool = (name, rawArgs) => {
-        const args = rawArgs && typeof rawArgs === "object" ? rawArgs : {};
+        const toolDef = TOOL_BY_NAME.get(name);
+        if (!toolDef) {
+            return null;
+        }
+
+        const validation = validateToolArgs(toolDef.inputSchema, rawArgs);
+        if (!validation.ok) {
+            return errorResult(validation.message);
+        }
+        const args = validation.args;
         const state = loadState();
 
         switch (name) {
             case "search_components": {
-                if (typeof args.query !== "string") {
-                    return errorResult("Argument 'query' must be a string.");
-                }
                 const results = searchDocsIndex(state.searchEntries, {
                     q: args.query,
                     category: args.category ?? "",
@@ -246,36 +497,58 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
             }
 
             case "get_tokens": {
+                const modes = state.catalog.tokens?.modes ?? {};
+                const payload = {};
+
                 if (args.mode !== undefined) {
-                    const modeTokens = state.catalog.tokens?.modes?.[args.mode];
-                    if (!modeTokens) {
-                        return errorResult(`Unknown theme mode: "${String(args.mode)}".`);
+                    if (!Object.hasOwn(modes, args.mode)) {
+                        return errorResult(`Unknown theme mode: "${args.mode}".`);
                     }
-                    return textResult({ mode: args.mode, tokens: modeTokens });
+                    payload.mode = args.mode;
+                    payload.tokens = modes[args.mode];
                 }
-                return textResult(state.catalog.tokens);
+
+                if (args.preset !== undefined) {
+                    const presetKey = args.preset.toLowerCase();
+                    if (!Object.hasOwn(THEME_PRESETS, presetKey)) {
+                        return errorResult(`Unknown theme preset: "${args.preset}".`);
+                    }
+                    payload.preset = THEME_PRESETS[presetKey];
+                }
+
+                if (args.mode === undefined && args.preset === undefined) {
+                    return textResult({
+                        ...state.catalog.tokens,
+                        presets: Object.values(THEME_PRESETS),
+                    });
+                }
+
+                return textResult(payload);
             }
 
             case "get_recipe": {
-                if (typeof args.name !== "string" || !args.name.trim()) {
+                if (!args.name.trim()) {
                     return errorResult("Argument 'name' must be a non-empty string.");
                 }
                 const recipe = state.recipesById.get(args.name.trim().toLowerCase());
                 if (!recipe) {
-                    const available = [...state.catalog.recipes.map((r) => r.id)].join(", ");
+                    const available = state.catalog.recipes.map((r) => r.id).join(", ");
                     return errorResult(`Unknown recipe "${args.name}". Available: ${available}`);
                 }
                 return textResult(recipe);
             }
 
             case "validate_imports": {
-                if (typeof args.code !== "string") {
-                    return errorResult("Argument 'code' must be a string.");
-                }
+                const cleaned = stripComments(args.code);
                 const issues = [];
-                const importMatches = args.code.matchAll(
-                    /import\s*\{([^}]+)\}\s*from\s*["'](@wtasnorg\/ui[^"']*)["']/g,
-                );
+                const importMatches = [
+                    ...cleaned.matchAll(
+                        /import\s+\{([^}]+)\}\s*from\s*["'](@wtasnorg\/ui[^"']*)["']/g,
+                    ),
+                    ...cleaned.matchAll(
+                        /import\s+type\s+\{([^}]+)\}\s*from\s*["'](@wtasnorg\/ui[^"']*)["']/g,
+                    ),
+                ];
                 for (const match of importMatches) {
                     const specifier = match[2];
                     const allowed = state.exportsByPath.get(specifier);
@@ -300,7 +573,7 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
                     }
                 }
 
-                if (/import\s+[^;]*\s+from\s+["']zod["']/.test(args.code)) {
+                if (/import\s+[^;]*\s+from\s+["']zod["']/.test(cleaned)) {
                     issues.push({
                         severity: "warning",
                         message:
@@ -308,14 +581,40 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
                     });
                 }
 
+                for (const dep of DEPRECATED_COMPONENT_PROPS) {
+                    const jsxTagStart = `<${dep.component}`;
+                    let idx = cleaned.indexOf(jsxTagStart);
+                    while (idx !== -1) {
+                        const after = cleaned[idx + jsxTagStart.length];
+                        if (after && /\s/.test(after)) {
+                            const tagEnd = cleaned.indexOf(">", idx);
+                            if (tagEnd !== -1) {
+                                const tagSnippet = cleaned.slice(idx, tagEnd);
+                                if (
+                                    tagSnippet.includes(` ${dep.prop}=`) ||
+                                    tagSnippet.includes(`\n${dep.prop}=`) ||
+                                    tagSnippet.includes(`\t${dep.prop}=`)
+                                ) {
+                                    issues.push({
+                                        severity: "warning",
+                                        message: `Deprecated prop "${dep.prop}" on <${dep.component}>. Use ${dep.replacement}.`,
+                                    });
+                                }
+                            }
+                        }
+                        idx = cleaned.indexOf(jsxTagStart, idx + jsxTagStart.length);
+                    }
+                }
+
                 return textResult({ valid: issues.length === 0, issues });
             }
 
             case "get_migration_guide": {
                 const changelogPath = path.join(ROOT_DIR, "CHANGELOG.md");
-                const changelogExcerpt = fs.existsSync(changelogPath)
-                    ? fs.readFileSync(changelogPath, "utf-8").split(/\r?\n/).slice(0, 60).join("\n")
+                const changelogText = fs.existsSync(changelogPath)
+                    ? fs.readFileSync(changelogPath, "utf-8")
                     : "";
+                const changelogExcerpt = extractChangelogExcerpt(changelogText, args.from, args.to);
                 return textResult({
                     from: args.from ?? null,
                     to: args.to ?? state.catalog.packageVersion,
@@ -352,7 +651,11 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
             return {
                 uri,
                 mimeType: "application/json",
-                text: JSON.stringify(state.catalog.tokens, null, 2),
+                text: JSON.stringify(
+                    { ...state.catalog.tokens, presets: Object.values(THEME_PRESETS) },
+                    null,
+                    2,
+                ),
             };
         }
         if (typeof uri === "string" && uri.startsWith("ui://docs/")) {
@@ -384,18 +687,21 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
 
         const { id, method, params } = message;
 
-        // Notifications do not receive responses.
         if (id === undefined) {
             return null;
         }
 
         if (method === "initialize") {
             const state = loadState();
+            const requested = params?.protocolVersion;
+            const protocolVersion = SUPPORTED_PROTOCOL_VERSIONS.includes(requested)
+                ? requested
+                : DEFAULT_PROTOCOL_VERSION;
             return {
                 jsonrpc: "2.0",
                 id,
                 result: {
-                    protocolVersion: PROTOCOL_VERSION,
+                    protocolVersion,
                     capabilities: {
                         tools: {},
                         resources: {},
