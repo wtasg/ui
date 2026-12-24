@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "@wtasnorg/ui Docs API",
-    "version": "0.8.1",
+    "version": "0.9.0",
     "description": "Versioned, static-first JSON API describing @wtasnorg/ui components, hooks, utilities, tokens, and recipes. All `apiUrl` and `docsUrl` fields are relative to `baseUrl` (the site root)."
   },
   "servers": [
