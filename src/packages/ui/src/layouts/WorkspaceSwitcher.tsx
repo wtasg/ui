@@ -71,11 +71,7 @@ function WorkspaceSwitcher({
             <PopoverTrigger asChild>
                 <button
                     type="button"
-                    aria-label={
-                        activeWorkspace
-                            ? `${ariaLabel}, current: ${activeWorkspace.name}`
-                            : ariaLabel
-                    }
+                    aria-label={activeWorkspace ? undefined : ariaLabel}
                     className={cn(
                         "flex w-full items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-1.5 text-start text-sm transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
                         className,
@@ -83,12 +79,15 @@ function WorkspaceSwitcher({
                 >
                     {activeWorkspace && (
                         <>
-                            <Avatar
-                                size="xs"
-                                src={sanitizeImageSrc(activeWorkspace.logoUrl)}
-                                alt={activeWorkspace.name}
-                                fallback={getInitials(activeWorkspace)}
-                            />
+                            <span className="sr-only">{`${ariaLabel}, current:`}</span>{" "}
+                            <span aria-hidden="true" className="shrink-0">
+                                <Avatar
+                                    size="xs"
+                                    src={sanitizeImageSrc(activeWorkspace.logoUrl)}
+                                    alt=""
+                                    fallback={getInitials(activeWorkspace)}
+                                />
+                            </span>
                             <span className="min-w-0 flex-1 truncate font-semibold text-foreground">
                                 {activeWorkspace.name}
                             </span>

@@ -12,8 +12,15 @@ test.describe("Auth and account flows", () => {
 
     test("Account and onboarding panel passes axe", async ({ page }) => {
         await openStory(page, "auth-overview--account-and-onboarding");
-        await expect(page.getByText("API keys")).toBeVisible();
-        await expect(page.getByText("Team members")).toBeVisible();
+        // The story's play function leaves the revoke confirmation dialog open,
+        // which hides background headings from the accessibility tree.
+        const dialog = page.getByRole("dialog");
+        if (await dialog.isVisible()) {
+            await page.keyboard.press("Escape");
+            await expect(dialog).toBeHidden();
+        }
+        await expect(page.getByRole("heading", { name: "API keys" })).toBeVisible();
+        await expect(page.getByRole("heading", { name: "Team members" })).toBeVisible();
         await expectNoAccessibilityViolations(page);
     });
 });

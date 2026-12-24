@@ -132,7 +132,7 @@ describe("primitives", () => {
             </>,
         );
 
-        expect(screen.getByText("Active").className).toContain("bg-green-600");
+        expect(screen.getByText("Active").className).toContain("bg-green-700");
         expect(screen.getByRole("img", { name: "Ada Lovelace" }).getAttribute("src")).toBe(
             "/avatar.png",
         );
