@@ -1,0 +1,191 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Tabs",
+  "docName": "Tabs",
+  "category": "components",
+  "status": "stable",
+  "description": "Accessible tabs with keyboard navigation, disabled triggers, and animated content panels.",
+  "example": "import { Tabs, TabsList, TabsTrigger, TabsContent } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Tabs defaultValue=\"preview\">\n      <TabsList>\n        <TabsTrigger value=\"preview\">Preview</TabsTrigger>\n        <TabsTrigger value=\"code\">Code</TabsTrigger>\n      </TabsList>\n      <TabsContent value=\"preview\">Preview content</TabsContent>\n      <TabsContent value=\"code\">Code content</TabsContent>\n    </Tabs>\n  );\n}",
+  "importPath": "@wtasnorg/ui/components/Tabs",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "TabsList",
+    "TabsTrigger",
+    "TabsContent"
+  ],
+  "tokens": [
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-surface",
+    "--color-surface-muted"
+  ],
+  "a11y": null,
+  "keywords": [
+    "components",
+    "tabs"
+  ],
+  "docsUrl": "docs/Tabs.md",
+  "apiUrl": "api/v1/modules/Tabs.json",
+  "storybookUrl": "storybook/?path=/docs/components-tabs--docs",
+  "exports": [
+    {
+      "name": "Tabs",
+      "kind": "component",
+      "description": "Tabs root component that manages the active state of tab contents. Built on top of Radix UI Tabs Root."
+    },
+    {
+      "name": "TabsList",
+      "kind": "component",
+      "description": "TabsList acts as the container for trigger buttons."
+    },
+    {
+      "name": "TabsTrigger",
+      "kind": "component",
+      "description": "TabsTrigger is the button that activates a specific tab panel."
+    },
+    {
+      "name": "TabsContent",
+      "kind": "component",
+      "description": "TabsContent is the container for the content associated with a tab key."
+    }
+  ],
+  "types": [],
+  "props": [
+    {
+      "name": "Tabs",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "The value for the selected tab, if controlled"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "The value of the tab to select by default, if uncontrolled"
+        },
+        {
+          "name": "dir",
+          "type": "Direction",
+          "required": false,
+          "description": "The direction of navigation between toolbar items."
+        },
+        {
+          "name": "orientation",
+          "type": "Orientation",
+          "required": false,
+          "description": "The orientation the tabs are layed out. Mainly so arrow navigation is done accordingly (left & right vs. up & down)"
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "required": false,
+          "description": "A function called when a new tab is selected"
+        },
+        {
+          "name": "activationMode",
+          "type": "ActivationMode",
+          "required": false,
+          "description": "Whether a tab is activated automatically or manually."
+        },
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "TabsList",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "TabsTrigger",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "TabsContent",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/Tabs",
+  "storyId": "components-tabs--docs",
+  "storyFile": "components/Tabs.stories.tsx",
+  "markdown": "# Tabs Component\n\n**Status:** Stable\n\nAccessible tabs with keyboard navigation, disabled triggers, and animated content panels.\n\n## Usage Example\n\n```tsx\nimport { Tabs, TabsList, TabsTrigger, TabsContent } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Tabs defaultValue=\"preview\">\n      <TabsList>\n        <TabsTrigger value=\"preview\">Preview</TabsTrigger>\n        <TabsTrigger value=\"code\">Code</TabsTrigger>\n      </TabsList>\n      <TabsContent value=\"preview\">Preview content</TabsContent>\n      <TabsContent value=\"code\">Code content</TabsContent>\n    </Tabs>\n  );\n}\n```\n\n## Props\n\n### `Tabs`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `value` | `string` | No | The value for the selected tab, if controlled |\n| `defaultValue` | `string` | No | The value of the tab to select by default, if uncontrolled |\n| `dir` | `Direction` | No | The direction of navigation between toolbar items. |\n| `orientation` | `Orientation` | No | The orientation the tabs are layed out. Mainly so arrow navigation is done accordingly (left &amp; right vs. up &amp; down) |\n| `onValueChange` | `((value: string) => void)` | No | A function called when a new tab is selected |\n| `activationMode` | `ActivationMode` | No | Whether a tab is activated automatically or manually. |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `TabsList`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `loop` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `TabsTrigger`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `value` | `string` | Yes | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `TabsContent`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `value` | `string` | Yes | — |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `TabsList`\n\n_Component_\n\nTabsList acts as the container for trigger buttons.\n\n\n### `TabsTrigger`\n\n_Component_\n\nTabsTrigger is the button that activates a specific tab panel.\n\n\n### `TabsContent`\n\n_Component_\n\nTabsContent is the container for the content associated with a tab key.\n"
+}

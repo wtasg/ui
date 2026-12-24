@@ -1,0 +1,63 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "FormSpinner",
+  "docName": "FormSpinner",
+  "category": "forms",
+  "status": "stable",
+  "description": "Loading spinner used by form submission controls.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/forms/FormSpinner",
+  "categoryImportPath": "@wtasnorg/ui/forms",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "form",
+    "forms",
+    "spinner"
+  ],
+  "docsUrl": "docs/FormSpinner.md",
+  "apiUrl": "api/v1/modules/FormSpinner.json",
+  "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
+  "exports": [
+    {
+      "name": "FormSpinner",
+      "kind": "component",
+      "description": "Loading spinner used by form submission controls."
+    }
+  ],
+  "types": [
+    {
+      "name": "FormSpinnerProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "FormSpinner",
+      "props": [],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Forms/Form controls",
+  "storyId": "forms-form-controls--docs",
+  "storyFile": "forms/FormControls.stories.tsx",
+  "markdown": "# FormSpinner Component\n\n**Status:** Stable\n\nLoading spinner used by form submission controls.\n\n## Types\n\n- `FormSpinnerProps`\n"
+}

@@ -1,0 +1,102 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Navbar",
+  "docName": "Navbar",
+  "category": "layouts",
+  "status": "stable",
+  "description": "Responsive navigation header with sticky behavior, desktop links, actions, mobile menu toggle, and custom renderers.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/layouts/Navbar",
+  "categoryImportPath": "@wtasnorg/ui/layouts",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-surface"
+  ],
+  "a11y": null,
+  "keywords": [
+    "layouts",
+    "navbar"
+  ],
+  "docsUrl": "docs/Navbar.md",
+  "apiUrl": "api/v1/modules/Navbar.json",
+  "storybookUrl": "storybook/?path=/docs/layouts-page-chrome--docs",
+  "exports": [
+    {
+      "name": "Navbar",
+      "kind": "component",
+      "description": "Responsive navigation header with sticky behavior, desktop links, actions, mobile menu toggle, and custom renderers."
+    }
+  ],
+  "types": [
+    {
+      "name": "NavbarProps",
+      "description": null
+    },
+    {
+      "name": "NavItem",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Navbar",
+      "props": [
+        {
+          "name": "logo",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Logo or brand element"
+        },
+        {
+          "name": "items",
+          "type": "NavItem[]",
+          "required": false,
+          "description": "Navigation items"
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Right-side actions (buttons, avatar, etc.)"
+        },
+        {
+          "name": "sticky",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the navbar is sticky"
+        },
+        {
+          "name": "renderNav",
+          "type": "((items: NavItem[]) => ReactNode)",
+          "required": false,
+          "description": "Custom navigation renderer"
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Layouts/Page chrome",
+  "storyId": "layouts-page-chrome--docs",
+  "storyFile": "layouts/PageChrome.stories.tsx",
+  "markdown": "# Navbar Component\n\n**Status:** Stable\n\nResponsive navigation header with sticky behavior, desktop links, actions, mobile menu toggle, and custom renderers.\n\n## Props\n\n### `Navbar`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `logo` | `ReactNode` | No | Logo or brand element |\n| `items` | `NavItem[]` | No | Navigation items |\n| `actions` | `ReactNode` | No | Right-side actions (buttons, avatar, etc.) |\n| `sticky` | `boolean` | No | Whether the navbar is sticky |\n| `renderNav` | `((items: NavItem[]) => ReactNode)` | No | Custom navigation renderer |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `NavbarProps`\n- `NavItem`\n"
+}

@@ -1,0 +1,82 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Input",
+  "docName": "Input",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Text input component with sizes and default/error variants.",
+  "example": "import { Input } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return <Input type=\"text\" placeholder=\"Enter your name...\" />;\n}",
+  "importPath": "@wtasnorg/ui/primitives/Input",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-primary-500"
+  ],
+  "a11y": null,
+  "keywords": [
+    "input",
+    "primitives"
+  ],
+  "docsUrl": "docs/Input.md",
+  "apiUrl": "api/v1/modules/Input.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-input--docs",
+  "exports": [
+    {
+      "name": "Input",
+      "kind": "component",
+      "description": "Input component for text field inputs. Supports sizes (`sm`, `default`, `lg`) and variants (`default`, `error`)."
+    },
+    {
+      "name": "inputVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "InputProps",
+      "description": "Props for the Input component."
+    }
+  ],
+  "props": [
+    {
+      "name": "Input",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"error\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "inputSize",
+          "type": "\"default\" | \"sm\" | \"lg\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Input",
+  "storyId": "primitives-input--docs",
+  "storyFile": "primitives/Input.stories.tsx",
+  "markdown": "# Input Component\n\n**Status:** Stable\n\nText input component with sizes and default/error variants.\n\n## Usage Example\n\n```tsx\nimport { Input } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return <Input type=\"text\" placeholder=\"Enter your name...\" />;\n}\n```\n\n## Props\n\n### `Input`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `variant` | `\"default\" \\| \"error\" \\| null` | No | — |\n| `inputSize` | `\"default\" \\| \"sm\" \\| \"lg\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `inputVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/primitives/Input.tsx`.\n\n\n## Types\n\n- `InputProps` — Props for the Input component.\n"
+}

@@ -1,0 +1,158 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Sidebar",
+  "docName": "Sidebar",
+  "category": "layouts",
+  "status": "stable",
+  "description": "Collapsible application navigation sidebar supporting nested groups, active indicators, badges, desktop icon-rail tooltips, persistence, RTL logical positioning, and a mobile Sheet drawer fallback.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/layouts/Sidebar",
+  "categoryImportPath": "@wtasnorg/ui/layouts",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-300",
+    "--color-primary-50",
+    "--color-primary-500",
+    "--color-primary-700",
+    "--color-primary-950",
+    "--color-surface",
+    "--color-surface-muted"
+  ],
+  "a11y": null,
+  "keywords": [
+    "layouts",
+    "sidebar"
+  ],
+  "docsUrl": "docs/Sidebar.md",
+  "apiUrl": "api/v1/modules/Sidebar.json",
+  "storybookUrl": "storybook/?path=/docs/layouts-appshell--docs",
+  "exports": [
+    {
+      "name": "Sidebar",
+      "kind": "component",
+      "description": "Collapsible application navigation sidebar supporting nested groups, active indicators, badges, desktop icon-rail tooltips, persistence, RTL logical positioning, and a mobile Sheet drawer fallback."
+    }
+  ],
+  "types": [
+    {
+      "name": "SidebarNavGroup",
+      "description": null
+    },
+    {
+      "name": "SidebarNavItem",
+      "description": null
+    },
+    {
+      "name": "SidebarProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Sidebar",
+      "props": [
+        {
+          "name": "groups",
+          "type": "SidebarNavGroup[]",
+          "required": true,
+          "description": "Grouped navigation items."
+        },
+        {
+          "name": "header",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional header slot (e.g., logo or WorkspaceSwitcher)."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional footer slot (e.g., user profile or billing link)."
+        },
+        {
+          "name": "collapsed",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled collapsed (icon-only rail) state for desktop."
+        },
+        {
+          "name": "defaultCollapsed",
+          "type": "boolean",
+          "required": false,
+          "description": "Initial collapsed state when uncontrolled."
+        },
+        {
+          "name": "onCollapsedChange",
+          "type": "((collapsed: boolean) => void)",
+          "required": false,
+          "description": "Callback invoked when collapsed state changes."
+        },
+        {
+          "name": "persistenceKey",
+          "type": "string",
+          "required": false,
+          "description": "Optional localStorage key to persist desktop collapsed state."
+        },
+        {
+          "name": "showCollapseToggle",
+          "type": "boolean",
+          "required": false,
+          "description": "Show collapse/expand toggle button in sidebar. Defaults to true."
+        },
+        {
+          "name": "mobileOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled mobile drawer open state."
+        },
+        {
+          "name": "onMobileOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": "Callback invoked when mobile drawer open state changes."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the navigation landmark."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra className for the desktop sidebar container."
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Layouts/AppShell",
+  "storyId": "layouts-appshell--docs",
+  "storyFile": "layouts/AppShell.stories.tsx",
+  "markdown": "# Sidebar Component\n\n**Status:** Stable\n\nCollapsible application navigation sidebar supporting nested groups, active indicators, badges, desktop icon-rail tooltips, persistence, RTL logical positioning, and a mobile Sheet drawer fallback.\n\n## Props\n\n### `Sidebar`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `groups` | `SidebarNavGroup[]` | Yes | Grouped navigation items. |\n| `header` | `ReactNode` | No | Optional header slot (e.g., logo or WorkspaceSwitcher). |\n| `footer` | `ReactNode` | No | Optional footer slot (e.g., user profile or billing link). |\n| `collapsed` | `boolean` | No | Controlled collapsed (icon-only rail) state for desktop. |\n| `defaultCollapsed` | `boolean` | No | Initial collapsed state when uncontrolled. |\n| `onCollapsedChange` | `((collapsed: boolean) => void)` | No | Callback invoked when collapsed state changes. |\n| `persistenceKey` | `string` | No | Optional localStorage key to persist desktop collapsed state. |\n| `showCollapseToggle` | `boolean` | No | Show collapse/expand toggle button in sidebar. Defaults to true. |\n| `mobileOpen` | `boolean` | No | Controlled mobile drawer open state. |\n| `onMobileOpenChange` | `((open: boolean) => void)` | No | Callback invoked when mobile drawer open state changes. |\n| `ariaLabel` | `string` | No | Accessible label for the navigation landmark. |\n| `className` | `string` | No | Extra className for the desktop sidebar container. |\n\n## Types\n\n- `SidebarNavGroup`\n- `SidebarNavItem`\n- `SidebarProps`\n"
+}

@@ -1,0 +1,289 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "PanelFrame",
+  "docName": "PanelFrame",
+  "category": "components",
+  "status": "stable",
+  "description": "Composable panel chrome wrapper adding opt-in floatable, left/right fixed, maximizable, minimizable, and closeable controls via code flags, with sync/async event callbacks and built-in Toast error notifications.",
+  "example": "import { Card, CardContent, CardHeader, CardTitle, PanelDockProvider, PanelFrame } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PanelDockProvider>\n      {/* Wrap any custom block */}\n      <PanelFrame\n        title=\"Inspector\"\n        floatable\n        fixed=\"right\"\n        maximizable\n        minimizable\n        closeable\n        callbacks={{\n          onPanelMinimize: async () => {\n            await fetch(\"/api/panel\", { method: \"POST\" });\n          },\n        }}\n      >\n        <div className=\"p-4\">Detachable panel content</div>\n      </PanelFrame>\n\n      {/* Or enable per-instance via the panel prop */}\n      <Card panel={{ title: \"Metrics\", floatable: true, minimizable: true, closeable: true }}>\n        <CardHeader>\n          <CardTitle>Weekly summary</CardTitle>\n        </CardHeader>\n        <CardContent>Independent panel state per component instance.</CardContent>\n      </Card>\n    </PanelDockProvider>\n  );\n}",
+  "importPath": "@wtasnorg/ui/components/PanelFrame",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-primary-500",
+    "--shadow-medium",
+    "--shadow-soft"
+  ],
+  "a11y": null,
+  "keywords": [
+    "components",
+    "frame",
+    "panel"
+  ],
+  "docsUrl": "docs/PanelFrame.md",
+  "apiUrl": "api/v1/modules/PanelFrame.json",
+  "storybookUrl": "storybook/?path=/docs/components-panelframe--docs",
+  "exports": [
+    {
+      "name": "PanelFrame",
+      "kind": "component",
+      "description": "Composable panel chrome wrapper adding opt-in floatable, left/right fixed, maximizable, minimizable, and closeable capabilities via code flags. When no flags are enabled, renders `children` directly with zero extra DOM."
+    },
+    {
+      "name": "panelFrameVariants",
+      "kind": "utility",
+      "description": null
+    },
+    {
+      "name": "resolvePanelConfig",
+      "kind": "utility",
+      "description": null
+    },
+    {
+      "name": "wrapWithPanelFrame",
+      "kind": "utility",
+      "description": "Helper to wrap an element in PanelFrame only when panel flags are enabled."
+    }
+  ],
+  "types": [
+    {
+      "name": "PanelFrameConfig",
+      "description": null
+    },
+    {
+      "name": "PanelFrameProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "PanelFrame",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional title displayed in the control bar."
+        },
+        {
+          "name": "headerCenter",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional centered slot inside the control bar (e.g. LayerFrame controls)."
+        },
+        {
+          "name": "showControls",
+          "type": "boolean",
+          "required": false,
+          "description": "Force-show or hide the control bar even when flags are set."
+        },
+        {
+          "name": "dockWidth",
+          "type": "string | number",
+          "required": false,
+          "description": "Fixed rail width when docked left or right (default: \"20rem\")."
+        },
+        {
+          "name": "zIndex",
+          "type": "number",
+          "required": false,
+          "description": "z-index used when floating, docked, or maximized (default: 50)."
+        },
+        {
+          "name": "frameClassName",
+          "type": "string",
+          "required": false,
+          "description": "Extra className applied to the outer frame element."
+        },
+        {
+          "name": "headerClassName",
+          "type": "string",
+          "required": false,
+          "description": "Extra className applied to the control header bar."
+        },
+        {
+          "name": "bodyClassName",
+          "type": "string",
+          "required": false,
+          "description": "Extra className applied to the content body wrapper."
+        },
+        {
+          "name": "callbacks",
+          "type": "PanelCallbacks",
+          "required": false,
+          "description": "Optional sync/async event callbacks (errors surface via a library Toast)."
+        },
+        {
+          "name": "errorToastTitle",
+          "type": "string",
+          "required": false,
+          "description": "Title shown in the error Toast when a panel callback fails."
+        },
+        {
+          "name": "placement",
+          "type": "PanelPlacement",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultPlacement",
+          "type": "PanelPlacement",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onPlacementChange",
+          "type": "((placement: PanelPlacement) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maximized",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultMaximized",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onMaximizedChange",
+          "type": "((maximized: boolean) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "minimized",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultMinimized",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onMinimizedChange",
+          "type": "((minimized: boolean) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "closed",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultClosed",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClosedChange",
+          "type": "((closed: boolean) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultPosition",
+          "type": "PanelPosition",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultSize",
+          "type": "PanelSize",
+          "required": false,
+          "description": "Optional initial size when floating or inline resizable."
+        },
+        {
+          "name": "persistenceKey",
+          "type": "string",
+          "required": false,
+          "description": "Optional localStorage key to persist panel state across reloads."
+        },
+        {
+          "name": "floatable",
+          "type": "boolean",
+          "required": false,
+          "description": "Allow detaching into a fixed-position draggable floating panel."
+        },
+        {
+          "name": "fixed",
+          "type": "false | \"right\" | \"left\"",
+          "required": false,
+          "description": "Pin to the left or right viewport edge (also enables dock toggle)."
+        },
+        {
+          "name": "maximizable",
+          "type": "boolean",
+          "required": false,
+          "description": "Allow expanding to fill the viewport, restoring prior placement on exit."
+        },
+        {
+          "name": "minimizable",
+          "type": "boolean",
+          "required": false,
+          "description": "Allow collapsing the content body while keeping the header bar visible."
+        },
+        {
+          "name": "closeable",
+          "type": "boolean",
+          "required": false,
+          "description": "Allow closing (hiding) the component."
+        },
+        {
+          "name": "resizable",
+          "type": "boolean",
+          "required": false,
+          "description": "Allow user resizing of the panel via edge/corner handles and keyboard."
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Components/PanelFrame",
+  "storyId": "components-panelframe--docs",
+  "storyFile": "components/PanelFrame.stories.tsx",
+  "markdown": "# PanelFrame Component\n\n**Status:** Stable\n\nComposable panel chrome wrapper adding opt-in floatable, left/right fixed, maximizable, minimizable, and closeable controls via code flags, with sync/async event callbacks and built-in Toast error notifications.\n\n## Usage Example\n\n```tsx\nimport { Card, CardContent, CardHeader, CardTitle, PanelDockProvider, PanelFrame } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PanelDockProvider>\n      {/* Wrap any custom block */}\n      <PanelFrame\n        title=\"Inspector\"\n        floatable\n        fixed=\"right\"\n        maximizable\n        minimizable\n        closeable\n        callbacks={{\n          onPanelMinimize: async () => {\n            await fetch(\"/api/panel\", { method: \"POST\" });\n          },\n        }}\n      >\n        <div className=\"p-4\">Detachable panel content</div>\n      </PanelFrame>\n\n      {/* Or enable per-instance via the panel prop */}\n      <Card panel={{ title: \"Metrics\", floatable: true, minimizable: true, closeable: true }}>\n        <CardHeader>\n          <CardTitle>Weekly summary</CardTitle>\n        </CardHeader>\n        <CardContent>Independent panel state per component instance.</CardContent>\n      </Card>\n    </PanelDockProvider>\n  );\n}\n```\n\n## Props\n\n### `PanelFrame`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | Yes | — |\n| `className` | `string` | No | — |\n| `title` | `ReactNode` | No | Optional title displayed in the control bar. |\n| `headerCenter` | `ReactNode` | No | Optional centered slot inside the control bar (e.g. LayerFrame controls). |\n| `showControls` | `boolean` | No | Force-show or hide the control bar even when flags are set. |\n| `dockWidth` | `string \\| number` | No | Fixed rail width when docked left or right (default: \"20rem\"). |\n| `zIndex` | `number` | No | z-index used when floating, docked, or maximized (default: 50). |\n| `frameClassName` | `string` | No | Extra className applied to the outer frame element. |\n| `headerClassName` | `string` | No | Extra className applied to the control header bar. |\n| `bodyClassName` | `string` | No | Extra className applied to the content body wrapper. |\n| `callbacks` | `PanelCallbacks` | No | Optional sync/async event callbacks (errors surface via a library Toast). |\n| `errorToastTitle` | `string` | No | Title shown in the error Toast when a panel callback fails. |\n| `placement` | `PanelPlacement` | No | — |\n| `defaultPlacement` | `PanelPlacement` | No | — |\n| `onPlacementChange` | `((placement: PanelPlacement) => void)` | No | — |\n| `maximized` | `boolean` | No | — |\n| `defaultMaximized` | `boolean` | No | — |\n| `onMaximizedChange` | `((maximized: boolean) => void)` | No | — |\n| `minimized` | `boolean` | No | — |\n| `defaultMinimized` | `boolean` | No | — |\n| `onMinimizedChange` | `((minimized: boolean) => void)` | No | — |\n| `closed` | `boolean` | No | — |\n| `defaultClosed` | `boolean` | No | — |\n| `onClosedChange` | `((closed: boolean) => void)` | No | — |\n| `defaultPosition` | `PanelPosition` | No | — |\n| `defaultSize` | `PanelSize` | No | Optional initial size when floating or inline resizable. |\n| `persistenceKey` | `string` | No | Optional localStorage key to persist panel state across reloads. |\n| `floatable` | `boolean` | No | Allow detaching into a fixed-position draggable floating panel. |\n| `fixed` | `false \\| \"right\" \\| \"left\"` | No | Pin to the left or right viewport edge (also enables dock toggle). |\n| `maximizable` | `boolean` | No | Allow expanding to fill the viewport, restoring prior placement on exit. |\n| `minimizable` | `boolean` | No | Allow collapsing the content body while keeping the header bar visible. |\n| `closeable` | `boolean` | No | Allow closing (hiding) the component. |\n| `resizable` | `boolean` | No | Allow user resizing of the panel via edge/corner handles and keyboard. |\n\n## Subcomponents & Utilities\n\n### `panelFrameVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/components/PanelFrame.tsx`.\n\n\n### `resolvePanelConfig`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/components/PanelFrame.tsx`.\n\n\n### `wrapWithPanelFrame`\n\n_Utility_\n\nHelper to wrap an element in PanelFrame only when panel flags are enabled.\n\n\n## Types\n\n- `PanelFrameConfig`\n- `PanelFrameProps`\n"
+}

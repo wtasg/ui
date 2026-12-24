@@ -1,0 +1,140 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Calendar",
+  "docName": "Calendar",
+  "category": "components",
+  "status": "stable",
+  "description": "Accessible month calendar for single date selection with min/max bounds, weekend disabling, and controlled month navigation.",
+  "example": "import { Calendar } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return <Calendar defaultMonth={new Date(2027, 0, 1)} onChange={(date) => console.log(date)} />;\n}",
+  "importPath": "@wtasnorg/ui/components/Calendar",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-primary-600",
+    "--color-surface"
+  ],
+  "a11y": null,
+  "keywords": [
+    "calendar",
+    "components"
+  ],
+  "docsUrl": "docs/Calendar.md",
+  "apiUrl": "api/v1/modules/Calendar.json",
+  "storybookUrl": "storybook/?path=/docs/components-date-and-command--docs",
+  "exports": [
+    {
+      "name": "Calendar",
+      "kind": "component",
+      "description": "Accessible month calendar for picking a single date."
+    }
+  ],
+  "types": [
+    {
+      "name": "CalendarProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Calendar",
+      "props": [
+        {
+          "name": "value",
+          "type": "Date | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "Date | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "((date: Date) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "month",
+          "type": "Date",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultMonth",
+          "type": "Date",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onMonthChange",
+          "type": "((month: Date) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "minDate",
+          "type": "Date",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxDate",
+          "type": "Date",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "disableWeekends",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/Date and command",
+  "storyId": "components-date-and-command--docs",
+  "storyFile": "components/DateAndCommand.stories.tsx",
+  "markdown": "# Calendar Component\n\n**Status:** Stable\n\nAccessible month calendar for single date selection with min/max bounds, weekend disabling, and controlled month navigation.\n\n## Usage Example\n\n```tsx\nimport { Calendar } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return <Calendar defaultMonth={new Date(2027, 0, 1)} onChange={(date) => console.log(date)} />;\n}\n```\n\n## Props\n\n### `Calendar`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `value` | `Date \\| null` | No | — |\n| `defaultValue` | `Date \\| null` | No | — |\n| `onChange` | `((date: Date) => void)` | No | — |\n| `month` | `Date` | No | — |\n| `defaultMonth` | `Date` | No | — |\n| `onMonthChange` | `((month: Date) => void)` | No | — |\n| `minDate` | `Date` | No | — |\n| `maxDate` | `Date` | No | — |\n| `disabled` | `boolean` | No | — |\n| `disableWeekends` | `boolean` | No | — |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `CalendarProps`\n"
+}

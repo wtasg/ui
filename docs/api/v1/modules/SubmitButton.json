@@ -1,0 +1,178 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "SubmitButton",
+  "docName": "SubmitButton",
+  "category": "forms",
+  "status": "stable",
+  "description": "Submit button with loading and loading-label support built on Button.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/forms/SubmitButton",
+  "categoryImportPath": "@wtasnorg/ui/forms",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "button",
+    "forms",
+    "submit"
+  ],
+  "docsUrl": "docs/SubmitButton.md",
+  "apiUrl": "api/v1/modules/SubmitButton.json",
+  "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
+  "exports": [
+    {
+      "name": "SubmitButton",
+      "kind": "component",
+      "description": "Submit button with loading and loading-label support built on Button."
+    }
+  ],
+  "types": [
+    {
+      "name": "SubmitButtonProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "SubmitButton",
+      "props": [
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "loadingLabel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "shape",
+          "type": "\"link\" | \"rectangle\" | \"square\" | \"round\" | \"circle\" | \"squircle\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "priority",
+          "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"icon\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "target",
+          "type": "HTMLAttributeAnchorTarget",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<ButtonElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "leftIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "rightIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "variant",
+          "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\" | \"default\" | \"destructive\" | \"outline\" | \"minimal\" | \"gradient\" | \"elevated\" | \"glass\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "radius",
+          "type": "\"default\" | \"px4\" | \"percent4\" | \"full\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Forms/Form controls",
+  "storyId": "forms-form-controls--docs",
+  "storyFile": "forms/FormControls.stories.tsx",
+  "markdown": "# SubmitButton Component\n\n**Status:** Stable\n\nSubmit button with loading and loading-label support built on Button.\n\n## Props\n\n### `SubmitButton`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `loading` | `boolean` | No | — |\n| `loadingLabel` | `string` | No | — |\n| `children` | `ReactNode` | No | — |\n| `shape` | `\"link\" \\| \"rectangle\" \\| \"square\" \\| \"round\" \\| \"circle\" \\| \"squircle\"` | No | — |\n| `priority` | `\"link\" \\| \"primary\" \\| \"secondary\" \\| \"tertiary\" \\| \"ghost\" \\| \"danger\" \\| \"success\" \\| \"warning\"` | No | — |\n| `size` | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"md\" \\| \"lg\" \\| \"xl\" \\| \"icon\"` | No | — |\n| `disabled` | `boolean` | No | — |\n| `fullWidth` | `boolean` | No | — |\n| `href` | `string` | No | — |\n| `target` | `HTMLAttributeAnchorTarget` | No | — |\n| `rel` | `string` | No | — |\n| `onClick` | `MouseEventHandler<ButtonElement>` | No | — |\n| `className` | `string` | No | — |\n| `leftIcon` | `ReactNode` | No | — |\n| `rightIcon` | `ReactNode` | No | — |\n| `ariaLabel` | `string` | No | — |\n| `variant` | `\"link\" \\| \"primary\" \\| \"secondary\" \\| \"tertiary\" \\| \"ghost\" \\| \"danger\" \\| \"success\" \\| \"warning\" \\| \"default\" \\| \"destructive\" \\| \"outline\" \\| \"minimal\" \\| \"gradient\" \\| \"elevated\" \\| \"glass\"` | No | — |\n| `radius` | `\"default\" \\| \"px4\" \\| \"percent4\" \\| \"full\"` | No | — |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `SubmitButtonProps`\n"
+}

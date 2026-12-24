@@ -1,0 +1,183 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "ConfirmDialog",
+  "docName": "ConfirmDialog",
+  "category": "components",
+  "status": "stable",
+  "description": "Accessible confirmation dialog built on Dialog with async confirmation, busy state, error handling, cancel support, and default or destructive styling.",
+  "example": "import { useState } from \"react\";\nimport { Button, ConfirmDialog } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Delete workspace</Button>\n      <ConfirmDialog\n        open={open}\n        onOpenChange={setOpen}\n        variant=\"destructive\"\n        title=\"Delete workspace?\"\n        description=\"This action cannot be undone.\"\n        confirmLabel=\"Delete\"\n        onConfirm={() => console.log(\"deleted\")}\n      />\n    </>\n  );\n}",
+  "importPath": "@wtasnorg/ui/components/ConfirmDialog",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-muted-foreground",
+    "--color-surface-muted"
+  ],
+  "a11y": null,
+  "keywords": [
+    "components",
+    "confirm",
+    "dialog"
+  ],
+  "docsUrl": "docs/ConfirmDialog.md",
+  "apiUrl": "api/v1/modules/ConfirmDialog.json",
+  "storybookUrl": "storybook/?path=/docs/components-confirmdialog--docs",
+  "exports": [
+    {
+      "name": "ConfirmDialog",
+      "kind": "component",
+      "description": "Accessible confirmation dialog built on the library Dialog with async confirmation, busy state, error handling, and danger styling."
+    }
+  ],
+  "types": [
+    {
+      "name": "ConfirmDialogProps",
+      "description": "Props for the ConfirmDialog component, including open state, labels, async confirmation, variant, and error handling."
+    },
+    {
+      "name": "ConfirmDialogVariant",
+      "description": "Visual tone of a {@link ConfirmDialog}."
+    }
+  ],
+  "props": [
+    {
+      "name": "ConfirmDialog",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled open state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Initial open state for uncontrolled usage."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": "Called whenever the dialog requests an open-state change."
+        },
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional trigger element that opens the dialog."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Dialog title."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Supporting dialog description."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Additional confirmation details rendered in the dialog body."
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "required": false,
+          "description": "Confirm button label."
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "required": false,
+          "description": "Cancel button label."
+        },
+        {
+          "name": "onConfirm",
+          "type": "(() => void | Promise<void>)",
+          "required": false,
+          "description": "Called when the user confirms. Promises keep the dialog busy until settled."
+        },
+        {
+          "name": "onCancel",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when the user cancels."
+        },
+        {
+          "name": "variant",
+          "type": "ConfirmDialogVariant",
+          "required": false,
+          "description": "Visual tone for the confirm button and icon. Defaults to `\"default\"`."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional custom icon shown before the title."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows the confirm button in a loading state."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables confirmation."
+        },
+        {
+          "name": "closeOnConfirm",
+          "type": "boolean",
+          "required": false,
+          "description": "Keeps the dialog open after a successful confirmation."
+        },
+        {
+          "name": "errorMessage",
+          "type": "string",
+          "required": false,
+          "description": "Fallback error message when confirmation rejects without an Error message."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Optional class name for the dialog content."
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Components/ConfirmDialog",
+  "storyId": "components-confirmdialog--docs",
+  "storyFile": "components/ConfirmDialog.stories.tsx",
+  "markdown": "# ConfirmDialog Component\n\n**Status:** Stable\n\nAccessible confirmation dialog built on Dialog with async confirmation, busy state, error handling, cancel support, and default or destructive styling.\n\n## Usage Example\n\n```tsx\nimport { useState } from \"react\";\nimport { Button, ConfirmDialog } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Delete workspace</Button>\n      <ConfirmDialog\n        open={open}\n        onOpenChange={setOpen}\n        variant=\"destructive\"\n        title=\"Delete workspace?\"\n        description=\"This action cannot be undone.\"\n        confirmLabel=\"Delete\"\n        onConfirm={() => console.log(\"deleted\")}\n      />\n    </>\n  );\n}\n```\n\n## Props\n\n### `ConfirmDialog`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `open` | `boolean` | No | Controlled open state. |\n| `defaultOpen` | `boolean` | No | Initial open state for uncontrolled usage. |\n| `onOpenChange` | `((open: boolean) => void)` | No | Called whenever the dialog requests an open-state change. |\n| `trigger` | `ReactNode` | No | Optional trigger element that opens the dialog. |\n| `title` | `ReactNode` | Yes | Dialog title. |\n| `description` | `ReactNode` | No | Supporting dialog description. |\n| `children` | `ReactNode` | No | Additional confirmation details rendered in the dialog body. |\n| `confirmLabel` | `string` | No | Confirm button label. |\n| `cancelLabel` | `string` | No | Cancel button label. |\n| `onConfirm` | `(() => void \\| Promise<void>)` | No | Called when the user confirms. Promises keep the dialog busy until settled. |\n| `onCancel` | `(() => void)` | No | Called when the user cancels. |\n| `variant` | `ConfirmDialogVariant` | No | Visual tone for the confirm button and icon. Defaults to \\`\"default\"\\`. |\n| `icon` | `ReactNode` | No | Optional custom icon shown before the title. |\n| `loading` | `boolean` | No | Shows the confirm button in a loading state. |\n| `disabled` | `boolean` | No | Disables confirmation. |\n| `closeOnConfirm` | `boolean` | No | Keeps the dialog open after a successful confirmation. |\n| `errorMessage` | `string` | No | Fallback error message when confirmation rejects without an Error message. |\n| `className` | `string` | No | Optional class name for the dialog content. |\n\n## Types\n\n- `ConfirmDialogProps` — Props for the ConfirmDialog component, including open state, labels, async confirmation, variant, and error handling.\n- `ConfirmDialogVariant` — Visual tone of a {@link ConfirmDialog}.\n"
+}

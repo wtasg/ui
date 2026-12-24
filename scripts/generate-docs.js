@@ -15,6 +15,7 @@ import { loadComponentProps } from "./lib/props.js";
 import { buildCatalog } from "./lib/catalog.js";
 import { buildCatalogSchema } from "./lib/catalog-schema.js";
 import { estimateTokens, renderLlmsFullTxt, renderLlmsTxt } from "./lib/llms.js";
+import { buildDocsApiFiles } from "./lib/docs-api.js";
 import { escapeMarkdownText, escapeTableCell, formatCodeSpan } from "./lib/markdown.js";
 
 export const DOCS_DIR = path.join(ROOT_DIR, "docs");
@@ -168,12 +169,14 @@ export function generateDocs({
     const schemaContents = `${JSON.stringify(buildCatalogSchema(), null, 2)}\n`;
     const llmsContents = renderLlmsTxt(catalog);
     const llmsFullContents = renderLlmsFullTxt(catalog, generated);
+    const apiFiles = buildDocsApiFiles(catalog, generated);
     const expectedFiles = new Map([
         ...generated.entries(),
         ["catalog.json", catalogContents],
         ["catalog.schema.json", schemaContents],
         ["llms.txt", llmsContents],
         ["llms-full.txt", llmsFullContents],
+        ...apiFiles.entries(),
     ]);
     const outputPathFor = (fileName) => {
         if (fileName === "catalog.json") {
@@ -185,6 +188,25 @@ export function generateDocs({
         return path.join(docsDir, fileName);
     };
     const formatProjectPath = (filePath) => path.relative(ROOT_DIR, filePath) || filePath;
+    const apiRootDir = path.join(docsDir, "api", "v1");
+    const listRelativeApiFiles = () => {
+        const found = [];
+        if (!fs.existsSync(apiRootDir)) {
+            return found;
+        }
+        const walk = (dir) => {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) {
+                    walk(full);
+                } else if (entry.isFile()) {
+                    found.push(path.relative(docsDir, full).replaceAll(path.sep, "/"));
+                }
+            }
+        };
+        walk(apiRootDir);
+        return found.sort();
+    };
 
     if (check) {
         const differences = [];
@@ -206,6 +228,13 @@ export function generateDocs({
                     );
                 }
             }
+            for (const relApiFile of listRelativeApiFiles()) {
+                if (!apiFiles.has(relApiFile)) {
+                    differences.push(
+                        `${formatProjectPath(path.join(docsDir, relApiFile))} is stale`,
+                    );
+                }
+            }
         }
 
         return {
@@ -220,7 +249,9 @@ export function generateDocs({
     fs.mkdirSync(path.dirname(schemaPath), { recursive: true });
 
     for (const [fileName, contents] of expectedFiles) {
-        fs.writeFileSync(outputPathFor(fileName), contents, "utf-8");
+        const outputPath = outputPathFor(fileName);
+        fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+        fs.writeFileSync(outputPath, contents, "utf-8");
     }
 
     let removed = 0;
@@ -230,6 +261,13 @@ export function generateDocs({
         }
         if (!generated.has(entry.name)) {
             fs.rmSync(path.join(docsDir, entry.name), { force: true });
+            removed += 1;
+        }
+    }
+
+    for (const relApiFile of listRelativeApiFiles()) {
+        if (!apiFiles.has(relApiFile)) {
+            fs.rmSync(path.join(docsDir, relApiFile), { force: true });
             removed += 1;
         }
     }

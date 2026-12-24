@@ -1,0 +1,280 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "AuthForms",
+  "docName": "AuthForms",
+  "category": "auth",
+  "status": "stable",
+  "description": "Accessible sign-in form with `autocomplete=\"email\"` and `\"current-password\"`, built-in client validation, loading state, and `role=\"alert\"` error feedback.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/auth/AuthForms",
+  "categoryImportPath": "@wtasnorg/ui/auth",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "SignUpForm",
+    "ForgotPasswordForm",
+    "ResetPasswordForm",
+    "MagicLinkForm"
+  ],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "auth",
+    "forms"
+  ],
+  "docsUrl": "docs/AuthForms.md",
+  "apiUrl": "api/v1/modules/AuthForms.json",
+  "storybookUrl": "storybook/?path=/docs/auth-overview--docs",
+  "exports": [
+    {
+      "name": "SignInForm",
+      "kind": "component",
+      "description": "Accessible sign-in form with `autocomplete=\"email\"` and `\"current-password\"`, built-in client validation, loading state, and `role=\"alert\"` error feedback."
+    },
+    {
+      "name": "SignUpForm",
+      "kind": "component",
+      "description": "Accessible sign-up form with `autocomplete=\"name\"`, `\"email\"`, and `\"new-password\"`."
+    },
+    {
+      "name": "ForgotPasswordForm",
+      "kind": "component",
+      "description": "Accessible password-reset request form."
+    },
+    {
+      "name": "ResetPasswordForm",
+      "kind": "component",
+      "description": "Accessible password reset form with confirmation matching."
+    },
+    {
+      "name": "MagicLinkForm",
+      "kind": "component",
+      "description": "Accessible passwordless magic-link sign-in form."
+    }
+  ],
+  "types": [
+    {
+      "name": "ForgotPasswordFormProps",
+      "description": null
+    },
+    {
+      "name": "MagicLinkFormProps",
+      "description": null
+    },
+    {
+      "name": "ResetPasswordFormProps",
+      "description": null
+    },
+    {
+      "name": "SignInFormProps",
+      "description": null
+    },
+    {
+      "name": "SignInFormValues",
+      "description": null
+    },
+    {
+      "name": "SignUpFormProps",
+      "description": null
+    },
+    {
+      "name": "SignUpFormValues",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "SignInForm",
+      "props": [
+        {
+          "name": "onSubmit",
+          "type": "(values: SignInFormValues) => void | Promise<void>",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "providersSlot",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional slot for OAuthButtons / PasskeyButton above or below the form."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional footer slot (e.g., \"Forgot password?\" or \"Create account\" links)."
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "SignUpForm",
+      "props": [
+        {
+          "name": "onSubmit",
+          "type": "(values: SignUpFormValues) => void | Promise<void>",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "minPasswordLength",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "providersSlot",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "ForgotPasswordForm",
+      "props": [
+        {
+          "name": "onSubmit",
+          "type": "(email: string) => void | Promise<void>",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "successMessage",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "fallbackErrorMessage",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "ResetPasswordForm",
+      "props": [
+        {
+          "name": "onSubmit",
+          "type": "(password: string) => void | Promise<void>",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "minPasswordLength",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "MagicLinkForm",
+      "props": [
+        {
+          "name": "onSubmit",
+          "type": "(email: string) => void | Promise<void>",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "successMessage",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Auth/Overview",
+  "storyId": "auth-overview--docs",
+  "storyFile": "auth/Auth.stories.tsx",
+  "markdown": "# AuthForms Component\n\n**Status:** Stable\n\nAccessible sign-in form with \\`autocomplete=\"email\"\\` and \\`\"current-password\"\\`, built-in client validation, loading state, and \\`role=\"alert\"\\` error feedback.\n\n## Props\n\n### `SignInForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `(values: SignInFormValues) => void \\| Promise<void>` | Yes | — |\n| `providersSlot` | `ReactNode` | No | Optional slot for OAuthButtons / PasskeyButton above or below the form. |\n| `footer` | `ReactNode` | No | Optional footer slot (e.g., \"Forgot password?\" or \"Create account\" links). |\n| `submitLabel` | `string` | No | — |\n| `className` | `string` | No | — |\n\n### `SignUpForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `(values: SignUpFormValues) => void \\| Promise<void>` | Yes | — |\n| `minPasswordLength` | `number` | No | — |\n| `providersSlot` | `ReactNode` | No | — |\n| `footer` | `ReactNode` | No | — |\n| `submitLabel` | `string` | No | — |\n| `className` | `string` | No | — |\n\n### `ForgotPasswordForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `(email: string) => void \\| Promise<void>` | Yes | — |\n| `submitLabel` | `string` | No | — |\n| `successMessage` | `string` | No | — |\n| `fallbackErrorMessage` | `string` | No | — |\n| `className` | `string` | No | — |\n\n### `ResetPasswordForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `(password: string) => void \\| Promise<void>` | Yes | — |\n| `minPasswordLength` | `number` | No | — |\n| `submitLabel` | `string` | No | — |\n| `className` | `string` | No | — |\n\n### `MagicLinkForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `(email: string) => void \\| Promise<void>` | Yes | — |\n| `submitLabel` | `string` | No | — |\n| `successMessage` | `string` | No | — |\n| `className` | `string` | No | — |\n\n## Subcomponents & Utilities\n\n### `SignUpForm`\n\n_Component_\n\nAccessible sign-up form with \\`autocomplete=\"name\"\\`, \\`\"email\"\\`, and \\`\"new-password\"\\`.\n\n\n### `ForgotPasswordForm`\n\n_Component_\n\nAccessible password-reset request form.\n\n\n### `ResetPasswordForm`\n\n_Component_\n\nAccessible password reset form with confirmation matching.\n\n\n### `MagicLinkForm`\n\n_Component_\n\nAccessible passwordless magic-link sign-in form.\n\n\n## Types\n\n- `ForgotPasswordFormProps`\n- `MagicLinkFormProps`\n- `ResetPasswordFormProps`\n- `SignInFormProps`\n- `SignInFormValues`\n- `SignUpFormProps`\n- `SignUpFormValues`\n"
+}

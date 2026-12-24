@@ -1,0 +1,324 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Toast",
+  "docName": "Toast",
+  "category": "components",
+  "status": "stable",
+  "description": "Notification toast system with provider, viewport, titles, descriptions, actions, close controls, and variants.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/components/Toast",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "ToastProvider",
+    "ToastViewport",
+    "ToastTitle",
+    "ToastDescription",
+    "ToastClose",
+    "ToastAction"
+  ],
+  "tokens": [
+    "--animate-fade-out",
+    "--animate-slide-in-from-right",
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-surface",
+    "--shadow-medium"
+  ],
+  "a11y": null,
+  "keywords": [
+    "components",
+    "toast"
+  ],
+  "docsUrl": "docs/Toast.md",
+  "apiUrl": "api/v1/modules/Toast.json",
+  "storybookUrl": "storybook/?path=/docs/components-toast--docs",
+  "exports": [
+    {
+      "name": "ToastProvider",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "ToastViewport",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "Toast",
+      "kind": "component",
+      "description": "Notification toast system with provider, viewport, titles, descriptions, actions, close controls, and variants."
+    },
+    {
+      "name": "ToastTitle",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "ToastDescription",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "ToastClose",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "ToastAction",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "toastVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "ToastActionElement",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "ToastProvider",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "An author-localized label for each toast. Used to help screen reader users associate the interruption with a toast."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "description": "Time in milliseconds that each toast should remain visible for."
+        },
+        {
+          "name": "swipeDirection",
+          "type": "SwipeDirection",
+          "required": false,
+          "description": "Direction of pointer swipe that should close the toast."
+        },
+        {
+          "name": "swipeThreshold",
+          "type": "number",
+          "required": false,
+          "description": "Distance in pixels that the swipe must pass before a close is triggered."
+        },
+        {
+          "name": "announcerContainer",
+          "type": "Element | DocumentFragment",
+          "required": false,
+          "description": "An optional container where the toast announcements should be appended. This is useful when working with focus traps or modal dialogs that make other elements inert."
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "ToastViewport",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "An author-localized label for the toast viewport to provide context for screen reader users when navigating page landmarks. The available `{hotkey}` placeholder will be replaced for you."
+        },
+        {
+          "name": "hotkey",
+          "type": "string[]",
+          "required": false,
+          "description": "The keys to use as the keyboard shortcut that will move focus to the toast viewport."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "Toast",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "type",
+          "type": "ToastType",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onPause",
+          "type": "(() => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "((event: KeyboardEvent) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "description": "Time in milliseconds that toast should remain visible for. Overrides value given to `ToastProvider`."
+        },
+        {
+          "name": "onResume",
+          "type": "(() => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onSwipeStart",
+          "type": "((event: SwipeEvent) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onSwipeMove",
+          "type": "((event: SwipeEvent) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onSwipeCancel",
+          "type": "((event: SwipeEvent) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onSwipeEnd",
+          "type": "((event: SwipeEvent) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "variant",
+          "type": "\"success\" | \"warning\" | \"default\" | \"destructive\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "ToastTitle",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "ToastDescription",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "ToastClose",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "ToastAction",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "altText",
+          "type": "string",
+          "required": true,
+          "description": "A short description for an alternate way to carry out the action. For screen reader users who will not be able to navigate to the button easily/quickly."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/Toast",
+  "storyId": "components-toast--docs",
+  "storyFile": "components/Toast.stories.tsx",
+  "markdown": "# Toast Component\n\n**Status:** Stable\n\nNotification toast system with provider, viewport, titles, descriptions, actions, close controls, and variants.\n\n## Props\n\n### `ToastProvider`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | No | — |\n| `label` | `string` | No | An author-localized label for each toast. Used to help screen reader users associate the interruption with a toast. |\n| `duration` | `number` | No | Time in milliseconds that each toast should remain visible for. |\n| `swipeDirection` | `SwipeDirection` | No | Direction of pointer swipe that should close the toast. |\n| `swipeThreshold` | `number` | No | Distance in pixels that the swipe must pass before a close is triggered. |\n| `announcerContainer` | `Element \\| DocumentFragment` | No | An optional container where the toast announcements should be appended. This is useful when working with focus traps or modal dialogs that make other elements inert. |\n\n### `ToastViewport`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `label` | `string` | No | An author-localized label for the toast viewport to provide context for screen reader users when navigating page landmarks. The available \\`{hotkey}\\` placeholder will be replaced for you. |\n| `hotkey` | `string[]` | No | The keys to use as the keyboard shortcut that will move focus to the toast viewport. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `Toast`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `type` | `ToastType` | No | — |\n| `onPause` | `(() => void)` | No | — |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n| `onEscapeKeyDown` | `((event: KeyboardEvent) => void)` | No | — |\n| `defaultOpen` | `boolean` | No | — |\n| `open` | `boolean` | No | — |\n| `onOpenChange` | `((open: boolean) => void)` | No | — |\n| `duration` | `number` | No | Time in milliseconds that toast should remain visible for. Overrides value given to \\`ToastProvider\\`. |\n| `onResume` | `(() => void)` | No | — |\n| `onSwipeStart` | `((event: SwipeEvent) => void)` | No | — |\n| `onSwipeMove` | `((event: SwipeEvent) => void)` | No | — |\n| `onSwipeCancel` | `((event: SwipeEvent) => void)` | No | — |\n| `onSwipeEnd` | `((event: SwipeEvent) => void)` | No | — |\n| `variant` | `\"success\" \\| \"warning\" \\| \"default\" \\| \"destructive\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `ToastTitle`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `ToastDescription`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `ToastClose`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `ToastAction`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `altText` | `string` | Yes | A short description for an alternate way to carry out the action. For screen reader users who will not be able to navigate to the button easily/quickly. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `ToastProvider`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Toast.tsx`.\n\n\n### `ToastViewport`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Toast.tsx`.\n\n\n### `ToastTitle`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Toast.tsx`.\n\n\n### `ToastDescription`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Toast.tsx`.\n\n\n### `ToastClose`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Toast.tsx`.\n\n\n### `ToastAction`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Toast.tsx`.\n\n\n### `toastVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/components/Toast.tsx`.\n\n\n## Types\n\n- `ToastActionElement`\n"
+}

@@ -1,0 +1,157 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "CommandPalette",
+  "docName": "CommandPalette",
+  "category": "components",
+  "status": "stable",
+  "description": "Accessible command palette dialog with search filtering, grouping, keyboard navigation, and disabled items.",
+  "example": "import { CommandPalette } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CommandPalette\n      defaultOpen\n      items={[\n        { id: \"docs\", label: \"Open documentation\", onSelect: () => console.log(\"docs\") },\n        { id: \"new\", label: \"Create project\", onSelect: () => console.log(\"new\") },\n      ]}\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/components/CommandPalette",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--animate-fade-in",
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-surface",
+    "--shadow-heavy"
+  ],
+  "a11y": null,
+  "keywords": [
+    "command",
+    "components",
+    "palette"
+  ],
+  "docsUrl": "docs/CommandPalette.md",
+  "apiUrl": "api/v1/modules/CommandPalette.json",
+  "storybookUrl": "storybook/?path=/docs/components-date-and-command--docs",
+  "exports": [
+    {
+      "name": "CommandPalette",
+      "kind": "component",
+      "description": "Accessible command palette with search, keyboard navigation, grouping, and disabled item handling."
+    }
+  ],
+  "types": [
+    {
+      "name": "CommandPaletteItem",
+      "description": null
+    },
+    {
+      "name": "CommandPaletteProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "CommandPalette",
+      "props": [
+        {
+          "name": "items",
+          "type": "CommandPaletteItem[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultQuery",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onQueryChange",
+          "type": "((query: string) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "inputLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name for the search input. Defaults to `title`."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Components/Date and command",
+  "storyId": "components-date-and-command--docs",
+  "storyFile": "components/DateAndCommand.stories.tsx",
+  "markdown": "# CommandPalette Component\n\n**Status:** Stable\n\nAccessible command palette dialog with search filtering, grouping, keyboard navigation, and disabled items.\n\n## Usage Example\n\n```tsx\nimport { CommandPalette } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CommandPalette\n      defaultOpen\n      items={[\n        { id: \"docs\", label: \"Open documentation\", onSelect: () => console.log(\"docs\") },\n        { id: \"new\", label: \"Create project\", onSelect: () => console.log(\"new\") },\n      ]}\n    />\n  );\n}\n```\n\n## Props\n\n### `CommandPalette`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `items` | `CommandPaletteItem[]` | Yes | — |\n| `open` | `boolean` | No | — |\n| `defaultOpen` | `boolean` | No | — |\n| `onOpenChange` | `((open: boolean) => void)` | No | — |\n| `query` | `string` | No | — |\n| `defaultQuery` | `string` | No | — |\n| `onQueryChange` | `((query: string) => void)` | No | — |\n| `placeholder` | `string` | No | — |\n| `emptyMessage` | `string` | No | — |\n| `title` | `string` | No | — |\n| `description` | `string` | No | — |\n| `inputLabel` | `string` | No | Accessible name for the search input. Defaults to \\`title\\`. |\n| `className` | `string` | No | — |\n\n## Types\n\n- `CommandPaletteItem`\n- `CommandPaletteProps`\n"
+}

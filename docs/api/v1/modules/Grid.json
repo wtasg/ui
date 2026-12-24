@@ -1,0 +1,86 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Grid",
+  "docName": "Grid",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Responsive CSS grid layout with configurable column counts and gaps.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/Grid",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "grid",
+    "primitives"
+  ],
+  "docsUrl": "docs/Grid.md",
+  "apiUrl": "api/v1/modules/Grid.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-grid--docs",
+  "exports": [
+    {
+      "name": "Grid",
+      "kind": "component",
+      "description": "Responsive CSS grid layout with configurable column counts and gaps."
+    },
+    {
+      "name": "gridVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "GridProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Grid",
+      "props": [
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        },
+        {
+          "name": "cols",
+          "type": "6 | 5 | 2 | 4 | 1 | 3 | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "gap",
+          "type": "\"none\" | \"default\" | \"sm\" | \"lg\" | \"xl\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Grid",
+  "storyId": "primitives-grid--docs",
+  "storyFile": "primitives/Grid.stories.tsx",
+  "markdown": "# Grid Component\n\n**Status:** Stable\n\nResponsive CSS grid layout with configurable column counts and gaps.\n\n## Props\n\n### `Grid`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n| `cols` | `6 \\| 5 \\| 2 \\| 4 \\| 1 \\| 3 \\| null` | No | — |\n| `gap` | `\"none\" \\| \"default\" \\| \"sm\" \\| \"lg\" \\| \"xl\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `gridVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/primitives/Grid.tsx`.\n\n\n## Types\n\n- `GridProps`\n"
+}

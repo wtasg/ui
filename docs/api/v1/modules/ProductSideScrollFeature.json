@@ -1,0 +1,118 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "ProductSideScrollFeature",
+  "docName": "ProductSideScrollFeature",
+  "category": "features",
+  "status": "stable",
+  "description": "Product carousel feature with optional category filters, product cards, and view-details callbacks.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/features/ProductSideScrollFeature",
+  "categoryImportPath": "@wtasnorg/ui/features",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "feature",
+    "features",
+    "product",
+    "scroll",
+    "side"
+  ],
+  "docsUrl": "docs/ProductSideScrollFeature.md",
+  "apiUrl": "api/v1/modules/ProductSideScrollFeature.json",
+  "storybookUrl": "storybook/?path=/docs/features-compositions--docs",
+  "exports": [
+    {
+      "name": "ProductSideScrollFeature",
+      "kind": "component",
+      "description": "Product carousel feature with optional category filters, product cards, and view-details callbacks."
+    }
+  ],
+  "types": [
+    {
+      "name": "ProductSideScrollFeatureProps",
+      "description": null
+    },
+    {
+      "name": "ProductSideScrollItem",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "ProductSideScrollFeature",
+      "props": [
+        {
+          "name": "heading",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "categories",
+          "type": "string[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "activeCategory",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onCategoryChange",
+          "type": "((category: string) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "items",
+          "type": "ProductSideScrollItem[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "onViewDetails",
+          "type": "((item: ProductSideScrollItem) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Features/Compositions",
+  "storyId": "features-compositions--docs",
+  "storyFile": "features/Compositions.stories.tsx",
+  "markdown": "# ProductSideScrollFeature Component\n\n**Status:** Stable\n\nProduct carousel feature with optional category filters, product cards, and view-details callbacks.\n\n## Props\n\n### `ProductSideScrollFeature`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `heading` | `ReactNode` | No | — |\n| `subtitle` | `ReactNode` | No | — |\n| `categories` | `string[]` | No | — |\n| `activeCategory` | `string` | No | — |\n| `onCategoryChange` | `((category: string) => void)` | No | — |\n| `items` | `ProductSideScrollItem[]` | Yes | — |\n| `onViewDetails` | `((item: ProductSideScrollItem) => void)` | No | — |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `ProductSideScrollFeatureProps`\n- `ProductSideScrollItem`\n"
+}

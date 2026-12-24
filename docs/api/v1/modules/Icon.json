@@ -1,0 +1,105 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Icon",
+  "docName": "Icon",
+  "category": "icons",
+  "status": "stable",
+  "description": "Accessible Lucide icon wrapper that is decorative by default and becomes a labelled image when a label is supplied.",
+  "example": "import { Icon } from \"@wtasnorg/ui\";\nimport { Check } from \"lucide-react\";\n\nfunction Example() {\n  return <Icon icon={Check} label=\"Saved\" className=\"text-green-600\" />;\n}",
+  "importPath": "@wtasnorg/ui/icons/Icon",
+  "categoryImportPath": "@wtasnorg/ui/icons",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "icon",
+    "icons"
+  ],
+  "docsUrl": "docs/Icon.md",
+  "apiUrl": "api/v1/modules/Icon.json",
+  "storybookUrl": "storybook/?path=/docs/icons-icon--docs",
+  "exports": [
+    {
+      "name": "Icon",
+      "kind": "component",
+      "description": "Accessible wrapper around a Lucide icon. Icons are decorative by default and become labelled images when a `label` is provided."
+    }
+  ],
+  "types": [
+    {
+      "name": "IconProps",
+      "description": null
+    },
+    {
+      "name": "LucideIcon",
+      "description": null
+    },
+    {
+      "name": "LucideProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Icon",
+      "props": [
+        {
+          "name": "size",
+          "type": "string | number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "icon",
+          "type": "LucideIcon",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "absoluteStrokeWidth",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "nonScalingStroke",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Icons/Icon",
+  "storyId": "icons-icon--docs",
+  "storyFile": "icons/Icon.stories.tsx",
+  "markdown": "# Icon Component\n\n**Status:** Stable\n\nAccessible Lucide icon wrapper that is decorative by default and becomes a labelled image when a label is supplied.\n\n## Usage Example\n\n```tsx\nimport { Icon } from \"@wtasnorg/ui\";\nimport { Check } from \"lucide-react\";\n\nfunction Example() {\n  return <Icon icon={Check} label=\"Saved\" className=\"text-green-600\" />;\n}\n```\n\n## Props\n\n### `Icon`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `size` | `string \\| number` | No | — |\n| `icon` | `LucideIcon` | Yes | — |\n| `label` | `string` | No | — |\n| `absoluteStrokeWidth` | `boolean` | No | — |\n| `nonScalingStroke` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `IconProps`\n- `LucideIcon`\n- `LucideProps`\n"
+}

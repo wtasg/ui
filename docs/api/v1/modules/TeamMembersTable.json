@@ -1,0 +1,158 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "TeamMembersTable",
+  "docName": "TeamMembersTable",
+  "category": "auth",
+  "status": "stable",
+  "description": "Team members & roles administration table combining `DataTable`, `Avatar`, `Badge`, `InviteMemberDialog`, and destructive removal `ConfirmDialog`.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/auth/TeamMembersTable",
+  "categoryImportPath": "@wtasnorg/ui/auth",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "InviteMemberDialog"
+  ],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground"
+  ],
+  "a11y": null,
+  "keywords": [
+    "auth",
+    "members",
+    "table",
+    "team"
+  ],
+  "docsUrl": "docs/TeamMembersTable.md",
+  "apiUrl": "api/v1/modules/TeamMembersTable.json",
+  "storybookUrl": "storybook/?path=/docs/auth-overview--docs",
+  "exports": [
+    {
+      "name": "TeamMembersTable",
+      "kind": "component",
+      "description": "Team members & roles administration table combining `DataTable`, `Avatar`, `Badge`, `InviteMemberDialog`, and destructive removal `ConfirmDialog`."
+    },
+    {
+      "name": "InviteMemberDialog",
+      "kind": "component",
+      "description": "Accessible dialog for inviting a new team member with email and role selection."
+    }
+  ],
+  "types": [
+    {
+      "name": "InviteMemberDialogProps",
+      "description": null
+    },
+    {
+      "name": "TeamMember",
+      "description": null
+    },
+    {
+      "name": "TeamMemberStatus",
+      "description": null
+    },
+    {
+      "name": "TeamMembersTableProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "TeamMembersTable",
+      "props": [
+        {
+          "name": "members",
+          "type": "TeamMember[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "roles",
+          "type": "string[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onRoleChange",
+          "type": "((memberId: string, role: string) => void | Promise<void>)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onRemoveMember",
+          "type": "((memberId: string) => void | Promise<void>)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onInviteMember",
+          "type": "((payload: { email: string; role: string; }) => void | Promise<void>)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "InviteMemberDialog",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "roles",
+          "type": "string[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onInvite",
+          "type": "(payload: { email: string; role: string; }) => void | Promise<void>",
+          "required": true,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Auth/Overview",
+  "storyId": "auth-overview--docs",
+  "storyFile": "auth/Auth.stories.tsx",
+  "markdown": "# TeamMembersTable Component\n\n**Status:** Stable\n\nTeam members &amp; roles administration table combining \\`DataTable\\`, \\`Avatar\\`, \\`Badge\\`, \\`InviteMemberDialog\\`, and destructive removal \\`ConfirmDialog\\`.\n\n## Props\n\n### `TeamMembersTable`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `members` | `TeamMember[]` | Yes | — |\n| `roles` | `string[]` | No | — |\n| `onRoleChange` | `((memberId: string, role: string) => void \\| Promise<void>)` | No | — |\n| `onRemoveMember` | `((memberId: string) => void \\| Promise<void>)` | No | — |\n| `onInviteMember` | `((payload: { email: string; role: string; }) => void \\| Promise<void>)` | No | — |\n| `className` | `string` | No | — |\n\n### `InviteMemberDialog`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `open` | `boolean` | Yes | — |\n| `onOpenChange` | `(open: boolean) => void` | Yes | — |\n| `roles` | `string[]` | No | — |\n| `onInvite` | `(payload: { email: string; role: string; }) => void \\| Promise<void>` | Yes | — |\n\n## Subcomponents & Utilities\n\n### `InviteMemberDialog`\n\n_Component_\n\nAccessible dialog for inviting a new team member with email and role selection.\n\n\n## Types\n\n- `InviteMemberDialogProps`\n- `TeamMember`\n- `TeamMemberStatus`\n- `TeamMembersTableProps`\n"
+}

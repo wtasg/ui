@@ -1,0 +1,117 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Switch",
+  "docName": "Switch",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Accessible on/off switch with optional label, description, and controlled or uncontrolled state.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/Switch",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-primary-600",
+    "--shadow-soft"
+  ],
+  "a11y": null,
+  "keywords": [
+    "primitives",
+    "switch"
+  ],
+  "docsUrl": "docs/Switch.md",
+  "apiUrl": "api/v1/modules/Switch.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
+  "exports": [
+    {
+      "name": "Switch",
+      "kind": "component",
+      "description": "Accessible on/off switch with optional label and description."
+    }
+  ],
+  "types": [
+    {
+      "name": "SwitchProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Switch",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "((checked: boolean) => void)",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Inputs and feedback",
+  "storyId": "primitives-inputs-and-feedback--docs",
+  "storyFile": "primitives/AdditionalPrimitives.stories.tsx",
+  "markdown": "# Switch Component\n\n**Status:** Stable\n\nAccessible on/off switch with optional label, description, and controlled or uncontrolled state.\n\n## Props\n\n### `Switch`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `className` | `string` | No | — |\n| `label` | `ReactNode` | No | — |\n| `description` | `ReactNode` | No | — |\n| `asChild` | `boolean` | No | — |\n| `defaultChecked` | `boolean` | No | — |\n| `checked` | `boolean` | No | — |\n| `required` | `boolean` | No | — |\n| `onCheckedChange` | `((checked: boolean) => void)` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `SwitchProps`\n"
+}

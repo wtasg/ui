@@ -1,0 +1,117 @@
+{
+  "apiVersion": "v1",
+  "id": "billing",
+  "label": "Billing and subscriptions",
+  "description": "Subscription pricing, subscription status, usage metering, invoices, payment methods, checkout summaries, and Stripe action/status handling.",
+  "moduleCount": 9,
+  "modules": [
+    {
+      "key": "BillingFormatters",
+      "docName": "BillingFormatters",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/BillingFormatters",
+      "clientBoundary": false,
+      "description": "Currency, Stripe minor-unit, billing interval, and billing date formatting helpers shared by billing components.",
+      "apiUrl": "api/v1/modules/BillingFormatters.json",
+      "docsUrl": "docs/BillingFormatters.md",
+      "storybookUrl": "storybook/?path=/docs/billing-billingformatters--docs"
+    },
+    {
+      "key": "CheckoutSummary",
+      "docName": "CheckoutSummary",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/CheckoutSummary",
+      "clientBoundary": true,
+      "description": "Stripe checkout order summary with line items, computed subtotal/discount/tax/total, secure payment notice, and integrated checkout action.",
+      "apiUrl": "api/v1/modules/CheckoutSummary.json",
+      "docsUrl": "docs/CheckoutSummary.md",
+      "storybookUrl": "storybook/?path=/docs/billing-checkoutsummary--docs"
+    },
+    {
+      "key": "InvoiceList",
+      "docName": "InvoiceList",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/InvoiceList",
+      "clientBoundary": true,
+      "description": "Invoice history table with status badges, formatted currency, loading and empty states, safe hosted/PDF links, and download/view action callbacks.",
+      "apiUrl": "api/v1/modules/InvoiceList.json",
+      "docsUrl": "docs/InvoiceList.md",
+      "storybookUrl": "storybook/?path=/docs/billing-invoicelist--docs"
+    },
+    {
+      "key": "PaymentMethodCard",
+      "docName": "PaymentMethodCard",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/PaymentMethodCard",
+      "clientBoundary": true,
+      "description": "Stripe payment method card with brand recognition, default state, expiry and billing metadata, and set-default, edit, and remove actions.",
+      "apiUrl": "api/v1/modules/PaymentMethodCard.json",
+      "docsUrl": "docs/PaymentMethodCard.md",
+      "storybookUrl": "storybook/?path=/docs/billing-paymentmethodcard--docs"
+    },
+    {
+      "key": "PaymentStatusAlert",
+      "docName": "PaymentStatusAlert",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/PaymentStatusAlert",
+      "clientBoundary": true,
+      "description": "Stripe checkout and payment status alert with semantic tones, icons, optional payment reference, custom actions, and retry handling.",
+      "apiUrl": "api/v1/modules/PaymentStatusAlert.json",
+      "docsUrl": "docs/PaymentStatusAlert.md",
+      "storybookUrl": "storybook/?path=/docs/billing-paymentstatusalert--docs"
+    },
+    {
+      "key": "PricingPlans",
+      "docName": "PricingPlans",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/PricingPlans",
+      "clientBoundary": true,
+      "description": "Subscription plan selector with a monthly/annual toggle, optional controlled selection, savings badge, feature lists, and responsive plan cards.",
+      "apiUrl": "api/v1/modules/PricingPlans.json",
+      "docsUrl": "docs/PricingPlans.md",
+      "storybookUrl": "storybook/?path=/docs/billing-pricingplans--docs"
+    },
+    {
+      "key": "StripeActions",
+      "docName": "StripeActions",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/StripeActions",
+      "clientBoundary": true,
+      "description": "Stripe Checkout and Customer Portal action buttons supporting server-created session URLs or async callbacks with loading, sanitized links, and error feedback.",
+      "apiUrl": "api/v1/modules/StripeActions.json",
+      "docsUrl": "docs/StripeActions.md",
+      "storybookUrl": "storybook/?path=/docs/billing-stripeactions--docs"
+    },
+    {
+      "key": "SubscriptionStatusCard",
+      "docName": "SubscriptionStatusCard",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/SubscriptionStatusCard",
+      "clientBoundary": true,
+      "description": "Current subscription summary card with Stripe lifecycle statuses, renewal or cancellation messaging, billing period details, seats, and manage/cancel/resume actions.",
+      "apiUrl": "api/v1/modules/SubscriptionStatusCard.json",
+      "docsUrl": "docs/SubscriptionStatusCard.md",
+      "storybookUrl": "storybook/?path=/docs/billing-subscriptionstatuscard--docs"
+    },
+    {
+      "key": "UsageMeter",
+      "docName": "UsageMeter",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/UsageMeter",
+      "clientBoundary": true,
+      "description": "Usage metering panel for subscription quotas with warning and overage thresholds, customizable formatting, and accessible progress feedback.",
+      "apiUrl": "api/v1/modules/UsageMeter.json",
+      "docsUrl": "docs/UsageMeter.md",
+      "storybookUrl": "storybook/?path=/docs/billing-usagemeter--docs"
+    }
+  ]
+}

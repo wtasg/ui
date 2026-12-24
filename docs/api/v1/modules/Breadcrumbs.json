@@ -1,0 +1,99 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Breadcrumbs",
+  "docName": "Breadcrumbs",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Accessible breadcrumb navigation supporting links, button actions, current-page semantics, custom separators, and collapsing for long trails.",
+  "example": "import { Breadcrumbs } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Breadcrumbs\n      items={[\n        { label: \"Workspace\", href: \"/workspace\" },\n        { label: \"Settings\", href: \"/workspace/settings\" },\n        { label: \"Billing\" },\n      ]}\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/primitives/Breadcrumbs",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500"
+  ],
+  "a11y": null,
+  "keywords": [
+    "breadcrumbs",
+    "primitives"
+  ],
+  "docsUrl": "docs/Breadcrumbs.md",
+  "apiUrl": "api/v1/modules/Breadcrumbs.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-breadcrumbs--docs",
+  "exports": [
+    {
+      "name": "Breadcrumbs",
+      "kind": "component",
+      "description": "Accessible breadcrumb navigation with anchor, button, and current-page semantics, plus optional collapsing for long trails."
+    }
+  ],
+  "types": [
+    {
+      "name": "BreadcrumbItem",
+      "description": "A single breadcrumb entry."
+    },
+    {
+      "name": "BreadcrumbsProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Breadcrumbs",
+      "props": [
+        {
+          "name": "items",
+          "type": "BreadcrumbItem[]",
+          "required": true,
+          "description": "Ordered breadcrumb items from root to current page."
+        },
+        {
+          "name": "separator",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Separator rendered between items. Defaults to a chevron icon."
+        },
+        {
+          "name": "maxItems",
+          "type": "number",
+          "required": false,
+          "description": "Collapses long trails while keeping the first and final items visible."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the navigation landmark."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Breadcrumbs",
+  "storyId": "primitives-breadcrumbs--docs",
+  "storyFile": "primitives/Breadcrumbs.stories.tsx",
+  "markdown": "# Breadcrumbs Component\n\n**Status:** Stable\n\nAccessible breadcrumb navigation supporting links, button actions, current-page semantics, custom separators, and collapsing for long trails.\n\n## Usage Example\n\n```tsx\nimport { Breadcrumbs } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Breadcrumbs\n      items={[\n        { label: \"Workspace\", href: \"/workspace\" },\n        { label: \"Settings\", href: \"/workspace/settings\" },\n        { label: \"Billing\" },\n      ]}\n    />\n  );\n}\n```\n\n## Props\n\n### `Breadcrumbs`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `items` | `BreadcrumbItem[]` | Yes | Ordered breadcrumb items from root to current page. |\n| `separator` | `ReactNode` | No | Separator rendered between items. Defaults to a chevron icon. |\n| `maxItems` | `number` | No | Collapses long trails while keeping the first and final items visible. |\n| `ariaLabel` | `string` | No | Accessible label for the navigation landmark. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `BreadcrumbItem` — A single breadcrumb entry.\n- `BreadcrumbsProps`\n"
+}

@@ -1,0 +1,115 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "NotificationCenter",
+  "docName": "NotificationCenter",
+  "category": "layouts",
+  "status": "stable",
+  "description": "Accessible popover notification center with unread badge, All/Unread tabs, mark-as-read and mark-all-read actions, EmptyState fallback, and sanitized notification links.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/layouts/NotificationCenter",
+  "categoryImportPath": "@wtasnorg/ui/layouts",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-primary-500",
+    "--color-primary-700",
+    "--color-surface",
+    "--color-surface-muted"
+  ],
+  "a11y": null,
+  "keywords": [
+    "center",
+    "layouts",
+    "notification"
+  ],
+  "docsUrl": "docs/NotificationCenter.md",
+  "apiUrl": "api/v1/modules/NotificationCenter.json",
+  "storybookUrl": "storybook/?path=/docs/layouts-appshell--docs",
+  "exports": [
+    {
+      "name": "NotificationCenter",
+      "kind": "component",
+      "description": "Accessible popover notification center with unread badge, All/Unread tabs, mark-as-read and mark-all-read actions, EmptyState fallback, and sanitized notification links."
+    }
+  ],
+  "types": [
+    {
+      "name": "NotificationCenterProps",
+      "description": null
+    },
+    {
+      "name": "NotificationItem",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "NotificationCenter",
+      "props": [
+        {
+          "name": "notifications",
+          "type": "NotificationItem[]",
+          "required": true,
+          "description": "Notification entries to render."
+        },
+        {
+          "name": "onMarkAsRead",
+          "type": "((id: string) => void)",
+          "required": false,
+          "description": "Called when a user marks a single notification as read."
+        },
+        {
+          "name": "onMarkAllRead",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when a user marks all notifications as read."
+        },
+        {
+          "name": "emptyTitle",
+          "type": "string",
+          "required": false,
+          "description": "Optional empty state title."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the bell trigger button."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra className for the trigger button."
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Layouts/AppShell",
+  "storyId": "layouts-appshell--docs",
+  "storyFile": "layouts/AppShell.stories.tsx",
+  "markdown": "# NotificationCenter Component\n\n**Status:** Stable\n\nAccessible popover notification center with unread badge, All/Unread tabs, mark-as-read and mark-all-read actions, EmptyState fallback, and sanitized notification links.\n\n## Props\n\n### `NotificationCenter`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `notifications` | `NotificationItem[]` | Yes | Notification entries to render. |\n| `onMarkAsRead` | `((id: string) => void)` | No | Called when a user marks a single notification as read. |\n| `onMarkAllRead` | `(() => void)` | No | Called when a user marks all notifications as read. |\n| `emptyTitle` | `string` | No | Optional empty state title. |\n| `ariaLabel` | `string` | No | Accessible label for the bell trigger button. |\n| `className` | `string` | No | Extra className for the trigger button. |\n\n## Types\n\n- `NotificationCenterProps`\n- `NotificationItem`\n"
+}

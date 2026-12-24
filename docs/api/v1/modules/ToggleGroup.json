@@ -1,0 +1,191 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "ToggleGroup",
+  "docName": "ToggleGroup",
+  "category": "components",
+  "status": "stable",
+  "description": "Accessible single or multiple toggle group with variant and size-aware toggle items.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/components/ToggleGroup",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "ToggleGroupItem"
+  ],
+  "tokens": [
+    "--color-border",
+    "--color-primary-500",
+    "--color-primary-600"
+  ],
+  "a11y": null,
+  "keywords": [
+    "components",
+    "group",
+    "toggle"
+  ],
+  "docsUrl": "docs/ToggleGroup.md",
+  "apiUrl": "api/v1/modules/ToggleGroup.json",
+  "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs",
+  "exports": [
+    {
+      "name": "ToggleGroup",
+      "kind": "component",
+      "description": "Accessible single or multiple toggle group with variant and size-aware toggle items."
+    },
+    {
+      "name": "ToggleGroupItem",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "toggleGroupItemVariants",
+      "kind": "utility",
+      "description": null
+    },
+    {
+      "name": "toggleGroupVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "ToggleGroupItemProps",
+      "description": null
+    },
+    {
+      "name": "ToggleGroupProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "ToggleGroup",
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the group is disabled from user interaction."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "type",
+          "type": "\"multiple\" | \"single\"",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string | string[]",
+          "required": false,
+          "description": "The controlled stateful value of the item that is pressed. The controlled stateful value of the items that are pressed."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | string[]",
+          "required": false,
+          "description": "The value of the item that is pressed when initially rendered. Use `defaultValue` if you do not need to control the state of a toggle group. The value of the items that are pressed when initially rendered. Use `defaultValue` if you do not need to control the state of a toggle group."
+        },
+        {
+          "name": "dir",
+          "type": "Direction",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "orientation",
+          "type": "Orientation",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void) | ((value: string[]) => void)",
+          "required": false,
+          "description": "The callback that fires when the value of the toggle group changes. The callback that fires when the state of the toggle group changes."
+        },
+        {
+          "name": "rovingFocus",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the group should maintain roving focus of its buttons."
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | \"lg\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"outline\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "ToggleGroupItem",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "A string value for the toggle group item. All items within a toggle group should use a unique value."
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | \"lg\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"outline\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/Overlays and disclosure",
+  "storyId": "components-overlays-and-disclosure--docs",
+  "storyFile": "components/Overlays.stories.tsx",
+  "markdown": "# ToggleGroup Component\n\n**Status:** Stable\n\nAccessible single or multiple toggle group with variant and size-aware toggle items.\n\n## Props\n\n### `ToggleGroup`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `disabled` | `boolean` | No | Whether the group is disabled from user interaction. |\n| `asChild` | `boolean` | No | — |\n| `type` | `\"multiple\" \\| \"single\"` | Yes | — |\n| `value` | `string \\| string[]` | No | The controlled stateful value of the item that is pressed. The controlled stateful value of the items that are pressed. |\n| `defaultValue` | `string \\| string[]` | No | The value of the item that is pressed when initially rendered. Use \\`defaultValue\\` if you do not need to control the state of a toggle group. The value of the items that are pressed when initially rendered. Use \\`defaultValue\\` if you do not need to control the state of a toggle group. |\n| `dir` | `Direction` | No | — |\n| `orientation` | `Orientation` | No | — |\n| `loop` | `boolean` | No | — |\n| `onValueChange` | `((value: string) => void) \\| ((value: string[]) => void)` | No | The callback that fires when the value of the toggle group changes. The callback that fires when the state of the toggle group changes. |\n| `rovingFocus` | `boolean` | No | Whether the group should maintain roving focus of its buttons. |\n| `size` | `\"default\" \\| \"sm\" \\| \"lg\" \\| null` | No | — |\n| `variant` | `\"default\" \\| \"outline\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `ToggleGroupItem`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `value` | `string` | Yes | A string value for the toggle group item. All items within a toggle group should use a unique value. |\n| `size` | `\"default\" \\| \"sm\" \\| \"lg\" \\| null` | No | — |\n| `variant` | `\"default\" \\| \"outline\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `ToggleGroupItem`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/ToggleGroup.tsx`.\n\n\n### `toggleGroupItemVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/components/ToggleGroup.tsx`.\n\n\n### `toggleGroupVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/components/ToggleGroup.tsx`.\n\n\n## Types\n\n- `ToggleGroupItemProps`\n- `ToggleGroupProps`\n"
+}

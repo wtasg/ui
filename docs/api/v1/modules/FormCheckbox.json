@@ -1,0 +1,79 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "FormCheckbox",
+  "docName": "FormCheckbox",
+  "category": "forms",
+  "status": "stable",
+  "description": "Accessible checkbox field with label, hint, and error support.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/forms/FormCheckbox",
+  "categoryImportPath": "@wtasnorg/ui/forms",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-primary-500",
+    "--color-primary-600"
+  ],
+  "a11y": null,
+  "keywords": [
+    "checkbox",
+    "form",
+    "forms"
+  ],
+  "docsUrl": "docs/FormCheckbox.md",
+  "apiUrl": "api/v1/modules/FormCheckbox.json",
+  "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
+  "exports": [
+    {
+      "name": "FormCheckbox",
+      "kind": "component",
+      "description": "Accessible checkbox field with label, hint, and error support."
+    }
+  ],
+  "types": [
+    {
+      "name": "FormCheckboxProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "FormCheckbox",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "hasError",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Forms/Form controls",
+  "storyId": "forms-form-controls--docs",
+  "storyFile": "forms/FormControls.stories.tsx",
+  "markdown": "# FormCheckbox Component\n\n**Status:** Stable\n\nAccessible checkbox field with label, hint, and error support.\n\n## Props\n\n### `FormCheckbox`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `label` | `ReactNode` | No | — |\n| `hasError` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `FormCheckboxProps`\n"
+}

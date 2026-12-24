@@ -1,0 +1,140 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "DatePicker",
+  "docName": "DatePicker",
+  "category": "components",
+  "status": "stable",
+  "description": "Popover date picker combining Calendar with a formatted trigger, optional label, and clear action.",
+  "example": "import { DatePicker } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [date, setDate] = React.useState<Date | null>(new Date());\n  return <DatePicker label=\"Due date\" value={date} onChange={setDate} />;\n}",
+  "importPath": "@wtasnorg/ui/components/DatePicker",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-surface"
+  ],
+  "a11y": null,
+  "keywords": [
+    "components",
+    "date",
+    "picker"
+  ],
+  "docsUrl": "docs/DatePicker.md",
+  "apiUrl": "api/v1/modules/DatePicker.json",
+  "storybookUrl": "storybook/?path=/docs/components-date-and-command--docs",
+  "exports": [
+    {
+      "name": "DatePicker",
+      "kind": "component",
+      "description": "Popover date picker built on Calendar with optional label and clear action."
+    }
+  ],
+  "types": [
+    {
+      "name": "DatePickerProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "DatePicker",
+      "props": [
+        {
+          "name": "value",
+          "type": "Date | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "Date | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "((date: Date | null) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "minDate",
+          "type": "Date",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxDate",
+          "type": "Date",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "formatDate",
+          "type": "((date: Date) => string)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Components/Date and command",
+  "storyId": "components-date-and-command--docs",
+  "storyFile": "components/DateAndCommand.stories.tsx",
+  "markdown": "# DatePicker Component\n\n**Status:** Stable\n\nPopover date picker combining Calendar with a formatted trigger, optional label, and clear action.\n\n## Usage Example\n\n```tsx\nimport { DatePicker } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [date, setDate] = React.useState<Date | null>(new Date());\n  return <DatePicker label=\"Due date\" value={date} onChange={setDate} />;\n}\n```\n\n## Props\n\n### `DatePicker`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `value` | `Date \\| null` | No | — |\n| `defaultValue` | `Date \\| null` | No | — |\n| `onChange` | `((date: Date \\| null) => void)` | No | — |\n| `placeholder` | `string` | No | — |\n| `disabled` | `boolean` | No | — |\n| `minDate` | `Date` | No | — |\n| `maxDate` | `Date` | No | — |\n| `formatDate` | `((date: Date) => string)` | No | — |\n| `label` | `ReactNode` | No | — |\n| `id` | `string` | No | — |\n| `className` | `string` | No | — |\n\n## Types\n\n- `DatePickerProps`\n"
+}

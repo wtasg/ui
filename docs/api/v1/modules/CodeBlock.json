@@ -1,0 +1,138 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "CodeBlock",
+  "docName": "CodeBlock",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Monospaced code block with optional header label and language, line numbers, highlighted lines, wrapping, and accessible copy-to-clipboard feedback.",
+  "example": "import { CodeBlock } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CodeBlock\n      label=\"Install\"\n      language=\"bash\"\n      showLineNumbers\n      code=\"npm install @wtasnorg/ui\"\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/primitives/CodeBlock",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-primary-400",
+    "--color-primary-500",
+    "--shadow-subtle"
+  ],
+  "a11y": null,
+  "keywords": [
+    "block",
+    "code",
+    "primitives"
+  ],
+  "docsUrl": "docs/CodeBlock.md",
+  "apiUrl": "api/v1/modules/CodeBlock.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-codeblock--docs",
+  "exports": [
+    {
+      "name": "CodeBlock",
+      "kind": "component",
+      "description": "Monospaced code block with optional header label, line numbers, highlighted lines, and accessible copy-to-clipboard feedback."
+    }
+  ],
+  "types": [
+    {
+      "name": "CodeBlockProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "CodeBlock",
+      "props": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "description": "Source code to display and optionally copy."
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "description": "Optional language label shown in the header."
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional title or filename shown in the header."
+        },
+        {
+          "name": "showLineNumbers",
+          "type": "boolean",
+          "required": false,
+          "description": "Displays line numbers beside each line."
+        },
+        {
+          "name": "copyable",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows the copy button. Defaults to true."
+        },
+        {
+          "name": "copyLabel",
+          "type": "string",
+          "required": false,
+          "description": "Copy button label before copying."
+        },
+        {
+          "name": "copiedLabel",
+          "type": "string",
+          "required": false,
+          "description": "Copy button label after a successful copy."
+        },
+        {
+          "name": "copyFailedLabel",
+          "type": "string",
+          "required": false,
+          "description": "Copy button label after a copy failure."
+        },
+        {
+          "name": "onCopy",
+          "type": "((code: string) => void)",
+          "required": false,
+          "description": "Called after the code is successfully copied."
+        },
+        {
+          "name": "highlightLines",
+          "type": "readonly number[]",
+          "required": false,
+          "description": "1-based line numbers to highlight."
+        },
+        {
+          "name": "wrap",
+          "type": "boolean",
+          "required": false,
+          "description": "Wraps long lines instead of horizontal scrolling."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/CodeBlock",
+  "storyId": "primitives-codeblock--docs",
+  "storyFile": "primitives/CodeBlock.stories.tsx",
+  "markdown": "# CodeBlock Component\n\n**Status:** Stable\n\nMonospaced code block with optional header label and language, line numbers, highlighted lines, wrapping, and accessible copy-to-clipboard feedback.\n\n## Usage Example\n\n```tsx\nimport { CodeBlock } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CodeBlock\n      label=\"Install\"\n      language=\"bash\"\n      showLineNumbers\n      code=\"npm install @wtasnorg/ui\"\n    />\n  );\n}\n```\n\n## Props\n\n### `CodeBlock`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `code` | `string` | Yes | Source code to display and optionally copy. |\n| `language` | `string` | No | Optional language label shown in the header. |\n| `label` | `ReactNode` | No | Optional title or filename shown in the header. |\n| `showLineNumbers` | `boolean` | No | Displays line numbers beside each line. |\n| `copyable` | `boolean` | No | Shows the copy button. Defaults to true. |\n| `copyLabel` | `string` | No | Copy button label before copying. |\n| `copiedLabel` | `string` | No | Copy button label after a successful copy. |\n| `copyFailedLabel` | `string` | No | Copy button label after a copy failure. |\n| `onCopy` | `((code: string) => void)` | No | Called after the code is successfully copied. |\n| `highlightLines` | `readonly number[]` | No | 1-based line numbers to highlight. |\n| `wrap` | `boolean` | No | Wraps long lines instead of horizontal scrolling. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `CodeBlockProps`\n"
+}

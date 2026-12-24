@@ -1,0 +1,104 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "EmptyState",
+  "docName": "EmptyState",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Composable empty-state panel with an optional icon, description, actions, and size variants for empty tables, search results, and onboarding flows.",
+  "example": "import { Button, EmptyState } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <EmptyState\n      title=\"No invoices yet\"\n      description=\"Create your first invoice to start collecting payments.\"\n      action={<Button>New invoice</Button>}\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/primitives/EmptyState",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-surface-muted"
+  ],
+  "a11y": null,
+  "keywords": [
+    "empty",
+    "primitives",
+    "state"
+  ],
+  "docsUrl": "docs/EmptyState.md",
+  "apiUrl": "api/v1/modules/EmptyState.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-emptystate--docs",
+  "exports": [
+    {
+      "name": "EmptyState",
+      "kind": "component",
+      "description": "Composable empty-state panel with an optional icon, description, and actions."
+    }
+  ],
+  "types": [
+    {
+      "name": "EmptyStateProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "EmptyState",
+      "props": [
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional decorative icon or illustration."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Primary empty-state heading."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Supporting explanation."
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Primary action rendered below the message."
+        },
+        {
+          "name": "secondaryAction",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Secondary action rendered beside the primary action."
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | \"lg\"",
+          "required": false,
+          "description": "Vertical padding size. Defaults to `\"default\"`."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/EmptyState",
+  "storyId": "primitives-emptystate--docs",
+  "storyFile": "primitives/EmptyState.stories.tsx",
+  "markdown": "# EmptyState Component\n\n**Status:** Stable\n\nComposable empty-state panel with an optional icon, description, actions, and size variants for empty tables, search results, and onboarding flows.\n\n## Usage Example\n\n```tsx\nimport { Button, EmptyState } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <EmptyState\n      title=\"No invoices yet\"\n      description=\"Create your first invoice to start collecting payments.\"\n      action={<Button>New invoice</Button>}\n    />\n  );\n}\n```\n\n## Props\n\n### `EmptyState`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `icon` | `ReactNode` | No | Optional decorative icon or illustration. |\n| `title` | `ReactNode` | Yes | Primary empty-state heading. |\n| `description` | `ReactNode` | No | Supporting explanation. |\n| `action` | `ReactNode` | No | Primary action rendered below the message. |\n| `secondaryAction` | `ReactNode` | No | Secondary action rendered beside the primary action. |\n| `size` | `\"default\" \\| \"sm\" \\| \"lg\"` | No | Vertical padding size. Defaults to \\`\"default\"\\`. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `EmptyStateProps`\n"
+}

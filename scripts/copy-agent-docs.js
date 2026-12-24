@@ -62,14 +62,34 @@ export function copyAgentDocs({
         fs.writeFileSync(path.join(outDir, fileName), rewriteRootLlmsLinks(content), "utf-8");
     }
 
-    return { copiedMarkdown };
+    const apiSourceDir = path.join(docsDir, "api", "v1");
+    const outApiDir = path.join(outDir, "api", "v1");
+    let copiedApiFiles = 0;
+    if (fs.existsSync(apiSourceDir)) {
+        fs.rmSync(outApiDir, { recursive: true, force: true });
+        fs.mkdirSync(path.dirname(outApiDir), { recursive: true });
+        fs.cpSync(apiSourceDir, outApiDir, { recursive: true });
+        const countFiles = (dir) => {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) {
+                    countFiles(full);
+                } else if (entry.isFile()) {
+                    copiedApiFiles += 1;
+                }
+            }
+        };
+        countFiles(outApiDir);
+    }
+
+    return { copiedMarkdown, copiedApiFiles };
 }
 
 function main() {
     try {
-        const { copiedMarkdown } = copyAgentDocs();
+        const { copiedMarkdown, copiedApiFiles } = copyAgentDocs();
         console.log(
-            `Copied llms.txt, llms-full.txt, catalog.json, catalog.schema.json, and ${copiedMarkdown} Markdown docs to io/ for GitHub Pages.`,
+            `Copied llms.txt, llms-full.txt, catalog.json, catalog.schema.json, ${copiedMarkdown} Markdown docs, and ${copiedApiFiles} Docs API files to io/ for GitHub Pages.`,
         );
     } catch (error) {
         console.error(error instanceof Error ? error.message : String(error));

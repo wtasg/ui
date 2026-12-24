@@ -1,0 +1,284 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "FileUpload",
+  "docName": "FileUpload",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Accessible file upload and drag-and-drop dropzone with single or multiple selection, size and count validation, controlled or uncontrolled files, and a removable file list.",
+  "example": "import { FileUpload } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <FileUpload\n      label=\"Upload documents\"\n      hint=\"PDF or PNG up to 5 MB\"\n      accept=\".pdf,.png\"\n      multiple\n      maxFiles={3}\n      maxSize={5 * 1024 * 1024}\n      onFilesChange={(files) => console.log(files)}\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/primitives/FileUpload",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "Dropzone"
+  ],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-400",
+    "--color-primary-50",
+    "--color-primary-500",
+    "--color-primary-600",
+    "--color-primary-950",
+    "--color-surface",
+    "--color-surface-muted"
+  ],
+  "a11y": null,
+  "keywords": [
+    "file",
+    "primitives",
+    "upload"
+  ],
+  "docsUrl": "docs/FileUpload.md",
+  "apiUrl": "api/v1/modules/FileUpload.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-fileupload--docs",
+  "exports": [
+    {
+      "name": "FileUpload",
+      "kind": "component",
+      "description": "Accessible file upload and drag-and-drop dropzone with optional validation, controlled/uncontrolled file state, and a removable file list."
+    },
+    {
+      "name": "Dropzone",
+      "kind": "component",
+      "description": "Alias for {@link FileUpload} for consumers that prefer the dropzone name."
+    }
+  ],
+  "types": [
+    {
+      "name": "FileUploadProps",
+      "description": "Props for the FileUpload component and Dropzone alias."
+    }
+  ],
+  "props": [
+    {
+      "name": "FileUpload",
+      "props": [
+        {
+          "name": "accept",
+          "type": "string",
+          "required": false,
+          "description": "Accepted MIME types or file extensions, passed to the file input."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "description": "Allows selecting multiple files."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables selection, dropping, and removal."
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "required": false,
+          "description": "Maximum file size in bytes."
+        },
+        {
+          "name": "maxFiles",
+          "type": "number",
+          "required": false,
+          "description": "Maximum number of files kept when multiple selection is enabled."
+        },
+        {
+          "name": "files",
+          "type": "File[]",
+          "required": false,
+          "description": "Controlled list of files."
+        },
+        {
+          "name": "defaultFiles",
+          "type": "File[]",
+          "required": false,
+          "description": "Initial files for uncontrolled usage."
+        },
+        {
+          "name": "onFilesChange",
+          "type": "((files: File[]) => void)",
+          "required": false,
+          "description": "Called with the next file list after additions or removals."
+        },
+        {
+          "name": "onError",
+          "type": "((errors: string[]) => void)",
+          "required": false,
+          "description": "Called whenever validation reports one or more errors."
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Accessible label and dropzone heading."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Supporting dropzone description."
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Text announcing the maximum number/size of files."
+        },
+        {
+          "name": "buttonLabel",
+          "type": "string",
+          "required": false,
+          "description": "Text of the browse call-to-action."
+        },
+        {
+          "name": "showFileList",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows the selected file list below the dropzone."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form field name for the underlying file input."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Input element id."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "Dropzone",
+      "props": [
+        {
+          "name": "accept",
+          "type": "string",
+          "required": false,
+          "description": "Accepted MIME types or file extensions, passed to the file input."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "description": "Allows selecting multiple files."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables selection, dropping, and removal."
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "required": false,
+          "description": "Maximum file size in bytes."
+        },
+        {
+          "name": "maxFiles",
+          "type": "number",
+          "required": false,
+          "description": "Maximum number of files kept when multiple selection is enabled."
+        },
+        {
+          "name": "files",
+          "type": "File[]",
+          "required": false,
+          "description": "Controlled list of files."
+        },
+        {
+          "name": "defaultFiles",
+          "type": "File[]",
+          "required": false,
+          "description": "Initial files for uncontrolled usage."
+        },
+        {
+          "name": "onFilesChange",
+          "type": "((files: File[]) => void)",
+          "required": false,
+          "description": "Called with the next file list after additions or removals."
+        },
+        {
+          "name": "onError",
+          "type": "((errors: string[]) => void)",
+          "required": false,
+          "description": "Called whenever validation reports one or more errors."
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Accessible label and dropzone heading."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Supporting dropzone description."
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Text announcing the maximum number/size of files."
+        },
+        {
+          "name": "buttonLabel",
+          "type": "string",
+          "required": false,
+          "description": "Text of the browse call-to-action."
+        },
+        {
+          "name": "showFileList",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows the selected file list below the dropzone."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form field name for the underlying file input."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Input element id."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/FileUpload",
+  "storyId": "primitives-fileupload--docs",
+  "storyFile": "primitives/FileUpload.stories.tsx",
+  "markdown": "# FileUpload Component\n\n**Status:** Stable\n\nAccessible file upload and drag-and-drop dropzone with single or multiple selection, size and count validation, controlled or uncontrolled files, and a removable file list.\n\n## Usage Example\n\n```tsx\nimport { FileUpload } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <FileUpload\n      label=\"Upload documents\"\n      hint=\"PDF or PNG up to 5 MB\"\n      accept=\".pdf,.png\"\n      multiple\n      maxFiles={3}\n      maxSize={5 * 1024 * 1024}\n      onFilesChange={(files) => console.log(files)}\n    />\n  );\n}\n```\n\n## Props\n\n### `FileUpload`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `accept` | `string` | No | Accepted MIME types or file extensions, passed to the file input. |\n| `multiple` | `boolean` | No | Allows selecting multiple files. |\n| `disabled` | `boolean` | No | Disables selection, dropping, and removal. |\n| `maxSize` | `number` | No | Maximum file size in bytes. |\n| `maxFiles` | `number` | No | Maximum number of files kept when multiple selection is enabled. |\n| `files` | `File[]` | No | Controlled list of files. |\n| `defaultFiles` | `File[]` | No | Initial files for uncontrolled usage. |\n| `onFilesChange` | `((files: File[]) => void)` | No | Called with the next file list after additions or removals. |\n| `onError` | `((errors: string[]) => void)` | No | Called whenever validation reports one or more errors. |\n| `label` | `ReactNode` | No | Accessible label and dropzone heading. |\n| `description` | `ReactNode` | No | Supporting dropzone description. |\n| `hint` | `ReactNode` | No | Text announcing the maximum number/size of files. |\n| `buttonLabel` | `string` | No | Text of the browse call-to-action. |\n| `showFileList` | `boolean` | No | Shows the selected file list below the dropzone. |\n| `name` | `string` | No | Form field name for the underlying file input. |\n| `id` | `string` | No | Input element id. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `Dropzone`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `accept` | `string` | No | Accepted MIME types or file extensions, passed to the file input. |\n| `multiple` | `boolean` | No | Allows selecting multiple files. |\n| `disabled` | `boolean` | No | Disables selection, dropping, and removal. |\n| `maxSize` | `number` | No | Maximum file size in bytes. |\n| `maxFiles` | `number` | No | Maximum number of files kept when multiple selection is enabled. |\n| `files` | `File[]` | No | Controlled list of files. |\n| `defaultFiles` | `File[]` | No | Initial files for uncontrolled usage. |\n| `onFilesChange` | `((files: File[]) => void)` | No | Called with the next file list after additions or removals. |\n| `onError` | `((errors: string[]) => void)` | No | Called whenever validation reports one or more errors. |\n| `label` | `ReactNode` | No | Accessible label and dropzone heading. |\n| `description` | `ReactNode` | No | Supporting dropzone description. |\n| `hint` | `ReactNode` | No | Text announcing the maximum number/size of files. |\n| `buttonLabel` | `string` | No | Text of the browse call-to-action. |\n| `showFileList` | `boolean` | No | Shows the selected file list below the dropzone. |\n| `name` | `string` | No | Form field name for the underlying file input. |\n| `id` | `string` | No | Input element id. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `Dropzone`\n\n_Component_\n\nAlias for {@link FileUpload} for consumers that prefer the dropzone name.\n\n\n## Types\n\n- `FileUploadProps` — Props for the FileUpload component and Dropzone alias.\n"
+}

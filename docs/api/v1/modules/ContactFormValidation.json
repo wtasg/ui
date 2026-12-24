@@ -1,0 +1,63 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "form.validation",
+  "docName": "ContactFormValidation",
+  "category": "forms",
+  "status": "stable",
+  "description": "Framework-agnostic validation helpers for contact form data and individual fields.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/forms/form.validation",
+  "categoryImportPath": "@wtasnorg/ui/forms",
+  "clientBoundary": false,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "contact",
+    "form",
+    "forms",
+    "validation"
+  ],
+  "docsUrl": "docs/ContactFormValidation.md",
+  "apiUrl": "api/v1/modules/ContactFormValidation.json",
+  "storybookUrl": "storybook/?path=/docs/utilities-form-validation--docs",
+  "exports": [
+    {
+      "name": "hasContactFormErrors",
+      "kind": "utility",
+      "description": null
+    },
+    {
+      "name": "validateContactForm",
+      "kind": "utility",
+      "description": null
+    },
+    {
+      "name": "validateContactFormField",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [],
+  "props": [],
+  "storyTitle": "Utilities/Form validation",
+  "storyId": "utilities-form-validation--docs",
+  "storyFile": "forms/Validation.stories.tsx",
+  "markdown": "# ContactFormValidation\n\n**Status:** Stable\n\nFramework-agnostic validation helpers for contact form data and individual fields.\n\n## Subcomponents & Utilities\n\n### `hasContactFormErrors`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/forms/form.validation.ts`.\n\n\n### `validateContactForm`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/forms/form.validation.ts`.\n\n\n### `validateContactFormField`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/forms/form.validation.ts`.\n"
+}

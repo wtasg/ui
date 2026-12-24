@@ -1,0 +1,263 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Table",
+  "docName": "Table",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Semantic table primitives plus a generic DataTable with typed columns, optional sorting, loading and empty states, and keyboard-accessible row actions.",
+  "example": "import { DataTable } from \"@wtasnorg/ui\";\n\nconst rows = [\n  { id: \"1\", name: \"Acme Inc.\", plan: \"Team\" },\n  { id: \"2\", name: \"Globex\", plan: \"Starter\" },\n];\n\nfunction Example() {\n  return (\n    <DataTable\n      caption=\"Workspaces\"\n      columns={[\n        { key: \"name\", header: \"Name\", sortable: true },\n        { key: \"plan\", header: \"Plan\", accessor: \"plan\" },\n      ]}\n      data={rows}\n      rowKey=\"id\"\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/primitives/Table",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "TableHeader",
+    "TableBody",
+    "TableFooter",
+    "TableRow",
+    "TableHead",
+    "TableCell",
+    "TableCaption",
+    "DataTable"
+  ],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-surface-muted"
+  ],
+  "a11y": null,
+  "keywords": [
+    "primitives",
+    "table"
+  ],
+  "docsUrl": "docs/Table.md",
+  "apiUrl": "api/v1/modules/Table.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-table--docs",
+  "exports": [
+    {
+      "name": "Table",
+      "kind": "component",
+      "description": "Semantic table with a horizontally scrollable wrapper."
+    },
+    {
+      "name": "TableHeader",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "TableBody",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "TableFooter",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "TableRow",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "TableHead",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "TableCell",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "TableCaption",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "DataTable",
+      "kind": "component",
+      "description": "Generic data table with typed columns, optional sorting, loading and empty states, and keyboard-accessible row actions."
+    }
+  ],
+  "types": [
+    {
+      "name": "DataTableColumn",
+      "description": "Column definition for a {@link DataTable}."
+    },
+    {
+      "name": "DataTableProps",
+      "description": "Props for the generic DataTable component, including columns, data, row keys, sort state, loading, empty state, and row interaction callbacks."
+    },
+    {
+      "name": "DataTableSort",
+      "description": "Current sort state for a {@link DataTable}."
+    },
+    {
+      "name": "DataTableSortDirection",
+      "description": "Supported sort directions for a {@link DataTable}."
+    },
+    {
+      "name": "TableProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Table",
+      "props": [
+        {
+          "name": "containerClassName",
+          "type": "string",
+          "required": false,
+          "description": "Optional class name for the responsive overflow wrapper."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "TableHeader",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "TableBody",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "TableFooter",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "TableRow",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "TableHead",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "TableCell",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "TableCaption",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "DataTable",
+      "props": [
+        {
+          "name": "columns",
+          "type": "DataTableColumn<Row>[]",
+          "required": true,
+          "description": "Column definitions in display order."
+        },
+        {
+          "name": "data",
+          "type": "Row[]",
+          "required": true,
+          "description": "Rows to display."
+        },
+        {
+          "name": "rowKey",
+          "type": "keyof Row | ((row: Row, rowIndex: number) => Key)",
+          "required": true,
+          "description": "Stable row key accessor or property name."
+        },
+        {
+          "name": "caption",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional table caption."
+        },
+        {
+          "name": "emptyState",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Custom empty state content. Defaults to a short status message."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows a loading row while data is being fetched."
+        },
+        {
+          "name": "loadingLabel",
+          "type": "string",
+          "required": false,
+          "description": "Loading row message."
+        },
+        {
+          "name": "sort",
+          "type": "DataTableSort | null",
+          "required": false,
+          "description": "Controlled sort state."
+        },
+        {
+          "name": "defaultSort",
+          "type": "DataTableSort | null",
+          "required": false,
+          "description": "Initial sort state for uncontrolled tables."
+        },
+        {
+          "name": "onSortChange",
+          "type": "((sort: DataTableSort | null) => void)",
+          "required": false,
+          "description": "Called when the user requests a new sort order."
+        },
+        {
+          "name": "onRowClick",
+          "type": "((row: Row, rowIndex: number) => void)",
+          "required": false,
+          "description": "Makes rows clickable."
+        },
+        {
+          "name": "rowClassName",
+          "type": "((row: Row, rowIndex: number) => string | undefined)",
+          "required": false,
+          "description": "Optional row class name callback."
+        },
+        {
+          "name": "containerClassName",
+          "type": "string",
+          "required": false,
+          "description": "Optional class name for the scroll wrapper."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Table",
+  "storyId": "primitives-table--docs",
+  "storyFile": "primitives/Table.stories.tsx",
+  "markdown": "# Table Component\n\n**Status:** Stable\n\nSemantic table primitives plus a generic DataTable with typed columns, optional sorting, loading and empty states, and keyboard-accessible row actions.\n\n## Usage Example\n\n```tsx\nimport { DataTable } from \"@wtasnorg/ui\";\n\nconst rows = [\n  { id: \"1\", name: \"Acme Inc.\", plan: \"Team\" },\n  { id: \"2\", name: \"Globex\", plan: \"Starter\" },\n];\n\nfunction Example() {\n  return (\n    <DataTable\n      caption=\"Workspaces\"\n      columns={[\n        { key: \"name\", header: \"Name\", sortable: true },\n        { key: \"plan\", header: \"Plan\", accessor: \"plan\" },\n      ]}\n      data={rows}\n      rowKey=\"id\"\n    />\n  );\n}\n```\n\n## Props\n\n### `Table`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `containerClassName` | `string` | No | Optional class name for the responsive overflow wrapper. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `DataTable`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `columns` | `DataTableColumn<Row>[]` | Yes | Column definitions in display order. |\n| `data` | `Row[]` | Yes | Rows to display. |\n| `rowKey` | `keyof Row \\| ((row: Row, rowIndex: number) => Key)` | Yes | Stable row key accessor or property name. |\n| `caption` | `ReactNode` | No | Optional table caption. |\n| `emptyState` | `ReactNode` | No | Custom empty state content. Defaults to a short status message. |\n| `loading` | `boolean` | No | Shows a loading row while data is being fetched. |\n| `loadingLabel` | `string` | No | Loading row message. |\n| `sort` | `DataTableSort \\| null` | No | Controlled sort state. |\n| `defaultSort` | `DataTableSort \\| null` | No | Initial sort state for uncontrolled tables. |\n| `onSortChange` | `((sort: DataTableSort \\| null) => void)` | No | Called when the user requests a new sort order. |\n| `onRowClick` | `((row: Row, rowIndex: number) => void)` | No | Makes rows clickable. |\n| `rowClassName` | `((row: Row, rowIndex: number) => string \\| undefined)` | No | Optional row class name callback. |\n| `containerClassName` | `string` | No | Optional class name for the scroll wrapper. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `TableHeader`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Table.tsx`.\n\n\n### `TableBody`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Table.tsx`.\n\n\n### `TableFooter`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Table.tsx`.\n\n\n### `TableRow`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Table.tsx`.\n\n\n### `TableHead`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Table.tsx`.\n\n\n### `TableCell`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Table.tsx`.\n\n\n### `TableCaption`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Table.tsx`.\n\n\n### `DataTable`\n\n_Component_\n\nGeneric data table with typed columns, optional sorting, loading and empty states, and keyboard-accessible row actions.\n\n\n## Types\n\n- `DataTableColumn` — Column definition for a {@link DataTable}.\n- `DataTableProps` — Props for the generic DataTable component, including columns, data, row keys, sort state, loading, empty state, and row interaction callbacks.\n- `DataTableSort` — Current sort state for a {@link DataTable}.\n- `DataTableSortDirection` — Supported sort directions for a {@link DataTable}.\n- `TableProps`\n"
+}

@@ -1,0 +1,240 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "HoverCard",
+  "docName": "HoverCard",
+  "category": "components",
+  "status": "stable",
+  "description": "Accessible hover and focus card with portal content and configurable alignment.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/components/HoverCard",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "HoverCardContent",
+    "HoverCardTrigger"
+  ],
+  "tokens": [
+    "--animate-fade-in",
+    "--color-border",
+    "--color-foreground",
+    "--color-surface",
+    "--shadow-medium"
+  ],
+  "a11y": null,
+  "keywords": [
+    "card",
+    "components",
+    "hover"
+  ],
+  "docsUrl": "docs/HoverCard.md",
+  "apiUrl": "api/v1/modules/HoverCard.json",
+  "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs",
+  "exports": [
+    {
+      "name": "HoverCard",
+      "kind": "component",
+      "description": "Accessible hover and focus card with portal content and configurable alignment."
+    },
+    {
+      "name": "HoverCardContent",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "HoverCardTrigger",
+      "kind": "component",
+      "description": null
+    }
+  ],
+  "types": [],
+  "props": [
+    {
+      "name": "HoverCard",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "openDelay",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "closeDelay",
+          "type": "number",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "HoverCardContent",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "arrowPadding",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "collisionBoundary",
+          "type": "Boundary | Boundary[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "collisionStrategy",
+          "type": "CollisionStrategy",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "sticky",
+          "type": "Sticky",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "hideWhenDetached",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "updatePositionStrategy",
+          "type": "UpdatePositionStrategy",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "((event: KeyboardEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the escape key is down. Can be prevented."
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "((event: PointerDownOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the a `pointerdown` event happens outside of the `HoverCard`. Can be prevented."
+        },
+        {
+          "name": "onFocusOutside",
+          "type": "((event: FocusOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the focus moves outside of the `HoverCard`. Can be prevented."
+        },
+        {
+          "name": "onInteractOutside",
+          "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when an interaction happens outside the `HoverCard`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "HoverCardTrigger",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/Overlays and disclosure",
+  "storyId": "components-overlays-and-disclosure--docs",
+  "storyFile": "components/Overlays.stories.tsx",
+  "markdown": "# HoverCard Component\n\n**Status:** Stable\n\nAccessible hover and focus card with portal content and configurable alignment.\n\n## Props\n\n### `HoverCard`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | No | — |\n| `open` | `boolean` | No | — |\n| `defaultOpen` | `boolean` | No | — |\n| `onOpenChange` | `((open: boolean) => void)` | No | — |\n| `openDelay` | `number` | No | — |\n| `closeDelay` | `number` | No | — |\n\n### `HoverCardContent`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `align` | `\"start\" \\| \"center\" \\| \"end\"` | No | — |\n| `side` | `\"top\" \\| \"right\" \\| \"bottom\" \\| \"left\"` | No | — |\n| `sideOffset` | `number` | No | — |\n| `alignOffset` | `number` | No | — |\n| `arrowPadding` | `number` | No | — |\n| `avoidCollisions` | `boolean` | No | — |\n| `collisionBoundary` | `Boundary \\| Boundary[]` | No | — |\n| `collisionPadding` | `number \\| Partial<Record<\"top\" \\| \"right\" \\| \"bottom\" \\| \"left\", number>>` | No | — |\n| `collisionStrategy` | `CollisionStrategy` | No | — |\n| `sticky` | `Sticky` | No | — |\n| `hideWhenDetached` | `boolean` | No | — |\n| `updatePositionStrategy` | `UpdatePositionStrategy` | No | — |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n| `onEscapeKeyDown` | `((event: KeyboardEvent) => void)` | No | Event handler called when the escape key is down. Can be prevented. |\n| `onPointerDownOutside` | `((event: PointerDownOutsideEvent) => void)` | No | Event handler called when the a \\`pointerdown\\` event happens outside of the \\`HoverCard\\`. Can be prevented. |\n| `onFocusOutside` | `((event: FocusOutsideEvent) => void)` | No | Event handler called when the focus moves outside of the \\`HoverCard\\`. Can be prevented. |\n| `onInteractOutside` | `((event: PointerDownOutsideEvent \\| FocusOutsideEvent) => void)` | No | Event handler called when an interaction happens outside the \\`HoverCard\\`. Specifically, when a \\`pointerdown\\` event happens outside or focus moves outside of it. Can be prevented. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `HoverCardTrigger`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `HoverCardContent`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/HoverCard.tsx`.\n\n\n### `HoverCardTrigger`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/HoverCard.tsx`.\n"
+}

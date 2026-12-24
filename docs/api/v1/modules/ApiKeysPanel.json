@@ -1,0 +1,120 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "ApiKeysPanel",
+  "docName": "ApiKeysPanel",
+  "category": "auth",
+  "status": "stable",
+  "description": "Composable API keys management panel combining `CopyField`, `DataTable`, `ConfirmDialog`, and `CodeBlock`.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/auth/ApiKeysPanel",
+  "categoryImportPath": "@wtasnorg/ui/auth",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-surface-muted"
+  ],
+  "a11y": null,
+  "keywords": [
+    "api",
+    "auth",
+    "keys",
+    "panel"
+  ],
+  "docsUrl": "docs/ApiKeysPanel.md",
+  "apiUrl": "api/v1/modules/ApiKeysPanel.json",
+  "storybookUrl": "storybook/?path=/docs/auth-overview--docs",
+  "exports": [
+    {
+      "name": "ApiKeysPanel",
+      "kind": "component",
+      "description": "Composable API keys management panel combining `CopyField`, `DataTable`, `ConfirmDialog`, and `CodeBlock`."
+    }
+  ],
+  "types": [
+    {
+      "name": "ApiKeyItem",
+      "description": null
+    },
+    {
+      "name": "ApiKeysPanelProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "ApiKeysPanel",
+      "props": [
+        {
+          "name": "keys",
+          "type": "ApiKeyItem[]",
+          "required": true,
+          "description": "Existing API keys to display."
+        },
+        {
+          "name": "newlyCreatedSecret",
+          "type": "string | null",
+          "required": false,
+          "description": "Newly created full secret value shown once with a masked CopyField."
+        },
+        {
+          "name": "exampleCode",
+          "type": "string",
+          "required": false,
+          "description": "Optional usage snippet rendered below the table."
+        },
+        {
+          "name": "onCreateKey",
+          "type": "(() => void | Promise<void>)",
+          "required": false,
+          "description": "Callback invoked when the user requests creating a new key."
+        },
+        {
+          "name": "onRotateKey",
+          "type": "((keyId: string) => void | Promise<void>)",
+          "required": false,
+          "description": "Callback invoked when the user rotates a key."
+        },
+        {
+          "name": "onRevokeKey",
+          "type": "((keyId: string) => void | Promise<void>)",
+          "required": false,
+          "description": "Callback invoked when the user confirms revoking a key."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Auth/Overview",
+  "storyId": "auth-overview--docs",
+  "storyFile": "auth/Auth.stories.tsx",
+  "markdown": "# ApiKeysPanel Component\n\n**Status:** Stable\n\nComposable API keys management panel combining \\`CopyField\\`, \\`DataTable\\`, \\`ConfirmDialog\\`, and \\`CodeBlock\\`.\n\n## Props\n\n### `ApiKeysPanel`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `keys` | `ApiKeyItem[]` | Yes | Existing API keys to display. |\n| `newlyCreatedSecret` | `string \\| null` | No | Newly created full secret value shown once with a masked CopyField. |\n| `exampleCode` | `string` | No | Optional usage snippet rendered below the table. |\n| `onCreateKey` | `(() => void \\| Promise<void>)` | No | Callback invoked when the user requests creating a new key. |\n| `onRotateKey` | `((keyId: string) => void \\| Promise<void>)` | No | Callback invoked when the user rotates a key. |\n| `onRevokeKey` | `((keyId: string) => void \\| Promise<void>)` | No | Callback invoked when the user confirms revoking a key. |\n| `className` | `string` | No | — |\n\n## Types\n\n- `ApiKeyItem`\n- `ApiKeysPanelProps`\n"
+}

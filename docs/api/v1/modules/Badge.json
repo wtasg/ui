@@ -1,0 +1,83 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Badge",
+  "docName": "Badge",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Compact status label with visual variants and sizes.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/Badge",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-primary-500",
+    "--color-primary-600"
+  ],
+  "a11y": null,
+  "keywords": [
+    "badge",
+    "primitives"
+  ],
+  "docsUrl": "docs/Badge.md",
+  "apiUrl": "api/v1/modules/Badge.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-badge--docs",
+  "exports": [
+    {
+      "name": "Badge",
+      "kind": "component",
+      "description": "Compact status label with visual variants and sizes."
+    },
+    {
+      "name": "badgeVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "BadgeProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Badge",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | \"lg\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "variant",
+          "type": "\"secondary\" | \"success\" | \"warning\" | \"default\" | \"destructive\" | \"outline\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Badge",
+  "storyId": "primitives-badge--docs",
+  "storyFile": "primitives/Badge.stories.tsx",
+  "markdown": "# Badge Component\n\n**Status:** Stable\n\nCompact status label with visual variants and sizes.\n\n## Props\n\n### `Badge`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `size` | `\"default\" \\| \"sm\" \\| \"lg\" \\| null` | No | — |\n| `variant` | `\"secondary\" \\| \"success\" \\| \"warning\" \\| \"default\" \\| \"destructive\" \\| \"outline\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `badgeVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/primitives/Badge.tsx`.\n\n\n## Types\n\n- `BadgeProps`\n"
+}

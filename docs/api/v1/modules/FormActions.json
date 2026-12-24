@@ -1,0 +1,63 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "FormActions",
+  "docName": "FormActions",
+  "category": "forms",
+  "status": "stable",
+  "description": "Flexible action row for form buttons and controls.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/forms/FormActions",
+  "categoryImportPath": "@wtasnorg/ui/forms",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "actions",
+    "form",
+    "forms"
+  ],
+  "docsUrl": "docs/FormActions.md",
+  "apiUrl": "api/v1/modules/FormActions.json",
+  "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
+  "exports": [
+    {
+      "name": "FormActions",
+      "kind": "component",
+      "description": "Flexible action row for form buttons and controls."
+    }
+  ],
+  "types": [
+    {
+      "name": "FormActionsProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "FormActions",
+      "props": [],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Forms/Form controls",
+  "storyId": "forms-form-controls--docs",
+  "storyFile": "forms/FormControls.stories.tsx",
+  "markdown": "# FormActions Component\n\n**Status:** Stable\n\nFlexible action row for form buttons and controls.\n\n## Types\n\n- `FormActionsProps`\n"
+}

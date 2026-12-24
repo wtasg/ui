@@ -1,0 +1,97 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Section",
+  "docName": "Section",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Page section wrapper with configurable vertical spacing, backgrounds, and semantic elements.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/Section",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-accent-50",
+    "--color-accent-950",
+    "--color-primary-50",
+    "--color-primary-950"
+  ],
+  "a11y": null,
+  "keywords": [
+    "primitives",
+    "section"
+  ],
+  "docsUrl": "docs/Section.md",
+  "apiUrl": "api/v1/modules/Section.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-section--docs",
+  "exports": [
+    {
+      "name": "Section",
+      "kind": "component",
+      "description": "Page section wrapper with configurable vertical spacing, backgrounds, and semantic elements."
+    },
+    {
+      "name": "sectionVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "SectionProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Section",
+      "props": [
+        {
+          "name": "as",
+          "type": "\"article\" | \"section\" | \"div\" | \"aside\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        },
+        {
+          "name": "spacing",
+          "type": "\"none\" | \"default\" | \"sm\" | \"lg\" | \"xl\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "background",
+          "type": "\"primary\" | \"default\" | \"muted\" | \"accent\" | \"dark\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Section",
+  "storyId": "primitives-section--docs",
+  "storyFile": "primitives/Section.stories.tsx",
+  "markdown": "# Section Component\n\n**Status:** Stable\n\nPage section wrapper with configurable vertical spacing, backgrounds, and semantic elements.\n\n## Props\n\n### `Section`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `as` | `\"article\" \\| \"section\" \\| \"div\" \\| \"aside\"` | No | — |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n| `spacing` | `\"none\" \\| \"default\" \\| \"sm\" \\| \"lg\" \\| \"xl\" \\| null` | No | — |\n| `background` | `\"primary\" \\| \"default\" \\| \"muted\" \\| \"accent\" \\| \"dark\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `sectionVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/primitives/Section.tsx`.\n\n\n## Types\n\n- `SectionProps`\n"
+}

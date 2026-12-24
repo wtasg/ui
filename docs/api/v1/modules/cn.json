@@ -1,0 +1,51 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "cn",
+  "docName": "cn",
+  "category": "utils",
+  "status": "stable",
+  "description": "Utility for merging conditional class names with clsx and deduplicating Tailwind utilities with tailwind-merge.",
+  "example": "import { cn } from \"@wtasnorg/ui\";\n\nfunction Example({ active }: { active: boolean }) {\n  return <div className={cn(\"rounded-md px-3 py-2\", active ? \"bg-primary-600 text-white\" : \"bg-neutral-100\")} />;\n}",
+  "importPath": "@wtasnorg/ui/utils/cn",
+  "categoryImportPath": "@wtasnorg/ui/utils",
+  "clientBoundary": false,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "cn",
+    "utils"
+  ],
+  "docsUrl": "docs/cn.md",
+  "apiUrl": "api/v1/modules/cn.json",
+  "storybookUrl": "storybook/?path=/docs/utilities-cn--docs",
+  "exports": [
+    {
+      "name": "cn",
+      "kind": "utility",
+      "description": "Merges class names using clsx and tailwind-merge. Handles conditional classes, arrays, and deduplicates Tailwind utilities."
+    }
+  ],
+  "types": [],
+  "props": [],
+  "storyTitle": "Utilities/cn",
+  "storyId": "utilities-cn--docs",
+  "storyFile": "utils/cn.stories.tsx",
+  "markdown": "# cn\n\n**Status:** Stable\n\nUtility for merging conditional class names with clsx and deduplicating Tailwind utilities with tailwind-merge.\n\n## Usage Example\n\n```tsx\nimport { cn } from \"@wtasnorg/ui\";\n\nfunction Example({ active }: { active: boolean }) {\n  return <div className={cn(\"rounded-md px-3 py-2\", active ? \"bg-primary-600 text-white\" : \"bg-neutral-100\")} />;\n}\n```\n\n## Subcomponents & Utilities\n\n### `cn`\n\n_Utility_\n\nMerges class names using clsx and tailwind-merge. Handles conditional classes, arrays, and deduplicates Tailwind utilities.\n"
+}

@@ -1,0 +1,178 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "CheckoutSummary",
+  "docName": "CheckoutSummary",
+  "category": "billing",
+  "status": "stable",
+  "description": "Stripe checkout order summary with line items, computed subtotal/discount/tax/total, secure payment notice, and integrated checkout action.",
+  "example": "import { CheckoutSummary } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CheckoutSummary\n      planName=\"Team\"\n      interval=\"month\"\n      lineItems={[{ id: \"seats\", label: \"Team seats\", amount: 24, quantity: 3 }]}\n      discount={12}\n      tax={5}\n      onCheckout={() => console.log(\"create Stripe Checkout session\")}\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/billing/CheckoutSummary",
+  "categoryImportPath": "@wtasnorg/ui/billing",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground"
+  ],
+  "a11y": null,
+  "keywords": [
+    "billing",
+    "checkout",
+    "summary"
+  ],
+  "docsUrl": "docs/CheckoutSummary.md",
+  "apiUrl": "api/v1/modules/CheckoutSummary.json",
+  "storybookUrl": "storybook/?path=/docs/billing-checkoutsummary--docs",
+  "exports": [
+    {
+      "name": "CheckoutSummary",
+      "kind": "component",
+      "description": "Stripe checkout order summary with line items, computed subtotal/discount/tax/ total, and a checkout action that accepts a session URL or async callback."
+    }
+  ],
+  "types": [
+    {
+      "name": "CheckoutLineItem",
+      "description": "Single line item rendered inside {@link CheckoutSummary}."
+    },
+    {
+      "name": "CheckoutSummaryProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "CheckoutSummary",
+      "props": [
+        {
+          "name": "lineItems",
+          "type": "CheckoutLineItem[]",
+          "required": true,
+          "description": "Line items included in the order."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false,
+          "description": "ISO 4217 currency code. Defaults to `\"USD\"`."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "description": "Locale used for currency formatting. Defaults to `\"en-US\"`."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Card heading. Defaults to `\"Order summary\"`."
+        },
+        {
+          "name": "planName",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional plan name shown under the heading."
+        },
+        {
+          "name": "interval",
+          "type": "BillingInterval",
+          "required": false,
+          "description": "Optional billing interval shown alongside the plan name."
+        },
+        {
+          "name": "intervalCount",
+          "type": "number",
+          "required": false,
+          "description": "Billing interval repetition count. Defaults to `1`."
+        },
+        {
+          "name": "discount",
+          "type": "number",
+          "required": false,
+          "description": "Positive discount amount in major currency units subtracted from the subtotal."
+        },
+        {
+          "name": "tax",
+          "type": "number",
+          "required": false,
+          "description": "Tax amount in major currency units added to the total."
+        },
+        {
+          "name": "checkoutUrl",
+          "type": "string",
+          "required": false,
+          "description": "Server-created Stripe Checkout Session URL."
+        },
+        {
+          "name": "checkoutLabel",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Checkout button label. Defaults to `\"Continue to secure checkout\"`."
+        },
+        {
+          "name": "onCheckout",
+          "type": "(() => void | Promise<void>)",
+          "required": false,
+          "description": "Callback that creates a Checkout Session or redirects to Stripe."
+        },
+        {
+          "name": "onCheckoutError",
+          "type": "((error: unknown) => void)",
+          "required": false,
+          "description": "Called with the thrown error when checkout fails."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": "Externally controlled checkout loading state."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables checkout."
+        },
+        {
+          "name": "errorMessage",
+          "type": "string",
+          "required": false,
+          "description": "Fallback error message when checkout fails without an Error message."
+        },
+        {
+          "name": "secureNotice",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Secure payment notice below the button. Pass `null` to hide it."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Billing/CheckoutSummary",
+  "storyId": "billing-checkoutsummary--docs",
+  "storyFile": "billing/CheckoutSummary.stories.tsx",
+  "markdown": "# CheckoutSummary Component\n\n**Status:** Stable\n\nStripe checkout order summary with line items, computed subtotal/discount/tax/total, secure payment notice, and integrated checkout action.\n\n## Usage Example\n\n```tsx\nimport { CheckoutSummary } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CheckoutSummary\n      planName=\"Team\"\n      interval=\"month\"\n      lineItems={[{ id: \"seats\", label: \"Team seats\", amount: 24, quantity: 3 }]}\n      discount={12}\n      tax={5}\n      onCheckout={() => console.log(\"create Stripe Checkout session\")}\n    />\n  );\n}\n```\n\n## Props\n\n### `CheckoutSummary`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `lineItems` | `CheckoutLineItem[]` | Yes | Line items included in the order. |\n| `currency` | `string` | No | ISO 4217 currency code. Defaults to \\`\"USD\"\\`. |\n| `locale` | `string` | No | Locale used for currency formatting. Defaults to \\`\"en-US\"\\`. |\n| `title` | `ReactNode` | No | Card heading. Defaults to \\`\"Order summary\"\\`. |\n| `planName` | `ReactNode` | No | Optional plan name shown under the heading. |\n| `interval` | `BillingInterval` | No | Optional billing interval shown alongside the plan name. |\n| `intervalCount` | `number` | No | Billing interval repetition count. Defaults to \\`1\\`. |\n| `discount` | `number` | No | Positive discount amount in major currency units subtracted from the subtotal. |\n| `tax` | `number` | No | Tax amount in major currency units added to the total. |\n| `checkoutUrl` | `string` | No | Server-created Stripe Checkout Session URL. |\n| `checkoutLabel` | `ReactNode` | No | Checkout button label. Defaults to \\`\"Continue to secure checkout\"\\`. |\n| `onCheckout` | `(() => void \\| Promise<void>)` | No | Callback that creates a Checkout Session or redirects to Stripe. |\n| `onCheckoutError` | `((error: unknown) => void)` | No | Called with the thrown error when checkout fails. |\n| `loading` | `boolean` | No | Externally controlled checkout loading state. |\n| `disabled` | `boolean` | No | Disables checkout. |\n| `errorMessage` | `string` | No | Fallback error message when checkout fails without an Error message. |\n| `secureNotice` | `ReactNode` | No | Secure payment notice below the button. Pass \\`null\\` to hide it. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `CheckoutLineItem` — Single line item rendered inside {@link CheckoutSummary}.\n- `CheckoutSummaryProps`\n"
+}

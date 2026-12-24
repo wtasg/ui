@@ -1,0 +1,92 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "usePanelState",
+  "docName": "usePanelState",
+  "category": "hooks",
+  "status": "stable",
+  "description": "Hook for managing floatable, left/right fixed, maximizable, minimizable, and closeable panel state.",
+  "example": "import { usePanelState } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const panel = usePanelState({\n    floatable: true,\n    fixed: \"right\",\n    maximizable: true,\n    minimizable: true,\n    closeable: true,\n  });\n  if (panel.closed) return <button onClick={panel.restore}>Restore</button>;\n  return (\n    <div>\n      <button onClick={panel.toggleFloat}>Float</button>\n      <button onClick={() => panel.dock(\"right\")}>Dock Right</button>\n      <button onClick={panel.toggleMaximize}>Maximize</button>\n      <button onClick={panel.toggleMinimize}>Minimize</button>\n      <button onClick={panel.close}>Close</button>\n    </div>\n  );\n}",
+  "importPath": "@wtasnorg/ui/hooks/usePanelState",
+  "categoryImportPath": "@wtasnorg/ui/hooks",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "hooks",
+    "panel",
+    "state",
+    "use"
+  ],
+  "docsUrl": "docs/usePanelState.md",
+  "apiUrl": "api/v1/modules/usePanelState.json",
+  "storybookUrl": "storybook/?path=/docs/hooks-usepanelstate--docs",
+  "exports": [
+    {
+      "name": "usePanelState",
+      "kind": "hook",
+      "description": "Hook to manage floatable, left/right docked, maximizable, minimizable, and closeable panel state with both controlled and uncontrolled support."
+    },
+    {
+      "name": "clampPanelPosition",
+      "kind": "utility",
+      "description": "Clamp floating panel coordinates so its header stays reachable in the viewport."
+    },
+    {
+      "name": "hasAnyPanelFlag",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "PanelCallbacks",
+      "description": null
+    },
+    {
+      "name": "PanelEventName",
+      "description": null
+    },
+    {
+      "name": "PanelFlags",
+      "description": null
+    },
+    {
+      "name": "PanelPlacement",
+      "description": null
+    },
+    {
+      "name": "PanelPosition",
+      "description": null
+    },
+    {
+      "name": "PanelRestoreSource",
+      "description": null
+    },
+    {
+      "name": "PanelStateOptions",
+      "description": null
+    }
+  ],
+  "props": [],
+  "storyTitle": "Hooks/usePanelState",
+  "storyId": "hooks-usepanelstate--docs",
+  "storyFile": "hooks/usePanelState.stories.tsx",
+  "markdown": "# usePanelState Hook\n\n**Status:** Stable\n\nHook for managing floatable, left/right fixed, maximizable, minimizable, and closeable panel state.\n\n## Usage Example\n\n```tsx\nimport { usePanelState } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const panel = usePanelState({\n    floatable: true,\n    fixed: \"right\",\n    maximizable: true,\n    minimizable: true,\n    closeable: true,\n  });\n  if (panel.closed) return <button onClick={panel.restore}>Restore</button>;\n  return (\n    <div>\n      <button onClick={panel.toggleFloat}>Float</button>\n      <button onClick={() => panel.dock(\"right\")}>Dock Right</button>\n      <button onClick={panel.toggleMaximize}>Maximize</button>\n      <button onClick={panel.toggleMinimize}>Minimize</button>\n      <button onClick={panel.close}>Close</button>\n    </div>\n  );\n}\n```\n\n## Subcomponents & Utilities\n\n### `clampPanelPosition`\n\n_Utility_\n\nClamp floating panel coordinates so its header stays reachable in the viewport.\n\n\n### `hasAnyPanelFlag`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/hooks/usePanelState.ts`.\n\n\n## Types\n\n- `PanelCallbacks`\n- `PanelEventName`\n- `PanelFlags`\n- `PanelPlacement`\n- `PanelPosition`\n- `PanelRestoreSource`\n- `PanelStateOptions`\n"
+}

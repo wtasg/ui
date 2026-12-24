@@ -1,0 +1,465 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Button",
+  "docName": "Button",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Button component for triggering actions or navigating to links, with priorities, shapes, sizes, icons, and loading states.",
+  "example": "import { Button, ButtonGroup, ButtonLink, IconButton } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ButtonGroup>\n      <Button priority=\"primary\" size=\"default\">Save</Button>\n      <Button priority=\"secondary\" size=\"default\">Cancel</Button>\n      <ButtonLink href=\"/docs\" priority=\"tertiary\">Docs</ButtonLink>\n      <IconButton ariaLabel=\"Add item\" icon={<span aria-hidden=\"true\">+</span>} />\n    </ButtonGroup>\n  );\n}",
+  "importPath": "@wtasnorg/ui/primitives/Button",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "ButtonGroup",
+    "ButtonLink",
+    "IconButton"
+  ],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "button",
+    "primitives"
+  ],
+  "docsUrl": "docs/Button.md",
+  "apiUrl": "api/v1/modules/Button.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-button--docs",
+  "exports": [
+    {
+      "name": "Button",
+      "kind": "component",
+      "description": "Button component for triggering actions or navigating to links. Supports different shapes, priorities, sizes, icons, and loading states."
+    },
+    {
+      "name": "ButtonGroup",
+      "kind": "component",
+      "description": "ButtonGroup groups multiple buttons together in a contiguous flex container."
+    },
+    {
+      "name": "ButtonLink",
+      "kind": "component",
+      "description": "ButtonLink component that acts as a wrapper around Button specifically optimized for links."
+    },
+    {
+      "name": "IconButton",
+      "kind": "component",
+      "description": "IconButton renders a button enclosing a single icon with a defaults circular shape."
+    },
+    {
+      "name": "buttonVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "ButtonGroupProps",
+      "description": null
+    },
+    {
+      "name": "ButtonLinkProps",
+      "description": null
+    },
+    {
+      "name": "ButtonPriority",
+      "description": null
+    },
+    {
+      "name": "ButtonProps",
+      "description": null
+    },
+    {
+      "name": "ButtonShape",
+      "description": null
+    },
+    {
+      "name": "ButtonSize",
+      "description": null
+    },
+    {
+      "name": "IconButtonProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Button",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "shape",
+          "type": "\"link\" | \"rectangle\" | \"square\" | \"round\" | \"circle\" | \"squircle\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "priority",
+          "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"icon\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "target",
+          "type": "HTMLAttributeAnchorTarget",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<ButtonElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "leftIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "rightIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "variant",
+          "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\" | \"default\" | \"destructive\" | \"outline\" | \"minimal\" | \"gradient\" | \"elevated\" | \"glass\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "radius",
+          "type": "\"default\" | \"px4\" | \"percent4\" | \"full\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "ButtonGroup",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "ButtonLink",
+      "props": [
+        {
+          "name": "href",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "shape",
+          "type": "\"link\" | \"rectangle\" | \"square\" | \"round\" | \"circle\" | \"squircle\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "priority",
+          "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"icon\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "target",
+          "type": "HTMLAttributeAnchorTarget",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<ButtonElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "leftIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "rightIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "variant",
+          "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\" | \"default\" | \"destructive\" | \"outline\" | \"minimal\" | \"gradient\" | \"elevated\" | \"glass\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "radius",
+          "type": "\"default\" | \"px4\" | \"percent4\" | \"full\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "IconButton",
+      "props": [
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "shape",
+          "type": "\"link\" | \"rectangle\" | \"square\" | \"round\" | \"circle\" | \"squircle\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "priority",
+          "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"icon\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "target",
+          "type": "HTMLAttributeAnchorTarget",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<ButtonElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "leftIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "rightIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "variant",
+          "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\" | \"default\" | \"destructive\" | \"outline\" | \"minimal\" | \"gradient\" | \"elevated\" | \"glass\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "radius",
+          "type": "\"default\" | \"px4\" | \"percent4\" | \"full\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Button",
+  "storyId": "primitives-button--docs",
+  "storyFile": "primitives/Button.stories.tsx",
+  "markdown": "# Button Component\n\n**Status:** Stable\n\nButton component for triggering actions or navigating to links, with priorities, shapes, sizes, icons, and loading states.\n\n## Usage Example\n\n```tsx\nimport { Button, ButtonGroup, ButtonLink, IconButton } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ButtonGroup>\n      <Button priority=\"primary\" size=\"default\">Save</Button>\n      <Button priority=\"secondary\" size=\"default\">Cancel</Button>\n      <ButtonLink href=\"/docs\" priority=\"tertiary\">Docs</ButtonLink>\n      <IconButton ariaLabel=\"Add item\" icon={<span aria-hidden=\"true\">+</span>} />\n    </ButtonGroup>\n  );\n}\n```\n\n## Props\n\n### `Button`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | No | — |\n| `shape` | `\"link\" \\| \"rectangle\" \\| \"square\" \\| \"round\" \\| \"circle\" \\| \"squircle\"` | No | — |\n| `priority` | `\"link\" \\| \"primary\" \\| \"secondary\" \\| \"tertiary\" \\| \"ghost\" \\| \"danger\" \\| \"success\" \\| \"warning\"` | No | — |\n| `size` | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"md\" \\| \"lg\" \\| \"xl\" \\| \"icon\"` | No | — |\n| `disabled` | `boolean` | No | — |\n| `loading` | `boolean` | No | — |\n| `fullWidth` | `boolean` | No | — |\n| `href` | `string` | No | — |\n| `target` | `HTMLAttributeAnchorTarget` | No | — |\n| `rel` | `string` | No | — |\n| `onClick` | `MouseEventHandler<ButtonElement>` | No | — |\n| `className` | `string` | No | — |\n| `leftIcon` | `ReactNode` | No | — |\n| `rightIcon` | `ReactNode` | No | — |\n| `ariaLabel` | `string` | No | — |\n| `variant` | `\"link\" \\| \"primary\" \\| \"secondary\" \\| \"tertiary\" \\| \"ghost\" \\| \"danger\" \\| \"success\" \\| \"warning\" \\| \"default\" \\| \"destructive\" \\| \"outline\" \\| \"minimal\" \\| \"gradient\" \\| \"elevated\" \\| \"glass\"` | No | — |\n| `radius` | `\"default\" \\| \"px4\" \\| \"percent4\" \\| \"full\"` | No | — |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `ButtonGroup`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | Yes | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `ButtonLink`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `href` | `string` | Yes | — |\n| `children` | `ReactNode` | No | — |\n| `shape` | `\"link\" \\| \"rectangle\" \\| \"square\" \\| \"round\" \\| \"circle\" \\| \"squircle\"` | No | — |\n| `priority` | `\"link\" \\| \"primary\" \\| \"secondary\" \\| \"tertiary\" \\| \"ghost\" \\| \"danger\" \\| \"success\" \\| \"warning\"` | No | — |\n| `size` | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"md\" \\| \"lg\" \\| \"xl\" \\| \"icon\"` | No | — |\n| `disabled` | `boolean` | No | — |\n| `loading` | `boolean` | No | — |\n| `fullWidth` | `boolean` | No | — |\n| `target` | `HTMLAttributeAnchorTarget` | No | — |\n| `rel` | `string` | No | — |\n| `onClick` | `MouseEventHandler<ButtonElement>` | No | — |\n| `className` | `string` | No | — |\n| `leftIcon` | `ReactNode` | No | — |\n| `rightIcon` | `ReactNode` | No | — |\n| `ariaLabel` | `string` | No | — |\n| `variant` | `\"link\" \\| \"primary\" \\| \"secondary\" \\| \"tertiary\" \\| \"ghost\" \\| \"danger\" \\| \"success\" \\| \"warning\" \\| \"default\" \\| \"destructive\" \\| \"outline\" \\| \"minimal\" \\| \"gradient\" \\| \"elevated\" \\| \"glass\"` | No | — |\n| `radius` | `\"default\" \\| \"px4\" \\| \"percent4\" \\| \"full\"` | No | — |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `IconButton`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `icon` | `ReactNode` | No | — |\n| `children` | `ReactNode` | No | — |\n| `shape` | `\"link\" \\| \"rectangle\" \\| \"square\" \\| \"round\" \\| \"circle\" \\| \"squircle\"` | No | — |\n| `priority` | `\"link\" \\| \"primary\" \\| \"secondary\" \\| \"tertiary\" \\| \"ghost\" \\| \"danger\" \\| \"success\" \\| \"warning\"` | No | — |\n| `size` | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"md\" \\| \"lg\" \\| \"xl\" \\| \"icon\"` | No | — |\n| `disabled` | `boolean` | No | — |\n| `loading` | `boolean` | No | — |\n| `fullWidth` | `boolean` | No | — |\n| `href` | `string` | No | — |\n| `target` | `HTMLAttributeAnchorTarget` | No | — |\n| `rel` | `string` | No | — |\n| `onClick` | `MouseEventHandler<ButtonElement>` | No | — |\n| `className` | `string` | No | — |\n| `leftIcon` | `ReactNode` | No | — |\n| `rightIcon` | `ReactNode` | No | — |\n| `ariaLabel` | `string` | No | — |\n| `variant` | `\"link\" \\| \"primary\" \\| \"secondary\" \\| \"tertiary\" \\| \"ghost\" \\| \"danger\" \\| \"success\" \\| \"warning\" \\| \"default\" \\| \"destructive\" \\| \"outline\" \\| \"minimal\" \\| \"gradient\" \\| \"elevated\" \\| \"glass\"` | No | — |\n| `radius` | `\"default\" \\| \"px4\" \\| \"percent4\" \\| \"full\"` | No | — |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `ButtonGroup`\n\n_Component_\n\nButtonGroup groups multiple buttons together in a contiguous flex container.\n\n\n### `ButtonLink`\n\n_Component_\n\nButtonLink component that acts as a wrapper around Button specifically optimized for links.\n\n\n### `IconButton`\n\n_Component_\n\nIconButton renders a button enclosing a single icon with a defaults circular shape.\n\n\n### `buttonVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/primitives/Button.tsx`.\n\n\n## Types\n\n- `ButtonGroupProps`\n- `ButtonLinkProps`\n- `ButtonPriority`\n- `ButtonProps`\n- `ButtonShape`\n- `ButtonSize`\n- `IconButtonProps`\n"
+}

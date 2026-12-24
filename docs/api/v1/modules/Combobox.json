@@ -1,0 +1,162 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Combobox",
+  "docName": "Combobox",
+  "category": "components",
+  "status": "stable",
+  "description": "Searchable combobox with filtering, keyboard navigation, descriptions, disabled options, and optional clear action.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/components/Combobox",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-surface",
+    "--shadow-medium"
+  ],
+  "a11y": null,
+  "keywords": [
+    "combobox",
+    "components"
+  ],
+  "docsUrl": "docs/Combobox.md",
+  "apiUrl": "api/v1/modules/Combobox.json",
+  "storybookUrl": "storybook/?path=/docs/components-date-and-command--docs",
+  "exports": [
+    {
+      "name": "Combobox",
+      "kind": "component",
+      "description": "Searchable combobox with keyboard navigation, filtering, and optional clear action."
+    }
+  ],
+  "types": [
+    {
+      "name": "ComboboxOption",
+      "description": null
+    },
+    {
+      "name": "ComboboxProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Combobox",
+      "props": [
+        {
+          "name": "options",
+          "type": "ComboboxOption[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string | null) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "inputValue",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultInputValue",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onInputChange",
+          "type": "((value: string) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "inputLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name for the search input. Defaults to `placeholder`."
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "allowClear",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/Date and command",
+  "storyId": "components-date-and-command--docs",
+  "storyFile": "components/DateAndCommand.stories.tsx",
+  "markdown": "# Combobox Component\n\n**Status:** Stable\n\nSearchable combobox with filtering, keyboard navigation, descriptions, disabled options, and optional clear action.\n\n## Props\n\n### `Combobox`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `options` | `ComboboxOption[]` | Yes | — |\n| `value` | `string \\| null` | No | — |\n| `defaultValue` | `string \\| null` | No | — |\n| `onChange` | `((value: string \\| null) => void)` | No | — |\n| `inputValue` | `string` | No | — |\n| `defaultInputValue` | `string` | No | — |\n| `onInputChange` | `((value: string) => void)` | No | — |\n| `placeholder` | `string` | No | — |\n| `inputLabel` | `string` | No | Accessible name for the search input. Defaults to \\`placeholder\\`. |\n| `emptyMessage` | `string` | No | — |\n| `disabled` | `boolean` | No | — |\n| `allowClear` | `boolean` | No | — |\n| `name` | `string` | No | — |\n| `id` | `string` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `ComboboxOption`\n- `ComboboxProps`\n"
+}

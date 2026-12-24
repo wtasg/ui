@@ -1,0 +1,332 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Sheet",
+  "docName": "Sheet",
+  "category": "components",
+  "status": "stable",
+  "description": "Accessible drawer/sheet built on Radix Dialog with top, bottom, left, and right sides, header, footer, and close controls.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/components/Sheet",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "SheetClose",
+    "SheetContent",
+    "SheetDescription",
+    "SheetFooter",
+    "SheetHeader",
+    "SheetOverlay",
+    "SheetPortal",
+    "SheetTitle",
+    "SheetTrigger"
+  ],
+  "tokens": [
+    "--animate-fade-in",
+    "--animate-fade-out",
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-surface",
+    "--shadow-heavy"
+  ],
+  "a11y": null,
+  "keywords": [
+    "components",
+    "sheet"
+  ],
+  "docsUrl": "docs/Sheet.md",
+  "apiUrl": "api/v1/modules/Sheet.json",
+  "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs",
+  "exports": [
+    {
+      "name": "Sheet",
+      "kind": "component",
+      "description": "Accessible drawer/sheet built on Radix Dialog with top, bottom, left, and right sides, header, footer, and close controls."
+    },
+    {
+      "name": "SheetClose",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "SheetContent",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "SheetDescription",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "SheetFooter",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "SheetHeader",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "SheetOverlay",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "SheetPortal",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "SheetTitle",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "SheetTrigger",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "sheetVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "SheetContentProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Sheet",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "SheetClose",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "SheetContent",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        },
+        {
+          "name": "onCloseAutoFocus",
+          "type": "((event: Event) => void)",
+          "required": false,
+          "description": "Event handler called when auto-focusing on close. Can be prevented."
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "((event: KeyboardEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the escape key is down. Can be prevented."
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "((event: PointerDownOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
+        },
+        {
+          "name": "deferPointerDownOutside",
+          "type": "boolean",
+          "required": false,
+          "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
+        },
+        {
+          "name": "onFocusOutside",
+          "type": "((event: FocusOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented."
+        },
+        {
+          "name": "onInteractOutside",
+          "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
+        },
+        {
+          "name": "onOpenAutoFocus",
+          "type": "((event: Event) => void)",
+          "required": false,
+          "description": "Event handler called when auto-focusing on open. Can be prevented."
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "SheetDescription",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "SheetFooter",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "SheetHeader",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "SheetOverlay",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "SheetPortal",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "container",
+          "type": "Element | DocumentFragment | null",
+          "required": false,
+          "description": "Specify a container element to portal the content into."
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "SheetTitle",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "SheetTrigger",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/Overlays and disclosure",
+  "storyId": "components-overlays-and-disclosure--docs",
+  "storyFile": "components/Overlays.stories.tsx",
+  "markdown": "# Sheet Component\n\n**Status:** Stable\n\nAccessible drawer/sheet built on Radix Dialog with top, bottom, left, and right sides, header, footer, and close controls.\n\n## Props\n\n### `Sheet`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | No | — |\n| `open` | `boolean` | No | — |\n| `defaultOpen` | `boolean` | No | — |\n| `onOpenChange` | `((open: boolean) => void)` | No | — |\n| `modal` | `boolean` | No | — |\n\n### `SheetClose`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `SheetContent`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n| `onCloseAutoFocus` | `((event: Event) => void)` | No | Event handler called when auto-focusing on close. Can be prevented. |\n| `onEscapeKeyDown` | `((event: KeyboardEvent) => void)` | No | Event handler called when the escape key is down. Can be prevented. |\n| `onPointerDownOutside` | `((event: PointerDownOutsideEvent) => void)` | No | Event handler called when the a \\`pointerdown\\` event happens outside of the \\`DismissableLayer\\`. Can be prevented. |\n| `deferPointerDownOutside` | `boolean` | No | When \\`true\\`, a \\`'pointerdown'\\` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal. |\n| `onFocusOutside` | `((event: FocusOutsideEvent) => void)` | No | Event handler called when the focus moves outside of the \\`DismissableLayer\\`. Can be prevented. |\n| `onInteractOutside` | `((event: PointerDownOutsideEvent \\| FocusOutsideEvent) => void)` | No | Event handler called when an interaction happens outside the \\`DismissableLayer\\`. Specifically, when a \\`pointerdown\\` event happens outside or focus moves outside of it. Can be prevented. |\n| `onOpenAutoFocus` | `((event: Event) => void)` | No | Event handler called when auto-focusing on open. Can be prevented. |\n| `side` | `\"top\" \\| \"right\" \\| \"bottom\" \\| \"left\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `SheetDescription`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `SheetOverlay`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `SheetPortal`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | No | — |\n| `container` | `Element \\| DocumentFragment \\| null` | No | Specify a container element to portal the content into. |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n\n### `SheetTitle`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `SheetTrigger`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `SheetClose`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Sheet.tsx`.\n\n\n### `SheetContent`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Sheet.tsx`.\n\n\n### `SheetDescription`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Sheet.tsx`.\n\n\n### `SheetFooter`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Sheet.tsx`.\n\n\n### `SheetHeader`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Sheet.tsx`.\n\n\n### `SheetOverlay`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Sheet.tsx`.\n\n\n### `SheetPortal`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Sheet.tsx`.\n\n\n### `SheetTitle`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Sheet.tsx`.\n\n\n### `SheetTrigger`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Sheet.tsx`.\n\n\n### `sheetVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/components/Sheet.tsx`.\n\n\n## Types\n\n- `SheetContentProps`\n"
+}

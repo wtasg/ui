@@ -1,0 +1,60 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "form.types",
+  "docName": "ContactFormTypes",
+  "category": "forms",
+  "status": "stable",
+  "description": "Shared TypeScript data, error, and field-name types for contact forms.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/forms/form.types",
+  "categoryImportPath": "@wtasnorg/ui/forms",
+  "clientBoundary": false,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "contact",
+    "form",
+    "forms",
+    "types"
+  ],
+  "docsUrl": "docs/ContactFormTypes.md",
+  "apiUrl": "api/v1/modules/ContactFormTypes.json",
+  "storybookUrl": "storybook/?path=/docs/utilities-form-validation--docs",
+  "exports": [],
+  "types": [
+    {
+      "name": "ContactFormData",
+      "description": null
+    },
+    {
+      "name": "ContactFormErrors",
+      "description": null
+    },
+    {
+      "name": "ContactFormFieldName",
+      "description": null
+    }
+  ],
+  "props": [],
+  "storyTitle": "Utilities/Form validation",
+  "storyId": "utilities-form-validation--docs",
+  "storyFile": "forms/Validation.stories.tsx",
+  "markdown": "# ContactFormTypes\n\n**Status:** Stable\n\nShared TypeScript data, error, and field-name types for contact forms.\n\n## Types\n\n- `ContactFormData`\n- `ContactFormErrors`\n- `ContactFormFieldName`\n"
+}

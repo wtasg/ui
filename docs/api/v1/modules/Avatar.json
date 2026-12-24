@@ -1,0 +1,92 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Avatar",
+  "docName": "Avatar",
+  "category": "primitives",
+  "status": "stable",
+  "description": "User avatar component with image loading, alt-based initials fallback, and multiple sizes.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/Avatar",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "avatar",
+    "primitives"
+  ],
+  "docsUrl": "docs/Avatar.md",
+  "apiUrl": "api/v1/modules/Avatar.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-avatar--docs",
+  "exports": [
+    {
+      "name": "Avatar",
+      "kind": "component",
+      "description": "User avatar component with image loading, alt-based initials fallback, and multiple sizes."
+    },
+    {
+      "name": "avatarVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "AvatarProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Avatar",
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "fallback",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"xl\" | \"2xl\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Avatar",
+  "storyId": "primitives-avatar--docs",
+  "storyFile": "primitives/Avatar.stories.tsx",
+  "markdown": "# Avatar Component\n\n**Status:** Stable\n\nUser avatar component with image loading, alt-based initials fallback, and multiple sizes.\n\n## Props\n\n### `Avatar`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `src` | `string` | No | — |\n| `alt` | `string` | No | — |\n| `fallback` | `string` | No | — |\n| `size` | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"lg\" \\| \"xl\" \\| \"2xl\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `avatarVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/primitives/Avatar.tsx`.\n\n\n## Types\n\n- `AvatarProps`\n"
+}

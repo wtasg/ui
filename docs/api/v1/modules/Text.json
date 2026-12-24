@@ -1,0 +1,109 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Text",
+  "docName": "Text",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Typography primitive for body copy with semantic elements, sizes, weights, colors, and leading options.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/Text",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-accent-400",
+    "--color-accent-600",
+    "--color-primary-400",
+    "--color-primary-600"
+  ],
+  "a11y": null,
+  "keywords": [
+    "primitives",
+    "text"
+  ],
+  "docsUrl": "docs/Text.md",
+  "apiUrl": "api/v1/modules/Text.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-text--docs",
+  "exports": [
+    {
+      "name": "Text",
+      "kind": "component",
+      "description": "Typography primitive for body copy with semantic elements, sizes, weights, colors, and leading options."
+    },
+    {
+      "name": "textVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "TextProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Text",
+      "props": [
+        {
+          "name": "as",
+          "type": "\"div\" | \"p\" | \"span\" | \"label\" | \"small\" | \"strong\" | \"em\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"xl\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "color",
+          "type": "\"inherit\" | \"primary\" | \"default\" | \"muted\" | \"accent\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "weight",
+          "type": "\"light\" | \"normal\" | \"medium\" | \"semibold\" | \"bold\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "leading",
+          "type": "\"normal\" | \"tight\" | \"relaxed\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Text",
+  "storyId": "primitives-text--docs",
+  "storyFile": "primitives/Text.stories.tsx",
+  "markdown": "# Text Component\n\n**Status:** Stable\n\nTypography primitive for body copy with semantic elements, sizes, weights, colors, and leading options.\n\n## Props\n\n### `Text`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `as` | `\"div\" \\| \"p\" \\| \"span\" \\| \"label\" \\| \"small\" \\| \"strong\" \\| \"em\"` | No | — |\n| `asChild` | `boolean` | No | — |\n| `size` | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"lg\" \\| \"xl\" \\| null` | No | — |\n| `color` | `\"inherit\" \\| \"primary\" \\| \"default\" \\| \"muted\" \\| \"accent\" \\| null` | No | — |\n| `weight` | `\"light\" \\| \"normal\" \\| \"medium\" \\| \"semibold\" \\| \"bold\" \\| null` | No | — |\n| `leading` | `\"normal\" \\| \"tight\" \\| \"relaxed\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `textVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/primitives/Text.tsx`.\n\n\n## Types\n\n- `TextProps`\n"
+}

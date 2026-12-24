@@ -1,0 +1,76 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "FormSelect",
+  "docName": "FormSelect",
+  "category": "forms",
+  "status": "stable",
+  "description": "Styled form select with error state and accessibility attributes.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/forms/FormSelect",
+  "categoryImportPath": "@wtasnorg/ui/forms",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "form",
+    "forms",
+    "select"
+  ],
+  "docsUrl": "docs/FormSelect.md",
+  "apiUrl": "api/v1/modules/FormSelect.json",
+  "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
+  "exports": [
+    {
+      "name": "FormSelect",
+      "kind": "component",
+      "description": "Styled form select with error state and accessibility attributes."
+    }
+  ],
+  "types": [
+    {
+      "name": "FormSelectProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "FormSelect",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "hasError",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Forms/Form controls",
+  "storyId": "forms-form-controls--docs",
+  "storyFile": "forms/FormControls.stories.tsx",
+  "markdown": "# FormSelect Component\n\n**Status:** Stable\n\nStyled form select with error state and accessibility attributes.\n\n## Props\n\n### `FormSelect`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `label` | `string` | No | — |\n| `hasError` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `FormSelectProps`\n"
+}

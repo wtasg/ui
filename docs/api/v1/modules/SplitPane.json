@@ -1,0 +1,199 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "SplitPane",
+  "docName": "SplitPane",
+  "category": "components",
+  "status": "stable",
+  "description": "Resizable horizontal or vertical split container with keyboard-accessible `role=\"separator\"` handles, min/max constraints, collapsible panes, RTL-aware drag direction, and Escape gesture cancel.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/components/SplitPane",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "SplitPanePanel"
+  ],
+  "tokens": [
+    "--color-primary-500"
+  ],
+  "a11y": null,
+  "keywords": [
+    "components",
+    "pane",
+    "split"
+  ],
+  "docsUrl": "docs/SplitPane.md",
+  "apiUrl": "api/v1/modules/SplitPane.json",
+  "storybookUrl": "storybook/?path=/docs/components-splitpane--docs",
+  "exports": [
+    {
+      "name": "SplitPane",
+      "kind": "component",
+      "description": "Resizable horizontal or vertical split container with keyboard-accessible `role=\"separator\"` handles, min/max constraints, collapsible panes, RTL-aware drag direction, and Escape gesture cancel."
+    },
+    {
+      "name": "SplitPanePanel",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "normalizeSplitSizes",
+      "kind": "utility",
+      "description": "Normalize an array of pane sizes so they sum to 100% and remain finite/non-negative."
+    },
+    {
+      "name": "resizeAdjacentPanes",
+      "kind": "utility",
+      "description": "Adjust adjacent panes (index, index + 1) by delta percentage points while respecting min/max constraints and optional collapsing."
+    }
+  ],
+  "types": [
+    {
+      "name": "SplitPaneOrientation",
+      "description": null
+    },
+    {
+      "name": "SplitPanePanelProps",
+      "description": null
+    },
+    {
+      "name": "SplitPaneProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "SplitPane",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "SplitPaneOrientation",
+          "required": false,
+          "description": "Layout direction of panes. Horizontal places panes side by side; vertical stacks them."
+        },
+        {
+          "name": "sizes",
+          "type": "number[]",
+          "required": false,
+          "description": "Controlled pane sizes as percentages (summing to ~100)."
+        },
+        {
+          "name": "defaultSizes",
+          "type": "number[]",
+          "required": false,
+          "description": "Uncontrolled initial pane sizes as percentages."
+        },
+        {
+          "name": "onSizesChange",
+          "type": "((sizes: number[]) => void)",
+          "required": false,
+          "description": "Fired continuously while dragging or adjusting via keyboard."
+        },
+        {
+          "name": "onResizeEnd",
+          "type": "((sizes: number[]) => void)",
+          "required": false,
+          "description": "Fired when a resize gesture finishes (pointer up or keyboard adjustment)."
+        },
+        {
+          "name": "keyboardStep",
+          "type": "number",
+          "required": false,
+          "description": "Step size in percent for Arrow key resizing. Defaults to 2."
+        },
+        {
+          "name": "keyboardStepLarge",
+          "type": "number",
+          "required": false,
+          "description": "Large step size in percent for Shift+Arrow resizing. Defaults to 10."
+        },
+        {
+          "name": "handleAriaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label prefix for resize handles."
+        },
+        {
+          "name": "handleClassName",
+          "type": "string",
+          "required": false,
+          "description": "Extra className applied to each resize handle separator."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether resizing is disabled."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "SplitPanePanel",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Optional unique identifier for the pane."
+        },
+        {
+          "name": "minSize",
+          "type": "number",
+          "required": false,
+          "description": "Minimum size of the pane as a percentage (0-100). Defaults to 10."
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "required": false,
+          "description": "Maximum size of the pane as a percentage (0-100). Defaults to 100."
+        },
+        {
+          "name": "defaultSize",
+          "type": "number",
+          "required": false,
+          "description": "Default size of the pane as a percentage when uncontrolled."
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the pane can be collapsed to 0% when dragged past threshold or toggled."
+        },
+        {
+          "name": "collapseThreshold",
+          "type": "number",
+          "required": false,
+          "description": "Size threshold (0-100) below which a collapsible pane collapses. Defaults to minSize / 2."
+        },
+        {
+          "name": "collapsed",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the pane is collapsed (for initial/controlled state via SplitPane)."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/SplitPane",
+  "storyId": "components-splitpane--docs",
+  "storyFile": "components/SplitPane.stories.tsx",
+  "markdown": "# SplitPane Component\n\n**Status:** Stable\n\nResizable horizontal or vertical split container with keyboard-accessible \\`role=\"separator\"\\` handles, min/max constraints, collapsible panes, RTL-aware drag direction, and Escape gesture cancel.\n\n## Props\n\n### `SplitPane`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `orientation` | `SplitPaneOrientation` | No | Layout direction of panes. Horizontal places panes side by side; vertical stacks them. |\n| `sizes` | `number[]` | No | Controlled pane sizes as percentages (summing to \\~100). |\n| `defaultSizes` | `number[]` | No | Uncontrolled initial pane sizes as percentages. |\n| `onSizesChange` | `((sizes: number[]) => void)` | No | Fired continuously while dragging or adjusting via keyboard. |\n| `onResizeEnd` | `((sizes: number[]) => void)` | No | Fired when a resize gesture finishes (pointer up or keyboard adjustment). |\n| `keyboardStep` | `number` | No | Step size in percent for Arrow key resizing. Defaults to 2. |\n| `keyboardStepLarge` | `number` | No | Large step size in percent for Shift+Arrow resizing. Defaults to 10. |\n| `handleAriaLabel` | `string` | No | Accessible label prefix for resize handles. |\n| `handleClassName` | `string` | No | Extra className applied to each resize handle separator. |\n| `disabled` | `boolean` | No | Whether resizing is disabled. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `SplitPanePanel`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `id` | `string` | No | Optional unique identifier for the pane. |\n| `minSize` | `number` | No | Minimum size of the pane as a percentage (0-100). Defaults to 10. |\n| `maxSize` | `number` | No | Maximum size of the pane as a percentage (0-100). Defaults to 100. |\n| `defaultSize` | `number` | No | Default size of the pane as a percentage when uncontrolled. |\n| `collapsible` | `boolean` | No | Whether the pane can be collapsed to 0% when dragged past threshold or toggled. |\n| `collapseThreshold` | `number` | No | Size threshold (0-100) below which a collapsible pane collapses. Defaults to minSize / 2. |\n| `collapsed` | `boolean` | No | Whether the pane is collapsed (for initial/controlled state via SplitPane). |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `SplitPanePanel`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/SplitPane.tsx`.\n\n\n### `normalizeSplitSizes`\n\n_Utility_\n\nNormalize an array of pane sizes so they sum to 100% and remain finite/non-negative.\n\n\n### `resizeAdjacentPanes`\n\n_Utility_\n\nAdjust adjacent panes (index, index + 1) by delta percentage points while respecting min/max constraints and optional collapsing.\n\n\n## Types\n\n- `SplitPaneOrientation`\n- `SplitPanePanelProps`\n- `SplitPaneProps`\n"
+}

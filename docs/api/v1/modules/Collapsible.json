@@ -1,0 +1,134 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Collapsible",
+  "docName": "Collapsible",
+  "category": "components",
+  "status": "stable",
+  "description": "Accessible collapsible content region with trigger and animated content helpers.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/components/Collapsible",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "CollapsibleContent",
+    "CollapsibleTrigger"
+  ],
+  "tokens": [
+    "--animate-accordion-down",
+    "--animate-accordion-up"
+  ],
+  "a11y": null,
+  "keywords": [
+    "collapsible",
+    "components"
+  ],
+  "docsUrl": "docs/Collapsible.md",
+  "apiUrl": "api/v1/modules/Collapsible.json",
+  "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs",
+  "exports": [
+    {
+      "name": "Collapsible",
+      "kind": "component",
+      "description": "Accessible collapsible content region with trigger and animated content helpers."
+    },
+    {
+      "name": "CollapsibleContent",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "CollapsibleTrigger",
+      "kind": "component",
+      "description": null
+    }
+  ],
+  "types": [],
+  "props": [
+    {
+      "name": "Collapsible",
+      "props": [
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "CollapsibleContent",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "CollapsibleTrigger",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/Overlays and disclosure",
+  "storyId": "components-overlays-and-disclosure--docs",
+  "storyFile": "components/Overlays.stories.tsx",
+  "markdown": "# Collapsible Component\n\n**Status:** Stable\n\nAccessible collapsible content region with trigger and animated content helpers.\n\n## Props\n\n### `Collapsible`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `defaultOpen` | `boolean` | No | — |\n| `open` | `boolean` | No | — |\n| `disabled` | `boolean` | No | — |\n| `onOpenChange` | `((open: boolean) => void)` | No | — |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `CollapsibleContent`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `CollapsibleTrigger`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `CollapsibleContent`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Collapsible.tsx`.\n\n\n### `CollapsibleTrigger`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Collapsible.tsx`.\n"
+}

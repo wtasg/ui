@@ -1,0 +1,53 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "useMediaQuery",
+  "docName": "useMediaQuery",
+  "category": "hooks",
+  "status": "stable",
+  "description": "Hook for subscribing to a CSS media query and returning whether it matches.",
+  "example": "import { useMediaQuery } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const isMobile = useMediaQuery(\"(max-width: 768px)\");\n  return <p>{isMobile ? \"Mobile layout\" : \"Desktop layout\"}</p>;\n}",
+  "importPath": "@wtasnorg/ui/hooks/useMediaQuery",
+  "categoryImportPath": "@wtasnorg/ui/hooks",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "hooks",
+    "media",
+    "query",
+    "use"
+  ],
+  "docsUrl": "docs/useMediaQuery.md",
+  "apiUrl": "api/v1/modules/useMediaQuery.json",
+  "storybookUrl": "storybook/?path=/docs/hooks-usemediaquery--docs",
+  "exports": [
+    {
+      "name": "useMediaQuery",
+      "kind": "hook",
+      "description": "Hook to detect media query matches. Returns true when the media query matches."
+    }
+  ],
+  "types": [],
+  "props": [],
+  "storyTitle": "Hooks/useMediaQuery",
+  "storyId": "hooks-usemediaquery--docs",
+  "storyFile": "hooks/useMediaQuery.stories.tsx",
+  "markdown": "# useMediaQuery Hook\n\n**Status:** Stable\n\nHook for subscribing to a CSS media query and returning whether it matches.\n\n## Usage Example\n\n```tsx\nimport { useMediaQuery } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const isMobile = useMediaQuery(\"(max-width: 768px)\");\n  return <p>{isMobile ? \"Mobile layout\" : \"Desktop layout\"}</p>;\n}\n```\n"
+}

@@ -1,0 +1,132 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "WorkspaceSwitcher",
+  "docName": "WorkspaceSwitcher",
+  "category": "layouts",
+  "status": "stable",
+  "description": "Accessible workspace/organization switcher built on `Popover` with sanitized avatars, role badges, quick search filtering, and a create-workspace action.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/layouts/WorkspaceSwitcher",
+  "categoryImportPath": "@wtasnorg/ui/layouts",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-300",
+    "--color-primary-50",
+    "--color-primary-500",
+    "--color-primary-600",
+    "--color-primary-700",
+    "--color-primary-950",
+    "--color-surface",
+    "--color-surface-muted"
+  ],
+  "a11y": null,
+  "keywords": [
+    "layouts",
+    "switcher",
+    "workspace"
+  ],
+  "docsUrl": "docs/WorkspaceSwitcher.md",
+  "apiUrl": "api/v1/modules/WorkspaceSwitcher.json",
+  "storybookUrl": "storybook/?path=/docs/layouts-appshell--docs",
+  "exports": [
+    {
+      "name": "WorkspaceSwitcher",
+      "kind": "component",
+      "description": "Accessible workspace/organization switcher built on `Popover` with sanitized avatars, role badges, quick search filtering, and a create-workspace action."
+    }
+  ],
+  "types": [
+    {
+      "name": "WorkspaceOption",
+      "description": null
+    },
+    {
+      "name": "WorkspaceSwitcherProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "WorkspaceSwitcher",
+      "props": [
+        {
+          "name": "workspaces",
+          "type": "WorkspaceOption[]",
+          "required": true,
+          "description": "Available workspaces/organizations."
+        },
+        {
+          "name": "activeWorkspaceId",
+          "type": "string",
+          "required": true,
+          "description": "Currently active workspace ID."
+        },
+        {
+          "name": "onSelectWorkspace",
+          "type": "(workspace: WorkspaceOption) => void",
+          "required": true,
+          "description": "Called when a user selects a workspace."
+        },
+        {
+          "name": "onCreateWorkspace",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Optional action callback for creating a new workspace."
+        },
+        {
+          "name": "createLabel",
+          "type": "string",
+          "required": false,
+          "description": "Label for the create action button."
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "required": false,
+          "description": "Placeholder for the quick search input."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the trigger button."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Optional className for the trigger button."
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Layouts/AppShell",
+  "storyId": "layouts-appshell--docs",
+  "storyFile": "layouts/AppShell.stories.tsx",
+  "markdown": "# WorkspaceSwitcher Component\n\n**Status:** Stable\n\nAccessible workspace/organization switcher built on \\`Popover\\` with sanitized avatars, role badges, quick search filtering, and a create-workspace action.\n\n## Props\n\n### `WorkspaceSwitcher`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `workspaces` | `WorkspaceOption[]` | Yes | Available workspaces/organizations. |\n| `activeWorkspaceId` | `string` | Yes | Currently active workspace ID. |\n| `onSelectWorkspace` | `(workspace: WorkspaceOption) => void` | Yes | Called when a user selects a workspace. |\n| `onCreateWorkspace` | `(() => void)` | No | Optional action callback for creating a new workspace. |\n| `createLabel` | `string` | No | Label for the create action button. |\n| `searchPlaceholder` | `string` | No | Placeholder for the quick search input. |\n| `ariaLabel` | `string` | No | Accessible label for the trigger button. |\n| `className` | `string` | No | Optional className for the trigger button. |\n\n## Types\n\n- `WorkspaceOption`\n- `WorkspaceSwitcherProps`\n"
+}

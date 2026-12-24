@@ -1,0 +1,100 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "CardGridSection",
+  "docName": "CardGridSection",
+  "category": "layouts",
+  "status": "stable",
+  "description": "Section wrapper with a heading, subtitle, and responsive card grid.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/layouts/CardGridSection",
+  "categoryImportPath": "@wtasnorg/ui/layouts",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "card",
+    "grid",
+    "layouts",
+    "section"
+  ],
+  "docsUrl": "docs/CardGridSection.md",
+  "apiUrl": "api/v1/modules/CardGridSection.json",
+  "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs",
+  "exports": [
+    {
+      "name": "CardGridSection",
+      "kind": "component",
+      "description": "Section wrapper with a heading, subtitle, and responsive card grid."
+    },
+    {
+      "name": "cardGridSectionVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "CardGridSectionProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "CardGridSection",
+      "props": [
+        {
+          "name": "heading",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Section heading"
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Section subtitle"
+        },
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        },
+        {
+          "name": "spacing",
+          "type": "\"default\" | \"sm\" | \"lg\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "columns",
+          "type": "2 | 4 | 3 | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Layouts/Marketing sections",
+  "storyId": "layouts-marketing-sections--docs",
+  "storyFile": "layouts/MarketingSections.stories.tsx",
+  "markdown": "# CardGridSection Component\n\n**Status:** Stable\n\nSection wrapper with a heading, subtitle, and responsive card grid.\n\n## Props\n\n### `CardGridSection`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `heading` | `ReactNode` | No | Section heading |\n| `subtitle` | `ReactNode` | No | Section subtitle |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n| `spacing` | `\"default\" \\| \"sm\" \\| \"lg\" \\| null` | No | — |\n| `columns` | `2 \\| 4 \\| 3 \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `cardGridSectionVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/layouts/CardGridSection.tsx`.\n\n\n## Types\n\n- `CardGridSectionProps`\n"
+}

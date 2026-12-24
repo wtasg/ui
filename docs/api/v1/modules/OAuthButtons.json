@@ -1,0 +1,155 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "OAuthButtons",
+  "docName": "OAuthButtons",
+  "category": "auth",
+  "status": "stable",
+  "description": "Accessible OAuth/SSO provider button group with loading and error feedback.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/auth/OAuthButtons",
+  "categoryImportPath": "@wtasnorg/ui/auth",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "PasskeyButton"
+  ],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "auth",
+    "buttons",
+    "oauth"
+  ],
+  "docsUrl": "docs/OAuthButtons.md",
+  "apiUrl": "api/v1/modules/OAuthButtons.json",
+  "storybookUrl": "storybook/?path=/docs/auth-overview--docs",
+  "exports": [
+    {
+      "name": "OAuthButtons",
+      "kind": "component",
+      "description": "Accessible OAuth/SSO provider button group with loading and error feedback."
+    },
+    {
+      "name": "PasskeyButton",
+      "kind": "component",
+      "description": "Passkey / WebAuthn-ready action button."
+    }
+  ],
+  "types": [
+    {
+      "name": "OAuthButtonsProps",
+      "description": null
+    },
+    {
+      "name": "OAuthProviderOption",
+      "description": null
+    },
+    {
+      "name": "PasskeyButtonProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "OAuthButtons",
+      "props": [
+        {
+          "name": "providers",
+          "type": "OAuthProviderOption[]",
+          "required": true,
+          "description": "Provider definitions to render."
+        },
+        {
+          "name": "onProviderSelect",
+          "type": "(providerId: string) => void | Promise<void>",
+          "required": true,
+          "description": "Called when a user clicks a provider button."
+        },
+        {
+          "name": "loadingProviderId",
+          "type": "string | null",
+          "required": false,
+          "description": "ID of a provider currently in a loading state."
+        },
+        {
+          "name": "error",
+          "type": "string | null",
+          "required": false,
+          "description": "Optional error message shown above the buttons."
+        },
+        {
+          "name": "layout",
+          "type": "\"grid\" | \"stack\"",
+          "required": false,
+          "description": "Layout direction of provider buttons."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Optional className on the container."
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "PasskeyButton",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "() => void | Promise<void>",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Auth/Overview",
+  "storyId": "auth-overview--docs",
+  "storyFile": "auth/Auth.stories.tsx",
+  "markdown": "# OAuthButtons Component\n\n**Status:** Stable\n\nAccessible OAuth/SSO provider button group with loading and error feedback.\n\n## Props\n\n### `OAuthButtons`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `providers` | `OAuthProviderOption[]` | Yes | Provider definitions to render. |\n| `onProviderSelect` | `(providerId: string) => void \\| Promise<void>` | Yes | Called when a user clicks a provider button. |\n| `loadingProviderId` | `string \\| null` | No | ID of a provider currently in a loading state. |\n| `error` | `string \\| null` | No | Optional error message shown above the buttons. |\n| `layout` | `\"grid\" \\| \"stack\"` | No | Layout direction of provider buttons. |\n| `className` | `string` | No | Optional className on the container. |\n\n### `PasskeyButton`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `label` | `string` | No | — |\n| `loading` | `boolean` | No | — |\n| `disabled` | `boolean` | No | — |\n| `onClick` | `() => void \\| Promise<void>` | Yes | — |\n| `className` | `string` | No | — |\n\n## Subcomponents & Utilities\n\n### `PasskeyButton`\n\n_Component_\n\nPasskey / WebAuthn-ready action button.\n\n\n## Types\n\n- `OAuthButtonsProps`\n- `OAuthProviderOption`\n- `PasskeyButtonProps`\n"
+}

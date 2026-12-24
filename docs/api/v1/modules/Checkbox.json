@@ -1,0 +1,123 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Checkbox",
+  "docName": "Checkbox",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Accessible checkbox with checked, indeterminate, disabled, and form states plus optional label and description.",
+  "example": "import { Checkbox } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Checkbox\n      label=\"Email notifications\"\n      description=\"Receive updates about your account.\"\n      defaultChecked\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/primitives/Checkbox",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-primary-600",
+    "--color-surface",
+    "--shadow-subtle"
+  ],
+  "a11y": null,
+  "keywords": [
+    "checkbox",
+    "primitives"
+  ],
+  "docsUrl": "docs/Checkbox.md",
+  "apiUrl": "api/v1/modules/Checkbox.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
+  "exports": [
+    {
+      "name": "Checkbox",
+      "kind": "component",
+      "description": "Accessible checkbox with optional label and description."
+    }
+  ],
+  "types": [
+    {
+      "name": "CheckboxProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Checkbox",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Primary label rendered next to the checkbox."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Supporting description rendered below the label."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultChecked",
+          "type": "CheckedState",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "checked",
+          "type": "CheckedState",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "((checked: CheckedState) => void)",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Inputs and feedback",
+  "storyId": "primitives-inputs-and-feedback--docs",
+  "storyFile": "primitives/AdditionalPrimitives.stories.tsx",
+  "markdown": "# Checkbox Component\n\n**Status:** Stable\n\nAccessible checkbox with checked, indeterminate, disabled, and form states plus optional label and description.\n\n## Usage Example\n\n```tsx\nimport { Checkbox } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Checkbox\n      label=\"Email notifications\"\n      description=\"Receive updates about your account.\"\n      defaultChecked\n    />\n  );\n}\n```\n\n## Props\n\n### `Checkbox`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `className` | `string` | No | — |\n| `label` | `ReactNode` | No | Primary label rendered next to the checkbox. |\n| `description` | `ReactNode` | No | Supporting description rendered below the label. |\n| `asChild` | `boolean` | No | — |\n| `defaultChecked` | `CheckedState` | No | — |\n| `checked` | `CheckedState` | No | — |\n| `required` | `boolean` | No | — |\n| `onCheckedChange` | `((checked: CheckedState) => void)` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `CheckboxProps`\n"
+}

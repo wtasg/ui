@@ -1,0 +1,86 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Divider",
+  "docName": "Divider",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Horizontal or vertical divider with configurable spacing and optional semantic separator semantics.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/Divider",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "divider",
+    "primitives"
+  ],
+  "docsUrl": "docs/Divider.md",
+  "apiUrl": "api/v1/modules/Divider.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-divider--docs",
+  "exports": [
+    {
+      "name": "Divider",
+      "kind": "component",
+      "description": "Horizontal or vertical divider with configurable spacing and optional semantic separator semantics."
+    },
+    {
+      "name": "dividerVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "DividerProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Divider",
+      "props": [
+        {
+          "name": "decorative",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "spacing",
+          "type": "\"none\" | \"default\" | \"sm\" | \"lg\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Divider",
+  "storyId": "primitives-divider--docs",
+  "storyFile": "primitives/Divider.stories.tsx",
+  "markdown": "# Divider Component\n\n**Status:** Stable\n\nHorizontal or vertical divider with configurable spacing and optional semantic separator semantics.\n\n## Props\n\n### `Divider`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `decorative` | `boolean` | No | — |\n| `spacing` | `\"none\" \\| \"default\" \\| \"sm\" \\| \"lg\" \\| null` | No | — |\n| `orientation` | `\"horizontal\" \\| \"vertical\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `dividerVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/primitives/Divider.tsx`.\n\n\n## Types\n\n- `DividerProps`\n"
+}

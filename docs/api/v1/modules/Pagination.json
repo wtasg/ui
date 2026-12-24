@@ -1,0 +1,117 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Pagination",
+  "docName": "Pagination",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Accessible pagination navigation with first/previous/next/last controls, compact page ranges, ellipsis handling, and current-page semantics.",
+  "example": "import { useState } from \"react\";\nimport { Pagination } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [page, setPage] = useState(1);\n  return <Pagination page={page} pageCount={12} onPageChange={setPage} />;\n}",
+  "importPath": "@wtasnorg/ui/primitives/Pagination",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-primary-600",
+    "--color-surface",
+    "--color-surface-muted"
+  ],
+  "a11y": null,
+  "keywords": [
+    "pagination",
+    "primitives"
+  ],
+  "docsUrl": "docs/Pagination.md",
+  "apiUrl": "api/v1/modules/Pagination.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-pagination--docs",
+  "exports": [
+    {
+      "name": "Pagination",
+      "kind": "component",
+      "description": "Accessible pagination navigation with first/previous/next/last controls, compact page ranges, and current-page announcements."
+    }
+  ],
+  "types": [
+    {
+      "name": "PaginationProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Pagination",
+      "props": [
+        {
+          "name": "page",
+          "type": "number",
+          "required": true,
+          "description": "Current page number, starting at 1."
+        },
+        {
+          "name": "pageCount",
+          "type": "number",
+          "required": true,
+          "description": "Total number of pages."
+        },
+        {
+          "name": "onPageChange",
+          "type": "(page: number) => void",
+          "required": true,
+          "description": "Called with the next page number when navigation is requested."
+        },
+        {
+          "name": "siblingCount",
+          "type": "number",
+          "required": false,
+          "description": "Number of sibling pages shown around the current page. Defaults to 1."
+        },
+        {
+          "name": "showEdges",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows first/last page buttons when true. Defaults to true."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables all pagination buttons."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the navigation landmark."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Pagination",
+  "storyId": "primitives-pagination--docs",
+  "storyFile": "primitives/Pagination.stories.tsx",
+  "markdown": "# Pagination Component\n\n**Status:** Stable\n\nAccessible pagination navigation with first/previous/next/last controls, compact page ranges, ellipsis handling, and current-page semantics.\n\n## Usage Example\n\n```tsx\nimport { useState } from \"react\";\nimport { Pagination } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [page, setPage] = useState(1);\n  return <Pagination page={page} pageCount={12} onPageChange={setPage} />;\n}\n```\n\n## Props\n\n### `Pagination`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `page` | `number` | Yes | Current page number, starting at 1. |\n| `pageCount` | `number` | Yes | Total number of pages. |\n| `onPageChange` | `(page: number) => void` | Yes | Called with the next page number when navigation is requested. |\n| `siblingCount` | `number` | No | Number of sibling pages shown around the current page. Defaults to 1. |\n| `showEdges` | `boolean` | No | Shows first/last page buttons when true. Defaults to true. |\n| `disabled` | `boolean` | No | Disables all pagination buttons. |\n| `ariaLabel` | `string` | No | Accessible label for the navigation landmark. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `PaginationProps`\n"
+}

@@ -1,0 +1,153 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "MultiSelect",
+  "docName": "MultiSelect",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Accessible multi-select combobox with removable tags, filtering, keyboard navigation, controlled or uncontrolled state, disabled options, and selection limits.",
+  "example": "import { MultiSelect } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <MultiSelect\n      inputLabel=\"Assign reviewers\"\n      defaultValue={[\"design\"]}\n      options={[\n        { value: \"design\", label: \"Design\" },\n        { value: \"engineering\", label: \"Engineering\" },\n        { value: \"support\", label: \"Support\" },\n      ]}\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/primitives/MultiSelect",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-primary-600",
+    "--color-surface",
+    "--color-surface-muted",
+    "--shadow-medium"
+  ],
+  "a11y": null,
+  "keywords": [
+    "multi",
+    "primitives",
+    "select"
+  ],
+  "docsUrl": "docs/MultiSelect.md",
+  "apiUrl": "api/v1/modules/MultiSelect.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-multiselect--docs",
+  "exports": [
+    {
+      "name": "MultiSelect",
+      "kind": "component",
+      "description": "Accessible multi-select combobox with removable tags, filtering, keyboard navigation, controlled/uncontrolled state, and disabled options."
+    }
+  ],
+  "types": [
+    {
+      "name": "MultiSelectOption",
+      "description": "Option displayed in a {@link MultiSelect}."
+    },
+    {
+      "name": "MultiSelectProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "MultiSelect",
+      "props": [
+        {
+          "name": "options",
+          "type": "MultiSelectOption[]",
+          "required": true,
+          "description": "Available options."
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "required": false,
+          "description": "Controlled selected values."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "required": false,
+          "description": "Initial selected values for uncontrolled usage."
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string[]) => void)",
+          "required": false,
+          "description": "Called with the next selected values."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Placeholder shown when the search input is empty."
+        },
+        {
+          "name": "inputLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name for the search input. Defaults to `placeholder`."
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "required": false,
+          "description": "Message shown when filtering returns no options."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables selection, removal, and clearing."
+        },
+        {
+          "name": "maxSelected",
+          "type": "number",
+          "required": false,
+          "description": "Maximum number of selected values."
+        },
+        {
+          "name": "allowClear",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows a clear-all action when values are selected."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form field name. Renders one hidden input per selected value."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Input element id."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/MultiSelect",
+  "storyId": "primitives-multiselect--docs",
+  "storyFile": "primitives/MultiSelect.stories.tsx",
+  "markdown": "# MultiSelect Component\n\n**Status:** Stable\n\nAccessible multi-select combobox with removable tags, filtering, keyboard navigation, controlled or uncontrolled state, disabled options, and selection limits.\n\n## Usage Example\n\n```tsx\nimport { MultiSelect } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <MultiSelect\n      inputLabel=\"Assign reviewers\"\n      defaultValue={[\"design\"]}\n      options={[\n        { value: \"design\", label: \"Design\" },\n        { value: \"engineering\", label: \"Engineering\" },\n        { value: \"support\", label: \"Support\" },\n      ]}\n    />\n  );\n}\n```\n\n## Props\n\n### `MultiSelect`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `options` | `MultiSelectOption[]` | Yes | Available options. |\n| `value` | `string[]` | No | Controlled selected values. |\n| `defaultValue` | `string[]` | No | Initial selected values for uncontrolled usage. |\n| `onChange` | `((value: string[]) => void)` | No | Called with the next selected values. |\n| `placeholder` | `string` | No | Placeholder shown when the search input is empty. |\n| `inputLabel` | `string` | No | Accessible name for the search input. Defaults to \\`placeholder\\`. |\n| `emptyMessage` | `string` | No | Message shown when filtering returns no options. |\n| `disabled` | `boolean` | No | Disables selection, removal, and clearing. |\n| `maxSelected` | `number` | No | Maximum number of selected values. |\n| `allowClear` | `boolean` | No | Shows a clear-all action when values are selected. |\n| `name` | `string` | No | Form field name. Renders one hidden input per selected value. |\n| `id` | `string` | No | Input element id. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `MultiSelectOption` — Option displayed in a {@link MultiSelect}.\n- `MultiSelectProps`\n"
+}

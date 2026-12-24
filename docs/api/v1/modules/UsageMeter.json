@@ -1,0 +1,129 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "UsageMeter",
+  "docName": "UsageMeter",
+  "category": "billing",
+  "status": "stable",
+  "description": "Usage metering panel for subscription quotas with warning and overage thresholds, customizable formatting, and accessible progress feedback.",
+  "example": "import { UsageMeter } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return <UsageMeter label=\"API requests\" used={8400} limit={10000} unit=\"requests\" />;\n}",
+  "importPath": "@wtasnorg/ui/billing/UsageMeter",
+  "categoryImportPath": "@wtasnorg/ui/billing",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-surface"
+  ],
+  "a11y": null,
+  "keywords": [
+    "billing",
+    "meter",
+    "usage"
+  ],
+  "docsUrl": "docs/UsageMeter.md",
+  "apiUrl": "api/v1/modules/UsageMeter.json",
+  "storybookUrl": "storybook/?path=/docs/billing-usagemeter--docs",
+  "exports": [
+    {
+      "name": "UsageMeter",
+      "kind": "component",
+      "description": "Usage metering panel for subscription quotas, API limits, and storage consumption with warning and overage states."
+    }
+  ],
+  "types": [
+    {
+      "name": "UsageMeterProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "UsageMeter",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Usage category label, such as `\"API requests\"`."
+        },
+        {
+          "name": "used",
+          "type": "number",
+          "required": true,
+          "description": "Amount currently consumed."
+        },
+        {
+          "name": "limit",
+          "type": "number | null",
+          "required": false,
+          "description": "Plan limit. Omit or pass `null` for unlimited usage."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "description": "Optional unit suffix, such as `\"requests\"` or `\"GB\"`."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Supporting description under the label."
+        },
+        {
+          "name": "warningThreshold",
+          "type": "number",
+          "required": false,
+          "description": "Percentage at which usage is flagged as approaching the limit. Defaults to `80`."
+        },
+        {
+          "name": "formatValue",
+          "type": "((value: number) => string)",
+          "required": false,
+          "description": "Custom value formatter. Defaults to localized numbers."
+        },
+        {
+          "name": "showPercentage",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows the usage percentage beside the label. Defaults to `true`."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "description": "Locale used by the default number formatter. Defaults to `\"en-US\"`."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the progress bar. Defaults to `\"Usage\"`."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Billing/UsageMeter",
+  "storyId": "billing-usagemeter--docs",
+  "storyFile": "billing/UsageMeter.stories.tsx",
+  "markdown": "# UsageMeter Component\n\n**Status:** Stable\n\nUsage metering panel for subscription quotas with warning and overage thresholds, customizable formatting, and accessible progress feedback.\n\n## Usage Example\n\n```tsx\nimport { UsageMeter } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return <UsageMeter label=\"API requests\" used={8400} limit={10000} unit=\"requests\" />;\n}\n```\n\n## Props\n\n### `UsageMeter`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `label` | `ReactNode` | Yes | Usage category label, such as \\`\"API requests\"\\`. |\n| `used` | `number` | Yes | Amount currently consumed. |\n| `limit` | `number \\| null` | No | Plan limit. Omit or pass \\`null\\` for unlimited usage. |\n| `unit` | `string` | No | Optional unit suffix, such as \\`\"requests\"\\` or \\`\"GB\"\\`. |\n| `description` | `ReactNode` | No | Supporting description under the label. |\n| `warningThreshold` | `number` | No | Percentage at which usage is flagged as approaching the limit. Defaults to \\`80\\`. |\n| `formatValue` | `((value: number) => string)` | No | Custom value formatter. Defaults to localized numbers. |\n| `showPercentage` | `boolean` | No | Shows the usage percentage beside the label. Defaults to \\`true\\`. |\n| `locale` | `string` | No | Locale used by the default number formatter. Defaults to \\`\"en-US\"\\`. |\n| `ariaLabel` | `string` | No | Accessible label for the progress bar. Defaults to \\`\"Usage\"\\`. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `UsageMeterProps`\n"
+}

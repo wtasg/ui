@@ -1,0 +1,80 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Container",
+  "docName": "Container",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Responsive centered container with configurable maximum widths and horizontal padding.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/Container",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "container",
+    "primitives"
+  ],
+  "docsUrl": "docs/Container.md",
+  "apiUrl": "api/v1/modules/Container.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-container--docs",
+  "exports": [
+    {
+      "name": "Container",
+      "kind": "component",
+      "description": "Responsive centered container with configurable maximum widths and horizontal padding."
+    },
+    {
+      "name": "containerVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "ContainerProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Container",
+      "props": [
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xl\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Container",
+  "storyId": "primitives-container--docs",
+  "storyFile": "primitives/Container.stories.tsx",
+  "markdown": "# Container Component\n\n**Status:** Stable\n\nResponsive centered container with configurable maximum widths and horizontal padding.\n\n## Props\n\n### `Container`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n| `size` | `\"sm\" \\| \"md\" \\| \"lg\" \\| \"xl\" \\| \"full\" \\| \"2xl\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `containerVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/primitives/Container.tsx`.\n\n\n## Types\n\n- `ContainerProps`\n"
+}

@@ -1,0 +1,84 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "form.integrations",
+  "docName": "form.integrations",
+  "category": "forms",
+  "status": "stable",
+  "description": "Lazy React Hook Form and Zod integration helpers including on-demand schema validation, a resolver factory, and the useFormAdapter hook.",
+  "example": "import { useEffect, useState } from \"react\";\nimport {\n  createContactFormZodSchema,\n  useFormAdapter,\n  type ContactFormData,\n  type SchemaLike,\n} from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [schema, setSchema] = useState<SchemaLike<ContactFormData> | null>(null);\n\n  useEffect(() => {\n    let active = true;\n    void createContactFormZodSchema().then((createdSchema) => {\n      if (active) {\n        setSchema(createdSchema);\n      }\n    });\n    return () => {\n      active = false;\n    };\n  }, []);\n\n  const form = useFormAdapter<ContactFormData>({ schema: schema ?? undefined });\n  return <form onSubmit={form.handleSubmit(console.log)} />;\n}",
+  "importPath": "@wtasnorg/ui/forms/form.integrations",
+  "categoryImportPath": "@wtasnorg/ui/forms",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "zod",
+      "optional": true
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "form",
+    "forms",
+    "integrations"
+  ],
+  "docsUrl": "docs/form.integrations.md",
+  "apiUrl": "api/v1/modules/form.integrations.json",
+  "storybookUrl": "storybook/?path=/docs/forms-integrations--docs",
+  "exports": [
+    {
+      "name": "createContactFormZodSchema",
+      "kind": "utility",
+      "description": "Lazily creates the shared contact form Zod schema. Zod is loaded on demand so importing the package root never initializes a schema or pulls Zod into consumer bundles that only use components."
+    },
+    {
+      "name": "createZodResolver",
+      "kind": "utility",
+      "description": "Creates a React Hook Form resolver backed by any Zod-compatible schema."
+    },
+    {
+      "name": "useFormAdapter",
+      "kind": "hook",
+      "description": "React Hook Form adapter that wires an optional Zod-compatible schema into `useForm`."
+    },
+    {
+      "name": "validateContactFormWithZod",
+      "kind": "utility",
+      "description": "Validate contact form data asynchronously with the shared Zod schema."
+    }
+  ],
+  "types": [
+    {
+      "name": "SchemaIssueLike",
+      "description": null
+    },
+    {
+      "name": "SchemaLike",
+      "description": "Minimal structural contract shared by Zod schemas and compatible validators. Keeping this structural avoids pulling Zod's runtime or types into consumers that do not use the form integration helpers."
+    },
+    {
+      "name": "UseFormAdapterOptions",
+      "description": null
+    }
+  ],
+  "props": [],
+  "storyTitle": "Forms/Integrations",
+  "storyId": "forms-integrations--docs",
+  "storyFile": "forms/FormIntegrations.stories.tsx",
+  "markdown": "# form.integrations Hook\n\n**Status:** Stable\n\nLazy React Hook Form and Zod integration helpers including on-demand schema validation, a resolver factory, and the useFormAdapter hook.\n\n## Usage Example\n\n```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  createContactFormZodSchema,\n  useFormAdapter,\n  type ContactFormData,\n  type SchemaLike,\n} from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [schema, setSchema] = useState<SchemaLike<ContactFormData> | null>(null);\n\n  useEffect(() => {\n    let active = true;\n    void createContactFormZodSchema().then((createdSchema) => {\n      if (active) {\n        setSchema(createdSchema);\n      }\n    });\n    return () => {\n      active = false;\n    };\n  }, []);\n\n  const form = useFormAdapter<ContactFormData>({ schema: schema ?? undefined });\n  return <form onSubmit={form.handleSubmit(console.log)} />;\n}\n```\n\n## Subcomponents & Utilities\n\n### `createContactFormZodSchema`\n\n_Utility_\n\nLazily creates the shared contact form Zod schema. Zod is loaded on demand so importing the package root never initializes a schema or pulls Zod into consumer bundles that only use components.\n\n\n### `createZodResolver`\n\n_Utility_\n\nCreates a React Hook Form resolver backed by any Zod-compatible schema.\n\n\n### `validateContactFormWithZod`\n\n_Utility_\n\nValidate contact form data asynchronously with the shared Zod schema.\n\n\n## Types\n\n- `SchemaIssueLike`\n- `SchemaLike` — Minimal structural contract shared by Zod schemas and compatible validators. Keeping this structural avoids pulling Zod's runtime or types into consumers that do not use the form integration helpers.\n- `UseFormAdapterOptions`\n"
+}

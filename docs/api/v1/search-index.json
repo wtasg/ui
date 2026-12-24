@@ -1,0 +1,1932 @@
+{
+  "apiVersion": "v1",
+  "packageVersion": "0.8.1",
+  "count": 122,
+  "entries": [
+    {
+      "docName": "Alert",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Alert",
+      "clientBoundary": true,
+      "keywords": [
+        "alert",
+        "primitives"
+      ],
+      "summary": "Inline semantic alert with info, success, warning, and destructive variants plus title and description helpers.",
+      "apiUrl": "api/v1/modules/Alert.json",
+      "docsUrl": "docs/Alert.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs"
+    },
+    {
+      "docName": "Avatar",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Avatar",
+      "clientBoundary": true,
+      "keywords": [
+        "avatar",
+        "primitives"
+      ],
+      "summary": "User avatar component with image loading, alt-based initials fallback, and multiple sizes.",
+      "apiUrl": "api/v1/modules/Avatar.json",
+      "docsUrl": "docs/Avatar.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-avatar--docs"
+    },
+    {
+      "docName": "Badge",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Badge",
+      "clientBoundary": true,
+      "keywords": [
+        "badge",
+        "primitives"
+      ],
+      "summary": "Compact status label with visual variants and sizes.",
+      "apiUrl": "api/v1/modules/Badge.json",
+      "docsUrl": "docs/Badge.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-badge--docs"
+    },
+    {
+      "docName": "Breadcrumbs",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Breadcrumbs",
+      "clientBoundary": true,
+      "keywords": [
+        "breadcrumbs",
+        "primitives"
+      ],
+      "summary": "Accessible breadcrumb navigation supporting links, button actions, current-page semantics, custom separators, and collapsing for long trails.",
+      "apiUrl": "api/v1/modules/Breadcrumbs.json",
+      "docsUrl": "docs/Breadcrumbs.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-breadcrumbs--docs"
+    },
+    {
+      "docName": "Button",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Button",
+      "clientBoundary": true,
+      "keywords": [
+        "button",
+        "primitives"
+      ],
+      "summary": "Button component for triggering actions or navigating to links, with priorities, shapes, sizes, icons, and loading states.",
+      "apiUrl": "api/v1/modules/Button.json",
+      "docsUrl": "docs/Button.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-button--docs"
+    },
+    {
+      "docName": "Card",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Card",
+      "clientBoundary": true,
+      "keywords": [
+        "card",
+        "primitives"
+      ],
+      "summary": "Card component for grouping related content with header, title, description, content, and footer sections.",
+      "apiUrl": "api/v1/modules/Card.json",
+      "docsUrl": "docs/Card.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-card--docs"
+    },
+    {
+      "docName": "Checkbox",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Checkbox",
+      "clientBoundary": true,
+      "keywords": [
+        "checkbox",
+        "primitives"
+      ],
+      "summary": "Accessible checkbox with checked, indeterminate, disabled, and form states plus optional label and description.",
+      "apiUrl": "api/v1/modules/Checkbox.json",
+      "docsUrl": "docs/Checkbox.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs"
+    },
+    {
+      "docName": "CodeBlock",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/CodeBlock",
+      "clientBoundary": true,
+      "keywords": [
+        "block",
+        "code",
+        "primitives"
+      ],
+      "summary": "Monospaced code block with optional header label and language, line numbers, highlighted lines, wrapping, and accessible copy-to-clipboard feedback.",
+      "apiUrl": "api/v1/modules/CodeBlock.json",
+      "docsUrl": "docs/CodeBlock.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-codeblock--docs"
+    },
+    {
+      "docName": "Container",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Container",
+      "clientBoundary": true,
+      "keywords": [
+        "container",
+        "primitives"
+      ],
+      "summary": "Responsive centered container with configurable maximum widths and horizontal padding.",
+      "apiUrl": "api/v1/modules/Container.json",
+      "docsUrl": "docs/Container.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-container--docs"
+    },
+    {
+      "docName": "CopyField",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/CopyField",
+      "clientBoundary": true,
+      "keywords": [
+        "copy",
+        "field",
+        "primitives"
+      ],
+      "summary": "Read-only copyable field with clipboard feedback, optional masking and reveal controls, and accessibility labels for API keys, webhook URLs, and connection strings.",
+      "apiUrl": "api/v1/modules/CopyField.json",
+      "docsUrl": "docs/CopyField.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-copyfield--docs"
+    },
+    {
+      "docName": "DataGrid",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/DataGrid",
+      "clientBoundary": true,
+      "keywords": [
+        "data",
+        "grid",
+        "primitives"
+      ],
+      "summary": "Full-featured, accessible SaaS data grid composing `Table`, `Checkbox`, `Input`, `DropdownMenu`, `Pagination`, and `EmptyState` with filtering, pinned columns, column visibility, row selection + bulk actions, density modes, optional virtualization, and a unified server-side state contract.",
+      "apiUrl": "api/v1/modules/DataGrid.json",
+      "docsUrl": "docs/DataGrid.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-datagrid--docs"
+    },
+    {
+      "docName": "Divider",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Divider",
+      "clientBoundary": true,
+      "keywords": [
+        "divider",
+        "primitives"
+      ],
+      "summary": "Horizontal or vertical divider with configurable spacing and optional semantic separator semantics.",
+      "apiUrl": "api/v1/modules/Divider.json",
+      "docsUrl": "docs/Divider.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-divider--docs"
+    },
+    {
+      "docName": "EmptyState",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/EmptyState",
+      "clientBoundary": true,
+      "keywords": [
+        "empty",
+        "primitives",
+        "state"
+      ],
+      "summary": "Composable empty-state panel with an optional icon, description, actions, and size variants for empty tables, search results, and onboarding flows.",
+      "apiUrl": "api/v1/modules/EmptyState.json",
+      "docsUrl": "docs/EmptyState.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-emptystate--docs"
+    },
+    {
+      "docName": "FileUpload",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/FileUpload",
+      "clientBoundary": true,
+      "keywords": [
+        "file",
+        "primitives",
+        "upload"
+      ],
+      "summary": "Accessible file upload and drag-and-drop dropzone with single or multiple selection, size and count validation, controlled or uncontrolled files, and a removable file list.",
+      "apiUrl": "api/v1/modules/FileUpload.json",
+      "docsUrl": "docs/FileUpload.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-fileupload--docs"
+    },
+    {
+      "docName": "Grid",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Grid",
+      "clientBoundary": true,
+      "keywords": [
+        "grid",
+        "primitives"
+      ],
+      "summary": "Responsive CSS grid layout with configurable column counts and gaps.",
+      "apiUrl": "api/v1/modules/Grid.json",
+      "docsUrl": "docs/Grid.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-grid--docs"
+    },
+    {
+      "docName": "Heading",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Heading",
+      "clientBoundary": true,
+      "keywords": [
+        "heading",
+        "primitives"
+      ],
+      "summary": "Semantic heading component with sizes from extra small to extra large and asChild composition support.",
+      "apiUrl": "api/v1/modules/Heading.json",
+      "docsUrl": "docs/Heading.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-heading--docs"
+    },
+    {
+      "docName": "Input",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Input",
+      "clientBoundary": true,
+      "keywords": [
+        "input",
+        "primitives"
+      ],
+      "summary": "Text input component with sizes and default/error variants.",
+      "apiUrl": "api/v1/modules/Input.json",
+      "docsUrl": "docs/Input.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-input--docs"
+    },
+    {
+      "docName": "Label",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Label",
+      "clientBoundary": true,
+      "keywords": [
+        "label",
+        "primitives"
+      ],
+      "summary": "Accessible form label built on Radix Label with optional required indicator.",
+      "apiUrl": "api/v1/modules/Label.json",
+      "docsUrl": "docs/Label.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs"
+    },
+    {
+      "docName": "MultiSelect",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/MultiSelect",
+      "clientBoundary": true,
+      "keywords": [
+        "multi",
+        "primitives",
+        "select"
+      ],
+      "summary": "Accessible multi-select combobox with removable tags, filtering, keyboard navigation, controlled or uncontrolled state, disabled options, and selection limits.",
+      "apiUrl": "api/v1/modules/MultiSelect.json",
+      "docsUrl": "docs/MultiSelect.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-multiselect--docs"
+    },
+    {
+      "docName": "PageHeader",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/PageHeader",
+      "clientBoundary": true,
+      "keywords": [
+        "header",
+        "page",
+        "primitives"
+      ],
+      "summary": "Page-level header composition with breadcrumbs, title, badge, description, metadata, and action slots.",
+      "apiUrl": "api/v1/modules/PageHeader.json",
+      "docsUrl": "docs/PageHeader.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-pageheader--docs"
+    },
+    {
+      "docName": "Pagination",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Pagination",
+      "clientBoundary": true,
+      "keywords": [
+        "pagination",
+        "primitives"
+      ],
+      "summary": "Accessible pagination navigation with first/previous/next/last controls, compact page ranges, ellipsis handling, and current-page semantics.",
+      "apiUrl": "api/v1/modules/Pagination.json",
+      "docsUrl": "docs/Pagination.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-pagination--docs"
+    },
+    {
+      "docName": "Progress",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Progress",
+      "clientBoundary": true,
+      "keywords": [
+        "primitives",
+        "progress"
+      ],
+      "summary": "Accessible determinate or indeterminate progress bar with customizable indicator styling.",
+      "apiUrl": "api/v1/modules/Progress.json",
+      "docsUrl": "docs/Progress.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs"
+    },
+    {
+      "docName": "RadioGroup",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/RadioGroup",
+      "clientBoundary": true,
+      "keywords": [
+        "group",
+        "primitives",
+        "radio"
+      ],
+      "summary": "Mutually exclusive radio group and radio item components with optional labels and descriptions.",
+      "apiUrl": "api/v1/modules/RadioGroup.json",
+      "docsUrl": "docs/RadioGroup.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs"
+    },
+    {
+      "docName": "Section",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Section",
+      "clientBoundary": true,
+      "keywords": [
+        "primitives",
+        "section"
+      ],
+      "summary": "Page section wrapper with configurable vertical spacing, backgrounds, and semantic elements.",
+      "apiUrl": "api/v1/modules/Section.json",
+      "docsUrl": "docs/Section.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-section--docs"
+    },
+    {
+      "docName": "Select",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Select",
+      "clientBoundary": true,
+      "keywords": [
+        "primitives",
+        "select"
+      ],
+      "summary": "Accessible custom select built on Radix Select with trigger, portal content, groups, labels, items, and separators.",
+      "apiUrl": "api/v1/modules/Select.json",
+      "docsUrl": "docs/Select.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs"
+    },
+    {
+      "docName": "Skeleton",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Skeleton",
+      "clientBoundary": true,
+      "keywords": [
+        "primitives",
+        "skeleton"
+      ],
+      "summary": "Animated loading placeholder with rectangle, circle, and text shapes.",
+      "apiUrl": "api/v1/modules/Skeleton.json",
+      "docsUrl": "docs/Skeleton.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs"
+    },
+    {
+      "docName": "Slider",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Slider",
+      "clientBoundary": true,
+      "keywords": [
+        "primitives",
+        "slider"
+      ],
+      "summary": "Accessible single-value or range slider with optional value display and custom formatting.",
+      "apiUrl": "api/v1/modules/Slider.json",
+      "docsUrl": "docs/Slider.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs"
+    },
+    {
+      "docName": "Spinner",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Spinner",
+      "clientBoundary": true,
+      "keywords": [
+        "primitives",
+        "spinner"
+      ],
+      "summary": "Accessible loading spinner with size variants and a screen-reader status label.",
+      "apiUrl": "api/v1/modules/Spinner.json",
+      "docsUrl": "docs/Spinner.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs"
+    },
+    {
+      "docName": "Stack",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Stack",
+      "clientBoundary": true,
+      "keywords": [
+        "primitives",
+        "stack"
+      ],
+      "summary": "Flexbox layout primitive for arranging items vertically or horizontally with consistent spacing.",
+      "apiUrl": "api/v1/modules/Stack.json",
+      "docsUrl": "docs/Stack.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-stack--docs"
+    },
+    {
+      "docName": "StatCard",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/StatCard",
+      "clientBoundary": true,
+      "keywords": [
+        "card",
+        "primitives",
+        "stat"
+      ],
+      "summary": "Compact metric card with label, value, optional icon, description, trend direction and sentiment, loading placeholders, and footer content.",
+      "apiUrl": "api/v1/modules/StatCard.json",
+      "docsUrl": "docs/StatCard.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-statcard--docs"
+    },
+    {
+      "docName": "Stepper",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Stepper",
+      "clientBoundary": true,
+      "keywords": [
+        "primitives",
+        "stepper"
+      ],
+      "summary": "Multi-step progress indicator with automatic complete/current/upcoming states, error states, horizontal or vertical layouts, and optional step navigation.",
+      "apiUrl": "api/v1/modules/Stepper.json",
+      "docsUrl": "docs/Stepper.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-stepper--docs"
+    },
+    {
+      "docName": "Switch",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Switch",
+      "clientBoundary": true,
+      "keywords": [
+        "primitives",
+        "switch"
+      ],
+      "summary": "Accessible on/off switch with optional label, description, and controlled or uncontrolled state.",
+      "apiUrl": "api/v1/modules/Switch.json",
+      "docsUrl": "docs/Switch.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs"
+    },
+    {
+      "docName": "Table",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Table",
+      "clientBoundary": true,
+      "keywords": [
+        "primitives",
+        "table"
+      ],
+      "summary": "Semantic table primitives plus a generic DataTable with typed columns, optional sorting, loading and empty states, and keyboard-accessible row actions.",
+      "apiUrl": "api/v1/modules/Table.json",
+      "docsUrl": "docs/Table.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-table--docs"
+    },
+    {
+      "docName": "Text",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Text",
+      "clientBoundary": true,
+      "keywords": [
+        "primitives",
+        "text"
+      ],
+      "summary": "Typography primitive for body copy with semantic elements, sizes, weights, colors, and leading options.",
+      "apiUrl": "api/v1/modules/Text.json",
+      "docsUrl": "docs/Text.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-text--docs"
+    },
+    {
+      "docName": "Textarea",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Textarea",
+      "clientBoundary": true,
+      "keywords": [
+        "primitives",
+        "textarea"
+      ],
+      "summary": "Multi-line text input component with default and error variants.",
+      "apiUrl": "api/v1/modules/Textarea.json",
+      "docsUrl": "docs/Textarea.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-textarea--docs"
+    },
+    {
+      "docName": "Timeline",
+      "category": "primitives",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/primitives/Timeline",
+      "clientBoundary": true,
+      "keywords": [
+        "primitives",
+        "timeline"
+      ],
+      "summary": "Vertical activity timeline with semantic list markup, status markers, custom icons, timestamps, descriptions, and trailing actions.",
+      "apiUrl": "api/v1/modules/Timeline.json",
+      "docsUrl": "docs/Timeline.md",
+      "storybookUrl": "storybook/?path=/docs/primitives-timeline--docs"
+    },
+    {
+      "docName": "Accordion",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/Accordion",
+      "clientBoundary": true,
+      "keywords": [
+        "accordion",
+        "components"
+      ],
+      "summary": "Collapsible content panels with single or multiple expansion modes and a rotating chevron indicator.",
+      "apiUrl": "api/v1/modules/Accordion.json",
+      "docsUrl": "docs/Accordion.md",
+      "storybookUrl": "storybook/?path=/docs/components-accordion--docs"
+    },
+    {
+      "docName": "AspectRatio",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/AspectRatio",
+      "clientBoundary": true,
+      "keywords": [
+        "aspect",
+        "components",
+        "ratio"
+      ],
+      "summary": "Layout component that constrains children to a fixed width-to-height ratio.",
+      "apiUrl": "api/v1/modules/AspectRatio.json",
+      "docsUrl": "docs/AspectRatio.md",
+      "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs"
+    },
+    {
+      "docName": "Calendar",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/Calendar",
+      "clientBoundary": true,
+      "keywords": [
+        "calendar",
+        "components"
+      ],
+      "summary": "Accessible month calendar for single date selection with min/max bounds, weekend disabling, and controlled month navigation.",
+      "apiUrl": "api/v1/modules/Calendar.json",
+      "docsUrl": "docs/Calendar.md",
+      "storybookUrl": "storybook/?path=/docs/components-date-and-command--docs"
+    },
+    {
+      "docName": "Collapsible",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/Collapsible",
+      "clientBoundary": true,
+      "keywords": [
+        "collapsible",
+        "components"
+      ],
+      "summary": "Accessible collapsible content region with trigger and animated content helpers.",
+      "apiUrl": "api/v1/modules/Collapsible.json",
+      "docsUrl": "docs/Collapsible.md",
+      "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs"
+    },
+    {
+      "docName": "Combobox",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/Combobox",
+      "clientBoundary": true,
+      "keywords": [
+        "combobox",
+        "components"
+      ],
+      "summary": "Searchable combobox with filtering, keyboard navigation, descriptions, disabled options, and optional clear action.",
+      "apiUrl": "api/v1/modules/Combobox.json",
+      "docsUrl": "docs/Combobox.md",
+      "storybookUrl": "storybook/?path=/docs/components-date-and-command--docs"
+    },
+    {
+      "docName": "CommandPalette",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/CommandPalette",
+      "clientBoundary": true,
+      "keywords": [
+        "command",
+        "components",
+        "palette"
+      ],
+      "summary": "Accessible command palette dialog with search filtering, grouping, keyboard navigation, and disabled items.",
+      "apiUrl": "api/v1/modules/CommandPalette.json",
+      "docsUrl": "docs/CommandPalette.md",
+      "storybookUrl": "storybook/?path=/docs/components-date-and-command--docs"
+    },
+    {
+      "docName": "ConfirmDialog",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/ConfirmDialog",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "confirm",
+        "dialog"
+      ],
+      "summary": "Accessible confirmation dialog built on Dialog with async confirmation, busy state, error handling, cancel support, and default or destructive styling.",
+      "apiUrl": "api/v1/modules/ConfirmDialog.json",
+      "docsUrl": "docs/ConfirmDialog.md",
+      "storybookUrl": "storybook/?path=/docs/components-confirmdialog--docs"
+    },
+    {
+      "docName": "DatePicker",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/DatePicker",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "date",
+        "picker"
+      ],
+      "summary": "Popover date picker combining Calendar with a formatted trigger, optional label, and clear action.",
+      "apiUrl": "api/v1/modules/DatePicker.json",
+      "docsUrl": "docs/DatePicker.md",
+      "storybookUrl": "storybook/?path=/docs/components-date-and-command--docs"
+    },
+    {
+      "docName": "Dialog",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/Dialog",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "dialog"
+      ],
+      "summary": "Accessible modal dialog with overlay, portal, header/footer helpers, title, description, and close controls.",
+      "apiUrl": "api/v1/modules/Dialog.json",
+      "docsUrl": "docs/Dialog.md",
+      "storybookUrl": "storybook/?path=/docs/components-dialog--docs"
+    },
+    {
+      "docName": "DropdownMenu",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/DropdownMenu",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "dropdown",
+        "menu"
+      ],
+      "summary": "Accessible dropdown menu with groups, labels, shortcuts, checkbox and radio items, submenus, and portals.",
+      "apiUrl": "api/v1/modules/DropdownMenu.json",
+      "docsUrl": "docs/DropdownMenu.md",
+      "storybookUrl": "storybook/?path=/docs/components-dropdown-menu--docs"
+    },
+    {
+      "docName": "HoverCard",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/HoverCard",
+      "clientBoundary": true,
+      "keywords": [
+        "card",
+        "components",
+        "hover"
+      ],
+      "summary": "Accessible hover and focus card with portal content and configurable alignment.",
+      "apiUrl": "api/v1/modules/HoverCard.json",
+      "docsUrl": "docs/HoverCard.md",
+      "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs"
+    },
+    {
+      "docName": "LayerFrame",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/LayerFrame",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "frame",
+        "layer"
+      ],
+      "summary": "Component-scoped layered container with centered Previous, Drawer, and Next controls in its top bar. Compatible with PanelFrame via the `panel` prop. Layer children are absolutely positioned and overlap, so the frame or stack needs an explicit height (for example via `className=\"h-64\"`).",
+      "apiUrl": "api/v1/modules/LayerFrame.json",
+      "docsUrl": "docs/LayerFrame.md",
+      "storybookUrl": "storybook/?path=/docs/components-layerframe--docs"
+    },
+    {
+      "docName": "NavigationMenu",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/NavigationMenu",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "menu",
+        "navigation"
+      ],
+      "summary": "Responsive navigation menu with flyout content, shared trigger styling, viewport, and indicator helpers.",
+      "apiUrl": "api/v1/modules/NavigationMenu.json",
+      "docsUrl": "docs/NavigationMenu.md",
+      "storybookUrl": "storybook/?path=/docs/components-navigation-menu--docs"
+    },
+    {
+      "docName": "PanelDock",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/PanelDock",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "dock",
+        "panel"
+      ],
+      "summary": "Shared dock provider and floating footer tray that collects restore triggers for minimized or closed panels and groups status buckets of 2+ items into expandable drawers.",
+      "apiUrl": "api/v1/modules/PanelDock.json",
+      "docsUrl": "docs/PanelDock.md",
+      "storybookUrl": "storybook/?path=/docs/components-paneldock--docs"
+    },
+    {
+      "docName": "PanelFrame",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/PanelFrame",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "frame",
+        "panel"
+      ],
+      "summary": "Composable panel chrome wrapper adding opt-in floatable, left/right fixed, maximizable, minimizable, and closeable controls via code flags, with sync/async event callbacks and built-in Toast error notifications.",
+      "apiUrl": "api/v1/modules/PanelFrame.json",
+      "docsUrl": "docs/PanelFrame.md",
+      "storybookUrl": "storybook/?path=/docs/components-panelframe--docs"
+    },
+    {
+      "docName": "PanelWorkspace",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/PanelWorkspace",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "panel",
+        "workspace"
+      ],
+      "summary": "Declarative multi-slot workspace layout engine composing SplitPane, PanelFrame, tabbed slots, drag-and-drop reparenting, floating panels, undo/redo, presets, keyboard window management, and optional CommandPalette integration.",
+      "apiUrl": "api/v1/modules/PanelWorkspace.json",
+      "docsUrl": "docs/PanelWorkspace.md",
+      "storybookUrl": "storybook/?path=/docs/components-panelworkspace--docs"
+    },
+    {
+      "docName": "Popover",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/Popover",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "popover"
+      ],
+      "summary": "Accessible anchored popover with portal content, trigger, anchor, and close helpers.",
+      "apiUrl": "api/v1/modules/Popover.json",
+      "docsUrl": "docs/Popover.md",
+      "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs"
+    },
+    {
+      "docName": "ScrollArea",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/ScrollArea",
+      "clientBoundary": true,
+      "keywords": [
+        "area",
+        "components",
+        "scroll"
+      ],
+      "summary": "Custom scroll container with styled vertical, horizontal, or bidirectional Radix scrollbars.",
+      "apiUrl": "api/v1/modules/ScrollArea.json",
+      "docsUrl": "docs/ScrollArea.md",
+      "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs"
+    },
+    {
+      "docName": "Sheet",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/Sheet",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "sheet"
+      ],
+      "summary": "Accessible drawer/sheet built on Radix Dialog with top, bottom, left, and right sides, header, footer, and close controls.",
+      "apiUrl": "api/v1/modules/Sheet.json",
+      "docsUrl": "docs/Sheet.md",
+      "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs"
+    },
+    {
+      "docName": "SplitPane",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/SplitPane",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "pane",
+        "split"
+      ],
+      "summary": "Resizable horizontal or vertical split container with keyboard-accessible `role=\"separator\"` handles, min/max constraints, collapsible panes, RTL-aware drag direction, and Escape gesture cancel.",
+      "apiUrl": "api/v1/modules/SplitPane.json",
+      "docsUrl": "docs/SplitPane.md",
+      "storybookUrl": "storybook/?path=/docs/components-splitpane--docs"
+    },
+    {
+      "docName": "Tabs",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/Tabs",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "tabs"
+      ],
+      "summary": "Accessible tabs with keyboard navigation, disabled triggers, and animated content panels.",
+      "apiUrl": "api/v1/modules/Tabs.json",
+      "docsUrl": "docs/Tabs.md",
+      "storybookUrl": "storybook/?path=/docs/components-tabs--docs"
+    },
+    {
+      "docName": "Toast",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/Toast",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "toast"
+      ],
+      "summary": "Notification toast system with provider, viewport, titles, descriptions, actions, close controls, and variants.",
+      "apiUrl": "api/v1/modules/Toast.json",
+      "docsUrl": "docs/Toast.md",
+      "storybookUrl": "storybook/?path=/docs/components-toast--docs"
+    },
+    {
+      "docName": "ToggleGroup",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/ToggleGroup",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "group",
+        "toggle"
+      ],
+      "summary": "Accessible single or multiple toggle group with variant and size-aware toggle items.",
+      "apiUrl": "api/v1/modules/ToggleGroup.json",
+      "docsUrl": "docs/ToggleGroup.md",
+      "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs"
+    },
+    {
+      "docName": "Tooltip",
+      "category": "components",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/components/Tooltip",
+      "clientBoundary": true,
+      "keywords": [
+        "components",
+        "tooltip"
+      ],
+      "summary": "Accessible hover and focus tooltip with configurable placement and animation.",
+      "apiUrl": "api/v1/modules/Tooltip.json",
+      "docsUrl": "docs/Tooltip.md",
+      "storybookUrl": "storybook/?path=/docs/components-tooltip--docs"
+    },
+    {
+      "docName": "AppShell",
+      "category": "layouts",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/layouts/AppShell",
+      "clientBoundary": true,
+      "keywords": [
+        "app",
+        "layouts",
+        "shell"
+      ],
+      "summary": "Authenticated application shell providing skip-to-content navigation, semantic landmarks (`header`, `main`, `aside`), collapsible sidebar slot, optional inspector rail, and optional footer/dock slot.",
+      "apiUrl": "api/v1/modules/AppShell.json",
+      "docsUrl": "docs/AppShell.md",
+      "storybookUrl": "storybook/?path=/docs/layouts-appshell--docs"
+    },
+    {
+      "docName": "BlogGridSection",
+      "category": "layouts",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/layouts/BlogGridSection",
+      "clientBoundary": true,
+      "keywords": [
+        "blog",
+        "grid",
+        "layouts",
+        "section"
+      ],
+      "summary": "Blog post grid with default card rendering or a custom renderer.",
+      "apiUrl": "api/v1/modules/BlogGridSection.json",
+      "docsUrl": "docs/BlogGridSection.md",
+      "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs"
+    },
+    {
+      "docName": "CardGridSection",
+      "category": "layouts",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/layouts/CardGridSection",
+      "clientBoundary": true,
+      "keywords": [
+        "card",
+        "grid",
+        "layouts",
+        "section"
+      ],
+      "summary": "Section wrapper with a heading, subtitle, and responsive card grid.",
+      "apiUrl": "api/v1/modules/CardGridSection.json",
+      "docsUrl": "docs/CardGridSection.md",
+      "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs"
+    },
+    {
+      "docName": "CTASection",
+      "category": "layouts",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/layouts/CTASection",
+      "clientBoundary": true,
+      "keywords": [
+        "ctasection",
+        "layouts"
+      ],
+      "summary": "Call-to-action banner with default, outline, dark, and gradient variants.",
+      "apiUrl": "api/v1/modules/CTASection.json",
+      "docsUrl": "docs/CTASection.md",
+      "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs"
+    },
+    {
+      "docName": "FeatureSection",
+      "category": "layouts",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/layouts/FeatureSection",
+      "clientBoundary": true,
+      "keywords": [
+        "feature",
+        "layouts",
+        "section"
+      ],
+      "summary": "Responsive feature grid with icon, title, and description items.",
+      "apiUrl": "api/v1/modules/FeatureSection.json",
+      "docsUrl": "docs/FeatureSection.md",
+      "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs"
+    },
+    {
+      "docName": "Footer",
+      "category": "layouts",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/layouts/Footer",
+      "clientBoundary": true,
+      "keywords": [
+        "footer",
+        "layouts"
+      ],
+      "summary": "Multi-column page footer with brand content, link columns, social links, and bottom content.",
+      "apiUrl": "api/v1/modules/Footer.json",
+      "docsUrl": "docs/Footer.md",
+      "storybookUrl": "storybook/?path=/docs/layouts-page-chrome--docs"
+    },
+    {
+      "docName": "HeroSection",
+      "category": "layouts",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/layouts/HeroSection",
+      "clientBoundary": true,
+      "keywords": [
+        "hero",
+        "layouts",
+        "section"
+      ],
+      "summary": "Page hero section with heading, subtitle, actions, optional background, height, and alignment options.",
+      "apiUrl": "api/v1/modules/HeroSection.json",
+      "docsUrl": "docs/HeroSection.md",
+      "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs"
+    },
+    {
+      "docName": "Navbar",
+      "category": "layouts",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/layouts/Navbar",
+      "clientBoundary": true,
+      "keywords": [
+        "layouts",
+        "navbar"
+      ],
+      "summary": "Responsive navigation header with sticky behavior, desktop links, actions, mobile menu toggle, and custom renderers.",
+      "apiUrl": "api/v1/modules/Navbar.json",
+      "docsUrl": "docs/Navbar.md",
+      "storybookUrl": "storybook/?path=/docs/layouts-page-chrome--docs"
+    },
+    {
+      "docName": "NotificationCenter",
+      "category": "layouts",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/layouts/NotificationCenter",
+      "clientBoundary": true,
+      "keywords": [
+        "center",
+        "layouts",
+        "notification"
+      ],
+      "summary": "Accessible popover notification center with unread badge, All/Unread tabs, mark-as-read and mark-all-read actions, EmptyState fallback, and sanitized notification links.",
+      "apiUrl": "api/v1/modules/NotificationCenter.json",
+      "docsUrl": "docs/NotificationCenter.md",
+      "storybookUrl": "storybook/?path=/docs/layouts-appshell--docs"
+    },
+    {
+      "docName": "ResponsiveWrapper",
+      "category": "layouts",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/layouts/ResponsiveWrapper",
+      "clientBoundary": true,
+      "keywords": [
+        "layouts",
+        "responsive",
+        "wrapper"
+      ],
+      "summary": "Responsive container with desktop, tablet, and mobile layout modes plus an optional interactive preview toolbar.",
+      "apiUrl": "api/v1/modules/ResponsiveWrapper.json",
+      "docsUrl": "docs/ResponsiveWrapper.md",
+      "storybookUrl": "storybook/?path=/docs/layouts-page-chrome--docs"
+    },
+    {
+      "docName": "Sidebar",
+      "category": "layouts",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/layouts/Sidebar",
+      "clientBoundary": true,
+      "keywords": [
+        "layouts",
+        "sidebar"
+      ],
+      "summary": "Collapsible application navigation sidebar supporting nested groups, active indicators, badges, desktop icon-rail tooltips, persistence, RTL logical positioning, and a mobile Sheet drawer fallback.",
+      "apiUrl": "api/v1/modules/Sidebar.json",
+      "docsUrl": "docs/Sidebar.md",
+      "storybookUrl": "storybook/?path=/docs/layouts-appshell--docs"
+    },
+    {
+      "docName": "StickyHeader",
+      "category": "layouts",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/layouts/StickyHeader",
+      "clientBoundary": true,
+      "keywords": [
+        "header",
+        "layouts",
+        "sticky"
+      ],
+      "summary": "Sticky or inline header with expanded and compact collapsed layouts for brand, navigation, breadcrumbs, and actions.",
+      "apiUrl": "api/v1/modules/StickyHeader.json",
+      "docsUrl": "docs/StickyHeader.md",
+      "storybookUrl": "storybook/?path=/docs/layouts-page-chrome--docs"
+    },
+    {
+      "docName": "TestimonialSection",
+      "category": "layouts",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/layouts/TestimonialSection",
+      "clientBoundary": true,
+      "keywords": [
+        "layouts",
+        "section",
+        "testimonial"
+      ],
+      "summary": "Testimonial grid with quotes, authors, roles, and optional avatars.",
+      "apiUrl": "api/v1/modules/TestimonialSection.json",
+      "docsUrl": "docs/TestimonialSection.md",
+      "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs"
+    },
+    {
+      "docName": "WorkspaceSwitcher",
+      "category": "layouts",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/layouts/WorkspaceSwitcher",
+      "clientBoundary": true,
+      "keywords": [
+        "layouts",
+        "switcher",
+        "workspace"
+      ],
+      "summary": "Accessible workspace/organization switcher built on `Popover` with sanitized avatars, role badges, quick search filtering, and a create-workspace action.",
+      "apiUrl": "api/v1/modules/WorkspaceSwitcher.json",
+      "docsUrl": "docs/WorkspaceSwitcher.md",
+      "storybookUrl": "storybook/?path=/docs/layouts-appshell--docs"
+    },
+    {
+      "docName": "BeverageHeroFeature",
+      "category": "features",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/features/BeverageHeroFeature",
+      "clientBoundary": true,
+      "keywords": [
+        "beverage",
+        "feature",
+        "features",
+        "hero"
+      ],
+      "summary": "Beverage hero composition with eyebrow, heading, description, actions, and background variants.",
+      "apiUrl": "api/v1/modules/BeverageHeroFeature.json",
+      "docsUrl": "docs/BeverageHeroFeature.md",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs"
+    },
+    {
+      "docName": "ContactUsFeature",
+      "category": "features",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/features/ContactUsFeature",
+      "clientBoundary": true,
+      "keywords": [
+        "contact",
+        "feature",
+        "features",
+        "us"
+      ],
+      "summary": "Contact section composition combining a section heading, card, and ContactForm.",
+      "apiUrl": "api/v1/modules/ContactUsFeature.json",
+      "docsUrl": "docs/ContactUsFeature.md",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs"
+    },
+    {
+      "docName": "FeatureChip",
+      "category": "features",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/features/FeatureChip",
+      "clientBoundary": true,
+      "keywords": [
+        "chip",
+        "feature",
+        "features"
+      ],
+      "summary": "Button-style filter chip with default and active variants.",
+      "apiUrl": "api/v1/modules/FeatureChip.json",
+      "docsUrl": "docs/FeatureChip.md",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs"
+    },
+    {
+      "docName": "FeatureSectionHeader",
+      "category": "features",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/features/FeatureSectionHeader",
+      "clientBoundary": true,
+      "keywords": [
+        "feature",
+        "features",
+        "header",
+        "section"
+      ],
+      "summary": "Reusable section heading block with subtitle, actions, and alignment options.",
+      "apiUrl": "api/v1/modules/FeatureSectionHeader.json",
+      "docsUrl": "docs/FeatureSectionHeader.md",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs"
+    },
+    {
+      "docName": "HorizontalScroller",
+      "category": "features",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/features/HorizontalScroller",
+      "clientBoundary": true,
+      "keywords": [
+        "features",
+        "horizontal",
+        "scroller"
+      ],
+      "summary": "Horizontal scroll container with track and item primitives and configurable snap behavior.",
+      "apiUrl": "api/v1/modules/HorizontalScroller.json",
+      "docsUrl": "docs/HorizontalScroller.md",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs"
+    },
+    {
+      "docName": "OfferingComparison",
+      "category": "features",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/features/OfferingComparison",
+      "clientBoundary": true,
+      "keywords": [
+        "comparison",
+        "features",
+        "offering"
+      ],
+      "summary": "Composable product offering and pricing comparison cards with a shared display title, group-owned minimum heights, equal-height growing cards without internal scrolling, a recommended outline, and typed link, popup, and state action rows.",
+      "apiUrl": "api/v1/modules/OfferingComparison.json",
+      "docsUrl": "docs/OfferingComparison.md",
+      "storybookUrl": "storybook/?path=/docs/features-offering-comparison--docs"
+    },
+    {
+      "docName": "ProductSideScrollFeature",
+      "category": "features",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/features/ProductSideScrollFeature",
+      "clientBoundary": true,
+      "keywords": [
+        "feature",
+        "features",
+        "product",
+        "scroll",
+        "side"
+      ],
+      "summary": "Product carousel feature with optional category filters, product cards, and view-details callbacks.",
+      "apiUrl": "api/v1/modules/ProductSideScrollFeature.json",
+      "docsUrl": "docs/ProductSideScrollFeature.md",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs"
+    },
+    {
+      "docName": "BillingFormatters",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/BillingFormatters",
+      "clientBoundary": false,
+      "keywords": [
+        "billing",
+        "formatters"
+      ],
+      "summary": "Currency, Stripe minor-unit, billing interval, and billing date formatting helpers shared by billing components.",
+      "apiUrl": "api/v1/modules/BillingFormatters.json",
+      "docsUrl": "docs/BillingFormatters.md",
+      "storybookUrl": "storybook/?path=/docs/billing-billingformatters--docs"
+    },
+    {
+      "docName": "CheckoutSummary",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/CheckoutSummary",
+      "clientBoundary": true,
+      "keywords": [
+        "billing",
+        "checkout",
+        "summary"
+      ],
+      "summary": "Stripe checkout order summary with line items, computed subtotal/discount/tax/total, secure payment notice, and integrated checkout action.",
+      "apiUrl": "api/v1/modules/CheckoutSummary.json",
+      "docsUrl": "docs/CheckoutSummary.md",
+      "storybookUrl": "storybook/?path=/docs/billing-checkoutsummary--docs"
+    },
+    {
+      "docName": "InvoiceList",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/InvoiceList",
+      "clientBoundary": true,
+      "keywords": [
+        "billing",
+        "invoice",
+        "list"
+      ],
+      "summary": "Invoice history table with status badges, formatted currency, loading and empty states, safe hosted/PDF links, and download/view action callbacks.",
+      "apiUrl": "api/v1/modules/InvoiceList.json",
+      "docsUrl": "docs/InvoiceList.md",
+      "storybookUrl": "storybook/?path=/docs/billing-invoicelist--docs"
+    },
+    {
+      "docName": "PaymentMethodCard",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/PaymentMethodCard",
+      "clientBoundary": true,
+      "keywords": [
+        "billing",
+        "card",
+        "method",
+        "payment"
+      ],
+      "summary": "Stripe payment method card with brand recognition, default state, expiry and billing metadata, and set-default, edit, and remove actions.",
+      "apiUrl": "api/v1/modules/PaymentMethodCard.json",
+      "docsUrl": "docs/PaymentMethodCard.md",
+      "storybookUrl": "storybook/?path=/docs/billing-paymentmethodcard--docs"
+    },
+    {
+      "docName": "PaymentStatusAlert",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/PaymentStatusAlert",
+      "clientBoundary": true,
+      "keywords": [
+        "alert",
+        "billing",
+        "payment",
+        "status"
+      ],
+      "summary": "Stripe checkout and payment status alert with semantic tones, icons, optional payment reference, custom actions, and retry handling.",
+      "apiUrl": "api/v1/modules/PaymentStatusAlert.json",
+      "docsUrl": "docs/PaymentStatusAlert.md",
+      "storybookUrl": "storybook/?path=/docs/billing-paymentstatusalert--docs"
+    },
+    {
+      "docName": "PricingPlans",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/PricingPlans",
+      "clientBoundary": true,
+      "keywords": [
+        "billing",
+        "plans",
+        "pricing"
+      ],
+      "summary": "Subscription plan selector with a monthly/annual toggle, optional controlled selection, savings badge, feature lists, and responsive plan cards.",
+      "apiUrl": "api/v1/modules/PricingPlans.json",
+      "docsUrl": "docs/PricingPlans.md",
+      "storybookUrl": "storybook/?path=/docs/billing-pricingplans--docs"
+    },
+    {
+      "docName": "StripeActions",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/StripeActions",
+      "clientBoundary": true,
+      "keywords": [
+        "actions",
+        "billing",
+        "stripe"
+      ],
+      "summary": "Stripe Checkout and Customer Portal action buttons supporting server-created session URLs or async callbacks with loading, sanitized links, and error feedback.",
+      "apiUrl": "api/v1/modules/StripeActions.json",
+      "docsUrl": "docs/StripeActions.md",
+      "storybookUrl": "storybook/?path=/docs/billing-stripeactions--docs"
+    },
+    {
+      "docName": "SubscriptionStatusCard",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/SubscriptionStatusCard",
+      "clientBoundary": true,
+      "keywords": [
+        "billing",
+        "card",
+        "status",
+        "subscription"
+      ],
+      "summary": "Current subscription summary card with Stripe lifecycle statuses, renewal or cancellation messaging, billing period details, seats, and manage/cancel/resume actions.",
+      "apiUrl": "api/v1/modules/SubscriptionStatusCard.json",
+      "docsUrl": "docs/SubscriptionStatusCard.md",
+      "storybookUrl": "storybook/?path=/docs/billing-subscriptionstatuscard--docs"
+    },
+    {
+      "docName": "UsageMeter",
+      "category": "billing",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/billing/UsageMeter",
+      "clientBoundary": true,
+      "keywords": [
+        "billing",
+        "meter",
+        "usage"
+      ],
+      "summary": "Usage metering panel for subscription quotas with warning and overage thresholds, customizable formatting, and accessible progress feedback.",
+      "apiUrl": "api/v1/modules/UsageMeter.json",
+      "docsUrl": "docs/UsageMeter.md",
+      "storybookUrl": "storybook/?path=/docs/billing-usagemeter--docs"
+    },
+    {
+      "docName": "ApiKeysPanel",
+      "category": "auth",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/auth/ApiKeysPanel",
+      "clientBoundary": true,
+      "keywords": [
+        "api",
+        "auth",
+        "keys",
+        "panel"
+      ],
+      "summary": "Composable API keys management panel combining `CopyField`, `DataTable`, `ConfirmDialog`, and `CodeBlock`.",
+      "apiUrl": "api/v1/modules/ApiKeysPanel.json",
+      "docsUrl": "docs/ApiKeysPanel.md",
+      "storybookUrl": "storybook/?path=/docs/auth-overview--docs"
+    },
+    {
+      "docName": "auth.validation",
+      "category": "auth",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/auth/auth.validation",
+      "clientBoundary": false,
+      "keywords": [
+        "auth",
+        "validation"
+      ],
+      "summary": "Lightweight email validator with zero runtime Zod dependency.",
+      "apiUrl": "api/v1/modules/auth.validation.json",
+      "docsUrl": "docs/auth.validation.md",
+      "storybookUrl": "storybook/?path=/docs/auth-overview--docs"
+    },
+    {
+      "docName": "AuthForms",
+      "category": "auth",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/auth/AuthForms",
+      "clientBoundary": true,
+      "keywords": [
+        "auth",
+        "forms"
+      ],
+      "summary": "Accessible sign-in form with `autocomplete=\"email\"` and `\"current-password\"`, built-in client validation, loading state, and `role=\"alert\"` error feedback.",
+      "apiUrl": "api/v1/modules/AuthForms.json",
+      "docsUrl": "docs/AuthForms.md",
+      "storybookUrl": "storybook/?path=/docs/auth-overview--docs"
+    },
+    {
+      "docName": "OAuthButtons",
+      "category": "auth",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/auth/OAuthButtons",
+      "clientBoundary": true,
+      "keywords": [
+        "auth",
+        "buttons",
+        "oauth"
+      ],
+      "summary": "Accessible OAuth/SSO provider button group with loading and error feedback.",
+      "apiUrl": "api/v1/modules/OAuthButtons.json",
+      "docsUrl": "docs/OAuthButtons.md",
+      "storybookUrl": "storybook/?path=/docs/auth-overview--docs"
+    },
+    {
+      "docName": "OnboardingChecklist",
+      "category": "auth",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/auth/OnboardingChecklist",
+      "clientBoundary": true,
+      "keywords": [
+        "auth",
+        "checklist",
+        "onboarding"
+      ],
+      "summary": "Interactive onboarding checklist built on `Progress` with completable tasks, optional task actions, dismiss button, and completion feedback.",
+      "apiUrl": "api/v1/modules/OnboardingChecklist.json",
+      "docsUrl": "docs/OnboardingChecklist.md",
+      "storybookUrl": "storybook/?path=/docs/auth-overview--docs"
+    },
+    {
+      "docName": "OtpInput",
+      "category": "auth",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/auth/OtpInput",
+      "clientBoundary": true,
+      "keywords": [
+        "auth",
+        "input",
+        "otp"
+      ],
+      "summary": "Accessible, paste-friendly, keyboard-navigable one-time passcode (OTP) input with `autoComplete=\"one-time-code\"` and Arrow/Backspace navigation.",
+      "apiUrl": "api/v1/modules/OtpInput.json",
+      "docsUrl": "docs/OtpInput.md",
+      "storybookUrl": "storybook/?path=/docs/auth-overview--docs"
+    },
+    {
+      "docName": "TeamMembersTable",
+      "category": "auth",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/auth/TeamMembersTable",
+      "clientBoundary": true,
+      "keywords": [
+        "auth",
+        "members",
+        "table",
+        "team"
+      ],
+      "summary": "Team members & roles administration table combining `DataTable`, `Avatar`, `Badge`, `InviteMemberDialog`, and destructive removal `ConfirmDialog`.",
+      "apiUrl": "api/v1/modules/TeamMembersTable.json",
+      "docsUrl": "docs/TeamMembersTable.md",
+      "storybookUrl": "storybook/?path=/docs/auth-overview--docs"
+    },
+    {
+      "docName": "ContactForm",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/ContactForm",
+      "clientBoundary": true,
+      "keywords": [
+        "contact",
+        "form",
+        "forms"
+      ],
+      "summary": "Complete contact form with validation, loading state, success and failure messages, and optional reset after submission.",
+      "apiUrl": "api/v1/modules/ContactForm.json",
+      "docsUrl": "docs/ContactForm.md",
+      "storybookUrl": "storybook/?path=/docs/forms-contact-form--docs"
+    },
+    {
+      "docName": "ContactFormTypes",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/form.types",
+      "clientBoundary": false,
+      "keywords": [
+        "contact",
+        "form",
+        "forms",
+        "types"
+      ],
+      "summary": "Shared TypeScript data, error, and field-name types for contact forms.",
+      "apiUrl": "api/v1/modules/ContactFormTypes.json",
+      "docsUrl": "docs/ContactFormTypes.md",
+      "storybookUrl": "storybook/?path=/docs/utilities-form-validation--docs"
+    },
+    {
+      "docName": "ContactFormValidation",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/form.validation",
+      "clientBoundary": false,
+      "keywords": [
+        "contact",
+        "form",
+        "forms",
+        "validation"
+      ],
+      "summary": "Framework-agnostic validation helpers for contact form data and individual fields.",
+      "apiUrl": "api/v1/modules/ContactFormValidation.json",
+      "docsUrl": "docs/ContactFormValidation.md",
+      "storybookUrl": "storybook/?path=/docs/utilities-form-validation--docs"
+    },
+    {
+      "docName": "form.integrations",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/form.integrations",
+      "clientBoundary": true,
+      "keywords": [
+        "form",
+        "forms",
+        "integrations"
+      ],
+      "summary": "Lazy React Hook Form and Zod integration helpers including on-demand schema validation, a resolver factory, and the useFormAdapter hook.",
+      "apiUrl": "api/v1/modules/form.integrations.json",
+      "docsUrl": "docs/form.integrations.md",
+      "storybookUrl": "storybook/?path=/docs/forms-integrations--docs"
+    },
+    {
+      "docName": "FormActions",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/FormActions",
+      "clientBoundary": true,
+      "keywords": [
+        "actions",
+        "form",
+        "forms"
+      ],
+      "summary": "Flexible action row for form buttons and controls.",
+      "apiUrl": "api/v1/modules/FormActions.json",
+      "docsUrl": "docs/FormActions.md",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs"
+    },
+    {
+      "docName": "FormCheckbox",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/FormCheckbox",
+      "clientBoundary": true,
+      "keywords": [
+        "checkbox",
+        "form",
+        "forms"
+      ],
+      "summary": "Accessible checkbox field with label, hint, and error support.",
+      "apiUrl": "api/v1/modules/FormCheckbox.json",
+      "docsUrl": "docs/FormCheckbox.md",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs"
+    },
+    {
+      "docName": "FormDivider",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/FormDivider",
+      "clientBoundary": true,
+      "keywords": [
+        "divider",
+        "form",
+        "forms"
+      ],
+      "summary": "Form divider with optional centered label text.",
+      "apiUrl": "api/v1/modules/FormDivider.json",
+      "docsUrl": "docs/FormDivider.md",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs"
+    },
+    {
+      "docName": "FormError",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/FormError",
+      "clientBoundary": true,
+      "keywords": [
+        "error",
+        "form",
+        "forms"
+      ],
+      "summary": "Form validation error message with alert semantics.",
+      "apiUrl": "api/v1/modules/FormError.json",
+      "docsUrl": "docs/FormError.md",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs"
+    },
+    {
+      "docName": "FormField",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/FormField",
+      "clientBoundary": true,
+      "keywords": [
+        "field",
+        "form",
+        "forms"
+      ],
+      "summary": "Layout wrapper for a label, input, hint, and error message.",
+      "apiUrl": "api/v1/modules/FormField.json",
+      "docsUrl": "docs/FormField.md",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs"
+    },
+    {
+      "docName": "FormHint",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/FormHint",
+      "clientBoundary": true,
+      "keywords": [
+        "form",
+        "forms",
+        "hint"
+      ],
+      "summary": "Helper text associated with a form field.",
+      "apiUrl": "api/v1/modules/FormHint.json",
+      "docsUrl": "docs/FormHint.md",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs"
+    },
+    {
+      "docName": "FormInput",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/FormInput",
+      "clientBoundary": true,
+      "keywords": [
+        "form",
+        "forms",
+        "input"
+      ],
+      "summary": "Styled form input with error state and accessibility attributes.",
+      "apiUrl": "api/v1/modules/FormInput.json",
+      "docsUrl": "docs/FormInput.md",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs"
+    },
+    {
+      "docName": "FormLabel",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/FormLabel",
+      "clientBoundary": true,
+      "keywords": [
+        "form",
+        "forms",
+        "label"
+      ],
+      "summary": "Accessible form label with required indicator support.",
+      "apiUrl": "api/v1/modules/FormLabel.json",
+      "docsUrl": "docs/FormLabel.md",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs"
+    },
+    {
+      "docName": "FormSelect",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/FormSelect",
+      "clientBoundary": true,
+      "keywords": [
+        "form",
+        "forms",
+        "select"
+      ],
+      "summary": "Styled form select with error state and accessibility attributes.",
+      "apiUrl": "api/v1/modules/FormSelect.json",
+      "docsUrl": "docs/FormSelect.md",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs"
+    },
+    {
+      "docName": "FormSpinner",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/FormSpinner",
+      "clientBoundary": true,
+      "keywords": [
+        "form",
+        "forms",
+        "spinner"
+      ],
+      "summary": "Loading spinner used by form submission controls.",
+      "apiUrl": "api/v1/modules/FormSpinner.json",
+      "docsUrl": "docs/FormSpinner.md",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs"
+    },
+    {
+      "docName": "FormSuccessMessage",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/FormSuccessMessage",
+      "clientBoundary": true,
+      "keywords": [
+        "form",
+        "forms",
+        "message",
+        "success"
+      ],
+      "summary": "Success status message with form-friendly styling and live region semantics.",
+      "apiUrl": "api/v1/modules/FormSuccessMessage.json",
+      "docsUrl": "docs/FormSuccessMessage.md",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs"
+    },
+    {
+      "docName": "FormTextarea",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/FormTextarea",
+      "clientBoundary": true,
+      "keywords": [
+        "form",
+        "forms",
+        "textarea"
+      ],
+      "summary": "Styled form textarea with error state and accessibility attributes.",
+      "apiUrl": "api/v1/modules/FormTextarea.json",
+      "docsUrl": "docs/FormTextarea.md",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs"
+    },
+    {
+      "docName": "SubmitButton",
+      "category": "forms",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/forms/SubmitButton",
+      "clientBoundary": true,
+      "keywords": [
+        "button",
+        "forms",
+        "submit"
+      ],
+      "summary": "Submit button with loading and loading-label support built on Button.",
+      "apiUrl": "api/v1/modules/SubmitButton.json",
+      "docsUrl": "docs/SubmitButton.md",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs"
+    },
+    {
+      "docName": "ThemeProvider",
+      "category": "theming",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/theming/ThemeProvider",
+      "clientBoundary": true,
+      "keywords": [
+        "provider",
+        "theme",
+        "theming"
+      ],
+      "summary": "Provides theme, resolved dark mode, high-contrast, and text-direction state through semantic design tokens and Radix DirectionProvider.",
+      "apiUrl": "api/v1/modules/ThemeProvider.json",
+      "docsUrl": "docs/ThemeProvider.md",
+      "storybookUrl": "storybook/?path=/docs/theming-themeprovider--docs"
+    },
+    {
+      "docName": "Icon",
+      "category": "icons",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/icons/Icon",
+      "clientBoundary": true,
+      "keywords": [
+        "icon",
+        "icons"
+      ],
+      "summary": "Accessible Lucide icon wrapper that is decorative by default and becomes a labelled image when a label is supplied.",
+      "apiUrl": "api/v1/modules/Icon.json",
+      "docsUrl": "docs/Icon.md",
+      "storybookUrl": "storybook/?path=/docs/icons-icon--docs"
+    },
+    {
+      "docName": "useDisclosure",
+      "category": "hooks",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/hooks/useDisclosure",
+      "clientBoundary": true,
+      "keywords": [
+        "disclosure",
+        "hooks",
+        "use"
+      ],
+      "summary": "Hook for managing open, close, and toggle disclosure state.",
+      "apiUrl": "api/v1/modules/useDisclosure.json",
+      "docsUrl": "docs/useDisclosure.md",
+      "storybookUrl": "storybook/?path=/docs/hooks-usedisclosure--docs"
+    },
+    {
+      "docName": "useLayerState",
+      "category": "hooks",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/hooks/useLayerState",
+      "clientBoundary": true,
+      "keywords": [
+        "hooks",
+        "layer",
+        "state",
+        "use"
+      ],
+      "summary": "useLayerState is exported from the hooks category.",
+      "apiUrl": "api/v1/modules/useLayerState.json",
+      "docsUrl": "docs/useLayerState.md",
+      "storybookUrl": "storybook/?path=/docs/components-layerframe--docs"
+    },
+    {
+      "docName": "useMediaQuery",
+      "category": "hooks",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/hooks/useMediaQuery",
+      "clientBoundary": true,
+      "keywords": [
+        "hooks",
+        "media",
+        "query",
+        "use"
+      ],
+      "summary": "Hook for subscribing to a CSS media query and returning whether it matches.",
+      "apiUrl": "api/v1/modules/useMediaQuery.json",
+      "docsUrl": "docs/useMediaQuery.md",
+      "storybookUrl": "storybook/?path=/docs/hooks-usemediaquery--docs"
+    },
+    {
+      "docName": "usePanelState",
+      "category": "hooks",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/hooks/usePanelState",
+      "clientBoundary": true,
+      "keywords": [
+        "hooks",
+        "panel",
+        "state",
+        "use"
+      ],
+      "summary": "Hook for managing floatable, left/right fixed, maximizable, minimizable, and closeable panel state.",
+      "apiUrl": "api/v1/modules/usePanelState.json",
+      "docsUrl": "docs/usePanelState.md",
+      "storybookUrl": "storybook/?path=/docs/hooks-usepanelstate--docs"
+    },
+    {
+      "docName": "useWorkspaceLayout",
+      "category": "hooks",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/hooks/useWorkspaceLayout",
+      "clientBoundary": true,
+      "keywords": [
+        "hooks",
+        "layout",
+        "use",
+        "workspace"
+      ],
+      "summary": "Manages serializable workspace layout state with persistence, schema migration, named presets, undo/redo history, and CommandPalette action helpers.",
+      "apiUrl": "api/v1/modules/useWorkspaceLayout.json",
+      "docsUrl": "docs/useWorkspaceLayout.md",
+      "storybookUrl": "storybook/?path=/docs/hooks-useworkspacelayout--docs"
+    },
+    {
+      "docName": "cn",
+      "category": "utils",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/utils/cn",
+      "clientBoundary": false,
+      "keywords": [
+        "cn",
+        "utils"
+      ],
+      "summary": "Utility for merging conditional class names with clsx and deduplicating Tailwind utilities with tailwind-merge.",
+      "apiUrl": "api/v1/modules/cn.json",
+      "docsUrl": "docs/cn.md",
+      "storybookUrl": "storybook/?path=/docs/utilities-cn--docs"
+    }
+  ]
+}

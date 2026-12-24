@@ -1,0 +1,152 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "ThemeProvider",
+  "docName": "ThemeProvider",
+  "category": "theming",
+  "status": "stable",
+  "description": "Provides theme, resolved dark mode, high-contrast, and text-direction state through semantic design tokens and Radix DirectionProvider.",
+  "example": "import { Button, Card, ThemeProvider } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ThemeProvider theme=\"dark\" contrast=\"high\" direction=\"rtl\">\n      <Card>\n        <Button>Save changes</Button>\n      </Card>\n    </ThemeProvider>\n  );\n}",
+  "importPath": "@wtasnorg/ui/theming/ThemeProvider",
+  "categoryImportPath": "@wtasnorg/ui/theming",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-background",
+    "--color-foreground"
+  ],
+  "a11y": null,
+  "keywords": [
+    "provider",
+    "theme",
+    "theming"
+  ],
+  "docsUrl": "docs/ThemeProvider.md",
+  "apiUrl": "api/v1/modules/ThemeProvider.json",
+  "storybookUrl": "storybook/?path=/docs/theming-themeprovider--docs",
+  "exports": [
+    {
+      "name": "ThemeProvider",
+      "kind": "component",
+      "description": "Provides semantic theme, contrast, and text-direction state to descendants. Applies `data-theme`, `data-contrast`, and `dir` to its wrapper element and feeds the Radix direction context used by overlay and navigation primitives."
+    },
+    {
+      "name": "useTheme",
+      "kind": "hook",
+      "description": "Returns the active theme, contrast, direction, and update helpers."
+    }
+  ],
+  "types": [
+    {
+      "name": "Contrast",
+      "description": null
+    },
+    {
+      "name": "Direction",
+      "description": null
+    },
+    {
+      "name": "ResolvedTheme",
+      "description": null
+    },
+    {
+      "name": "Theme",
+      "description": null
+    },
+    {
+      "name": "ThemeContextValue",
+      "description": null
+    },
+    {
+      "name": "ThemeProviderProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "ThemeProvider",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "theme",
+          "type": "Theme",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultTheme",
+          "type": "Theme",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onThemeChange",
+          "type": "((theme: Theme) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "contrast",
+          "type": "Contrast",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultContrast",
+          "type": "Contrast",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onContrastChange",
+          "type": "((contrast: Contrast) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "direction",
+          "type": "Direction",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultDirection",
+          "type": "Direction",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onDirectionChange",
+          "type": "((direction: Direction) => void)",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Theming/ThemeProvider",
+  "storyId": "theming-themeprovider--docs",
+  "storyFile": "theming/ThemeProvider.stories.tsx",
+  "markdown": "# ThemeProvider Component\n\n**Status:** Stable\n\nProvides theme, resolved dark mode, high-contrast, and text-direction state through semantic design tokens and Radix DirectionProvider.\n\n## Usage Example\n\n```tsx\nimport { Button, Card, ThemeProvider } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ThemeProvider theme=\"dark\" contrast=\"high\" direction=\"rtl\">\n      <Card>\n        <Button>Save changes</Button>\n      </Card>\n    </ThemeProvider>\n  );\n}\n```\n\n## Props\n\n### `ThemeProvider`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | No | — |\n| `theme` | `Theme` | No | — |\n| `defaultTheme` | `Theme` | No | — |\n| `onThemeChange` | `((theme: Theme) => void)` | No | — |\n| `contrast` | `Contrast` | No | — |\n| `defaultContrast` | `Contrast` | No | — |\n| `onContrastChange` | `((contrast: Contrast) => void)` | No | — |\n| `direction` | `Direction` | No | — |\n| `defaultDirection` | `Direction` | No | — |\n| `onDirectionChange` | `((direction: Direction) => void)` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `useTheme`\n\n_Hook_\n\nReturns the active theme, contrast, direction, and update helpers.\n\n\n## Types\n\n- `Contrast`\n- `Direction`\n- `ResolvedTheme`\n- `Theme`\n- `ThemeContextValue`\n- `ThemeProviderProps`\n"
+}
