@@ -75,15 +75,15 @@ Replace `/absolute/path/to/ui` with your local clone path.
 
 ## Tools
 
-| Tool                  | Description                                                                                                                                                                         |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `search_components`   | Ranked search over names, descriptions, keywords, and `propNames` with optional `category`, `status`, and `limit`.                                                                  |
-| `get_component`       | Full metadata (`importPath`, `clientBoundary`, props, types, exports, example, links).                                                                                              |
-| `list_categories`     | All 11 categories with descriptions and module counts.                                                                                                                              |
-| `get_tokens`          | Design tokens from `globals.css` and Theme Studio presets from `catalog.json`, filtered by `mode` and/or `preset`.                                                                  |
-| `get_recipe`          | Ready-to-paste SaaS composition recipe by `name`.                                                                                                                                   |
-| `validate_imports`    | Linear O(n) check (`maxLength: 200,000`) for all static `@wtasnorg/ui/*` import/re-export forms (incl. `styles.css`), static `zod` imports, and deprecated Button-family JSX props. |
-| `get_migration_guide` | Available codemods and semver-filtered `CHANGELOG.md` highlights (`from`/`to`).                                                                                                     |
+| Tool                  | Description                                                                                                                                                                                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `search_components`   | Ranked search over names, descriptions, keywords, and `propNames` with optional `category`, `status`, and `limit`.                                                                                                                                         |
+| `get_component`       | Full metadata (`importPath`, `clientBoundary`, props, types, exports, example, links).                                                                                                                                                                     |
+| `list_categories`     | All 11 categories with descriptions and module counts.                                                                                                                                                                                                     |
+| `get_tokens`          | Design tokens from `globals.css` and Theme Studio presets from `catalog.json`, filtered by `mode` and/or `preset`.                                                                                                                                         |
+| `get_recipe`          | Ready-to-paste SaaS composition recipe by `name`.                                                                                                                                                                                                          |
+| `validate_imports`    | Lightweight zero-dep heuristic (`maxLength: 200,000`) for static `@wtasnorg/ui/*` import/re-export forms (incl. `package.json` exports), static `zod` imports, and common deprecated Button-family JSX props (use `tsc --noEmit` for full TS/JSX parsing). |
+| `get_migration_guide` | Available codemods and semver-filtered `CHANGELOG.md` highlights (`from`/`to`).                                                                                                                                                                            |
 
 ## Resources
 
