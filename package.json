@@ -276,6 +276,7 @@
         "build:lib": "tsup --config src/packages/ui/tsup.config.ts",
         "build:docs": "node scripts/generate-docs.js",
         "api:serve": "node scripts/serve-docs-api.js",
+        "mcp": "node src/packages/mcp/server.js",
         "codemod:button": "node scripts/codemod-button-props.js",
         "check:stories": "node scripts/check-story-coverage.js",
         "build:showcase": "vite build src/apps/showcase --config src/apps/showcase/vite.config.ts",

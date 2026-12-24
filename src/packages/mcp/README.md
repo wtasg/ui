@@ -1,0 +1,91 @@
+# `@wtasnorg/ui` MCP Server (`stdio`)
+
+Zero-dependency Model Context Protocol (MCP) server backed directly by the generated `docs/catalog.json`, `docs/llms.txt`, and `docs/*.md` artifacts.
+
+## Run Locally
+
+```bash
+npm run mcp
+```
+
+Or invoke directly with Node:
+
+```bash
+node src/packages/mcp/server.js
+```
+
+## Client Configuration
+
+Replace `/absolute/path/to/ui` with your local clone path.
+
+### Claude Desktop (`claude_desktop_config.json`)
+
+```json
+{
+    "mcpServers": {
+        "wtasnorg-ui": {
+            "command": "node",
+            "args": ["/absolute/path/to/ui/src/packages/mcp/server.js"]
+        }
+    }
+}
+```
+
+### Cursor (`.cursor/mcp.json`)
+
+```json
+{
+    "mcpServers": {
+        "wtasnorg-ui": {
+            "command": "node",
+            "args": ["/absolute/path/to/ui/src/packages/mcp/server.js"]
+        }
+    }
+}
+```
+
+### VS Code (`.vscode/mcp.json`)
+
+```json
+{
+    "servers": {
+        "wtasnorg-ui": {
+            "type": "stdio",
+            "command": "node",
+            "args": ["/absolute/path/to/ui/src/packages/mcp/server.js"]
+        }
+    }
+}
+```
+
+### Gemini / Antigravity CLI (`mcp_config.json`)
+
+```json
+{
+    "mcpServers": {
+        "wtasnorg-ui": {
+            "command": "node",
+            "args": ["/absolute/path/to/ui/src/packages/mcp/server.js"]
+        }
+    }
+}
+```
+
+## Tools
+
+| Tool                  | Description                                                                            |
+| --------------------- | -------------------------------------------------------------------------------------- |
+| `search_components`   | Ranked keyword search with optional `category`, `status`, and `limit`.                 |
+| `get_component`       | Full metadata (`importPath`, `clientBoundary`, props, types, exports, example, links). |
+| `list_categories`     | All 11 categories with descriptions and module counts.                                 |
+| `get_tokens`          | Design tokens from `globals.css`, optionally filtered by theme `mode`.                 |
+| `get_recipe`          | Ready-to-paste SaaS composition recipe by `name`.                                      |
+| `validate_imports`    | Path-aware `@wtasnorg/ui/*` import check + static `zod` warning.                       |
+| `get_migration_guide` | Available codemods and recent `CHANGELOG.md` highlights.                               |
+
+## Resources
+
+- `ui://catalog` — full `docs/catalog.json`
+- `ui://llms.txt` — concise agent index
+- `ui://tokens` — theme tokens JSON
+- `ui://docs/{name}` — module Markdown reference
