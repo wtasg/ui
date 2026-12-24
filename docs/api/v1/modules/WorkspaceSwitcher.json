@@ -43,7 +43,7 @@
     "--color-surface",
     "--color-surface-muted"
   ],
-  "a11y": null,
+  "a11y": "Uses sr-only prefix with visible workspace name (WCAG 2.5.3 label-content-name-mismatch safe) and aria-hidden avatar initials.",
   "keywords": [
     "layouts",
     "switcher",

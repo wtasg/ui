@@ -723,6 +723,8 @@ const buttonUrl = new URL(api.modules[0].apiUrl, api.baseUrl);
 
 If you need public dynamic `?q=` filtering, wrap `searchDocsIndex()` from `scripts/lib/docs-api.js` inside a Cloudflare Worker or Vercel Edge route backed by `search-index.json`.
 
+For local AI editor integration (Claude Desktop, Cursor, VS Code, Gemini/Antigravity CLI), see the repo-local zero-dependency MCP server in [`src/packages/mcp/README.md`](./src/packages/mcp/README.md) (`npm run mcp`).
+
 ## Contributing and releases
 
 All checks and releases run locally; no GitHub Actions workflows are used. See

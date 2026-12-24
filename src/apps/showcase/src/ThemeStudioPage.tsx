@@ -1,4 +1,5 @@
 import * as React from "react";
+import presetsJson from "../../../packages/ui/src/theming/presets.json";
 import {
     Alert,
     AlertDescription,
@@ -36,56 +37,7 @@ interface TokenConfig {
     fontScale: number;
 }
 
-const PRESETS: TokenConfig[] = [
-    {
-        name: "Ocean",
-        primary: "#2563eb",
-        primaryHover: "#1d4ed8",
-        accent: "#c026d3",
-        background: "#ffffff",
-        foreground: "#171717",
-        surface: "#ffffff",
-        border: "#e5e5e5",
-        radiusPx: 8,
-        fontScale: 100,
-    },
-    {
-        name: "Emerald",
-        primary: "#059669",
-        primaryHover: "#047857",
-        accent: "#0284c7",
-        background: "#f8fafc",
-        foreground: "#0f172a",
-        surface: "#ffffff",
-        border: "#e2e8f0",
-        radiusPx: 10,
-        fontScale: 100,
-    },
-    {
-        name: "Violet",
-        primary: "#7c3aed",
-        primaryHover: "#6d28d9",
-        accent: "#db2777",
-        background: "#faf5ff",
-        foreground: "#1e1b4b",
-        surface: "#ffffff",
-        border: "#e9d5ff",
-        radiusPx: 12,
-        fontScale: 100,
-    },
-    {
-        name: "Amber",
-        primary: "#b45309",
-        primaryHover: "#92400e",
-        accent: "#0f766e",
-        background: "#fffbeb",
-        foreground: "#1c1917",
-        surface: "#ffffff",
-        border: "#fde68a",
-        radiusPx: 6,
-        fontScale: 100,
-    },
-];
+const PRESETS: TokenConfig[] = presetsJson as TokenConfig[];
 
 function hexToRgb(hex: string): [number, number, number] | null {
     const clean = hex.trim().replace(/^#/, "");

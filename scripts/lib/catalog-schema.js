@@ -177,6 +177,38 @@ export function buildCatalogSchema() {
                     palette: { type: "object" },
                     shadows: { type: "object" },
                     animations: { type: "object" },
+                    presets: {
+                        type: "array",
+                        items: { $ref: "#/$defs/themePreset" },
+                    },
+                },
+            },
+            themePreset: {
+                type: "object",
+                additionalProperties: false,
+                required: [
+                    "name",
+                    "primary",
+                    "primaryHover",
+                    "accent",
+                    "background",
+                    "foreground",
+                    "surface",
+                    "border",
+                    "radiusPx",
+                    "fontScale",
+                ],
+                properties: {
+                    name: { type: "string", minLength: 1 },
+                    primary: { type: "string", pattern: "^#[0-9a-fA-F]{6}$" },
+                    primaryHover: { type: "string", pattern: "^#[0-9a-fA-F]{6}$" },
+                    accent: { type: "string", pattern: "^#[0-9a-fA-F]{6}$" },
+                    background: { type: "string", pattern: "^#[0-9a-fA-F]{6}$" },
+                    foreground: { type: "string", pattern: "^#[0-9a-fA-F]{6}$" },
+                    surface: { type: "string", pattern: "^#[0-9a-fA-F]{6}$" },
+                    border: { type: "string", pattern: "^#[0-9a-fA-F]{6}$" },
+                    radiusPx: { type: "number", minimum: 0 },
+                    fontScale: { type: "number", minimum: 50 },
                 },
             },
             recipe: {
@@ -290,6 +322,60 @@ export function validateCatalog(catalog) {
         }
         if (mod.storybookUrl !== null && !isSafeRelativePath(mod.storybookUrl)) {
             errors.push(`${mod.docName}: unsafe storybookUrl "${String(mod.storybookUrl)}"`);
+        }
+    }
+
+    const ALLOWED_PRESET_KEYS = new Set([
+        "name",
+        "primary",
+        "primaryHover",
+        "accent",
+        "background",
+        "foreground",
+        "surface",
+        "border",
+        "radiusPx",
+        "fontScale",
+    ]);
+    const presetNames = new Set();
+    for (const preset of catalog.tokens?.presets ?? []) {
+        if (
+            !preset ||
+            typeof preset !== "object" ||
+            typeof preset.name !== "string" ||
+            !preset.name
+        ) {
+            errors.push("tokens.presets entry must have a non-empty string name");
+            continue;
+        }
+        for (const key of Object.keys(preset)) {
+            if (!ALLOWED_PRESET_KEYS.has(key)) {
+                errors.push(`preset "${preset.name}": unexpected property "${key}"`);
+            }
+        }
+        const normalizedName = preset.name.toLowerCase();
+        if (presetNames.has(normalizedName)) {
+            errors.push(`duplicate theme preset name: ${preset.name}`);
+        }
+        presetNames.add(normalizedName);
+        for (const colorKey of [
+            "primary",
+            "primaryHover",
+            "accent",
+            "background",
+            "foreground",
+            "surface",
+            "border",
+        ]) {
+            if (!/^#[0-9a-fA-F]{6}$/.test(String(preset[colorKey] ?? ""))) {
+                errors.push(`preset "${preset.name}": invalid hex color for ${colorKey}`);
+            }
+        }
+        if (typeof preset.radiusPx !== "number" || preset.radiusPx < 0) {
+            errors.push(`preset "${preset.name}": radiusPx must be a non-negative number`);
+        }
+        if (typeof preset.fontScale !== "number" || preset.fontScale < 50) {
+            errors.push(`preset "${preset.name}": fontScale must be a number >= 50`);
         }
     }
 

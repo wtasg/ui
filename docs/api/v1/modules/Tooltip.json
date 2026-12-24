@@ -37,7 +37,7 @@
     "--color-surface",
     "--shadow-medium"
   ],
-  "a11y": null,
+  "a11y": "Opens on hover and keyboard focus, dismisses on Escape, and exposes tooltip role linked via aria-describedby.",
   "keywords": [
     "components",
     "tooltip"

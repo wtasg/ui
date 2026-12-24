@@ -38,7 +38,7 @@
     "--color-surface",
     "--shadow-heavy"
   ],
-  "a11y": null,
+  "a11y": "Modal command dialog with focus management, keyboard filtering, and Escape dismissal.",
   "keywords": [
     "command",
     "components",

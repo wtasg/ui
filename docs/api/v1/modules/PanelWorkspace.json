@@ -37,7 +37,7 @@
     "--color-primary-700",
     "--shadow-subtle"
   ],
-  "a11y": null,
+  "a11y": "Toolbar controls, keyboard-accessible command palette, and labeled regions.",
   "keywords": [
     "components",
     "panel",

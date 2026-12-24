@@ -13,6 +13,10 @@
         "alert",
         "primitives"
       ],
+      "propNames": [
+        "panel",
+        "variant"
+      ],
       "summary": "Inline semantic alert with info, success, warning, and destructive variants plus title and description helpers.",
       "apiUrl": "api/v1/modules/Alert.json",
       "docsUrl": "docs/Alert.md",
@@ -27,6 +31,12 @@
       "keywords": [
         "avatar",
         "primitives"
+      ],
+      "propNames": [
+        "alt",
+        "fallback",
+        "size",
+        "src"
       ],
       "summary": "User avatar component with image loading, alt-based initials fallback, and multiple sizes.",
       "apiUrl": "api/v1/modules/Avatar.json",
@@ -43,6 +53,10 @@
         "badge",
         "primitives"
       ],
+      "propNames": [
+        "size",
+        "variant"
+      ],
       "summary": "Compact status label with visual variants and sizes.",
       "apiUrl": "api/v1/modules/Badge.json",
       "docsUrl": "docs/Badge.md",
@@ -57,6 +71,12 @@
       "keywords": [
         "breadcrumbs",
         "primitives"
+      ],
+      "propNames": [
+        "ariaLabel",
+        "items",
+        "maxItems",
+        "separator"
       ],
       "summary": "Accessible breadcrumb navigation supporting links, button actions, current-page semantics, custom separators, and collapsing for long trails.",
       "apiUrl": "api/v1/modules/Breadcrumbs.json",
@@ -73,6 +93,27 @@
         "button",
         "primitives"
       ],
+      "propNames": [
+        "ariaLabel",
+        "asChild",
+        "children",
+        "className",
+        "disabled",
+        "fullWidth",
+        "href",
+        "icon",
+        "leftIcon",
+        "loading",
+        "onClick",
+        "priority",
+        "radius",
+        "rel",
+        "rightIcon",
+        "shape",
+        "size",
+        "target",
+        "variant"
+      ],
       "summary": "Button component for triggering actions or navigating to links, with priorities, shapes, sizes, icons, and loading states.",
       "apiUrl": "api/v1/modules/Button.json",
       "docsUrl": "docs/Button.md",
@@ -88,6 +129,11 @@
         "card",
         "primitives"
       ],
+      "propNames": [
+        "padding",
+        "panel",
+        "variant"
+      ],
       "summary": "Card component for grouping related content with header, title, description, content, and footer sections.",
       "apiUrl": "api/v1/modules/Card.json",
       "docsUrl": "docs/Card.md",
@@ -102,6 +148,16 @@
       "keywords": [
         "checkbox",
         "primitives"
+      ],
+      "propNames": [
+        "asChild",
+        "checked",
+        "className",
+        "defaultChecked",
+        "description",
+        "label",
+        "onCheckedChange",
+        "required"
       ],
       "summary": "Accessible checkbox with checked, indeterminate, disabled, and form states plus optional label and description.",
       "apiUrl": "api/v1/modules/Checkbox.json",
@@ -119,6 +175,19 @@
         "code",
         "primitives"
       ],
+      "propNames": [
+        "code",
+        "copiedLabel",
+        "copyFailedLabel",
+        "copyLabel",
+        "copyable",
+        "highlightLines",
+        "label",
+        "language",
+        "onCopy",
+        "showLineNumbers",
+        "wrap"
+      ],
       "summary": "Monospaced code block with optional header label and language, line numbers, highlighted lines, wrapping, and accessible copy-to-clipboard feedback.",
       "apiUrl": "api/v1/modules/CodeBlock.json",
       "docsUrl": "docs/CodeBlock.md",
@@ -133,6 +202,10 @@
       "keywords": [
         "container",
         "primitives"
+      ],
+      "propNames": [
+        "panel",
+        "size"
       ],
       "summary": "Responsive centered container with configurable maximum widths and horizontal padding.",
       "apiUrl": "api/v1/modules/Container.json",
@@ -150,6 +223,20 @@
         "field",
         "primitives"
       ],
+      "propNames": [
+        "copiedLabel",
+        "copyFailedLabel",
+        "copyLabel",
+        "description",
+        "disabled",
+        "id",
+        "label",
+        "maskValue",
+        "name",
+        "onCopy",
+        "revealable",
+        "value"
+      ],
       "summary": "Read-only copyable field with clipboard feedback, optional masking and reveal controls, and accessibility labels for API keys, webhook URLs, and connection strings.",
       "apiUrl": "api/v1/modules/CopyField.json",
       "docsUrl": "docs/CopyField.md",
@@ -166,6 +253,37 @@
         "grid",
         "primitives"
       ],
+      "propNames": [
+        "ariaLabel",
+        "bulkActions",
+        "caption",
+        "className",
+        "columns",
+        "data",
+        "defaultSelectedRowIds",
+        "defaultState",
+        "emptyState",
+        "estimateRowHeight",
+        "getRowId",
+        "loading",
+        "loadingLabel",
+        "manual",
+        "onSelectedRowIdsChange",
+        "onStateChange",
+        "rowKey",
+        "searchDebounceMs",
+        "searchPlaceholder",
+        "searchable",
+        "selectable",
+        "selectedRowIds",
+        "showColumnToggle",
+        "showDensityToggle",
+        "showPagination",
+        "state",
+        "totalRows",
+        "viewportHeight",
+        "virtualized"
+      ],
       "summary": "Full-featured, accessible SaaS data grid composing `Table`, `Checkbox`, `Input`, `DropdownMenu`, `Pagination`, and `EmptyState` with filtering, pinned columns, column visibility, row selection + bulk actions, density modes, optional virtualization, and a unified server-side state contract.",
       "apiUrl": "api/v1/modules/DataGrid.json",
       "docsUrl": "docs/DataGrid.md",
@@ -180,6 +298,11 @@
       "keywords": [
         "divider",
         "primitives"
+      ],
+      "propNames": [
+        "decorative",
+        "orientation",
+        "spacing"
       ],
       "summary": "Horizontal or vertical divider with configurable spacing and optional semantic separator semantics.",
       "apiUrl": "api/v1/modules/Divider.json",
@@ -197,6 +320,14 @@
         "primitives",
         "state"
       ],
+      "propNames": [
+        "action",
+        "description",
+        "icon",
+        "secondaryAction",
+        "size",
+        "title"
+      ],
       "summary": "Composable empty-state panel with an optional icon, description, actions, and size variants for empty tables, search results, and onboarding flows.",
       "apiUrl": "api/v1/modules/EmptyState.json",
       "docsUrl": "docs/EmptyState.md",
@@ -213,6 +344,24 @@
         "primitives",
         "upload"
       ],
+      "propNames": [
+        "accept",
+        "buttonLabel",
+        "defaultFiles",
+        "description",
+        "disabled",
+        "files",
+        "hint",
+        "id",
+        "label",
+        "maxFiles",
+        "maxSize",
+        "multiple",
+        "name",
+        "onError",
+        "onFilesChange",
+        "showFileList"
+      ],
       "summary": "Accessible file upload and drag-and-drop dropzone with single or multiple selection, size and count validation, controlled or uncontrolled files, and a removable file list.",
       "apiUrl": "api/v1/modules/FileUpload.json",
       "docsUrl": "docs/FileUpload.md",
@@ -227,6 +376,11 @@
       "keywords": [
         "grid",
         "primitives"
+      ],
+      "propNames": [
+        "cols",
+        "gap",
+        "panel"
       ],
       "summary": "Responsive CSS grid layout with configurable column counts and gaps.",
       "apiUrl": "api/v1/modules/Grid.json",
@@ -243,6 +397,11 @@
         "heading",
         "primitives"
       ],
+      "propNames": [
+        "as",
+        "asChild",
+        "size"
+      ],
       "summary": "Semantic heading component with sizes from extra small to extra large and asChild composition support.",
       "apiUrl": "api/v1/modules/Heading.json",
       "docsUrl": "docs/Heading.md",
@@ -258,6 +417,10 @@
         "input",
         "primitives"
       ],
+      "propNames": [
+        "inputSize",
+        "variant"
+      ],
       "summary": "Text input component with sizes and default/error variants.",
       "apiUrl": "api/v1/modules/Input.json",
       "docsUrl": "docs/Input.md",
@@ -272,6 +435,10 @@
       "keywords": [
         "label",
         "primitives"
+      ],
+      "propNames": [
+        "asChild",
+        "required"
       ],
       "summary": "Accessible form label built on Radix Label with optional required indicator.",
       "apiUrl": "api/v1/modules/Label.json",
@@ -289,6 +456,20 @@
         "primitives",
         "select"
       ],
+      "propNames": [
+        "allowClear",
+        "defaultValue",
+        "disabled",
+        "emptyMessage",
+        "id",
+        "inputLabel",
+        "maxSelected",
+        "name",
+        "onChange",
+        "options",
+        "placeholder",
+        "value"
+      ],
       "summary": "Accessible multi-select combobox with removable tags, filtering, keyboard navigation, controlled or uncontrolled state, disabled options, and selection limits.",
       "apiUrl": "api/v1/modules/MultiSelect.json",
       "docsUrl": "docs/MultiSelect.md",
@@ -305,6 +486,15 @@
         "page",
         "primitives"
       ],
+      "propNames": [
+        "actions",
+        "badge",
+        "breadcrumbs",
+        "description",
+        "metadata",
+        "title",
+        "titleAs"
+      ],
       "summary": "Page-level header composition with breadcrumbs, title, badge, description, metadata, and action slots.",
       "apiUrl": "api/v1/modules/PageHeader.json",
       "docsUrl": "docs/PageHeader.md",
@@ -320,6 +510,15 @@
         "pagination",
         "primitives"
       ],
+      "propNames": [
+        "ariaLabel",
+        "disabled",
+        "onPageChange",
+        "page",
+        "pageCount",
+        "showEdges",
+        "siblingCount"
+      ],
       "summary": "Accessible pagination navigation with first/previous/next/last controls, compact page ranges, ellipsis handling, and current-page semantics.",
       "apiUrl": "api/v1/modules/Pagination.json",
       "docsUrl": "docs/Pagination.md",
@@ -334,6 +533,13 @@
       "keywords": [
         "primitives",
         "progress"
+      ],
+      "propNames": [
+        "asChild",
+        "getValueLabel",
+        "indicatorClassName",
+        "max",
+        "value"
       ],
       "summary": "Accessible determinate or indeterminate progress bar with customizable indicator styling.",
       "apiUrl": "api/v1/modules/Progress.json",
@@ -351,6 +557,23 @@
         "primitives",
         "radio"
       ],
+      "propNames": [
+        "asChild",
+        "checked",
+        "className",
+        "defaultValue",
+        "description",
+        "dir",
+        "disabled",
+        "form",
+        "label",
+        "loop",
+        "name",
+        "onValueChange",
+        "orientation",
+        "required",
+        "value"
+      ],
       "summary": "Mutually exclusive radio group and radio item components with optional labels and descriptions.",
       "apiUrl": "api/v1/modules/RadioGroup.json",
       "docsUrl": "docs/RadioGroup.md",
@@ -365,6 +588,12 @@
       "keywords": [
         "primitives",
         "section"
+      ],
+      "propNames": [
+        "as",
+        "background",
+        "panel",
+        "spacing"
       ],
       "summary": "Page section wrapper with configurable vertical spacing, backgrounds, and semantic elements.",
       "apiUrl": "api/v1/modules/Section.json",
@@ -381,6 +610,41 @@
         "primitives",
         "select"
       ],
+      "propNames": [
+        "align",
+        "alignOffset",
+        "arrowPadding",
+        "asChild",
+        "autoComplete",
+        "avoidCollisions",
+        "children",
+        "collisionBoundary",
+        "collisionPadding",
+        "collisionStrategy",
+        "defaultOpen",
+        "defaultValue",
+        "dir",
+        "disabled",
+        "forceMount",
+        "form",
+        "hideWhenDetached",
+        "name",
+        "onCloseAutoFocus",
+        "onEscapeKeyDown",
+        "onOpenChange",
+        "onPointerDownOutside",
+        "onValueChange",
+        "open",
+        "placeholder",
+        "position",
+        "required",
+        "side",
+        "sideOffset",
+        "sticky",
+        "textValue",
+        "updatePositionStrategy",
+        "value"
+      ],
       "summary": "Accessible custom select built on Radix Select with trigger, portal content, groups, labels, items, and separators.",
       "apiUrl": "api/v1/modules/Select.json",
       "docsUrl": "docs/Select.md",
@@ -395,6 +659,9 @@
       "keywords": [
         "primitives",
         "skeleton"
+      ],
+      "propNames": [
+        "shape"
       ],
       "summary": "Animated loading placeholder with rectangle, circle, and text shapes.",
       "apiUrl": "api/v1/modules/Skeleton.json",
@@ -411,6 +678,28 @@
         "primitives",
         "slider"
       ],
+      "propNames": [
+        "asChild",
+        "className",
+        "defaultValue",
+        "dir",
+        "disabled",
+        "form",
+        "formatValue",
+        "inverted",
+        "max",
+        "min",
+        "minStepsBetweenThumbs",
+        "name",
+        "onValueChange",
+        "onValueCommit",
+        "orientation",
+        "preserveThumbOrder",
+        "showValue",
+        "step",
+        "thumbAlignment",
+        "value"
+      ],
       "summary": "Accessible single-value or range slider with optional value display and custom formatting.",
       "apiUrl": "api/v1/modules/Slider.json",
       "docsUrl": "docs/Slider.md",
@@ -426,6 +715,10 @@
         "primitives",
         "spinner"
       ],
+      "propNames": [
+        "label",
+        "size"
+      ],
       "summary": "Accessible loading spinner with size variants and a screen-reader status label.",
       "apiUrl": "api/v1/modules/Spinner.json",
       "docsUrl": "docs/Spinner.md",
@@ -440,6 +733,14 @@
       "keywords": [
         "primitives",
         "stack"
+      ],
+      "propNames": [
+        "align",
+        "direction",
+        "gap",
+        "justify",
+        "panel",
+        "wrap"
       ],
       "summary": "Flexbox layout primitive for arranging items vertically or horizontally with consistent spacing.",
       "apiUrl": "api/v1/modules/Stack.json",
@@ -457,6 +758,15 @@
         "primitives",
         "stat"
       ],
+      "propNames": [
+        "description",
+        "footer",
+        "icon",
+        "label",
+        "loading",
+        "trend",
+        "value"
+      ],
       "summary": "Compact metric card with label, value, optional icon, description, trend direction and sentiment, loading placeholders, and footer content.",
       "apiUrl": "api/v1/modules/StatCard.json",
       "docsUrl": "docs/StatCard.md",
@@ -471,6 +781,13 @@
       "keywords": [
         "primitives",
         "stepper"
+      ],
+      "propNames": [
+        "ariaLabel",
+        "currentStep",
+        "onStepChange",
+        "orientation",
+        "steps"
       ],
       "summary": "Multi-step progress indicator with automatic complete/current/upcoming states, error states, horizontal or vertical layouts, and optional step navigation.",
       "apiUrl": "api/v1/modules/Stepper.json",
@@ -487,6 +804,16 @@
         "primitives",
         "switch"
       ],
+      "propNames": [
+        "asChild",
+        "checked",
+        "className",
+        "defaultChecked",
+        "description",
+        "label",
+        "onCheckedChange",
+        "required"
+      ],
       "summary": "Accessible on/off switch with optional label, description, and controlled or uncontrolled state.",
       "apiUrl": "api/v1/modules/Switch.json",
       "docsUrl": "docs/Switch.md",
@@ -501,6 +828,21 @@
       "keywords": [
         "primitives",
         "table"
+      ],
+      "propNames": [
+        "caption",
+        "columns",
+        "containerClassName",
+        "data",
+        "defaultSort",
+        "emptyState",
+        "loading",
+        "loadingLabel",
+        "onRowClick",
+        "onSortChange",
+        "rowClassName",
+        "rowKey",
+        "sort"
       ],
       "summary": "Semantic table primitives plus a generic DataTable with typed columns, optional sorting, loading and empty states, and keyboard-accessible row actions.",
       "apiUrl": "api/v1/modules/Table.json",
@@ -517,6 +859,14 @@
         "primitives",
         "text"
       ],
+      "propNames": [
+        "as",
+        "asChild",
+        "color",
+        "leading",
+        "size",
+        "weight"
+      ],
       "summary": "Typography primitive for body copy with semantic elements, sizes, weights, colors, and leading options.",
       "apiUrl": "api/v1/modules/Text.json",
       "docsUrl": "docs/Text.md",
@@ -531,6 +881,9 @@
       "keywords": [
         "primitives",
         "textarea"
+      ],
+      "propNames": [
+        "variant"
       ],
       "summary": "Multi-line text input component with default and error variants.",
       "apiUrl": "api/v1/modules/Textarea.json",
@@ -547,6 +900,10 @@
         "primitives",
         "timeline"
       ],
+      "propNames": [
+        "ariaLabel",
+        "items"
+      ],
       "summary": "Vertical activity timeline with semantic list markup, status markers, custom icons, timestamps, descriptions, and trailing actions.",
       "apiUrl": "api/v1/modules/Timeline.json",
       "docsUrl": "docs/Timeline.md",
@@ -561,6 +918,19 @@
       "keywords": [
         "accordion",
         "components"
+      ],
+      "propNames": [
+        "asChild",
+        "collapsible",
+        "defaultValue",
+        "dir",
+        "disabled",
+        "forceMount",
+        "onValueChange",
+        "orientation",
+        "panel",
+        "type",
+        "value"
       ],
       "summary": "Collapsible content panels with single or multiple expansion modes and a rotating chevron indicator.",
       "apiUrl": "api/v1/modules/Accordion.json",
@@ -578,6 +948,11 @@
         "components",
         "ratio"
       ],
+      "propNames": [
+        "asChild",
+        "panel",
+        "ratio"
+      ],
       "summary": "Layout component that constrains children to a fixed width-to-height ratio.",
       "apiUrl": "api/v1/modules/AspectRatio.json",
       "docsUrl": "docs/AspectRatio.md",
@@ -592,6 +967,19 @@
       "keywords": [
         "calendar",
         "components"
+      ],
+      "propNames": [
+        "defaultMonth",
+        "defaultValue",
+        "disableWeekends",
+        "disabled",
+        "maxDate",
+        "minDate",
+        "month",
+        "onChange",
+        "onMonthChange",
+        "panel",
+        "value"
       ],
       "summary": "Accessible month calendar for single date selection with min/max bounds, weekend disabling, and controlled month navigation.",
       "apiUrl": "api/v1/modules/Calendar.json",
@@ -608,6 +996,14 @@
         "collapsible",
         "components"
       ],
+      "propNames": [
+        "asChild",
+        "defaultOpen",
+        "disabled",
+        "forceMount",
+        "onOpenChange",
+        "open"
+      ],
       "summary": "Accessible collapsible content region with trigger and animated content helpers.",
       "apiUrl": "api/v1/modules/Collapsible.json",
       "docsUrl": "docs/Collapsible.md",
@@ -622,6 +1018,22 @@
       "keywords": [
         "combobox",
         "components"
+      ],
+      "propNames": [
+        "allowClear",
+        "defaultInputValue",
+        "defaultValue",
+        "disabled",
+        "emptyMessage",
+        "id",
+        "inputLabel",
+        "inputValue",
+        "name",
+        "onChange",
+        "onInputChange",
+        "options",
+        "placeholder",
+        "value"
       ],
       "summary": "Searchable combobox with filtering, keyboard navigation, descriptions, disabled options, and optional clear action.",
       "apiUrl": "api/v1/modules/Combobox.json",
@@ -639,6 +1051,21 @@
         "components",
         "palette"
       ],
+      "propNames": [
+        "className",
+        "defaultOpen",
+        "defaultQuery",
+        "description",
+        "emptyMessage",
+        "inputLabel",
+        "items",
+        "onOpenChange",
+        "onQueryChange",
+        "open",
+        "placeholder",
+        "query",
+        "title"
+      ],
       "summary": "Accessible command palette dialog with search filtering, grouping, keyboard navigation, and disabled items.",
       "apiUrl": "api/v1/modules/CommandPalette.json",
       "docsUrl": "docs/CommandPalette.md",
@@ -654,6 +1081,26 @@
         "components",
         "confirm",
         "dialog"
+      ],
+      "propNames": [
+        "cancelLabel",
+        "children",
+        "className",
+        "closeOnConfirm",
+        "confirmLabel",
+        "defaultOpen",
+        "description",
+        "disabled",
+        "errorMessage",
+        "icon",
+        "loading",
+        "onCancel",
+        "onConfirm",
+        "onOpenChange",
+        "open",
+        "title",
+        "trigger",
+        "variant"
       ],
       "summary": "Accessible confirmation dialog built on Dialog with async confirmation, busy state, error handling, cancel support, and default or destructive styling.",
       "apiUrl": "api/v1/modules/ConfirmDialog.json",
@@ -671,6 +1118,19 @@
         "date",
         "picker"
       ],
+      "propNames": [
+        "className",
+        "defaultValue",
+        "disabled",
+        "formatDate",
+        "id",
+        "label",
+        "maxDate",
+        "minDate",
+        "onChange",
+        "placeholder",
+        "value"
+      ],
       "summary": "Popover date picker combining Calendar with a formatted trigger, optional label, and clear action.",
       "apiUrl": "api/v1/modules/DatePicker.json",
       "docsUrl": "docs/DatePicker.md",
@@ -685,6 +1145,23 @@
       "keywords": [
         "components",
         "dialog"
+      ],
+      "propNames": [
+        "asChild",
+        "children",
+        "container",
+        "defaultOpen",
+        "deferPointerDownOutside",
+        "forceMount",
+        "modal",
+        "onCloseAutoFocus",
+        "onEscapeKeyDown",
+        "onFocusOutside",
+        "onInteractOutside",
+        "onOpenAutoFocus",
+        "onOpenChange",
+        "onPointerDownOutside",
+        "open"
       ],
       "summary": "Accessible modal dialog with overlay, portal, header/footer helpers, title, description, and close controls.",
       "apiUrl": "api/v1/modules/Dialog.json",
@@ -702,6 +1179,43 @@
         "dropdown",
         "menu"
       ],
+      "propNames": [
+        "align",
+        "alignOffset",
+        "arrowPadding",
+        "asChild",
+        "avoidCollisions",
+        "checked",
+        "children",
+        "collisionBoundary",
+        "collisionPadding",
+        "collisionStrategy",
+        "container",
+        "defaultOpen",
+        "dir",
+        "disabled",
+        "forceMount",
+        "hideWhenDetached",
+        "inset",
+        "loop",
+        "modal",
+        "onCheckedChange",
+        "onCloseAutoFocus",
+        "onEscapeKeyDown",
+        "onFocusOutside",
+        "onInteractOutside",
+        "onOpenChange",
+        "onPointerDownOutside",
+        "onSelect",
+        "onValueChange",
+        "open",
+        "side",
+        "sideOffset",
+        "sticky",
+        "textValue",
+        "updatePositionStrategy",
+        "value"
+      ],
       "summary": "Accessible dropdown menu with groups, labels, shortcuts, checkbox and radio items, submenus, and portals.",
       "apiUrl": "api/v1/modules/DropdownMenu.json",
       "docsUrl": "docs/DropdownMenu.md",
@@ -717,6 +1231,32 @@
         "card",
         "components",
         "hover"
+      ],
+      "propNames": [
+        "align",
+        "alignOffset",
+        "arrowPadding",
+        "asChild",
+        "avoidCollisions",
+        "children",
+        "closeDelay",
+        "collisionBoundary",
+        "collisionPadding",
+        "collisionStrategy",
+        "defaultOpen",
+        "forceMount",
+        "hideWhenDetached",
+        "onEscapeKeyDown",
+        "onFocusOutside",
+        "onInteractOutside",
+        "onOpenChange",
+        "onPointerDownOutside",
+        "open",
+        "openDelay",
+        "side",
+        "sideOffset",
+        "sticky",
+        "updatePositionStrategy"
       ],
       "summary": "Accessible hover and focus card with portal content and configurable alignment.",
       "apiUrl": "api/v1/modules/HoverCard.json",
@@ -734,6 +1274,29 @@
         "frame",
         "layer"
       ],
+      "propNames": [
+        "activeId",
+        "ariaLabel",
+        "baseZIndex",
+        "callbacks",
+        "children",
+        "className",
+        "defaultActiveId",
+        "defaultDrawerOpen",
+        "drawerOpen",
+        "headerClassName",
+        "inactivePointerEvents",
+        "label",
+        "layerId",
+        "loop",
+        "onActiveIdChange",
+        "onDrawerOpenChange",
+        "panel",
+        "persistenceKey",
+        "showControls",
+        "title",
+        "zIndex"
+      ],
       "summary": "Component-scoped layered container with centered Previous, Drawer, and Next controls in its top bar. Compatible with PanelFrame via the `panel` prop. Layer children are absolutely positioned and overlap, so the frame or stack needs an explicit height (for example via `className=\"h-64\"`).",
       "apiUrl": "api/v1/modules/LayerFrame.json",
       "docsUrl": "docs/LayerFrame.md",
@@ -749,6 +1312,25 @@
         "components",
         "menu",
         "navigation"
+      ],
+      "propNames": [
+        "activationMode",
+        "active",
+        "asChild",
+        "defaultValue",
+        "deferPointerDownOutside",
+        "delayDuration",
+        "dir",
+        "forceMount",
+        "onEscapeKeyDown",
+        "onFocusOutside",
+        "onInteractOutside",
+        "onPointerDownOutside",
+        "onSelect",
+        "onValueChange",
+        "orientation",
+        "skipDelayDuration",
+        "value"
       ],
       "summary": "Responsive navigation menu with flyout content, shared trigger styling, viewport, and indicator helpers.",
       "apiUrl": "api/v1/modules/NavigationMenu.json",
@@ -766,6 +1348,13 @@
         "dock",
         "panel"
       ],
+      "propNames": [
+        "children",
+        "groupThreshold",
+        "showTray",
+        "trayProps",
+        "zIndex"
+      ],
       "summary": "Shared dock provider and floating footer tray that collects restore triggers for minimized or closed panels and groups status buckets of 2+ items into expandable drawers.",
       "apiUrl": "api/v1/modules/PanelDock.json",
       "docsUrl": "docs/PanelDock.md",
@@ -781,6 +1370,41 @@
         "components",
         "frame",
         "panel"
+      ],
+      "propNames": [
+        "bodyClassName",
+        "callbacks",
+        "children",
+        "className",
+        "closeable",
+        "closed",
+        "defaultClosed",
+        "defaultMaximized",
+        "defaultMinimized",
+        "defaultPlacement",
+        "defaultPosition",
+        "defaultSize",
+        "dockWidth",
+        "errorToastTitle",
+        "fixed",
+        "floatable",
+        "frameClassName",
+        "headerCenter",
+        "headerClassName",
+        "maximizable",
+        "maximized",
+        "minimizable",
+        "minimized",
+        "onClosedChange",
+        "onMaximizedChange",
+        "onMinimizedChange",
+        "onPlacementChange",
+        "persistenceKey",
+        "placement",
+        "resizable",
+        "showControls",
+        "title",
+        "zIndex"
       ],
       "summary": "Composable panel chrome wrapper adding opt-in floatable, left/right fixed, maximizable, minimizable, and closeable controls via code flags, with sync/async event callbacks and built-in Toast error notifications.",
       "apiUrl": "api/v1/modules/PanelFrame.json",
@@ -798,6 +1422,24 @@
         "panel",
         "workspace"
       ],
+      "propNames": [
+        "ariaLabel",
+        "className",
+        "defaultLayout",
+        "defaultPresets",
+        "enableCommandPalette",
+        "layout",
+        "maxHistory",
+        "migrate",
+        "onLayoutChange",
+        "panels",
+        "persistenceKey",
+        "presetsPersistenceKey",
+        "schemaVersion",
+        "showDockTray",
+        "showToolbar",
+        "workspace"
+      ],
       "summary": "Declarative multi-slot workspace layout engine composing SplitPane, PanelFrame, tabbed slots, drag-and-drop reparenting, floating panels, undo/redo, presets, keyboard window management, and optional CommandPalette integration.",
       "apiUrl": "api/v1/modules/PanelWorkspace.json",
       "docsUrl": "docs/PanelWorkspace.md",
@@ -812,6 +1454,35 @@
       "keywords": [
         "components",
         "popover"
+      ],
+      "propNames": [
+        "align",
+        "alignOffset",
+        "arrowPadding",
+        "asChild",
+        "avoidCollisions",
+        "children",
+        "collisionBoundary",
+        "collisionPadding",
+        "collisionStrategy",
+        "defaultOpen",
+        "deferPointerDownOutside",
+        "forceMount",
+        "hideWhenDetached",
+        "modal",
+        "onCloseAutoFocus",
+        "onEscapeKeyDown",
+        "onFocusOutside",
+        "onInteractOutside",
+        "onOpenAutoFocus",
+        "onOpenChange",
+        "onPointerDownOutside",
+        "open",
+        "side",
+        "sideOffset",
+        "sticky",
+        "updatePositionStrategy",
+        "virtualRef"
       ],
       "summary": "Accessible anchored popover with portal content, trigger, anchor, and close helpers.",
       "apiUrl": "api/v1/modules/Popover.json",
@@ -829,6 +1500,15 @@
         "components",
         "scroll"
       ],
+      "propNames": [
+        "asChild",
+        "dir",
+        "forceMount",
+        "orientation",
+        "panel",
+        "scrollHideDelay",
+        "type"
+      ],
       "summary": "Custom scroll container with styled vertical, horizontal, or bidirectional Radix scrollbars.",
       "apiUrl": "api/v1/modules/ScrollArea.json",
       "docsUrl": "docs/ScrollArea.md",
@@ -843,6 +1523,24 @@
       "keywords": [
         "components",
         "sheet"
+      ],
+      "propNames": [
+        "asChild",
+        "children",
+        "container",
+        "defaultOpen",
+        "deferPointerDownOutside",
+        "forceMount",
+        "modal",
+        "onCloseAutoFocus",
+        "onEscapeKeyDown",
+        "onFocusOutside",
+        "onInteractOutside",
+        "onOpenAutoFocus",
+        "onOpenChange",
+        "onPointerDownOutside",
+        "open",
+        "side"
       ],
       "summary": "Accessible drawer/sheet built on Radix Dialog with top, bottom, left, and right sides, header, footer, and close controls.",
       "apiUrl": "api/v1/modules/Sheet.json",
@@ -860,6 +1558,25 @@
         "pane",
         "split"
       ],
+      "propNames": [
+        "collapseThreshold",
+        "collapsed",
+        "collapsible",
+        "defaultSize",
+        "defaultSizes",
+        "disabled",
+        "handleAriaLabel",
+        "handleClassName",
+        "id",
+        "keyboardStep",
+        "keyboardStepLarge",
+        "maxSize",
+        "minSize",
+        "onResizeEnd",
+        "onSizesChange",
+        "orientation",
+        "sizes"
+      ],
       "summary": "Resizable horizontal or vertical split container with keyboard-accessible `role=\"separator\"` handles, min/max constraints, collapsible panes, RTL-aware drag direction, and Escape gesture cancel.",
       "apiUrl": "api/v1/modules/SplitPane.json",
       "docsUrl": "docs/SplitPane.md",
@@ -875,6 +1592,18 @@
         "components",
         "tabs"
       ],
+      "propNames": [
+        "activationMode",
+        "asChild",
+        "defaultValue",
+        "dir",
+        "forceMount",
+        "loop",
+        "onValueChange",
+        "orientation",
+        "panel",
+        "value"
+      ],
       "summary": "Accessible tabs with keyboard navigation, disabled triggers, and animated content panels.",
       "apiUrl": "api/v1/modules/Tabs.json",
       "docsUrl": "docs/Tabs.md",
@@ -889,6 +1618,30 @@
       "keywords": [
         "components",
         "toast"
+      ],
+      "propNames": [
+        "altText",
+        "announcerContainer",
+        "asChild",
+        "children",
+        "defaultOpen",
+        "duration",
+        "forceMount",
+        "hotkey",
+        "label",
+        "onEscapeKeyDown",
+        "onOpenChange",
+        "onPause",
+        "onResume",
+        "onSwipeCancel",
+        "onSwipeEnd",
+        "onSwipeMove",
+        "onSwipeStart",
+        "open",
+        "swipeDirection",
+        "swipeThreshold",
+        "type",
+        "variant"
       ],
       "summary": "Notification toast system with provider, viewport, titles, descriptions, actions, close controls, and variants.",
       "apiUrl": "api/v1/modules/Toast.json",
@@ -906,6 +1659,20 @@
         "group",
         "toggle"
       ],
+      "propNames": [
+        "asChild",
+        "defaultValue",
+        "dir",
+        "disabled",
+        "loop",
+        "onValueChange",
+        "orientation",
+        "rovingFocus",
+        "size",
+        "type",
+        "value",
+        "variant"
+      ],
       "summary": "Accessible single or multiple toggle group with variant and size-aware toggle items.",
       "apiUrl": "api/v1/modules/ToggleGroup.json",
       "docsUrl": "docs/ToggleGroup.md",
@@ -920,6 +1687,32 @@
       "keywords": [
         "components",
         "tooltip"
+      ],
+      "propNames": [
+        "align",
+        "alignOffset",
+        "aria-label",
+        "arrowPadding",
+        "asChild",
+        "avoidCollisions",
+        "children",
+        "collisionBoundary",
+        "collisionPadding",
+        "collisionStrategy",
+        "defaultOpen",
+        "delayDuration",
+        "disableHoverableContent",
+        "forceMount",
+        "hideWhenDetached",
+        "onEscapeKeyDown",
+        "onOpenChange",
+        "onPointerDownOutside",
+        "open",
+        "side",
+        "sideOffset",
+        "skipDelayDuration",
+        "sticky",
+        "updatePositionStrategy"
       ],
       "summary": "Accessible hover and focus tooltip with configurable placement and animation.",
       "apiUrl": "api/v1/modules/Tooltip.json",
@@ -936,6 +1729,20 @@
         "app",
         "layouts",
         "shell"
+      ],
+      "propNames": [
+        "children",
+        "className",
+        "commandItems",
+        "commandOpen",
+        "footer",
+        "header",
+        "inspector",
+        "inspectorAriaLabel",
+        "onCommandOpenChange",
+        "onOpenMobileNav",
+        "sidebar",
+        "skipLinkLabel"
       ],
       "summary": "Authenticated application shell providing skip-to-content navigation, semantic landmarks (`header`, `main`, `aside`), collapsible sidebar slot, optional inspector rail, and optional footer/dock slot.",
       "apiUrl": "api/v1/modules/AppShell.json",
@@ -954,6 +1761,13 @@
         "layouts",
         "section"
       ],
+      "propNames": [
+        "heading",
+        "panel",
+        "posts",
+        "renderPost",
+        "subtitle"
+      ],
       "summary": "Blog post grid with default card rendering or a custom renderer.",
       "apiUrl": "api/v1/modules/BlogGridSection.json",
       "docsUrl": "docs/BlogGridSection.md",
@@ -971,6 +1785,13 @@
         "layouts",
         "section"
       ],
+      "propNames": [
+        "columns",
+        "heading",
+        "panel",
+        "spacing",
+        "subtitle"
+      ],
       "summary": "Section wrapper with a heading, subtitle, and responsive card grid.",
       "apiUrl": "api/v1/modules/CardGridSection.json",
       "docsUrl": "docs/CardGridSection.md",
@@ -985,6 +1806,14 @@
       "keywords": [
         "ctasection",
         "layouts"
+      ],
+      "propNames": [
+        "actions",
+        "description",
+        "heading",
+        "panel",
+        "spacing",
+        "variant"
       ],
       "summary": "Call-to-action banner with default, outline, dark, and gradient variants.",
       "apiUrl": "api/v1/modules/CTASection.json",
@@ -1002,6 +1831,14 @@
         "layouts",
         "section"
       ],
+      "propNames": [
+        "columns",
+        "features",
+        "heading",
+        "panel",
+        "spacing",
+        "subtitle"
+      ],
       "summary": "Responsive feature grid with icon, title, and description items.",
       "apiUrl": "api/v1/modules/FeatureSection.json",
       "docsUrl": "docs/FeatureSection.md",
@@ -1016,6 +1853,13 @@
       "keywords": [
         "footer",
         "layouts"
+      ],
+      "propNames": [
+        "bottomContent",
+        "columns",
+        "description",
+        "logo",
+        "socialLinks"
       ],
       "summary": "Multi-column page footer with brand content, link columns, social links, and bottom content.",
       "apiUrl": "api/v1/modules/Footer.json",
@@ -1033,6 +1877,15 @@
         "layouts",
         "section"
       ],
+      "propNames": [
+        "actions",
+        "align",
+        "backgroundElement",
+        "heading",
+        "height",
+        "panel",
+        "subtitle"
+      ],
       "summary": "Page hero section with heading, subtitle, actions, optional background, height, and alignment options.",
       "apiUrl": "api/v1/modules/HeroSection.json",
       "docsUrl": "docs/HeroSection.md",
@@ -1047,6 +1900,13 @@
       "keywords": [
         "layouts",
         "navbar"
+      ],
+      "propNames": [
+        "actions",
+        "items",
+        "logo",
+        "renderNav",
+        "sticky"
       ],
       "summary": "Responsive navigation header with sticky behavior, desktop links, actions, mobile menu toggle, and custom renderers.",
       "apiUrl": "api/v1/modules/Navbar.json",
@@ -1064,6 +1924,14 @@
         "layouts",
         "notification"
       ],
+      "propNames": [
+        "ariaLabel",
+        "className",
+        "emptyTitle",
+        "notifications",
+        "onMarkAllRead",
+        "onMarkAsRead"
+      ],
       "summary": "Accessible popover notification center with unread badge, All/Unread tabs, mark-as-read and mark-all-read actions, EmptyState fallback, and sanitized notification links.",
       "apiUrl": "api/v1/modules/NotificationCenter.json",
       "docsUrl": "docs/NotificationCenter.md",
@@ -1080,6 +1948,17 @@
         "responsive",
         "wrapper"
       ],
+      "propNames": [
+        "children",
+        "containerClassName",
+        "defaultLayoutMode",
+        "layoutMode",
+        "maxWidthOverrides",
+        "onLayoutModeChange",
+        "paddingOverrides",
+        "preview",
+        "previewLabel"
+      ],
       "summary": "Responsive container with desktop, tablet, and mobile layout modes plus an optional interactive preview toolbar.",
       "apiUrl": "api/v1/modules/ResponsiveWrapper.json",
       "docsUrl": "docs/ResponsiveWrapper.md",
@@ -1095,6 +1974,20 @@
         "layouts",
         "sidebar"
       ],
+      "propNames": [
+        "ariaLabel",
+        "className",
+        "collapsed",
+        "defaultCollapsed",
+        "footer",
+        "groups",
+        "header",
+        "mobileOpen",
+        "onCollapsedChange",
+        "onMobileOpenChange",
+        "persistenceKey",
+        "showCollapseToggle"
+      ],
       "summary": "Collapsible application navigation sidebar supporting nested groups, active indicators, badges, desktop icon-rail tooltips, persistence, RTL logical positioning, and a mobile Sheet drawer fallback.",
       "apiUrl": "api/v1/modules/Sidebar.json",
       "docsUrl": "docs/Sidebar.md",
@@ -1109,6 +2002,18 @@
       "keywords": [
         "header",
         "layouts",
+        "sticky"
+      ],
+      "propNames": [
+        "account",
+        "brand",
+        "breadcrumbs",
+        "collapseOnScroll",
+        "collapsed",
+        "collapsedAction",
+        "navigation",
+        "onCollapsedChange",
+        "scrollThreshold",
         "sticky"
       ],
       "summary": "Sticky or inline header with expanded and compact collapsed layouts for brand, navigation, breadcrumbs, and actions.",
@@ -1127,6 +2032,12 @@
         "section",
         "testimonial"
       ],
+      "propNames": [
+        "heading",
+        "panel",
+        "subtitle",
+        "testimonials"
+      ],
       "summary": "Testimonial grid with quotes, authors, roles, and optional avatars.",
       "apiUrl": "api/v1/modules/TestimonialSection.json",
       "docsUrl": "docs/TestimonialSection.md",
@@ -1142,6 +2053,16 @@
         "layouts",
         "switcher",
         "workspace"
+      ],
+      "propNames": [
+        "activeWorkspaceId",
+        "ariaLabel",
+        "className",
+        "createLabel",
+        "onCreateWorkspace",
+        "onSelectWorkspace",
+        "searchPlaceholder",
+        "workspaces"
       ],
       "summary": "Accessible workspace/organization switcher built on `Popover` with sanitized avatars, role badges, quick search filtering, and a create-workspace action.",
       "apiUrl": "api/v1/modules/WorkspaceSwitcher.json",
@@ -1160,6 +2081,17 @@
         "features",
         "hero"
       ],
+      "propNames": [
+        "background",
+        "description",
+        "eyebrow",
+        "heading",
+        "onPrimaryAction",
+        "onSecondaryAction",
+        "panel",
+        "primaryActionLabel",
+        "secondaryActionLabel"
+      ],
       "summary": "Beverage hero composition with eyebrow, heading, description, actions, and background variants.",
       "apiUrl": "api/v1/modules/BeverageHeroFeature.json",
       "docsUrl": "docs/BeverageHeroFeature.md",
@@ -1177,6 +2109,14 @@
         "features",
         "us"
       ],
+      "propNames": [
+        "heading",
+        "onFormSubmit",
+        "onSubmitData",
+        "panel",
+        "submitLabel",
+        "subtitle"
+      ],
       "summary": "Contact section composition combining a section heading, card, and ContactForm.",
       "apiUrl": "api/v1/modules/ContactUsFeature.json",
       "docsUrl": "docs/ContactUsFeature.md",
@@ -1192,6 +2132,9 @@
         "chip",
         "feature",
         "features"
+      ],
+      "propNames": [
+        "variant"
       ],
       "summary": "Button-style filter chip with default and active variants.",
       "apiUrl": "api/v1/modules/FeatureChip.json",
@@ -1210,6 +2153,12 @@
         "header",
         "section"
       ],
+      "propNames": [
+        "actions",
+        "align",
+        "heading",
+        "subtitle"
+      ],
       "summary": "Reusable section heading block with subtitle, actions, and alignment options.",
       "apiUrl": "api/v1/modules/FeatureSectionHeader.json",
       "docsUrl": "docs/FeatureSectionHeader.md",
@@ -1226,6 +2175,9 @@
         "horizontal",
         "scroller"
       ],
+      "propNames": [
+        "snap"
+      ],
       "summary": "Horizontal scroll container with track and item primitives and configurable snap behavior.",
       "apiUrl": "api/v1/modules/HorizontalScroller.json",
       "docsUrl": "docs/HorizontalScroller.md",
@@ -1241,6 +2193,16 @@
         "comparison",
         "features",
         "offering"
+      ],
+      "propNames": [
+        "actions",
+        "headingAs",
+        "height",
+        "recommended",
+        "recommendedLabel",
+        "scrollLabel",
+        "title",
+        "variant"
       ],
       "summary": "Composable product offering and pricing comparison cards with a shared display title, group-owned minimum heights, equal-height growing cards without internal scrolling, a recommended outline, and typed link, popup, and state action rows.",
       "apiUrl": "api/v1/modules/OfferingComparison.json",
@@ -1260,6 +2222,16 @@
         "scroll",
         "side"
       ],
+      "propNames": [
+        "activeCategory",
+        "categories",
+        "heading",
+        "items",
+        "onCategoryChange",
+        "onViewDetails",
+        "panel",
+        "subtitle"
+      ],
       "summary": "Product carousel feature with optional category filters, product cards, and view-details callbacks.",
       "apiUrl": "api/v1/modules/ProductSideScrollFeature.json",
       "docsUrl": "docs/ProductSideScrollFeature.md",
@@ -1275,6 +2247,7 @@
         "billing",
         "formatters"
       ],
+      "propNames": [],
       "summary": "Currency, Stripe minor-unit, billing interval, and billing date formatting helpers shared by billing components.",
       "apiUrl": "api/v1/modules/BillingFormatters.json",
       "docsUrl": "docs/BillingFormatters.md",
@@ -1291,6 +2264,25 @@
         "checkout",
         "summary"
       ],
+      "propNames": [
+        "checkoutLabel",
+        "checkoutUrl",
+        "currency",
+        "disabled",
+        "discount",
+        "errorMessage",
+        "interval",
+        "intervalCount",
+        "lineItems",
+        "loading",
+        "locale",
+        "onCheckout",
+        "onCheckoutError",
+        "planName",
+        "secureNotice",
+        "tax",
+        "title"
+      ],
       "summary": "Stripe checkout order summary with line items, computed subtotal/discount/tax/total, secure payment notice, and integrated checkout action.",
       "apiUrl": "api/v1/modules/CheckoutSummary.json",
       "docsUrl": "docs/CheckoutSummary.md",
@@ -1306,6 +2298,17 @@
         "billing",
         "invoice",
         "list"
+      ],
+      "propNames": [
+        "caption",
+        "currency",
+        "emptyMessage",
+        "invoices",
+        "loading",
+        "loadingLabel",
+        "locale",
+        "onDownload",
+        "onView"
       ],
       "summary": "Invoice history table with status badges, formatted currency, loading and empty states, safe hosted/PDF links, and download/view action callbacks.",
       "apiUrl": "api/v1/modules/InvoiceList.json",
@@ -1324,6 +2327,13 @@
         "method",
         "payment"
       ],
+      "propNames": [
+        "actions",
+        "onEdit",
+        "onRemove",
+        "onSetDefault",
+        "paymentMethod"
+      ],
       "summary": "Stripe payment method card with brand recognition, default state, expiry and billing metadata, and set-default, edit, and remove actions.",
       "apiUrl": "api/v1/modules/PaymentMethodCard.json",
       "docsUrl": "docs/PaymentMethodCard.md",
@@ -1341,6 +2351,15 @@
         "payment",
         "status"
       ],
+      "propNames": [
+        "action",
+        "description",
+        "onRetry",
+        "paymentId",
+        "retryLabel",
+        "status",
+        "title"
+      ],
       "summary": "Stripe checkout and payment status alert with semantic tones, icons, optional payment reference, custom actions, and retry handling.",
       "apiUrl": "api/v1/modules/PaymentStatusAlert.json",
       "docsUrl": "docs/PaymentStatusAlert.md",
@@ -1357,6 +2376,27 @@
         "plans",
         "pricing"
       ],
+      "propNames": [
+        "annualLabel",
+        "ariaLabel",
+        "currency",
+        "defaultInterval",
+        "defaultSelectedPlanId",
+        "description",
+        "interval",
+        "intervalAriaLabel",
+        "locale",
+        "monthlyLabel",
+        "onIntervalChange",
+        "onPlanSelect",
+        "onSelect",
+        "plan",
+        "plans",
+        "selected",
+        "selectedPlanId",
+        "showIntervalToggle",
+        "title"
+      ],
       "summary": "Subscription plan selector with a monthly/annual toggle, optional controlled selection, savings badge, feature lists, and responsive plan cards.",
       "apiUrl": "api/v1/modules/PricingPlans.json",
       "docsUrl": "docs/PricingPlans.md",
@@ -1372,6 +2412,22 @@
         "actions",
         "billing",
         "stripe"
+      ],
+      "propNames": [
+        "ariaLabel",
+        "checkoutUrl",
+        "children",
+        "className",
+        "disabled",
+        "errorMessage",
+        "fullWidth",
+        "loading",
+        "onCheckout",
+        "onError",
+        "onOpenPortal",
+        "portalUrl",
+        "priority",
+        "size"
       ],
       "summary": "Stripe Checkout and Customer Portal action buttons supporting server-created session URLs or async callbacks with loading, sanitized links, and error feedback.",
       "apiUrl": "api/v1/modules/StripeActions.json",
@@ -1390,6 +2446,18 @@
         "status",
         "subscription"
       ],
+      "propNames": [
+        "actions",
+        "cancelLabel",
+        "locale",
+        "manageLabel",
+        "onCancel",
+        "onManage",
+        "onResume",
+        "resumeLabel",
+        "subscription",
+        "title"
+      ],
       "summary": "Current subscription summary card with Stripe lifecycle statuses, renewal or cancellation messaging, billing period details, seats, and manage/cancel/resume actions.",
       "apiUrl": "api/v1/modules/SubscriptionStatusCard.json",
       "docsUrl": "docs/SubscriptionStatusCard.md",
@@ -1405,6 +2473,18 @@
         "billing",
         "meter",
         "usage"
+      ],
+      "propNames": [
+        "ariaLabel",
+        "description",
+        "formatValue",
+        "label",
+        "limit",
+        "locale",
+        "showPercentage",
+        "unit",
+        "used",
+        "warningThreshold"
       ],
       "summary": "Usage metering panel for subscription quotas with warning and overage thresholds, customizable formatting, and accessible progress feedback.",
       "apiUrl": "api/v1/modules/UsageMeter.json",
@@ -1423,6 +2503,15 @@
         "keys",
         "panel"
       ],
+      "propNames": [
+        "className",
+        "exampleCode",
+        "keys",
+        "newlyCreatedSecret",
+        "onCreateKey",
+        "onRevokeKey",
+        "onRotateKey"
+      ],
       "summary": "Composable API keys management panel combining `CopyField`, `DataTable`, `ConfirmDialog`, and `CodeBlock`.",
       "apiUrl": "api/v1/modules/ApiKeysPanel.json",
       "docsUrl": "docs/ApiKeysPanel.md",
@@ -1438,6 +2527,7 @@
         "auth",
         "validation"
       ],
+      "propNames": [],
       "summary": "Lightweight email validator with zero runtime Zod dependency.",
       "apiUrl": "api/v1/modules/auth.validation.json",
       "docsUrl": "docs/auth.validation.md",
@@ -1452,6 +2542,16 @@
       "keywords": [
         "auth",
         "forms"
+      ],
+      "propNames": [
+        "className",
+        "fallbackErrorMessage",
+        "footer",
+        "minPasswordLength",
+        "onSubmit",
+        "providersSlot",
+        "submitLabel",
+        "successMessage"
       ],
       "summary": "Accessible sign-in form with `autocomplete=\"email\"` and `\"current-password\"`, built-in client validation, loading state, and `role=\"alert\"` error feedback.",
       "apiUrl": "api/v1/modules/AuthForms.json",
@@ -1469,6 +2569,18 @@
         "buttons",
         "oauth"
       ],
+      "propNames": [
+        "className",
+        "disabled",
+        "error",
+        "label",
+        "layout",
+        "loading",
+        "loadingProviderId",
+        "onClick",
+        "onProviderSelect",
+        "providers"
+      ],
       "summary": "Accessible OAuth/SSO provider button group with loading and error feedback.",
       "apiUrl": "api/v1/modules/OAuthButtons.json",
       "docsUrl": "docs/OAuthButtons.md",
@@ -1485,6 +2597,15 @@
         "checklist",
         "onboarding"
       ],
+      "propNames": [
+        "className",
+        "completedMessage",
+        "description",
+        "onDismiss",
+        "onToggleTask",
+        "tasks",
+        "title"
+      ],
       "summary": "Interactive onboarding checklist built on `Progress` with completable tasks, optional task actions, dismiss button, and completion feedback.",
       "apiUrl": "api/v1/modules/OnboardingChecklist.json",
       "docsUrl": "docs/OnboardingChecklist.md",
@@ -1500,6 +2621,18 @@
         "auth",
         "input",
         "otp"
+      ],
+      "propNames": [
+        "ariaLabel",
+        "className",
+        "defaultValue",
+        "disabled",
+        "invalid",
+        "length",
+        "onChange",
+        "onComplete",
+        "type",
+        "value"
       ],
       "summary": "Accessible, paste-friendly, keyboard-navigable one-time passcode (OTP) input with `autoComplete=\"one-time-code\"` and Arrow/Backspace navigation.",
       "apiUrl": "api/v1/modules/OtpInput.json",
@@ -1518,6 +2651,17 @@
         "table",
         "team"
       ],
+      "propNames": [
+        "className",
+        "members",
+        "onInvite",
+        "onInviteMember",
+        "onOpenChange",
+        "onRemoveMember",
+        "onRoleChange",
+        "open",
+        "roles"
+      ],
       "summary": "Team members & roles administration table combining `DataTable`, `Avatar`, `Badge`, `InviteMemberDialog`, and destructive removal `ConfirmDialog`.",
       "apiUrl": "api/v1/modules/TeamMembersTable.json",
       "docsUrl": "docs/TeamMembersTable.md",
@@ -1533,6 +2677,20 @@
         "contact",
         "form",
         "forms"
+      ],
+      "propNames": [
+        "defaultValues",
+        "disabled",
+        "failureMessage",
+        "idPrefix",
+        "onSubmit",
+        "onSubmitEvent",
+        "panel",
+        "resetOnSuccess",
+        "submitLabel",
+        "submittingLabel",
+        "successMessage",
+        "validate"
       ],
       "summary": "Complete contact form with validation, loading state, success and failure messages, and optional reset after submission.",
       "apiUrl": "api/v1/modules/ContactForm.json",
@@ -1551,6 +2709,7 @@
         "forms",
         "types"
       ],
+      "propNames": [],
       "summary": "Shared TypeScript data, error, and field-name types for contact forms.",
       "apiUrl": "api/v1/modules/ContactFormTypes.json",
       "docsUrl": "docs/ContactFormTypes.md",
@@ -1568,6 +2727,7 @@
         "forms",
         "validation"
       ],
+      "propNames": [],
       "summary": "Framework-agnostic validation helpers for contact form data and individual fields.",
       "apiUrl": "api/v1/modules/ContactFormValidation.json",
       "docsUrl": "docs/ContactFormValidation.md",
@@ -1584,6 +2744,7 @@
         "forms",
         "integrations"
       ],
+      "propNames": [],
       "summary": "Lazy React Hook Form and Zod integration helpers including on-demand schema validation, a resolver factory, and the useFormAdapter hook.",
       "apiUrl": "api/v1/modules/form.integrations.json",
       "docsUrl": "docs/form.integrations.md",
@@ -1600,6 +2761,7 @@
         "form",
         "forms"
       ],
+      "propNames": [],
       "summary": "Flexible action row for form buttons and controls.",
       "apiUrl": "api/v1/modules/FormActions.json",
       "docsUrl": "docs/FormActions.md",
@@ -1615,6 +2777,10 @@
         "checkbox",
         "form",
         "forms"
+      ],
+      "propNames": [
+        "hasError",
+        "label"
       ],
       "summary": "Accessible checkbox field with label, hint, and error support.",
       "apiUrl": "api/v1/modules/FormCheckbox.json",
@@ -1632,6 +2798,7 @@
         "form",
         "forms"
       ],
+      "propNames": [],
       "summary": "Form divider with optional centered label text.",
       "apiUrl": "api/v1/modules/FormDivider.json",
       "docsUrl": "docs/FormDivider.md",
@@ -1648,6 +2815,7 @@
         "form",
         "forms"
       ],
+      "propNames": [],
       "summary": "Form validation error message with alert semantics.",
       "apiUrl": "api/v1/modules/FormError.json",
       "docsUrl": "docs/FormError.md",
@@ -1664,6 +2832,7 @@
         "form",
         "forms"
       ],
+      "propNames": [],
       "summary": "Layout wrapper for a label, input, hint, and error message.",
       "apiUrl": "api/v1/modules/FormField.json",
       "docsUrl": "docs/FormField.md",
@@ -1680,6 +2849,7 @@
         "forms",
         "hint"
       ],
+      "propNames": [],
       "summary": "Helper text associated with a form field.",
       "apiUrl": "api/v1/modules/FormHint.json",
       "docsUrl": "docs/FormHint.md",
@@ -1695,6 +2865,9 @@
         "form",
         "forms",
         "input"
+      ],
+      "propNames": [
+        "hasError"
       ],
       "summary": "Styled form input with error state and accessibility attributes.",
       "apiUrl": "api/v1/modules/FormInput.json",
@@ -1712,6 +2885,7 @@
         "forms",
         "label"
       ],
+      "propNames": [],
       "summary": "Accessible form label with required indicator support.",
       "apiUrl": "api/v1/modules/FormLabel.json",
       "docsUrl": "docs/FormLabel.md",
@@ -1727,6 +2901,10 @@
         "form",
         "forms",
         "select"
+      ],
+      "propNames": [
+        "hasError",
+        "label"
       ],
       "summary": "Styled form select with error state and accessibility attributes.",
       "apiUrl": "api/v1/modules/FormSelect.json",
@@ -1744,6 +2922,7 @@
         "forms",
         "spinner"
       ],
+      "propNames": [],
       "summary": "Loading spinner used by form submission controls.",
       "apiUrl": "api/v1/modules/FormSpinner.json",
       "docsUrl": "docs/FormSpinner.md",
@@ -1761,6 +2940,7 @@
         "message",
         "success"
       ],
+      "propNames": [],
       "summary": "Success status message with form-friendly styling and live region semantics.",
       "apiUrl": "api/v1/modules/FormSuccessMessage.json",
       "docsUrl": "docs/FormSuccessMessage.md",
@@ -1776,6 +2956,9 @@
         "form",
         "forms",
         "textarea"
+      ],
+      "propNames": [
+        "hasError"
       ],
       "summary": "Styled form textarea with error state and accessibility attributes.",
       "apiUrl": "api/v1/modules/FormTextarea.json",
@@ -1793,6 +2976,27 @@
         "forms",
         "submit"
       ],
+      "propNames": [
+        "ariaLabel",
+        "asChild",
+        "children",
+        "className",
+        "disabled",
+        "fullWidth",
+        "href",
+        "leftIcon",
+        "loading",
+        "loadingLabel",
+        "onClick",
+        "priority",
+        "radius",
+        "rel",
+        "rightIcon",
+        "shape",
+        "size",
+        "target",
+        "variant"
+      ],
       "summary": "Submit button with loading and loading-label support built on Button.",
       "apiUrl": "api/v1/modules/SubmitButton.json",
       "docsUrl": "docs/SubmitButton.md",
@@ -1809,6 +3013,18 @@
         "theme",
         "theming"
       ],
+      "propNames": [
+        "children",
+        "contrast",
+        "defaultContrast",
+        "defaultDirection",
+        "defaultTheme",
+        "direction",
+        "onContrastChange",
+        "onDirectionChange",
+        "onThemeChange",
+        "theme"
+      ],
       "summary": "Provides theme, resolved dark mode, high-contrast, and text-direction state through semantic design tokens and Radix DirectionProvider.",
       "apiUrl": "api/v1/modules/ThemeProvider.json",
       "docsUrl": "docs/ThemeProvider.md",
@@ -1823,6 +3039,13 @@
       "keywords": [
         "icon",
         "icons"
+      ],
+      "propNames": [
+        "absoluteStrokeWidth",
+        "icon",
+        "label",
+        "nonScalingStroke",
+        "size"
       ],
       "summary": "Accessible Lucide icon wrapper that is decorative by default and becomes a labelled image when a label is supplied.",
       "apiUrl": "api/v1/modules/Icon.json",
@@ -1840,6 +3063,7 @@
         "hooks",
         "use"
       ],
+      "propNames": [],
       "summary": "Hook for managing open, close, and toggle disclosure state.",
       "apiUrl": "api/v1/modules/useDisclosure.json",
       "docsUrl": "docs/useDisclosure.md",
@@ -1857,6 +3081,7 @@
         "state",
         "use"
       ],
+      "propNames": [],
       "summary": "useLayerState is exported from the hooks category.",
       "apiUrl": "api/v1/modules/useLayerState.json",
       "docsUrl": "docs/useLayerState.md",
@@ -1874,6 +3099,7 @@
         "query",
         "use"
       ],
+      "propNames": [],
       "summary": "Hook for subscribing to a CSS media query and returning whether it matches.",
       "apiUrl": "api/v1/modules/useMediaQuery.json",
       "docsUrl": "docs/useMediaQuery.md",
@@ -1891,6 +3117,7 @@
         "state",
         "use"
       ],
+      "propNames": [],
       "summary": "Hook for managing floatable, left/right fixed, maximizable, minimizable, and closeable panel state.",
       "apiUrl": "api/v1/modules/usePanelState.json",
       "docsUrl": "docs/usePanelState.md",
@@ -1908,6 +3135,7 @@
         "use",
         "workspace"
       ],
+      "propNames": [],
       "summary": "Manages serializable workspace layout state with persistence, schema migration, named presets, undo/redo history, and CommandPalette action helpers.",
       "apiUrl": "api/v1/modules/useWorkspaceLayout.json",
       "docsUrl": "docs/useWorkspaceLayout.md",
@@ -1923,6 +3151,7 @@
         "cn",
         "utils"
       ],
+      "propNames": [],
       "summary": "Utility for merging conditional class names with clsx and deduplicating Tailwind utilities with tailwind-merge.",
       "apiUrl": "api/v1/modules/cn.json",
       "docsUrl": "docs/cn.md",

@@ -38,7 +38,7 @@
     "--color-surface",
     "--color-surface-muted"
   ],
-  "a11y": null,
+  "a11y": "Semantic landmarks (header, nav, main, complementary), skip-to-content link, and responsive drawer navigation.",
   "keywords": [
     "app",
     "layouts",

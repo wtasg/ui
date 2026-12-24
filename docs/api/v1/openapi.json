@@ -480,6 +480,12 @@
           },
           "animations": {
             "type": "object"
+          },
+          "presets": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
           }
         }
       },
@@ -540,6 +546,12 @@
             "type": "boolean"
           },
           "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "propNames": {
             "type": "array",
             "items": {
               "type": "string"

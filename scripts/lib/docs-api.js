@@ -277,6 +277,7 @@ function buildOpenApiSpec(catalog) {
                         palette: { type: "object" },
                         shadows: { type: "object" },
                         animations: { type: "object" },
+                        presets: { type: "array", items: { type: "object" } },
                     },
                 },
                 RecipesResponse: {
@@ -299,6 +300,7 @@ function buildOpenApiSpec(catalog) {
                         importPath: { type: "string" },
                         clientBoundary: { type: "boolean" },
                         keywords: { type: "array", items: { type: "string" } },
+                        propNames: { type: "array", items: { type: "string" } },
                         summary: { type: "string" },
                         apiUrl: { type: "string" },
                         docsUrl: { type: "string" },
@@ -358,6 +360,7 @@ export function searchDocsIndex(entries, { q = "", category = "", status = "", l
             const nameLower = entry.docName.toLowerCase();
             const summaryLower = entry.summary.toLowerCase();
             const keywords = entry.keywords ?? [];
+            const propNames = entry.propNames ?? [];
 
             if (nameLower === normalizedQuery) {
                 score = 100;
@@ -367,8 +370,12 @@ export function searchDocsIndex(entries, { q = "", category = "", status = "", l
                 score = 50;
             } else if (keywords.some((kw) => kw === normalizedQuery)) {
                 score = 40;
+            } else if (propNames.some((prop) => prop.toLowerCase() === normalizedQuery)) {
+                score = 35;
             } else if (keywords.some((kw) => kw.includes(normalizedQuery))) {
                 score = 25;
+            } else if (propNames.some((prop) => prop.toLowerCase().includes(normalizedQuery))) {
+                score = 20;
             } else if (summaryLower.includes(normalizedQuery)) {
                 score = 10;
             } else {
@@ -483,6 +490,18 @@ export function buildDocsApiFiles(catalog, moduleMarkdownByFile = new Map()) {
         }),
     );
 
+    const collectPropNames = (mod) => {
+        const names = new Set();
+        for (const comp of mod.props ?? []) {
+            for (const prop of comp.props ?? []) {
+                if (prop?.name) {
+                    names.add(prop.name);
+                }
+            }
+        }
+        return [...names].sort();
+    };
+
     const searchEntries = catalog.modules.map((mod) => ({
         docName: mod.docName,
         category: mod.category,
@@ -490,6 +509,7 @@ export function buildDocsApiFiles(catalog, moduleMarkdownByFile = new Map()) {
         importPath: mod.importPath,
         clientBoundary: mod.clientBoundary,
         keywords: mod.keywords,
+        propNames: collectPropNames(mod),
         summary: mod.description.replace(/\s+/g, " ").trim(),
         apiUrl: mod.apiUrl,
         docsUrl: mod.docsUrl,

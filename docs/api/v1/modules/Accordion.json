@@ -35,7 +35,7 @@
     "--animate-accordion-up",
     "--color-border"
   ],
-  "a11y": null,
+  "a11y": "Radix disclosure semantics with aria-expanded, keyboard toggling (Enter/Space), and optional arrow navigation.",
   "keywords": [
     "accordion",
     "components"

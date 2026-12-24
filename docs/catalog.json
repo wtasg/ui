@@ -308,7 +308,7 @@
         "--color-primary-500",
         "--color-primary-600"
       ],
-      "a11y": null,
+      "a11y": "Success (bg-green-700/white, 4.95:1) and warning (bg-amber-700/white, 5.05:1) variants meet WCAG AA contrast; mark decorative count badges aria-hidden when paired with sr-only labels.",
       "keywords": [
         "badge",
         "primitives"
@@ -483,7 +483,7 @@
         "IconButton"
       ],
       "tokens": [],
-      "a11y": null,
+      "a11y": "Supports keyboard activation (Enter/Space), visible focus ring, disabled/loading semantics, and inline icon alignment without conflicting aria-label overrides.",
       "keywords": [
         "button",
         "primitives"
@@ -1570,7 +1570,7 @@
         "--color-primary-950",
         "--color-surface"
       ],
-      "a11y": null,
+      "a11y": "Semantic table markup, sortable column headers, keyboard-accessible toolbar controls, and axe-verified WCAG AA contrast.",
       "keywords": [
         "data",
         "grid",
@@ -5067,7 +5067,7 @@
         "--animate-accordion-up",
         "--color-border"
       ],
-      "a11y": null,
+      "a11y": "Radix disclosure semantics with aria-expanded, keyboard toggling (Enter/Space), and optional arrow navigation.",
       "keywords": [
         "accordion",
         "components"
@@ -5763,7 +5763,7 @@
         "--color-surface",
         "--shadow-heavy"
       ],
-      "a11y": null,
+      "a11y": "Modal command dialog with focus management, keyboard filtering, and Escape dismissal.",
       "keywords": [
         "command",
         "components",
@@ -5912,7 +5912,7 @@
         "--color-muted-foreground",
         "--color-surface-muted"
       ],
-      "a11y": null,
+      "a11y": "Alert-style modal dialog with focus trap, Escape dismissal, and explicit confirm/cancel actions.",
       "keywords": [
         "components",
         "confirm",
@@ -6240,7 +6240,7 @@
         "--color-surface",
         "--shadow-heavy"
       ],
-      "a11y": null,
+      "a11y": "Radix Dialog focus trap, Escape to close, aria-labelledby/aria-describedby wiring, and background aria-hidden while open.",
       "keywords": [
         "components",
         "dialog"
@@ -6550,7 +6550,7 @@
         "--color-surface",
         "--shadow-medium"
       ],
-      "a11y": null,
+      "a11y": "Radix roving tabindex, arrow-key navigation, Escape to close, and typeahead selection.",
       "keywords": [
         "components",
         "dropdown",
@@ -8451,7 +8451,7 @@
         "--color-primary-700",
         "--shadow-subtle"
       ],
-      "a11y": null,
+      "a11y": "Toolbar controls, keyboard-accessible command palette, and labeled regions.",
       "keywords": [
         "components",
         "panel",
@@ -9365,7 +9365,7 @@
       "tokens": [
         "--color-primary-500"
       ],
-      "a11y": null,
+      "a11y": "Keyboard-resizable separator role with arrow-key adjustment and ARIA value attributes.",
       "keywords": [
         "components",
         "pane",
@@ -9566,7 +9566,7 @@
         "--color-surface",
         "--color-surface-muted"
       ],
-      "a11y": null,
+      "a11y": "WAI-ARIA Tabs pattern with arrow-key navigation, disabled tab skipping, and aria-controls/aria-labelledby wiring.",
       "keywords": [
         "components",
         "tabs"
@@ -9759,7 +9759,7 @@
         "--color-surface",
         "--shadow-medium"
       ],
-      "a11y": null,
+      "a11y": "Live-region notification announcements with accessible close and action controls.",
       "keywords": [
         "components",
         "toast"
@@ -10260,7 +10260,7 @@
         "--color-surface",
         "--shadow-medium"
       ],
-      "a11y": null,
+      "a11y": "Opens on hover and keyboard focus, dismisses on Escape, and exposes tooltip role linked via aria-describedby.",
       "keywords": [
         "components",
         "tooltip"
@@ -10526,7 +10526,7 @@
         "--color-surface",
         "--color-surface-muted"
       ],
-      "a11y": null,
+      "a11y": "Semantic landmarks (header, nav, main, complementary), skip-to-content link, and responsive drawer navigation.",
       "keywords": [
         "app",
         "layouts",
@@ -11385,7 +11385,7 @@
         "--color-surface",
         "--color-surface-muted"
       ],
-      "a11y": null,
+      "a11y": "Uses sr-only bell label with unread count (WCAG 2.5.3 safe), aria-hidden badge, and Escape dismissal.",
       "keywords": [
         "center",
         "layouts",
@@ -11621,7 +11621,7 @@
         "--color-surface",
         "--color-surface-muted"
       ],
-      "a11y": null,
+      "a11y": "Named navigation landmark, accessible collapse toggle, and mobile Sheet drawer with sr-only title.",
       "keywords": [
         "layouts",
         "sidebar"
@@ -11993,7 +11993,7 @@
         "--color-surface",
         "--color-surface-muted"
       ],
-      "a11y": null,
+      "a11y": "Uses sr-only prefix with visible workspace name (WCAG 2.5.3 label-content-name-mismatch safe) and aria-hidden avatar initials.",
       "keywords": [
         "layouts",
         "switcher",
@@ -13167,7 +13167,7 @@
         "--color-muted-foreground",
         "--color-surface"
       ],
-      "a11y": null,
+      "a11y": "Semantic table caption and WCAG AA status badges.",
       "keywords": [
         "billing",
         "invoice",
@@ -13523,7 +13523,7 @@
         "--color-surface-muted",
         "--shadow-medium"
       ],
-      "a11y": null,
+      "a11y": "Accessible billing interval toggle and labeled plan comparison cards.",
       "keywords": [
         "billing",
         "plans",
@@ -14101,7 +14101,7 @@
         "--color-muted-foreground",
         "--color-surface"
       ],
-      "a11y": null,
+      "a11y": "Progress bar semantics with label, value text, and threshold status.",
       "keywords": [
         "billing",
         "meter",
@@ -14947,7 +14947,7 @@
         "--color-primary-500",
         "--color-surface"
       ],
-      "a11y": null,
+      "a11y": "Individual labeled digit inputs with paste handling, arrow-key navigation, and invalid state semantics.",
       "keywords": [
         "auth",
         "input",
@@ -17176,7 +17176,57 @@
       "--animate-accordion-down": "accordion-down 0.2s ease-out",
       "--animate-accordion-up": "accordion-up 0.2s ease-out",
       "--animate-progress-indeterminate": "progress-indeterminate 1.4s ease-in-out infinite"
-    }
+    },
+    "presets": [
+      {
+        "name": "Ocean",
+        "primary": "#2563eb",
+        "primaryHover": "#1d4ed8",
+        "accent": "#c026d3",
+        "background": "#ffffff",
+        "foreground": "#171717",
+        "surface": "#ffffff",
+        "border": "#e5e5e5",
+        "radiusPx": 8,
+        "fontScale": 100
+      },
+      {
+        "name": "Emerald",
+        "primary": "#059669",
+        "primaryHover": "#047857",
+        "accent": "#0284c7",
+        "background": "#f8fafc",
+        "foreground": "#0f172a",
+        "surface": "#ffffff",
+        "border": "#e2e8f0",
+        "radiusPx": 10,
+        "fontScale": 100
+      },
+      {
+        "name": "Violet",
+        "primary": "#7c3aed",
+        "primaryHover": "#6d28d9",
+        "accent": "#db2777",
+        "background": "#faf5ff",
+        "foreground": "#1e1b4b",
+        "surface": "#ffffff",
+        "border": "#e9d5ff",
+        "radiusPx": 12,
+        "fontScale": 100
+      },
+      {
+        "name": "Amber",
+        "primary": "#b45309",
+        "primaryHover": "#92400e",
+        "accent": "#0f766e",
+        "background": "#fffbeb",
+        "foreground": "#1c1917",
+        "surface": "#ffffff",
+        "border": "#fde68a",
+        "radiusPx": 6,
+        "fontScale": 100
+      }
+    ]
   },
   "recipes": [
     {

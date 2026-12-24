@@ -31,7 +31,7 @@
     "IconButton"
   ],
   "tokens": [],
-  "a11y": null,
+  "a11y": "Supports keyboard activation (Enter/Space), visible focus ring, disabled/loading semantics, and inline icon alignment without conflicting aria-label overrides.",
   "keywords": [
     "button",
     "primitives"
