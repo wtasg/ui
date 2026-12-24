@@ -188,6 +188,25 @@ export function generateDocs({
         return path.join(docsDir, fileName);
     };
     const formatProjectPath = (filePath) => path.relative(ROOT_DIR, filePath) || filePath;
+    const apiRootDir = path.join(docsDir, "api", "v1");
+    const listRelativeApiFiles = () => {
+        const found = [];
+        if (!fs.existsSync(apiRootDir)) {
+            return found;
+        }
+        const walk = (dir) => {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) {
+                    walk(full);
+                } else if (entry.isFile()) {
+                    found.push(path.relative(docsDir, full).replaceAll(path.sep, "/"));
+                }
+            }
+        };
+        walk(apiRootDir);
+        return found.sort();
+    };
 
     if (check) {
         const differences = [];
@@ -206,6 +225,13 @@ export function generateDocs({
                 if (entry.isFile() && entry.name.endsWith(".md") && !generated.has(entry.name)) {
                     differences.push(
                         `${formatProjectPath(path.join(docsDir, entry.name))} is stale`,
+                    );
+                }
+            }
+            for (const relApiFile of listRelativeApiFiles()) {
+                if (!apiFiles.has(relApiFile)) {
+                    differences.push(
+                        `${formatProjectPath(path.join(docsDir, relApiFile))} is stale`,
                     );
                 }
             }
@@ -235,6 +261,13 @@ export function generateDocs({
         }
         if (!generated.has(entry.name)) {
             fs.rmSync(path.join(docsDir, entry.name), { force: true });
+            removed += 1;
+        }
+    }
+
+    for (const relApiFile of listRelativeApiFiles()) {
+        if (!apiFiles.has(relApiFile)) {
+            fs.rmSync(path.join(docsDir, relApiFile), { force: true });
             removed += 1;
         }
     }

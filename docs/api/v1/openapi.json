@@ -3,7 +3,7 @@
   "info": {
     "title": "@wtasnorg/ui Docs API",
     "version": "0.8.1",
-    "description": "Versioned, static-first JSON API describing @wtasnorg/ui components, hooks, utilities, tokens, and recipes."
+    "description": "Versioned, static-first JSON API describing @wtasnorg/ui components, hooks, utilities, tokens, and recipes. All `apiUrl` and `docsUrl` fields are relative to `baseUrl` (the site root)."
   },
   "servers": [
     {
@@ -21,7 +21,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/DocsApiIndex"
                 }
               }
             }
@@ -48,7 +48,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/CategoryResponse"
                 }
               }
             }
@@ -75,7 +75,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/ModuleResponse"
                 }
               }
             }
@@ -92,7 +92,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/TokensResponse"
                 }
               }
             }
@@ -109,7 +109,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/RecipesResponse"
                 }
               }
             }
@@ -126,7 +126,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/SearchIndexResponse"
                 }
               }
             }
@@ -200,9 +200,408 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/SearchResponse"
                 }
               }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ModuleSummary": {
+        "type": "object",
+        "required": [
+          "key",
+          "docName",
+          "category",
+          "status",
+          "importPath",
+          "clientBoundary",
+          "description",
+          "apiUrl",
+          "docsUrl"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "docName": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "stable",
+              "experimental",
+              "deprecated"
+            ]
+          },
+          "importPath": {
+            "type": "string"
+          },
+          "clientBoundary": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          },
+          "apiUrl": {
+            "type": "string",
+            "description": "Site-root-relative URL (resolve against baseUrl)."
+          },
+          "docsUrl": {
+            "type": "string",
+            "description": "Site-root-relative URL (resolve against baseUrl)."
+          },
+          "storybookUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "CategorySummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "description",
+          "moduleCount",
+          "apiUrl"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "moduleCount": {
+            "type": "integer"
+          },
+          "apiUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "DocsApiIndex": {
+        "type": "object",
+        "required": [
+          "apiVersion",
+          "baseUrl",
+          "packageName",
+          "packageVersion",
+          "schemaVersion",
+          "stats",
+          "endpoints",
+          "categories",
+          "modules"
+        ],
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "baseUrl": {
+            "type": "string"
+          },
+          "packageName": {
+            "type": "string"
+          },
+          "packageVersion": {
+            "type": "string"
+          },
+          "schemaVersion": {
+            "type": "string"
+          },
+          "stats": {
+            "type": "object"
+          },
+          "endpoints": {
+            "type": "object"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategorySummary"
+            }
+          },
+          "modules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModuleSummary"
+            }
+          }
+        }
+      },
+      "CategoryResponse": {
+        "type": "object",
+        "required": [
+          "apiVersion",
+          "id",
+          "label",
+          "description",
+          "moduleCount",
+          "modules"
+        ],
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "moduleCount": {
+            "type": "integer"
+          },
+          "modules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModuleSummary"
+            }
+          }
+        }
+      },
+      "ModuleResponse": {
+        "type": "object",
+        "required": [
+          "apiVersion",
+          "packageName",
+          "packageVersion",
+          "key",
+          "docName",
+          "category",
+          "status",
+          "importPath",
+          "clientBoundary",
+          "props",
+          "exports",
+          "markdown"
+        ],
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "packageName": {
+            "type": "string"
+          },
+          "packageVersion": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "docName": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "stable",
+              "experimental",
+              "deprecated"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "importPath": {
+            "type": "string"
+          },
+          "clientBoundary": {
+            "type": "boolean"
+          },
+          "props": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "exports": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "markdown": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "TokensResponse": {
+        "type": "object",
+        "required": [
+          "apiVersion",
+          "packageVersion",
+          "source",
+          "modes",
+          "semanticColors"
+        ],
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "packageVersion": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "modes": {
+            "type": "object"
+          },
+          "semanticColors": {
+            "type": "object"
+          },
+          "palette": {
+            "type": "object"
+          },
+          "shadows": {
+            "type": "object"
+          },
+          "animations": {
+            "type": "object"
+          }
+        }
+      },
+      "RecipesResponse": {
+        "type": "object",
+        "required": [
+          "apiVersion",
+          "packageVersion",
+          "count",
+          "recipes"
+        ],
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "packageVersion": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "recipes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "SearchEntry": {
+        "type": "object",
+        "required": [
+          "docName",
+          "category",
+          "status",
+          "importPath",
+          "summary",
+          "apiUrl"
+        ],
+        "properties": {
+          "docName": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "stable",
+              "experimental",
+              "deprecated"
+            ]
+          },
+          "importPath": {
+            "type": "string"
+          },
+          "clientBoundary": {
+            "type": "boolean"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "summary": {
+            "type": "string"
+          },
+          "apiUrl": {
+            "type": "string"
+          },
+          "docsUrl": {
+            "type": "string"
+          },
+          "storybookUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "SearchIndexResponse": {
+        "type": "object",
+        "required": [
+          "apiVersion",
+          "packageVersion",
+          "count",
+          "entries"
+        ],
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "packageVersion": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchEntry"
+            }
+          }
+        }
+      },
+      "SearchResponse": {
+        "type": "object",
+        "required": [
+          "count",
+          "results"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchEntry"
             }
           }
         }

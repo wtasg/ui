@@ -34,9 +34,21 @@ describe("versioned static Docs API", () => {
         );
 
         expect(index.apiVersion).toBe("v1");
+        expect(index.baseUrl).toBe("https://wtasg.github.io/ui/");
         expect(index.stats.modules).toBe(index.modules.length);
         expect(index.modules.length).toBeGreaterThan(100);
         expect(openapi.openapi).toBe("3.1.0");
+        expect(Object.keys(openapi.components.schemas)).toEqual(
+            expect.arrayContaining([
+                "DocsApiIndex",
+                "CategoryResponse",
+                "ModuleResponse",
+                "TokensResponse",
+                "RecipesResponse",
+                "SearchIndexResponse",
+                "SearchResponse",
+            ]),
+        );
         expect(Object.keys(openapi.paths)).toEqual(
             expect.arrayContaining([
                 "/api/v1/index.json",

@@ -117,15 +117,26 @@ describe("documentation generator", () => {
         }
     }, 60000);
 
-    it("removes stale markdown docs but leaves unrelated files alone", () => {
+    it("removes stale markdown docs and stale api/v1 files but leaves unrelated files alone", () => {
         generateDocs({ docsDir: docsDirectory });
         fs.writeFileSync(path.join(docsDirectory, "Stale.md"), "outdated\n", "utf8");
+        fs.writeFileSync(
+            path.join(docsDirectory, "api", "v1", "modules", "StaleTest.json"),
+            "{}\n",
+            "utf8",
+        );
         fs.writeFileSync(path.join(docsDirectory, "notes.txt"), "keep\n", "utf8");
+
+        const checkResult = generateDocs({ docsDir: docsDirectory, check: true });
+        expect(checkResult.differences.join("\n")).toContain("StaleTest.json is stale");
 
         const result = generateDocs({ docsDir: docsDirectory });
 
-        expect(result.removed).toBe(1);
+        expect(result.removed).toBe(2);
         expect(fs.existsSync(path.join(docsDirectory, "Stale.md"))).toBe(false);
+        expect(
+            fs.existsSync(path.join(docsDirectory, "api", "v1", "modules", "StaleTest.json")),
+        ).toBe(false);
         expect(fs.readFileSync(path.join(docsDirectory, "notes.txt"), "utf8")).toBe("keep\n");
     }, 60000);
 

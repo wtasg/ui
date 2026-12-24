@@ -717,6 +717,8 @@ curl "http://127.0.0.1:4174/api/v1/search?q=datagrid&category=primitives"
 ```ts
 const res = await fetch("https://wtasg.github.io/ui/api/v1/index.json");
 const api = await res.json();
+// All `apiUrl` and `docsUrl` fields are relative to `api.baseUrl` (the site root).
+const buttonUrl = new URL(api.modules[0].apiUrl, api.baseUrl);
 ```
 
 If you need public dynamic `?q=` filtering, wrap `searchDocsIndex()` from `scripts/lib/docs-api.js` inside a Cloudflare Worker or Vercel Edge route backed by `search-index.json`.

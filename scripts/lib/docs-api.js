@@ -1,3 +1,5 @@
+const SITE_BASE_URL = "https://wtasg.github.io/ui/";
+
 function toJson(value) {
     return `${JSON.stringify(value, null, 2)}\n`;
 }
@@ -17,6 +19,19 @@ function summarizeModule(mod) {
     };
 }
 
+function jsonSchemaResponse(schemaName, description) {
+    return {
+        200: {
+            description,
+            content: {
+                "application/json": {
+                    schema: { $ref: `#/components/schemas/${schemaName}` },
+                },
+            },
+        },
+    };
+}
+
 function buildOpenApiSpec(catalog) {
     const serverUrl = "https://wtasg.github.io/ui";
     return {
@@ -25,19 +40,14 @@ function buildOpenApiSpec(catalog) {
             title: `${catalog.packageName} Docs API`,
             version: catalog.packageVersion,
             description:
-                "Versioned, static-first JSON API describing @wtasnorg/ui components, hooks, utilities, tokens, and recipes.",
+                "Versioned, static-first JSON API describing @wtasnorg/ui components, hooks, utilities, tokens, and recipes. All `apiUrl` and `docsUrl` fields are relative to `baseUrl` (the site root).",
         },
         servers: [{ url: serverUrl, description: "GitHub Pages static deployment" }],
         paths: {
             "/api/v1/index.json": {
                 get: {
                     summary: "Library stats, categories, and lightweight module directory",
-                    responses: {
-                        200: {
-                            description: "Docs API index payload",
-                            content: { "application/json": { schema: { type: "object" } } },
-                        },
-                    },
+                    responses: jsonSchemaResponse("DocsApiIndex", "Docs API index payload"),
                 },
             },
             "/api/v1/categories/{id}.json": {
@@ -51,12 +61,7 @@ function buildOpenApiSpec(catalog) {
                             schema: { type: "string" },
                         },
                     ],
-                    responses: {
-                        200: {
-                            description: "Category payload",
-                            content: { "application/json": { schema: { type: "object" } } },
-                        },
-                    },
+                    responses: jsonSchemaResponse("CategoryResponse", "Category payload"),
                 },
             },
             "/api/v1/modules/{docName}.json": {
@@ -70,45 +75,25 @@ function buildOpenApiSpec(catalog) {
                             schema: { type: "string" },
                         },
                     ],
-                    responses: {
-                        200: {
-                            description: "Module documentation payload",
-                            content: { "application/json": { schema: { type: "object" } } },
-                        },
-                    },
+                    responses: jsonSchemaResponse("ModuleResponse", "Module documentation payload"),
                 },
             },
             "/api/v1/tokens.json": {
                 get: {
                     summary: "Design tokens extracted from globals.css",
-                    responses: {
-                        200: {
-                            description: "Theme tokens payload",
-                            content: { "application/json": { schema: { type: "object" } } },
-                        },
-                    },
+                    responses: jsonSchemaResponse("TokensResponse", "Theme tokens payload"),
                 },
             },
             "/api/v1/recipes.json": {
                 get: {
                     summary: "Curated multi-component SaaS recipes",
-                    responses: {
-                        200: {
-                            description: "Recipes payload",
-                            content: { "application/json": { schema: { type: "object" } } },
-                        },
-                    },
+                    responses: jsonSchemaResponse("RecipesResponse", "Recipes payload"),
                 },
             },
             "/api/v1/search-index.json": {
                 get: {
                     summary: "Compact pre-tokenized search index for clients and agents",
-                    responses: {
-                        200: {
-                            description: "Search index payload",
-                            content: { "application/json": { schema: { type: "object" } } },
-                        },
-                    },
+                    responses: jsonSchemaResponse("SearchIndexResponse", "Search index payload"),
                 },
             },
             "/api/v1/openapi.json": {
@@ -146,10 +131,201 @@ function buildOpenApiSpec(catalog) {
                             schema: { type: "integer", minimum: 1, maximum: 200 },
                         },
                     ],
-                    responses: {
-                        200: {
-                            description: "Ranked search results",
-                            content: { "application/json": { schema: { type: "object" } } },
+                    responses: jsonSchemaResponse("SearchResponse", "Ranked search results"),
+                },
+            },
+        },
+        components: {
+            schemas: {
+                ModuleSummary: {
+                    type: "object",
+                    required: [
+                        "key",
+                        "docName",
+                        "category",
+                        "status",
+                        "importPath",
+                        "clientBoundary",
+                        "description",
+                        "apiUrl",
+                        "docsUrl",
+                    ],
+                    properties: {
+                        key: { type: "string" },
+                        docName: { type: "string" },
+                        category: { type: "string" },
+                        status: { enum: ["stable", "experimental", "deprecated"] },
+                        importPath: { type: "string" },
+                        clientBoundary: { type: "boolean" },
+                        description: { type: "string" },
+                        apiUrl: {
+                            type: "string",
+                            description: "Site-root-relative URL (resolve against baseUrl).",
+                        },
+                        docsUrl: {
+                            type: "string",
+                            description: "Site-root-relative URL (resolve against baseUrl).",
+                        },
+                        storybookUrl: { type: ["string", "null"] },
+                    },
+                },
+                CategorySummary: {
+                    type: "object",
+                    required: ["id", "label", "description", "moduleCount", "apiUrl"],
+                    properties: {
+                        id: { type: "string" },
+                        label: { type: "string" },
+                        description: { type: "string" },
+                        moduleCount: { type: "integer" },
+                        apiUrl: { type: "string" },
+                    },
+                },
+                DocsApiIndex: {
+                    type: "object",
+                    required: [
+                        "apiVersion",
+                        "baseUrl",
+                        "packageName",
+                        "packageVersion",
+                        "schemaVersion",
+                        "stats",
+                        "endpoints",
+                        "categories",
+                        "modules",
+                    ],
+                    properties: {
+                        apiVersion: { type: "string" },
+                        baseUrl: { type: "string" },
+                        packageName: { type: "string" },
+                        packageVersion: { type: "string" },
+                        schemaVersion: { type: "string" },
+                        stats: { type: "object" },
+                        endpoints: { type: "object" },
+                        categories: {
+                            type: "array",
+                            items: { $ref: "#/components/schemas/CategorySummary" },
+                        },
+                        modules: {
+                            type: "array",
+                            items: { $ref: "#/components/schemas/ModuleSummary" },
+                        },
+                    },
+                },
+                CategoryResponse: {
+                    type: "object",
+                    required: [
+                        "apiVersion",
+                        "id",
+                        "label",
+                        "description",
+                        "moduleCount",
+                        "modules",
+                    ],
+                    properties: {
+                        apiVersion: { type: "string" },
+                        id: { type: "string" },
+                        label: { type: "string" },
+                        description: { type: "string" },
+                        moduleCount: { type: "integer" },
+                        modules: {
+                            type: "array",
+                            items: { $ref: "#/components/schemas/ModuleSummary" },
+                        },
+                    },
+                },
+                ModuleResponse: {
+                    type: "object",
+                    required: [
+                        "apiVersion",
+                        "packageName",
+                        "packageVersion",
+                        "key",
+                        "docName",
+                        "category",
+                        "status",
+                        "importPath",
+                        "clientBoundary",
+                        "props",
+                        "exports",
+                        "markdown",
+                    ],
+                    properties: {
+                        apiVersion: { type: "string" },
+                        packageName: { type: "string" },
+                        packageVersion: { type: "string" },
+                        key: { type: "string" },
+                        docName: { type: "string" },
+                        category: { type: "string" },
+                        status: { enum: ["stable", "experimental", "deprecated"] },
+                        description: { type: "string" },
+                        importPath: { type: "string" },
+                        clientBoundary: { type: "boolean" },
+                        props: { type: "array", items: { type: "object" } },
+                        exports: { type: "array", items: { type: "object" } },
+                        markdown: { type: ["string", "null"] },
+                    },
+                },
+                TokensResponse: {
+                    type: "object",
+                    required: ["apiVersion", "packageVersion", "source", "modes", "semanticColors"],
+                    properties: {
+                        apiVersion: { type: "string" },
+                        packageVersion: { type: "string" },
+                        source: { type: "string" },
+                        modes: { type: "object" },
+                        semanticColors: { type: "object" },
+                        palette: { type: "object" },
+                        shadows: { type: "object" },
+                        animations: { type: "object" },
+                    },
+                },
+                RecipesResponse: {
+                    type: "object",
+                    required: ["apiVersion", "packageVersion", "count", "recipes"],
+                    properties: {
+                        apiVersion: { type: "string" },
+                        packageVersion: { type: "string" },
+                        count: { type: "integer" },
+                        recipes: { type: "array", items: { type: "object" } },
+                    },
+                },
+                SearchEntry: {
+                    type: "object",
+                    required: ["docName", "category", "status", "importPath", "summary", "apiUrl"],
+                    properties: {
+                        docName: { type: "string" },
+                        category: { type: "string" },
+                        status: { enum: ["stable", "experimental", "deprecated"] },
+                        importPath: { type: "string" },
+                        clientBoundary: { type: "boolean" },
+                        keywords: { type: "array", items: { type: "string" } },
+                        summary: { type: "string" },
+                        apiUrl: { type: "string" },
+                        docsUrl: { type: "string" },
+                        storybookUrl: { type: ["string", "null"] },
+                    },
+                },
+                SearchIndexResponse: {
+                    type: "object",
+                    required: ["apiVersion", "packageVersion", "count", "entries"],
+                    properties: {
+                        apiVersion: { type: "string" },
+                        packageVersion: { type: "string" },
+                        count: { type: "integer" },
+                        entries: {
+                            type: "array",
+                            items: { $ref: "#/components/schemas/SearchEntry" },
+                        },
+                    },
+                },
+                SearchResponse: {
+                    type: "object",
+                    required: ["count", "results"],
+                    properties: {
+                        count: { type: "integer" },
+                        results: {
+                            type: "array",
+                            items: { $ref: "#/components/schemas/SearchEntry" },
                         },
                     },
                 },
@@ -244,6 +420,7 @@ export function buildDocsApiFiles(catalog, moduleMarkdownByFile = new Map()) {
         "api/v1/index.json",
         toJson({
             apiVersion: "v1",
+            baseUrl: SITE_BASE_URL,
             packageName: catalog.packageName,
             packageVersion: catalog.packageVersion,
             schemaVersion: catalog.schemaVersion,
