@@ -33,6 +33,7 @@ export interface ApiKeysPanelProps {
     onRotateKey?: (keyId: string) => void | Promise<void>;
     /** Callback invoked when the user confirms revoking a key. */
     onRevokeKey?: (keyId: string) => void | Promise<void>;
+    /** Additional CSS classes applied to the panel root container. */
     className?: string;
 }
 

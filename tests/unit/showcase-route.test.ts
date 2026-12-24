@@ -42,4 +42,12 @@ describe("showcase hash routing", () => {
         expect(parseRoute("#/saas")).toEqual({ page: "saas" });
         expect(parseRoute("#/billing")).toEqual({ page: "billing" });
     });
+
+    it("parses Theme Studio preset deep links", () => {
+        expect(parseRoute("#/theme-studio")).toEqual({ page: "theme-studio" });
+        expect(parseRoute("#/theme-studio?preset=Emerald")).toEqual({
+            page: "theme-studio",
+            preset: "Emerald",
+        });
+    });
 });

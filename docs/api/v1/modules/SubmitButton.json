@@ -57,7 +57,7 @@
           "name": "loading",
           "type": "boolean",
           "required": false,
-          "description": ""
+          "description": "Shows a loading spinner, marks `aria-busy`, and disables interaction."
         },
         {
           "name": "loadingLabel",
@@ -69,103 +69,103 @@
           "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": ""
+          "description": "Visible label or content rendered inside the button."
         },
         {
           "name": "shape",
           "type": "\"link\" | \"rectangle\" | \"square\" | \"round\" | \"circle\" | \"squircle\"",
           "required": false,
-          "description": ""
+          "description": "Geometric shape of the button (`rectangle`, `square`, `round`, `circle`, `squircle`, `link`)."
         },
         {
           "name": "priority",
           "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\"",
           "required": false,
-          "description": ""
+          "description": "Semantic emphasis level (`primary`, `secondary`, `tertiary`, `ghost`, `danger`, `success`, `warning`, `link`)."
         },
         {
           "name": "size",
           "type": "\"default\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"icon\"",
           "required": false,
-          "description": ""
+          "description": "Visual size scale (`xs`, `sm`, `md`, `lg`, `xl`, plus legacy `default` and `icon`)."
         },
         {
           "name": "disabled",
           "type": "boolean",
           "required": false,
-          "description": ""
+          "description": "Disables interaction and sets `disabled` (or `aria-disabled` on links)."
         },
         {
           "name": "fullWidth",
           "type": "boolean",
           "required": false,
-          "description": ""
+          "description": "Expands the button to fill the full width of its container."
         },
         {
           "name": "href",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Renders the button as an anchor (`<a>`) element with sanitized URL validation."
         },
         {
           "name": "target",
           "type": "HTMLAttributeAnchorTarget",
           "required": false,
-          "description": ""
+          "description": "Target browsing context when rendered as a link (`href` set)."
         },
         {
           "name": "rel",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Link relationship tokens; hardened automatically with `noopener noreferrer` for `_blank`."
         },
         {
           "name": "onClick",
           "type": "MouseEventHandler<ButtonElement>",
           "required": false,
-          "description": ""
+          "description": "Click handler invoked when the button or link is enabled."
         },
         {
           "name": "className",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Additional Tailwind or custom CSS classes merged into the button."
         },
         {
           "name": "leftIcon",
           "type": "ReactNode",
           "required": false,
-          "description": ""
+          "description": "Optional icon or element rendered before the label."
         },
         {
           "name": "rightIcon",
           "type": "ReactNode",
           "required": false,
-          "description": ""
+          "description": "Optional icon or element rendered after the label."
         },
         {
           "name": "ariaLabel",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Accessible label override, useful for icon-only buttons."
         },
         {
           "name": "variant",
           "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\" | \"default\" | \"destructive\" | \"outline\" | \"minimal\" | \"gradient\" | \"elevated\" | \"glass\"",
           "required": false,
-          "description": ""
+          "description": "Legacy visual style alias mapped to `priority`."
         },
         {
           "name": "radius",
           "type": "\"default\" | \"px4\" | \"percent4\" | \"full\"",
           "required": false,
-          "description": ""
+          "description": "Legacy border radius alias mapped to `shape`."
         },
         {
           "name": "asChild",
           "type": "boolean",
           "required": false,
-          "description": ""
+          "description": "Merges button styles and behavior directly onto its single React element child via Radix Slot."
         }
       ],
       "inheritsDomAttributes": true
@@ -174,5 +174,5 @@
   "storyTitle": "Forms/Form controls",
   "storyId": "forms-form-controls--docs",
   "storyFile": "forms/FormControls.stories.tsx",
-  "markdown": "# SubmitButton Component\n\n**Status:** Stable\n\nSubmit button with loading and loading-label support built on Button.\n\n## Props\n\n### `SubmitButton`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `loading` | `boolean` | No | — |\n| `loadingLabel` | `string` | No | — |\n| `children` | `ReactNode` | No | — |\n| `shape` | `\"link\" \\| \"rectangle\" \\| \"square\" \\| \"round\" \\| \"circle\" \\| \"squircle\"` | No | — |\n| `priority` | `\"link\" \\| \"primary\" \\| \"secondary\" \\| \"tertiary\" \\| \"ghost\" \\| \"danger\" \\| \"success\" \\| \"warning\"` | No | — |\n| `size` | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"md\" \\| \"lg\" \\| \"xl\" \\| \"icon\"` | No | — |\n| `disabled` | `boolean` | No | — |\n| `fullWidth` | `boolean` | No | — |\n| `href` | `string` | No | — |\n| `target` | `HTMLAttributeAnchorTarget` | No | — |\n| `rel` | `string` | No | — |\n| `onClick` | `MouseEventHandler<ButtonElement>` | No | — |\n| `className` | `string` | No | — |\n| `leftIcon` | `ReactNode` | No | — |\n| `rightIcon` | `ReactNode` | No | — |\n| `ariaLabel` | `string` | No | — |\n| `variant` | `\"link\" \\| \"primary\" \\| \"secondary\" \\| \"tertiary\" \\| \"ghost\" \\| \"danger\" \\| \"success\" \\| \"warning\" \\| \"default\" \\| \"destructive\" \\| \"outline\" \\| \"minimal\" \\| \"gradient\" \\| \"elevated\" \\| \"glass\"` | No | — |\n| `radius` | `\"default\" \\| \"px4\" \\| \"percent4\" \\| \"full\"` | No | — |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `SubmitButtonProps`\n"
+  "markdown": "# SubmitButton Component\n\n**Status:** Stable\n\nSubmit button with loading and loading-label support built on Button.\n\n## Props\n\n### `SubmitButton`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `loading` | `boolean` | No | Shows a loading spinner, marks \\`aria-busy\\`, and disables interaction. |\n| `loadingLabel` | `string` | No | — |\n| `children` | `ReactNode` | No | Visible label or content rendered inside the button. |\n| `shape` | `\"link\" \\| \"rectangle\" \\| \"square\" \\| \"round\" \\| \"circle\" \\| \"squircle\"` | No | Geometric shape of the button (\\`rectangle\\`, \\`square\\`, \\`round\\`, \\`circle\\`, \\`squircle\\`, \\`link\\`). |\n| `priority` | `\"link\" \\| \"primary\" \\| \"secondary\" \\| \"tertiary\" \\| \"ghost\" \\| \"danger\" \\| \"success\" \\| \"warning\"` | No | Semantic emphasis level (\\`primary\\`, \\`secondary\\`, \\`tertiary\\`, \\`ghost\\`, \\`danger\\`, \\`success\\`, \\`warning\\`, \\`link\\`). |\n| `size` | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"md\" \\| \"lg\" \\| \"xl\" \\| \"icon\"` | No | Visual size scale (\\`xs\\`, \\`sm\\`, \\`md\\`, \\`lg\\`, \\`xl\\`, plus legacy \\`default\\` and \\`icon\\`). |\n| `disabled` | `boolean` | No | Disables interaction and sets \\`disabled\\` (or \\`aria-disabled\\` on links). |\n| `fullWidth` | `boolean` | No | Expands the button to fill the full width of its container. |\n| `href` | `string` | No | Renders the button as an anchor (\\`&lt;a&gt;\\`) element with sanitized URL validation. |\n| `target` | `HTMLAttributeAnchorTarget` | No | Target browsing context when rendered as a link (\\`href\\` set). |\n| `rel` | `string` | No | Link relationship tokens; hardened automatically with \\`noopener noreferrer\\` for \\`\\_blank\\`. |\n| `onClick` | `MouseEventHandler<ButtonElement>` | No | Click handler invoked when the button or link is enabled. |\n| `className` | `string` | No | Additional Tailwind or custom CSS classes merged into the button. |\n| `leftIcon` | `ReactNode` | No | Optional icon or element rendered before the label. |\n| `rightIcon` | `ReactNode` | No | Optional icon or element rendered after the label. |\n| `ariaLabel` | `string` | No | Accessible label override, useful for icon-only buttons. |\n| `variant` | `\"link\" \\| \"primary\" \\| \"secondary\" \\| \"tertiary\" \\| \"ghost\" \\| \"danger\" \\| \"success\" \\| \"warning\" \\| \"default\" \\| \"destructive\" \\| \"outline\" \\| \"minimal\" \\| \"gradient\" \\| \"elevated\" \\| \"glass\"` | No | Legacy visual style alias mapped to \\`priority\\`. |\n| `radius` | `\"default\" \\| \"px4\" \\| \"percent4\" \\| \"full\"` | No | Legacy border radius alias mapped to \\`shape\\`. |\n| `asChild` | `boolean` | No | Merges button styles and behavior directly onto its single React element child via Radix Slot. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `SubmitButtonProps`\n"
 }

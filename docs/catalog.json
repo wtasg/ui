@@ -556,109 +556,109 @@
               "name": "children",
               "type": "ReactNode",
               "required": false,
-              "description": ""
+              "description": "Visible label or content rendered inside the button."
             },
             {
               "name": "shape",
               "type": "\"link\" | \"rectangle\" | \"square\" | \"round\" | \"circle\" | \"squircle\"",
               "required": false,
-              "description": ""
+              "description": "Geometric shape of the button (`rectangle`, `square`, `round`, `circle`, `squircle`, `link`)."
             },
             {
               "name": "priority",
               "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\"",
               "required": false,
-              "description": ""
+              "description": "Semantic emphasis level (`primary`, `secondary`, `tertiary`, `ghost`, `danger`, `success`, `warning`, `link`)."
             },
             {
               "name": "size",
               "type": "\"default\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"icon\"",
               "required": false,
-              "description": ""
+              "description": "Visual size scale (`xs`, `sm`, `md`, `lg`, `xl`, plus legacy `default` and `icon`)."
             },
             {
               "name": "disabled",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Disables interaction and sets `disabled` (or `aria-disabled` on links)."
             },
             {
               "name": "loading",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Shows a loading spinner, marks `aria-busy`, and disables interaction."
             },
             {
               "name": "fullWidth",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Expands the button to fill the full width of its container."
             },
             {
               "name": "href",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Renders the button as an anchor (`<a>`) element with sanitized URL validation."
             },
             {
               "name": "target",
               "type": "HTMLAttributeAnchorTarget",
               "required": false,
-              "description": ""
+              "description": "Target browsing context when rendered as a link (`href` set)."
             },
             {
               "name": "rel",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Link relationship tokens; hardened automatically with `noopener noreferrer` for `_blank`."
             },
             {
               "name": "onClick",
               "type": "MouseEventHandler<ButtonElement>",
               "required": false,
-              "description": ""
+              "description": "Click handler invoked when the button or link is enabled."
             },
             {
               "name": "className",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Additional Tailwind or custom CSS classes merged into the button."
             },
             {
               "name": "leftIcon",
               "type": "ReactNode",
               "required": false,
-              "description": ""
+              "description": "Optional icon or element rendered before the label."
             },
             {
               "name": "rightIcon",
               "type": "ReactNode",
               "required": false,
-              "description": ""
+              "description": "Optional icon or element rendered after the label."
             },
             {
               "name": "ariaLabel",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Accessible label override, useful for icon-only buttons."
             },
             {
               "name": "variant",
               "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\" | \"default\" | \"destructive\" | \"outline\" | \"minimal\" | \"gradient\" | \"elevated\" | \"glass\"",
               "required": false,
-              "description": ""
+              "description": "Legacy visual style alias mapped to `priority`."
             },
             {
               "name": "radius",
               "type": "\"default\" | \"px4\" | \"percent4\" | \"full\"",
               "required": false,
-              "description": ""
+              "description": "Legacy border radius alias mapped to `shape`."
             },
             {
               "name": "asChild",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Merges button styles and behavior directly onto its single React element child via Radix Slot."
             }
           ],
           "inheritsDomAttributes": true
@@ -670,7 +670,7 @@
               "name": "children",
               "type": "ReactNode",
               "required": true,
-              "description": ""
+              "description": "Grouped `Button` elements rendered side-by-side with attached borders."
             }
           ],
           "inheritsDomAttributes": true
@@ -682,109 +682,109 @@
               "name": "href",
               "type": "string",
               "required": true,
-              "description": ""
+              "description": "Destination URL for the styled link button (validated before rendering)."
             },
             {
               "name": "children",
               "type": "ReactNode",
               "required": false,
-              "description": ""
+              "description": "Visible label or content rendered inside the button."
             },
             {
               "name": "shape",
               "type": "\"link\" | \"rectangle\" | \"square\" | \"round\" | \"circle\" | \"squircle\"",
               "required": false,
-              "description": ""
+              "description": "Geometric shape of the button (`rectangle`, `square`, `round`, `circle`, `squircle`, `link`)."
             },
             {
               "name": "priority",
               "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\"",
               "required": false,
-              "description": ""
+              "description": "Semantic emphasis level (`primary`, `secondary`, `tertiary`, `ghost`, `danger`, `success`, `warning`, `link`)."
             },
             {
               "name": "size",
               "type": "\"default\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"icon\"",
               "required": false,
-              "description": ""
+              "description": "Visual size scale (`xs`, `sm`, `md`, `lg`, `xl`, plus legacy `default` and `icon`)."
             },
             {
               "name": "disabled",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Disables interaction and sets `disabled` (or `aria-disabled` on links)."
             },
             {
               "name": "loading",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Shows a loading spinner, marks `aria-busy`, and disables interaction."
             },
             {
               "name": "fullWidth",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Expands the button to fill the full width of its container."
             },
             {
               "name": "target",
               "type": "HTMLAttributeAnchorTarget",
               "required": false,
-              "description": ""
+              "description": "Target browsing context when rendered as a link (`href` set)."
             },
             {
               "name": "rel",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Link relationship tokens; hardened automatically with `noopener noreferrer` for `_blank`."
             },
             {
               "name": "onClick",
               "type": "MouseEventHandler<ButtonElement>",
               "required": false,
-              "description": ""
+              "description": "Click handler invoked when the button or link is enabled."
             },
             {
               "name": "className",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Additional Tailwind or custom CSS classes merged into the button."
             },
             {
               "name": "leftIcon",
               "type": "ReactNode",
               "required": false,
-              "description": ""
+              "description": "Optional icon or element rendered before the label."
             },
             {
               "name": "rightIcon",
               "type": "ReactNode",
               "required": false,
-              "description": ""
+              "description": "Optional icon or element rendered after the label."
             },
             {
               "name": "ariaLabel",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Accessible label override, useful for icon-only buttons."
             },
             {
               "name": "variant",
               "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\" | \"default\" | \"destructive\" | \"outline\" | \"minimal\" | \"gradient\" | \"elevated\" | \"glass\"",
               "required": false,
-              "description": ""
+              "description": "Legacy visual style alias mapped to `priority`."
             },
             {
               "name": "radius",
               "type": "\"default\" | \"px4\" | \"percent4\" | \"full\"",
               "required": false,
-              "description": ""
+              "description": "Legacy border radius alias mapped to `shape`."
             },
             {
               "name": "asChild",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Merges button styles and behavior directly onto its single React element child via Radix Slot."
             }
           ],
           "inheritsDomAttributes": true
@@ -796,115 +796,115 @@
               "name": "icon",
               "type": "ReactNode",
               "required": false,
-              "description": ""
+              "description": "Icon element rendered inside the square/circle icon button."
             },
             {
               "name": "children",
               "type": "ReactNode",
               "required": false,
-              "description": ""
+              "description": "Alternative accessible content when not passing `icon`."
             },
             {
               "name": "shape",
               "type": "\"link\" | \"rectangle\" | \"square\" | \"round\" | \"circle\" | \"squircle\"",
               "required": false,
-              "description": ""
+              "description": "Geometric shape of the button (`rectangle`, `square`, `round`, `circle`, `squircle`, `link`)."
             },
             {
               "name": "priority",
               "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\"",
               "required": false,
-              "description": ""
+              "description": "Semantic emphasis level (`primary`, `secondary`, `tertiary`, `ghost`, `danger`, `success`, `warning`, `link`)."
             },
             {
               "name": "size",
               "type": "\"default\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"icon\"",
               "required": false,
-              "description": ""
+              "description": "Visual size scale (`xs`, `sm`, `md`, `lg`, `xl`, plus legacy `default` and `icon`)."
             },
             {
               "name": "disabled",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Disables interaction and sets `disabled` (or `aria-disabled` on links)."
             },
             {
               "name": "loading",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Shows a loading spinner, marks `aria-busy`, and disables interaction."
             },
             {
               "name": "fullWidth",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Expands the button to fill the full width of its container."
             },
             {
               "name": "href",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Renders the button as an anchor (`<a>`) element with sanitized URL validation."
             },
             {
               "name": "target",
               "type": "HTMLAttributeAnchorTarget",
               "required": false,
-              "description": ""
+              "description": "Target browsing context when rendered as a link (`href` set)."
             },
             {
               "name": "rel",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Link relationship tokens; hardened automatically with `noopener noreferrer` for `_blank`."
             },
             {
               "name": "onClick",
               "type": "MouseEventHandler<ButtonElement>",
               "required": false,
-              "description": ""
+              "description": "Click handler invoked when the button or link is enabled."
             },
             {
               "name": "className",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Additional Tailwind or custom CSS classes merged into the button."
             },
             {
               "name": "leftIcon",
               "type": "ReactNode",
               "required": false,
-              "description": ""
+              "description": "Optional icon or element rendered before the label."
             },
             {
               "name": "rightIcon",
               "type": "ReactNode",
               "required": false,
-              "description": ""
+              "description": "Optional icon or element rendered after the label."
             },
             {
               "name": "ariaLabel",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Accessible label override, useful for icon-only buttons."
             },
             {
               "name": "variant",
               "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\" | \"default\" | \"destructive\" | \"outline\" | \"minimal\" | \"gradient\" | \"elevated\" | \"glass\"",
               "required": false,
-              "description": ""
+              "description": "Legacy visual style alias mapped to `priority`."
             },
             {
               "name": "radius",
               "type": "\"default\" | \"px4\" | \"percent4\" | \"full\"",
               "required": false,
-              "description": ""
+              "description": "Legacy border radius alias mapped to `shape`."
             },
             {
               "name": "asChild",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Merges button styles and behavior directly onto its single React element child via Radix Slot."
             }
           ],
           "inheritsDomAttributes": true
@@ -14301,7 +14301,7 @@
               "name": "className",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Additional CSS classes applied to the panel root container."
             }
           ],
           "inheritsDomAttributes": false
@@ -14476,7 +14476,7 @@
               "name": "onSubmit",
               "type": "(values: SignInFormValues) => void | Promise<void>",
               "required": true,
-              "description": ""
+              "description": "Async or sync handler invoked with validated email and password values."
             },
             {
               "name": "providersSlot",
@@ -14494,13 +14494,13 @@
               "name": "submitLabel",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Label text displayed on the submit button."
             },
             {
               "name": "className",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Additional CSS classes applied to the form element."
             }
           ],
           "inheritsDomAttributes": false
@@ -14512,37 +14512,37 @@
               "name": "onSubmit",
               "type": "(values: SignUpFormValues) => void | Promise<void>",
               "required": true,
-              "description": ""
+              "description": "Async or sync handler invoked with validated name, email, and password values."
             },
             {
               "name": "minPasswordLength",
               "type": "number",
               "required": false,
-              "description": ""
+              "description": "Minimum required password length enforced during client-side validation."
             },
             {
               "name": "providersSlot",
               "type": "ReactNode",
               "required": false,
-              "description": ""
+              "description": "Optional slot for OAuthButtons / PasskeyButton above or below the form."
             },
             {
               "name": "footer",
               "type": "ReactNode",
               "required": false,
-              "description": ""
+              "description": "Optional footer slot (e.g., \"Already have an account?\" link)."
             },
             {
               "name": "submitLabel",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Label text displayed on the submit button."
             },
             {
               "name": "className",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Additional CSS classes applied to the form element."
             }
           ],
           "inheritsDomAttributes": false
@@ -14554,31 +14554,31 @@
               "name": "onSubmit",
               "type": "(email: string) => void | Promise<void>",
               "required": true,
-              "description": ""
+              "description": "Async or sync handler invoked with the validated email address."
             },
             {
               "name": "submitLabel",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Label text displayed on the submit button."
             },
             {
               "name": "successMessage",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Confirmation message shown after the reset request succeeds."
             },
             {
               "name": "fallbackErrorMessage",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Fallback error text when the rejected error has no message."
             },
             {
               "name": "className",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Additional CSS classes applied to the form element."
             }
           ],
           "inheritsDomAttributes": false
@@ -14590,25 +14590,25 @@
               "name": "onSubmit",
               "type": "(password: string) => void | Promise<void>",
               "required": true,
-              "description": ""
+              "description": "Async or sync handler invoked with the confirmed new password."
             },
             {
               "name": "minPasswordLength",
               "type": "number",
               "required": false,
-              "description": ""
+              "description": "Minimum required password length enforced during client-side validation."
             },
             {
               "name": "submitLabel",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Label text displayed on the submit button."
             },
             {
               "name": "className",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Additional CSS classes applied to the form element."
             }
           ],
           "inheritsDomAttributes": false
@@ -14620,25 +14620,25 @@
               "name": "onSubmit",
               "type": "(email: string) => void | Promise<void>",
               "required": true,
-              "description": ""
+              "description": "Async or sync handler invoked with the validated email address."
             },
             {
               "name": "submitLabel",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Label text displayed on the submit button."
             },
             {
               "name": "successMessage",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Confirmation message shown after the magic link request succeeds."
             },
             {
               "name": "className",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Additional CSS classes applied to the form element."
             }
           ],
           "inheritsDomAttributes": false
@@ -16332,7 +16332,7 @@
               "name": "loading",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Shows a loading spinner, marks `aria-busy`, and disables interaction."
             },
             {
               "name": "loadingLabel",
@@ -16344,103 +16344,103 @@
               "name": "children",
               "type": "ReactNode",
               "required": false,
-              "description": ""
+              "description": "Visible label or content rendered inside the button."
             },
             {
               "name": "shape",
               "type": "\"link\" | \"rectangle\" | \"square\" | \"round\" | \"circle\" | \"squircle\"",
               "required": false,
-              "description": ""
+              "description": "Geometric shape of the button (`rectangle`, `square`, `round`, `circle`, `squircle`, `link`)."
             },
             {
               "name": "priority",
               "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\"",
               "required": false,
-              "description": ""
+              "description": "Semantic emphasis level (`primary`, `secondary`, `tertiary`, `ghost`, `danger`, `success`, `warning`, `link`)."
             },
             {
               "name": "size",
               "type": "\"default\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"icon\"",
               "required": false,
-              "description": ""
+              "description": "Visual size scale (`xs`, `sm`, `md`, `lg`, `xl`, plus legacy `default` and `icon`)."
             },
             {
               "name": "disabled",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Disables interaction and sets `disabled` (or `aria-disabled` on links)."
             },
             {
               "name": "fullWidth",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Expands the button to fill the full width of its container."
             },
             {
               "name": "href",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Renders the button as an anchor (`<a>`) element with sanitized URL validation."
             },
             {
               "name": "target",
               "type": "HTMLAttributeAnchorTarget",
               "required": false,
-              "description": ""
+              "description": "Target browsing context when rendered as a link (`href` set)."
             },
             {
               "name": "rel",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Link relationship tokens; hardened automatically with `noopener noreferrer` for `_blank`."
             },
             {
               "name": "onClick",
               "type": "MouseEventHandler<ButtonElement>",
               "required": false,
-              "description": ""
+              "description": "Click handler invoked when the button or link is enabled."
             },
             {
               "name": "className",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Additional Tailwind or custom CSS classes merged into the button."
             },
             {
               "name": "leftIcon",
               "type": "ReactNode",
               "required": false,
-              "description": ""
+              "description": "Optional icon or element rendered before the label."
             },
             {
               "name": "rightIcon",
               "type": "ReactNode",
               "required": false,
-              "description": ""
+              "description": "Optional icon or element rendered after the label."
             },
             {
               "name": "ariaLabel",
               "type": "string",
               "required": false,
-              "description": ""
+              "description": "Accessible label override, useful for icon-only buttons."
             },
             {
               "name": "variant",
               "type": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"success\" | \"warning\" | \"default\" | \"destructive\" | \"outline\" | \"minimal\" | \"gradient\" | \"elevated\" | \"glass\"",
               "required": false,
-              "description": ""
+              "description": "Legacy visual style alias mapped to `priority`."
             },
             {
               "name": "radius",
               "type": "\"default\" | \"px4\" | \"percent4\" | \"full\"",
               "required": false,
-              "description": ""
+              "description": "Legacy border radius alias mapped to `shape`."
             },
             {
               "name": "asChild",
               "type": "boolean",
               "required": false,
-              "description": ""
+              "description": "Merges button styles and behavior directly onto its single React element child via Radix Slot."
             }
           ],
           "inheritsDomAttributes": true

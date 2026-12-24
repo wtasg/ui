@@ -325,9 +325,7 @@ function Sidebar({
             <Sheet open={mobileOpen} onOpenChange={onMobileOpenChange}>
                 <SheetContent side="left" className="w-72 max-w-[85vw] p-0">
                     <SheetTitle className="sr-only">{ariaLabel}</SheetTitle>
-                    <SheetDescription className="sr-only">
-                        Navigation menu drawer
-                    </SheetDescription>
+                    <SheetDescription className="sr-only">Navigation menu drawer</SheetDescription>
                     <SidebarNavContent
                         groups={groups}
                         collapsed={false}

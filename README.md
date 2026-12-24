@@ -123,6 +123,16 @@ To minimize your CSS bundle when using only a subset of components, scope `@sour
 
 The stylesheet defines CSS-first `@theme` tokens for primary and accent palettes, shadows, animations, and keyframes. Utility classes produced by the library rely on these tokens, so keep the stylesheet import enabled.
 
+### Framework Integration Matrix
+
+| Framework / Environment            | Styles & Tailwind v4                                                                                  | Client Boundaries (`"use client"`)                                                                                                                                                | Optional `zod` Behavior                                                                                                 |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Next.js App Router (RSC)**       | Import `@wtasnorg/ui/styles.css` once in `app/layout.tsx` and add `@source` to `globals.css`.         | Interactive components & hooks include `"use client"`. Framework-agnostic utilities (`@wtasnorg/ui/utils/cn`, `form.validation`) stay unmarked and are safe in Server Components. | Lazy `await import("zod")` inside `forms/form.integrations` & `auth/auth.validation`; zero bundle cost unless called.   |
+| **Vite + React + Tailwind v4**     | Use `@tailwindcss/vite`, import `@wtasnorg/ui/styles.css` in `src/index.css` with `@source` scanning. | Bundler handles client modules directly; prefer category/module subpaths for smallest CJS/ESM graphs.                                                                             | Optional peer dependency; install `zod@^4` only when calling `createContactFormZodSchema()` or `validateAuthWithZod()`. |
+| **Node / SSR / Edge (no browser)** | N/A — import helpers only, skip CSS.                                                                  | Avoid calling hooks outside React render; SSR-safe utilities (`cn`, `validateContactForm`, `BillingFormatters`) have no DOM side effects.                                         | Dynamic `import("zod")` works in Node/ESM when `zod` is installed.                                                      |
+
+> **Note on `catalog.json` packaging:** The npm tarball intentionally excludes `docs/catalog.json` (~540 KB) to keep consumer installs lean. Consume catalog metadata via the static [Docs API](#docs-api--agent-artifacts) (`/api/v1/index.json`) or the local MCP server (`npm run mcp`).
+
 ## Component Catalog
 
 All components are exported from the package root, along with their corresponding TypeScript prop types (for example `ButtonProps`, `CardProps`, `ContactFormProps`, and `NavbarProps`).
@@ -737,7 +747,9 @@ npm run dx -- codemod button-props ./src --dry-run [--json]
 
 ## Contributing and releases
 
-All checks and releases run locally; no GitHub Actions workflows are used. See
+> **No GitHub Actions:** Never add or run GitHub Actions / workflows in this repository. All checks, docs drift verification, bundle-size checks, and releases run locally (`npm run check`, `npm run check:docs`, `npm run check:jsdoc`, `npm run check:bundle-size`).
+
+See
 [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the development workflow and quality gates,
 [`RELEASING.md`](./RELEASING.md) for the versioning policy and publishing checklist,
 [`CHANGELOG.md`](./CHANGELOG.md) for release history, and [`SECURITY.md`](./SECURITY.md) for the
