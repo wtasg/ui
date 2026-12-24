@@ -13,6 +13,8 @@ import { loadComponentProps } from "../../scripts/lib/props.js";
 import { buildCatalogSchema, validateCatalog } from "../../scripts/lib/catalog-schema.js";
 // @ts-expect-error - docs tooling is plain ESM JavaScript
 import { estimateTokens } from "../../scripts/lib/llms.js";
+// @ts-expect-error - docs tooling is plain ESM JavaScript
+import { copyAgentDocs, rewriteRootLlmsLinks } from "../../scripts/copy-agent-docs.js";
 
 type ExtractedProp = {
     name: string;
@@ -295,5 +297,49 @@ describe("agent-friendly artifacts (llms.txt, AGENTS.md, rules pack)", () => {
         expect(
             fs.existsSync(path.join(repoRoot, "examples", "agent-rules", "wtasnorg-ui.mdc")),
         ).toBe(true);
+    });
+
+    it("copies agent docs to output dir with zero broken links in root and docs copies", () => {
+        const tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), "wtasg-agent-out-"));
+        try {
+            // Simulate Vite's static catalog.json emission at the site root.
+            fs.copyFileSync(path.join(DOCS_DIR, "catalog.json"), path.join(tmpOut, "catalog.json"));
+            const { copiedMarkdown } = copyAgentDocs({ docsDir: DOCS_DIR, outDir: tmpOut });
+            expect(copiedMarkdown).toBeGreaterThan(100);
+
+            expect(rewriteRootLlmsLinks("[Button](./Button.md)")).toBe(
+                "[Button](./docs/Button.md)",
+            );
+            expect(rewriteRootLlmsLinks("[Catalog](./catalog.json)")).toBe(
+                "[Catalog](./catalog.json)",
+            );
+            expect(rewriteRootLlmsLinks("[Schema](./catalog.schema.json)")).toBe(
+                "[Schema](./docs/catalog.schema.json)",
+            );
+            expect(rewriteRootLlmsLinks("[Already](./docs/Button.md)")).toBe(
+                "[Already](./docs/Button.md)",
+            );
+
+            for (const relFile of [
+                "llms.txt",
+                "llms-full.txt",
+                path.join("docs", "llms.txt"),
+                path.join("docs", "llms-full.txt"),
+            ]) {
+                const filePath = path.join(tmpOut, relFile);
+                const content = fs.readFileSync(filePath, "utf8");
+                const baseDir = path.dirname(filePath);
+                const links = [...content.matchAll(/\]\(\.\/([^)]+)\)/g)].map((m) => m[1]);
+                expect(links.length).toBeGreaterThan(120);
+                for (const target of links) {
+                    expect(
+                        fs.existsSync(path.join(baseDir, target)),
+                        `broken link in ${relFile}: ./${target}`,
+                    ).toBe(true);
+                }
+            }
+        } finally {
+            fs.rmSync(tmpOut, { recursive: true, force: true });
+        }
     });
 });

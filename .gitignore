@@ -136,6 +136,7 @@ storybook-static/
 .storybook/storybook.lock
 plans/
 states/
-examples/
+examples/*
+!examples/agent-rules/
 assumptions/
 io/
