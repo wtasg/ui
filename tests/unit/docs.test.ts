@@ -11,6 +11,8 @@ import { loadPublicModules } from "../../scripts/lib/public-api.js";
 import { loadComponentProps } from "../../scripts/lib/props.js";
 // @ts-expect-error - docs tooling is plain ESM JavaScript
 import { buildCatalogSchema, validateCatalog } from "../../scripts/lib/catalog-schema.js";
+// @ts-expect-error - docs tooling is plain ESM JavaScript
+import { estimateTokens } from "../../scripts/lib/llms.js";
 
 type ExtractedProp = {
     name: string;
@@ -257,6 +259,41 @@ describe("enriched catalog metadata and schema", () => {
             errors.some(
                 (msg: string) => msg.includes("Button") && msg.includes("@wtasnorg/ui/billing"),
             ),
+        ).toBe(true);
+    });
+});
+
+describe("agent-friendly artifacts (llms.txt, AGENTS.md, rules pack)", () => {
+    it("generates concise llms.txt with valid relative links and full reference", () => {
+        const llmsPath = path.join(DOCS_DIR, "llms.txt");
+        const llmsFullPath = path.join(DOCS_DIR, "llms-full.txt");
+        const llms = fs.readFileSync(llmsPath, "utf8");
+        const llmsFull = fs.readFileSync(llmsFullPath, "utf8");
+
+        expect(llms).toContain("# @wtasnorg/ui");
+        expect(llms).toContain("@wtasnorg/ui/styles.css");
+        expect(llms).toContain("optional");
+        expect(estimateTokens(llms)).toBeLessThan(12000);
+        expect(llmsFull.length).toBeGreaterThan(llms.length);
+        expect(llmsFull).toContain("## Recipe Code Snippets");
+        expect(llmsFull).toContain("## Module References");
+
+        const linkMatches = [...llms.matchAll(/\]\(\.\/([^)]+)\)/g)];
+        expect(linkMatches.length).toBeGreaterThan(120);
+        for (const match of linkMatches) {
+            const target = path.join(DOCS_DIR, match[1]);
+            expect(fs.existsSync(target), `broken llms.txt link: ${match[1]}`).toBe(true);
+        }
+    });
+
+    it("ships repository AGENTS.md and consumer agent rules templates", () => {
+        const repoRoot = path.resolve(DOCS_DIR, "..");
+        expect(fs.existsSync(path.join(repoRoot, "AGENTS.md"))).toBe(true);
+        expect(fs.existsSync(path.join(repoRoot, "examples", "agent-rules", "README.md"))).toBe(
+            true,
+        );
+        expect(
+            fs.existsSync(path.join(repoRoot, "examples", "agent-rules", "wtasnorg-ui.mdc")),
         ).toBe(true);
     });
 });

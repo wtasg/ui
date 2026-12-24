@@ -1,0 +1,212 @@
+# @wtasnorg/ui
+
+> React component library (0.8.1) built with Tailwind CSS v4 and Radix UI. 122 documented public modules across 11 categories.
+
+## Quick Start
+
+```bash
+npm install @wtasnorg/ui react react-dom tailwindcss lucide-react
+```
+
+```tsx
+import "@wtasnorg/ui/styles.css";
+import { Button } from "@wtasnorg/ui/primitives/Button";
+```
+
+## Rules for Coding Agents
+
+- Prefer exact subpath imports (`@wtasnorg/ui/primitives/Button`, `@wtasnorg/ui/auth`, etc.) over importing the full root barrel.
+- `zod` is an **optional** peer dependency. Use async helpers from `@wtasnorg/ui/forms/form.integrations` or `@wtasnorg/ui/auth/auth.validation` (dynamic `import("zod")`); do not statically import `zod` in library modules.
+- Modules marked `[client]` include `"use client"` and must run in client components under React Server Components (e.g. Next.js App Router).
+- Do not invent component props or exports; verify them in the linked Markdown doc or `catalog.json`.
+
+## Machine-Readable Artifacts
+
+- [Component Catalog (JSON)](./catalog.json): Full structured metadata for all modules, props, types, tokens, and recipes.
+- [Catalog JSON Schema](./catalog.schema.json): JSON Schema Draft 2020-12 contract for `catalog.json`.
+- [Full Consolidated Reference](./llms-full.txt): Single-file docs + recipes + tokens for large-context LLMs.
+
+## Primitives (36)
+
+Typography, layout, buttons, cards, inputs, badges, avatars, and dividers built with Tailwind CSS and class-variance-authority.
+
+- [Alert](./Alert.md) — `@wtasnorg/ui/primitives/Alert` [client]: Inline semantic alert with info, success, warning, and destructive variants plus title and description helpers.
+- [Avatar](./Avatar.md) — `@wtasnorg/ui/primitives/Avatar` [client]: User avatar component with image loading, alt-based initials fallback, and multiple sizes.
+- [Badge](./Badge.md) — `@wtasnorg/ui/primitives/Badge` [client]: Compact status label with visual variants and sizes.
+- [Breadcrumbs](./Breadcrumbs.md) — `@wtasnorg/ui/primitives/Breadcrumbs` [client]: Accessible breadcrumb navigation supporting links, button actions, current-page semantics, custom separators, and collapsing for long trails.
+- [Button](./Button.md) — `@wtasnorg/ui/primitives/Button` [client]: Button component for triggering actions or navigating to links, with priorities, shapes, sizes, icons, and loading states.
+- [Card](./Card.md) — `@wtasnorg/ui/primitives/Card` [client]: Card component for grouping related content with header, title, description, content, and footer sections.
+- [Checkbox](./Checkbox.md) — `@wtasnorg/ui/primitives/Checkbox` [client]: Accessible checkbox with checked, indeterminate, disabled, and form states plus optional label and description.
+- [CodeBlock](./CodeBlock.md) — `@wtasnorg/ui/primitives/CodeBlock` [client]: Monospaced code block with optional header label and language, line numbers, highlighted lines, wrapping, and accessible copy-to-clipboard feedback.
+- [Container](./Container.md) — `@wtasnorg/ui/primitives/Container` [client]: Responsive centered container with configurable maximum widths and horizontal padding.
+- [CopyField](./CopyField.md) — `@wtasnorg/ui/primitives/CopyField` [client]: Read-only copyable field with clipboard feedback, optional masking and reveal controls, and accessibility labels for API keys, webhook URLs, and connection strings.
+- [DataGrid](./DataGrid.md) — `@wtasnorg/ui/primitives/DataGrid` [client]: Full-featured, accessible SaaS data grid composing `Table`, `Checkbox`, `Input`, `DropdownMenu`, `Pagination`, and `EmptyState` with filtering, pinned columns, column visibility, row selection + bulk actions, density modes, optional virtualization, and a unified server-side state contract.
+- [Divider](./Divider.md) — `@wtasnorg/ui/primitives/Divider` [client]: Horizontal or vertical divider with configurable spacing and optional semantic separator semantics.
+- [EmptyState](./EmptyState.md) — `@wtasnorg/ui/primitives/EmptyState` [client]: Composable empty-state panel with an optional icon, description, actions, and size variants for empty tables, search results, and onboarding flows.
+- [FileUpload](./FileUpload.md) — `@wtasnorg/ui/primitives/FileUpload` [client]: Accessible file upload and drag-and-drop dropzone with single or multiple selection, size and count validation, controlled or uncontrolled files, and a removable file list.
+- [Grid](./Grid.md) — `@wtasnorg/ui/primitives/Grid` [client]: Responsive CSS grid layout with configurable column counts and gaps.
+- [Heading](./Heading.md) — `@wtasnorg/ui/primitives/Heading` [client]: Semantic heading component with sizes from extra small to extra large and asChild composition support.
+- [Input](./Input.md) — `@wtasnorg/ui/primitives/Input` [client]: Text input component with sizes and default/error variants.
+- [Label](./Label.md) — `@wtasnorg/ui/primitives/Label` [client]: Accessible form label built on Radix Label with optional required indicator.
+- [MultiSelect](./MultiSelect.md) — `@wtasnorg/ui/primitives/MultiSelect` [client]: Accessible multi-select combobox with removable tags, filtering, keyboard navigation, controlled or uncontrolled state, disabled options, and selection limits.
+- [PageHeader](./PageHeader.md) — `@wtasnorg/ui/primitives/PageHeader` [client]: Page-level header composition with breadcrumbs, title, badge, description, metadata, and action slots.
+- [Pagination](./Pagination.md) — `@wtasnorg/ui/primitives/Pagination` [client]: Accessible pagination navigation with first/previous/next/last controls, compact page ranges, ellipsis handling, and current-page semantics.
+- [Progress](./Progress.md) — `@wtasnorg/ui/primitives/Progress` [client]: Accessible determinate or indeterminate progress bar with customizable indicator styling.
+- [RadioGroup](./RadioGroup.md) — `@wtasnorg/ui/primitives/RadioGroup` [client]: Mutually exclusive radio group and radio item components with optional labels and descriptions.
+- [Section](./Section.md) — `@wtasnorg/ui/primitives/Section` [client]: Page section wrapper with configurable vertical spacing, backgrounds, and semantic elements.
+- [Select](./Select.md) — `@wtasnorg/ui/primitives/Select` [client]: Accessible custom select built on Radix Select with trigger, portal content, groups, labels, items, and separators.
+- [Skeleton](./Skeleton.md) — `@wtasnorg/ui/primitives/Skeleton` [client]: Animated loading placeholder with rectangle, circle, and text shapes.
+- [Slider](./Slider.md) — `@wtasnorg/ui/primitives/Slider` [client]: Accessible single-value or range slider with optional value display and custom formatting.
+- [Spinner](./Spinner.md) — `@wtasnorg/ui/primitives/Spinner` [client]: Accessible loading spinner with size variants and a screen-reader status label.
+- [Stack](./Stack.md) — `@wtasnorg/ui/primitives/Stack` [client]: Flexbox layout primitive for arranging items vertically or horizontally with consistent spacing.
+- [StatCard](./StatCard.md) — `@wtasnorg/ui/primitives/StatCard` [client]: Compact metric card with label, value, optional icon, description, trend direction and sentiment, loading placeholders, and footer content.
+- [Stepper](./Stepper.md) — `@wtasnorg/ui/primitives/Stepper` [client]: Multi-step progress indicator with automatic complete/current/upcoming states, error states, horizontal or vertical layouts, and optional step navigation.
+- [Switch](./Switch.md) — `@wtasnorg/ui/primitives/Switch` [client]: Accessible on/off switch with optional label, description, and controlled or uncontrolled state.
+- [Table](./Table.md) — `@wtasnorg/ui/primitives/Table` [client]: Semantic table primitives plus a generic DataTable with typed columns, optional sorting, loading and empty states, and keyboard-accessible row actions.
+- [Text](./Text.md) — `@wtasnorg/ui/primitives/Text` [client]: Typography primitive for body copy with semantic elements, sizes, weights, colors, and leading options.
+- [Textarea](./Textarea.md) — `@wtasnorg/ui/primitives/Textarea` [client]: Multi-line text input component with default and error variants.
+- [Timeline](./Timeline.md) — `@wtasnorg/ui/primitives/Timeline` [client]: Vertical activity timeline with semantic list markup, status markers, custom icons, timestamps, descriptions, and trailing actions.
+
+## Components (24)
+
+Accessible Radix UI wrappers for dialogs, menus, tabs, accordions, toast notifications, and tooltips.
+
+- [Accordion](./Accordion.md) — `@wtasnorg/ui/components/Accordion` [client]: Collapsible content panels with single or multiple expansion modes and a rotating chevron indicator.
+- [AspectRatio](./AspectRatio.md) — `@wtasnorg/ui/components/AspectRatio` [client]: Layout component that constrains children to a fixed width-to-height ratio.
+- [Calendar](./Calendar.md) — `@wtasnorg/ui/components/Calendar` [client]: Accessible month calendar for single date selection with min/max bounds, weekend disabling, and controlled month navigation.
+- [Collapsible](./Collapsible.md) — `@wtasnorg/ui/components/Collapsible` [client]: Accessible collapsible content region with trigger and animated content helpers.
+- [Combobox](./Combobox.md) — `@wtasnorg/ui/components/Combobox` [client]: Searchable combobox with filtering, keyboard navigation, descriptions, disabled options, and optional clear action.
+- [CommandPalette](./CommandPalette.md) — `@wtasnorg/ui/components/CommandPalette` [client]: Accessible command palette dialog with search filtering, grouping, keyboard navigation, and disabled items.
+- [ConfirmDialog](./ConfirmDialog.md) — `@wtasnorg/ui/components/ConfirmDialog` [client]: Accessible confirmation dialog built on Dialog with async confirmation, busy state, error handling, cancel support, and default or destructive styling.
+- [DatePicker](./DatePicker.md) — `@wtasnorg/ui/components/DatePicker` [client]: Popover date picker combining Calendar with a formatted trigger, optional label, and clear action.
+- [Dialog](./Dialog.md) — `@wtasnorg/ui/components/Dialog` [client]: Accessible modal dialog with overlay, portal, header/footer helpers, title, description, and close controls.
+- [DropdownMenu](./DropdownMenu.md) — `@wtasnorg/ui/components/DropdownMenu` [client]: Accessible dropdown menu with groups, labels, shortcuts, checkbox and radio items, submenus, and portals.
+- [HoverCard](./HoverCard.md) — `@wtasnorg/ui/components/HoverCard` [client]: Accessible hover and focus card with portal content and configurable alignment.
+- [LayerFrame](./LayerFrame.md) — `@wtasnorg/ui/components/LayerFrame` [client]: Component-scoped layered container with centered Previous, Drawer, and Next controls in its top bar. Compatible with PanelFrame via the `panel` prop. Layer children are absolutely positioned and overlap, so the frame or stack needs an explicit height (for example via `className="h-64"`).
+- [NavigationMenu](./NavigationMenu.md) — `@wtasnorg/ui/components/NavigationMenu` [client]: Responsive navigation menu with flyout content, shared trigger styling, viewport, and indicator helpers.
+- [PanelDock](./PanelDock.md) — `@wtasnorg/ui/components/PanelDock` [client]: Shared dock provider and floating footer tray that collects restore triggers for minimized or closed panels and groups status buckets of 2+ items into expandable drawers.
+- [PanelFrame](./PanelFrame.md) — `@wtasnorg/ui/components/PanelFrame` [client]: Composable panel chrome wrapper adding opt-in floatable, left/right fixed, maximizable, minimizable, and closeable controls via code flags, with sync/async event callbacks and built-in Toast error notifications.
+- [PanelWorkspace](./PanelWorkspace.md) — `@wtasnorg/ui/components/PanelWorkspace` [client]: Declarative multi-slot workspace layout engine composing SplitPane, PanelFrame, tabbed slots, drag-and-drop reparenting, floating panels, undo/redo, presets, keyboard window management, and optional CommandPalette integration.
+- [Popover](./Popover.md) — `@wtasnorg/ui/components/Popover` [client]: Accessible anchored popover with portal content, trigger, anchor, and close helpers.
+- [ScrollArea](./ScrollArea.md) — `@wtasnorg/ui/components/ScrollArea` [client]: Custom scroll container with styled vertical, horizontal, or bidirectional Radix scrollbars.
+- [Sheet](./Sheet.md) — `@wtasnorg/ui/components/Sheet` [client]: Accessible drawer/sheet built on Radix Dialog with top, bottom, left, and right sides, header, footer, and close controls.
+- [SplitPane](./SplitPane.md) — `@wtasnorg/ui/components/SplitPane` [client]: Resizable horizontal or vertical split container with keyboard-accessible `role="separator"` handles, min/max constraints, collapsible panes, RTL-aware drag direction, and Escape gesture cancel.
+- [Tabs](./Tabs.md) — `@wtasnorg/ui/components/Tabs` [client]: Accessible tabs with keyboard navigation, disabled triggers, and animated content panels.
+- [Toast](./Toast.md) — `@wtasnorg/ui/components/Toast` [client]: Notification toast system with provider, viewport, titles, descriptions, actions, close controls, and variants.
+- [ToggleGroup](./ToggleGroup.md) — `@wtasnorg/ui/components/ToggleGroup` [client]: Accessible single or multiple toggle group with variant and size-aware toggle items.
+- [Tooltip](./Tooltip.md) — `@wtasnorg/ui/components/Tooltip` [client]: Accessible hover and focus tooltip with configurable placement and animation.
+
+## Layouts (14)
+
+Page sections and chrome for heroes, feature grids, testimonials, blogs, CTAs, navigation, and responsive previews.
+
+- [AppShell](./AppShell.md) — `@wtasnorg/ui/layouts/AppShell` [client]: Authenticated application shell providing skip-to-content navigation, semantic landmarks (`header`, `main`, `aside`), collapsible sidebar slot, optional inspector rail, and optional footer/dock slot.
+- [BlogGridSection](./BlogGridSection.md) — `@wtasnorg/ui/layouts/BlogGridSection` [client]: Blog post grid with default card rendering or a custom renderer.
+- [CardGridSection](./CardGridSection.md) — `@wtasnorg/ui/layouts/CardGridSection` [client]: Section wrapper with a heading, subtitle, and responsive card grid.
+- [CTASection](./CTASection.md) — `@wtasnorg/ui/layouts/CTASection` [client]: Call-to-action banner with default, outline, dark, and gradient variants.
+- [FeatureSection](./FeatureSection.md) — `@wtasnorg/ui/layouts/FeatureSection` [client]: Responsive feature grid with icon, title, and description items.
+- [Footer](./Footer.md) — `@wtasnorg/ui/layouts/Footer` [client]: Multi-column page footer with brand content, link columns, social links, and bottom content.
+- [HeroSection](./HeroSection.md) — `@wtasnorg/ui/layouts/HeroSection` [client]: Page hero section with heading, subtitle, actions, optional background, height, and alignment options.
+- [Navbar](./Navbar.md) — `@wtasnorg/ui/layouts/Navbar` [client]: Responsive navigation header with sticky behavior, desktop links, actions, mobile menu toggle, and custom renderers.
+- [NotificationCenter](./NotificationCenter.md) — `@wtasnorg/ui/layouts/NotificationCenter` [client]: Accessible popover notification center with unread badge, All/Unread tabs, mark-as-read and mark-all-read actions, EmptyState fallback, and sanitized notification links.
+- [ResponsiveWrapper](./ResponsiveWrapper.md) — `@wtasnorg/ui/layouts/ResponsiveWrapper` [client]: Responsive container with desktop, tablet, and mobile layout modes plus an optional interactive preview toolbar.
+- [Sidebar](./Sidebar.md) — `@wtasnorg/ui/layouts/Sidebar` [client]: Collapsible application navigation sidebar supporting nested groups, active indicators, badges, desktop icon-rail tooltips, persistence, RTL logical positioning, and a mobile Sheet drawer fallback.
+- [StickyHeader](./StickyHeader.md) — `@wtasnorg/ui/layouts/StickyHeader` [client]: Sticky or inline header with expanded and compact collapsed layouts for brand, navigation, breadcrumbs, and actions.
+- [TestimonialSection](./TestimonialSection.md) — `@wtasnorg/ui/layouts/TestimonialSection` [client]: Testimonial grid with quotes, authors, roles, and optional avatars.
+- [WorkspaceSwitcher](./WorkspaceSwitcher.md) — `@wtasnorg/ui/layouts/WorkspaceSwitcher` [client]: Accessible workspace/organization switcher built on `Popover` with sanitized avatars, role badges, quick search filtering, and a create-workspace action.
+
+## Features (7)
+
+Composed offering comparison, product, beverage hero, contact, chip, and horizontal scroller patterns built from the core primitives.
+
+- [BeverageHeroFeature](./BeverageHeroFeature.md) — `@wtasnorg/ui/features/BeverageHeroFeature` [client]: Beverage hero composition with eyebrow, heading, description, actions, and background variants.
+- [ContactUsFeature](./ContactUsFeature.md) — `@wtasnorg/ui/features/ContactUsFeature` [client]: Contact section composition combining a section heading, card, and ContactForm.
+- [FeatureChip](./FeatureChip.md) — `@wtasnorg/ui/features/FeatureChip` [client]: Button-style filter chip with default and active variants.
+- [FeatureSectionHeader](./FeatureSectionHeader.md) — `@wtasnorg/ui/features/FeatureSectionHeader` [client]: Reusable section heading block with subtitle, actions, and alignment options.
+- [HorizontalScroller](./HorizontalScroller.md) — `@wtasnorg/ui/features/HorizontalScroller` [client]: Horizontal scroll container with track and item primitives and configurable snap behavior.
+- [OfferingComparison](./OfferingComparison.md) — `@wtasnorg/ui/features/OfferingComparison` [client]: Composable product offering and pricing comparison cards with a shared display title, group-owned minimum heights, equal-height growing cards without internal scrolling, a recommended outline, and typed link, popup, and state action rows.
+- [ProductSideScrollFeature](./ProductSideScrollFeature.md) — `@wtasnorg/ui/features/ProductSideScrollFeature` [client]: Product carousel feature with optional category filters, product cards, and view-details callbacks.
+
+## Billing and subscriptions (9)
+
+Subscription pricing, subscription status, usage metering, invoices, payment methods, checkout summaries, and Stripe action/status handling.
+
+- [BillingFormatters](./BillingFormatters.md) — `@wtasnorg/ui/billing/BillingFormatters`: Currency, Stripe minor-unit, billing interval, and billing date formatting helpers shared by billing components.
+- [CheckoutSummary](./CheckoutSummary.md) — `@wtasnorg/ui/billing/CheckoutSummary` [client]: Stripe checkout order summary with line items, computed subtotal/discount/tax/total, secure payment notice, and integrated checkout action.
+- [InvoiceList](./InvoiceList.md) — `@wtasnorg/ui/billing/InvoiceList` [client]: Invoice history table with status badges, formatted currency, loading and empty states, safe hosted/PDF links, and download/view action callbacks.
+- [PaymentMethodCard](./PaymentMethodCard.md) — `@wtasnorg/ui/billing/PaymentMethodCard` [client]: Stripe payment method card with brand recognition, default state, expiry and billing metadata, and set-default, edit, and remove actions.
+- [PaymentStatusAlert](./PaymentStatusAlert.md) — `@wtasnorg/ui/billing/PaymentStatusAlert` [client]: Stripe checkout and payment status alert with semantic tones, icons, optional payment reference, custom actions, and retry handling.
+- [PricingPlans](./PricingPlans.md) — `@wtasnorg/ui/billing/PricingPlans` [client]: Subscription plan selector with a monthly/annual toggle, optional controlled selection, savings badge, feature lists, and responsive plan cards.
+- [StripeActions](./StripeActions.md) — `@wtasnorg/ui/billing/StripeActions` [client]: Stripe Checkout and Customer Portal action buttons supporting server-created session URLs or async callbacks with loading, sanitized links, and error feedback.
+- [SubscriptionStatusCard](./SubscriptionStatusCard.md) — `@wtasnorg/ui/billing/SubscriptionStatusCard` [client]: Current subscription summary card with Stripe lifecycle statuses, renewal or cancellation messaging, billing period details, seats, and manage/cancel/resume actions.
+- [UsageMeter](./UsageMeter.md) — `@wtasnorg/ui/billing/UsageMeter` [client]: Usage metering panel for subscription quotas with warning and overage thresholds, customizable formatting, and accessible progress feedback.
+
+## Auth and account (7)
+
+Authentication forms, OTP verification, OAuth/passkey actions, API keys management, team member administration, and onboarding checklists.
+
+- [ApiKeysPanel](./ApiKeysPanel.md) — `@wtasnorg/ui/auth/ApiKeysPanel` [client]: Composable API keys management panel combining `CopyField`, `DataTable`, `ConfirmDialog`, and `CodeBlock`.
+- [auth.validation](./auth.validation.md) — `@wtasnorg/ui/auth/auth.validation`: Lightweight email validator with zero runtime Zod dependency.
+- [AuthForms](./AuthForms.md) — `@wtasnorg/ui/auth/AuthForms` [client]: Accessible sign-in form with `autocomplete="email"` and `"current-password"`, built-in client validation, loading state, and `role="alert"` error feedback.
+- [OAuthButtons](./OAuthButtons.md) — `@wtasnorg/ui/auth/OAuthButtons` [client]: Accessible OAuth/SSO provider button group with loading and error feedback.
+- [OnboardingChecklist](./OnboardingChecklist.md) — `@wtasnorg/ui/auth/OnboardingChecklist` [client]: Interactive onboarding checklist built on `Progress` with completable tasks, optional task actions, dismiss button, and completion feedback.
+- [OtpInput](./OtpInput.md) — `@wtasnorg/ui/auth/OtpInput` [client]: Accessible, paste-friendly, keyboard-navigable one-time passcode (OTP) input with `autoComplete="one-time-code"` and Arrow/Backspace navigation.
+- [TeamMembersTable](./TeamMembersTable.md) — `@wtasnorg/ui/auth/TeamMembersTable` [client]: Team members & roles administration table combining `DataTable`, `Avatar`, `Badge`, `InviteMemberDialog`, and destructive removal `ConfirmDialog`.
+
+## Forms and validation (17)
+
+Composable accessible form primitives, submission controls, the contact form composition, and validation helpers.
+
+- [ContactForm](./ContactForm.md) — `@wtasnorg/ui/forms/ContactForm` [client]: Complete contact form with validation, loading state, success and failure messages, and optional reset after submission.
+- [ContactFormTypes](./ContactFormTypes.md) — `@wtasnorg/ui/forms/form.types`: Shared TypeScript data, error, and field-name types for contact forms.
+- [ContactFormValidation](./ContactFormValidation.md) — `@wtasnorg/ui/forms/form.validation`: Framework-agnostic validation helpers for contact form data and individual fields.
+- [form.integrations](./form.integrations.md) — `@wtasnorg/ui/forms/form.integrations` [client]: Lazy React Hook Form and Zod integration helpers including on-demand schema validation, a resolver factory, and the useFormAdapter hook.
+- [FormActions](./FormActions.md) — `@wtasnorg/ui/forms/FormActions` [client]: Flexible action row for form buttons and controls.
+- [FormCheckbox](./FormCheckbox.md) — `@wtasnorg/ui/forms/FormCheckbox` [client]: Accessible checkbox field with label, hint, and error support.
+- [FormDivider](./FormDivider.md) — `@wtasnorg/ui/forms/FormDivider` [client]: Form divider with optional centered label text.
+- [FormError](./FormError.md) — `@wtasnorg/ui/forms/FormError` [client]: Form validation error message with alert semantics.
+- [FormField](./FormField.md) — `@wtasnorg/ui/forms/FormField` [client]: Layout wrapper for a label, input, hint, and error message.
+- [FormHint](./FormHint.md) — `@wtasnorg/ui/forms/FormHint` [client]: Helper text associated with a form field.
+- [FormInput](./FormInput.md) — `@wtasnorg/ui/forms/FormInput` [client]: Styled form input with error state and accessibility attributes.
+- [FormLabel](./FormLabel.md) — `@wtasnorg/ui/forms/FormLabel` [client]: Accessible form label with required indicator support.
+- [FormSelect](./FormSelect.md) — `@wtasnorg/ui/forms/FormSelect` [client]: Styled form select with error state and accessibility attributes.
+- [FormSpinner](./FormSpinner.md) — `@wtasnorg/ui/forms/FormSpinner` [client]: Loading spinner used by form submission controls.
+- [FormSuccessMessage](./FormSuccessMessage.md) — `@wtasnorg/ui/forms/FormSuccessMessage` [client]: Success status message with form-friendly styling and live region semantics.
+- [FormTextarea](./FormTextarea.md) — `@wtasnorg/ui/forms/FormTextarea` [client]: Styled form textarea with error state and accessibility attributes.
+- [SubmitButton](./SubmitButton.md) — `@wtasnorg/ui/forms/SubmitButton` [client]: Submit button with loading and loading-label support built on Button.
+
+## Theming (1)
+
+Theme providers, semantic color tokens, dark mode, high-contrast support, and text direction.
+
+- [ThemeProvider](./ThemeProvider.md) — `@wtasnorg/ui/theming/ThemeProvider` [client]: Provides theme, resolved dark mode, high-contrast, and text-direction state through semantic design tokens and Radix DirectionProvider.
+
+## Icons (1)
+
+Accessible icon wrapper built on the Lucide icon set.
+
+- [Icon](./Icon.md) — `@wtasnorg/ui/icons/Icon` [client]: Accessible Lucide icon wrapper that is decorative by default and becomes a labelled image when a label is supplied.
+
+## Hooks (5)
+
+Reusable React hooks for disclosure state and responsive media queries.
+
+- [useDisclosure](./useDisclosure.md) — `@wtasnorg/ui/hooks/useDisclosure` [client]: Hook for managing open, close, and toggle disclosure state.
+- [useLayerState](./useLayerState.md) — `@wtasnorg/ui/hooks/useLayerState` [client]: useLayerState is exported from the hooks category.
+- [useMediaQuery](./useMediaQuery.md) — `@wtasnorg/ui/hooks/useMediaQuery` [client]: Hook for subscribing to a CSS media query and returning whether it matches.
+- [usePanelState](./usePanelState.md) — `@wtasnorg/ui/hooks/usePanelState` [client]: Hook for managing floatable, left/right fixed, maximizable, minimizable, and closeable panel state.
+- [useWorkspaceLayout](./useWorkspaceLayout.md) — `@wtasnorg/ui/hooks/useWorkspaceLayout` [client]: Manages serializable workspace layout state with persistence, schema migration, named presets, undo/redo history, and CommandPalette action helpers.
+
+## Utilities (1)
+
+Framework-agnostic helpers such as Tailwind-aware class name merging and form validation.
+
+- [cn](./cn.md) — `@wtasnorg/ui/utils/cn`: Utility for merging conditional class names with clsx and deduplicating Tailwind utilities with tailwind-merge.
+
+## Recipes
+
+- **SaaS Application Shell** (`app-shell`, `@wtasnorg/ui/layouts`): Responsive dashboard frame combining AppShell, Sidebar, WorkspaceSwitcher, and NotificationCenter.
+- **Authentication & Verification Flow** (`auth-flow`, `@wtasnorg/ui/auth`): Sign-in form with OAuth triggers and 6-digit OTP verification using @wtasnorg/ui/auth and Card.
+- **Billing & Plan Settings** (`billing-settings`, `@wtasnorg/ui/billing`): Subscription management view pairing PricingPlans, SubscriptionStatusCard, UsageMeter, and InvoiceList.
+- **Filterable SaaS DataGrid** (`data-grid-filters`, `@wtasnorg/ui/primitives/DataGrid`): Sortable, searchable, and filterable DataGrid supporting multi-select, inclusive date-range, and custom filters.
+- **Resizable Panel Workspace** (`panel-workspace`, `@wtasnorg/ui/components/PanelWorkspace`): IDE-style multi-pane workspace with persistent layout state using PanelWorkspace, SplitPane, and useWorkspaceLayout.
