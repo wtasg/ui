@@ -8,9 +8,20 @@ import { createMcpHandler } from "../../src/packages/mcp/server.js";
 
 const { handleMessage } = createMcpHandler();
 
+const VALID_INIT_PARAMS = {
+    protocolVersion: "2024-11-05",
+    capabilities: {},
+    clientInfo: { name: "test-client", version: "1.0.0" },
+};
+
 describe("MCP server protocol handler", () => {
     it("initializes with single honest protocol version, pings, and lists all 7 tools", () => {
-        const initDefault = handleMessage({ jsonrpc: "2.0", id: 1, method: "initialize" });
+        const initDefault = handleMessage({
+            jsonrpc: "2.0",
+            id: 1,
+            method: "initialize",
+            params: VALID_INIT_PARAMS,
+        });
         expect(initDefault.result.serverInfo.name).toBe("@wtasnorg/ui-mcp");
         expect(initDefault.result.protocolVersion).toBe("2024-11-05");
         expect(initDefault.result.capabilities).toEqual({ tools: {}, resources: {} });
@@ -19,14 +30,36 @@ describe("MCP server protocol handler", () => {
             jsonrpc: "2.0",
             id: 2,
             method: "initialize",
-            params: { protocolVersion: "2025-06-18" },
+            params: { ...VALID_INIT_PARAMS, protocolVersion: "2025-06-18" },
         });
         expect(initNewer.result.protocolVersion).toBe("2024-11-05");
 
-        expect(handleMessage({ jsonrpc: "2.0", id: 3, method: "ping" }).result).toEqual({});
+        // Invalid initialize params return -32602
+        expect(handleMessage({ jsonrpc: "2.0", id: 3, method: "initialize" }).error.code).toBe(
+            -32602,
+        );
+        expect(
+            handleMessage({
+                jsonrpc: "2.0",
+                id: 4,
+                method: "initialize",
+                params: { protocolVersion: "2024-11-05" },
+            }).error.code,
+        ).toBe(-32602);
+
+        // Invalid RequestId and missing/non-string method return -32600
+        for (const badId of [null, true, 1.5]) {
+            expect(handleMessage({ jsonrpc: "2.0", id: badId, method: "ping" }).error.code).toBe(
+                -32600,
+            );
+        }
+        expect(handleMessage({ jsonrpc: "2.0", id: 5 }).error.code).toBe(-32600);
+        expect(handleMessage({ jsonrpc: "2.0", id: 6, method: 42 }).error.code).toBe(-32600);
+
+        expect(handleMessage({ jsonrpc: "2.0", id: 7, method: "ping" }).result).toEqual({});
         expect(handleMessage({ jsonrpc: "2.0", method: "notifications/initialized" })).toBeNull();
 
-        const list = handleMessage({ jsonrpc: "2.0", id: 4, method: "tools/list" });
+        const list = handleMessage({ jsonrpc: "2.0", id: 8, method: "tools/list" });
         const names = list.result.tools.map((tool: { name: string }) => tool.name);
         expect(names).toEqual([
             "search_components",
@@ -227,14 +260,16 @@ describe("MCP server protocol handler", () => {
                         'const t = `import { TemplateFake } from "@wtasnorg/ui/billing";`;',
                         '// import { CommentFake } from "@wtasnorg/ui/billing";',
                         'import/*c*/{ Ghost } from "@wtasnorg/ui/billing";',
+                        'import "@wtasnorg/ui/styles.css";',
                         'import "@wtasnorg/ui/does-not-exist";',
                         'import * as X from "@wtasnorg/ui/nope";',
-                        'import BDefault from "@wtasnorg/ui/primitives/Button";',
-                        'import { Button as B, ButtonLink } from "@wtasnorg/ui/primitives/Button";',
+                        'import * as UI from "@wtasnorg/ui/primitives/Button";',
+                        'import BDefault, { Button as B, ButtonLink } from "@wtasnorg/ui/primitives/Button";',
                         'import type { NotARealType } from "@wtasnorg/ui/primitives/Button";',
                         'import { z } from "zod";',
                         'export const e1 = <B onClick={() => go()} variant = "primary" />;',
                         'export const e2 = <ButtonLink title="a > b" radius="px4" />;',
+                        'export const e3 = <UI.Button variant="primary" />;',
                     ].join("\n"),
                 },
             },
@@ -252,8 +287,10 @@ describe("MCP server protocol handler", () => {
         expect(messages).toContain("Default import");
         expect(messages).toContain("NotARealType");
         expect(messages).toContain("zod");
+        expect(messages).not.toContain('"@wtasnorg/ui/styles.css"');
         expect(messages).toContain('Deprecated prop "variant" on <B>');
         expect(messages).toContain('Deprecated prop "radius" on <ButtonLink>');
+        expect(messages).toContain('Deprecated prop "variant" on <UI.Button>');
 
         // Regression test: 160 KB of repeated `import {` must complete in well under 250ms (O(n))
         const start = performance.now();
@@ -334,6 +371,25 @@ describe("MCP server protocol handler", () => {
                 params: { uri: "ui://docs/../package.json" },
             }).error.code,
         ).toBe(-32002);
+        expect(
+            handleMessage({
+                jsonrpc: "2.0",
+                id: 8,
+                method: "resources/read",
+                params: {},
+            }).error.code,
+        ).toBe(-32602);
+    });
+
+    it("returns -32603 instead of crashing when docsDir is missing", () => {
+        const broken = createMcpHandler({ docsDir: "/nonexistent/wtasg-mcp-docs" });
+        const res = broken.handleMessage({
+            jsonrpc: "2.0",
+            id: 1,
+            method: "initialize",
+            params: VALID_INIT_PARAMS,
+        });
+        expect(res.error.code).toBe(-32603);
     });
 
     it("communicates cleanly over stdio transport", async () => {
@@ -345,7 +401,9 @@ describe("MCP server protocol handler", () => {
         const stdoutChunks: string[] = [];
         child.stdout.on("data", (chunk) => stdoutChunks.push(String(chunk)));
 
-        child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize" })}\n`);
+        child.stdin.write(
+            `${JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: VALID_INIT_PARAMS })}\n`,
+        );
         child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", id: 2, method: "ping" })}\n`);
         child.stdin.write("not valid json\n");
         child.stdin.end();

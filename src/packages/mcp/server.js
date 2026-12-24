@@ -301,8 +301,13 @@ function scanImportsAndJsx(source, exportsByPath) {
 
     const codeTokens = tokens.filter((t) => t.type !== "ws");
     const buttonAliases = new Set(BUTTON_FAMILY_COMPONENTS);
+    const namespaceAliases = new Set();
 
-    const checkSpecifier = (specifier, namedItems, { isDefault = false } = {}) => {
+    const checkSpecifier = (
+        specifier,
+        namedItems,
+        { isDefault = false, namespaceAlias = null } = {},
+    ) => {
         if (specifier === "zod") {
             issues.push({
                 severity: "warning",
@@ -323,12 +328,14 @@ function scanImportsAndJsx(source, exportsByPath) {
             });
             return;
         }
+        if (namespaceAlias) {
+            namespaceAliases.add(namespaceAlias);
+        }
         if (isDefault) {
             issues.push({
                 severity: "error",
                 message: `Default import from "${specifier}" is not supported; use named exports.`,
             });
-            return;
         }
         for (const item of namedItems) {
             if (!allowed.has(item.imported)) {
@@ -389,10 +396,14 @@ function scanImportsAndJsx(source, exportsByPath) {
         }
 
         // Namespace import/export: `* as X` or `*`
+        let namespaceAlias = null;
         if (codeTokens[cursor]?.value === "*") {
             hasClause = true;
             cursor += 1;
             if (codeTokens[cursor]?.value === "as") {
+                if (codeTokens[cursor + 1]?.type === "ident") {
+                    namespaceAlias = codeTokens[cursor + 1].value;
+                }
                 cursor += 2;
             }
         } else if (codeTokens[cursor]?.value === "{") {
@@ -447,9 +458,7 @@ function scanImportsAndJsx(source, exportsByPath) {
             codeTokens[cursor + 1]?.type === "string"
         ) {
             const specifier = codeTokens[cursor + 1].value;
-            checkSpecifier(specifier, namedItems, {
-                isDefault: hasDefault && namedItems.length === 0,
-            });
+            checkSpecifier(specifier, namedItems, { isDefault: hasDefault, namespaceAlias });
             idx = cursor + 1;
         }
     }
@@ -486,7 +495,16 @@ function scanImportsAndJsx(source, exportsByPath) {
             const tagName = source.slice(tagStart, tagEnd);
             p = tagEnd;
 
-            if (!buttonAliases.has(tagName)) {
+            const isTrackedButton =
+                buttonAliases.has(tagName) ||
+                (() => {
+                    const dot = tagName.indexOf(".");
+                    if (dot === -1) return false;
+                    const ns = tagName.slice(0, dot);
+                    const member = tagName.slice(dot + 1);
+                    return namespaceAliases.has(ns) && BUTTON_FAMILY_COMPONENTS.has(member);
+                })();
+            if (!isTrackedButton) {
                 continue;
             }
 
@@ -599,8 +617,18 @@ function extractChangelogExcerpt(changelogText, fromVersion, toVersion) {
     return filtered.map((s) => s.lines.join("\n").trim()).join("\n\n");
 }
 
+function isPlainObject(value) {
+    return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+function isValidRequestId(id) {
+    return typeof id === "string" || (typeof id === "number" && Number.isInteger(id));
+}
+
 function buildExportsByPath(catalog) {
     const map = new Map();
+    // Side-effect stylesheet export declared in package.json.
+    map.set("@wtasnorg/ui/styles.css", new Set());
     const add = (specifier, exportName) => {
         if (!map.has(specifier)) {
             map.set(specifier, new Set());
@@ -647,8 +675,11 @@ function jsonRpcError(id, code, message) {
  * Create a pure, zero-dependency, read-only MCP JSON-RPC 2.0 request handler
  * backed by `docs/`. Zero shell execution, zero network calls, zero devDeps.
  */
-export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
+export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR, changelogPath = null } = {}) {
     const resolvedDocsDir = path.resolve(docsDir);
+    const resolvedChangelogPath = changelogPath
+        ? path.resolve(changelogPath)
+        : path.join(resolvedDocsDir, "..", "CHANGELOG.md");
     let cache = null;
 
     const loadState = () => {
@@ -817,17 +848,21 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
             }
 
             case "get_migration_guide": {
-                const changelogPath = path.join(ROOT_DIR, "CHANGELOG.md");
-                const changelogText = fs.existsSync(changelogPath)
-                    ? fs.readFileSync(changelogPath, "utf-8")
+                const changelogText = fs.existsSync(resolvedChangelogPath)
+                    ? fs.readFileSync(resolvedChangelogPath, "utf-8")
                     : "";
-                const changelogExcerpt = extractChangelogExcerpt(changelogText, args.from, args.to);
+                const effectiveTo = args.to ?? state.catalog.packageVersion;
+                const changelogExcerpt = extractChangelogExcerpt(
+                    changelogText,
+                    args.from,
+                    effectiveTo,
+                );
                 return {
                     jsonrpc: "2.0",
                     id,
                     result: textResult({
                         from: args.from ?? null,
-                        to: args.to ?? state.catalog.packageVersion,
+                        to: effectiveTo,
                         codemods: [
                             {
                                 name: "codemod-button-props",
@@ -888,81 +923,113 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
     };
 
     const handleMessage = (message) => {
-        if (
-            !message ||
-            typeof message !== "object" ||
-            Array.isArray(message) ||
-            message.jsonrpc !== "2.0"
-        ) {
-            return jsonRpcError(message?.id, -32600, "Invalid JSON-RPC request.");
+        if (!isPlainObject(message) || message.jsonrpc !== "2.0") {
+            return jsonRpcError(
+                isValidRequestId(message?.id) ? message.id : null,
+                -32600,
+                "Invalid JSON-RPC request.",
+            );
         }
 
         const { id, method, params } = message;
+        if (typeof method !== "string" || method.length === 0) {
+            return jsonRpcError(isValidRequestId(id) ? id : null, -32600, "Invalid method.");
+        }
 
         if (id === undefined) {
             return null;
         }
+        if (!isValidRequestId(id)) {
+            return jsonRpcError(null, -32600, "Invalid request id.");
+        }
 
-        if (method === "initialize") {
-            const state = loadState();
-            return {
-                jsonrpc: "2.0",
-                id,
-                result: {
-                    protocolVersion: PROTOCOL_VERSION,
-                    capabilities: {
-                        tools: {},
-                        resources: {},
+        try {
+            if (method === "initialize") {
+                if (
+                    !isPlainObject(params) ||
+                    typeof params.protocolVersion !== "string" ||
+                    !isPlainObject(params.capabilities) ||
+                    !isPlainObject(params.clientInfo) ||
+                    typeof params.clientInfo.name !== "string" ||
+                    typeof params.clientInfo.version !== "string"
+                ) {
+                    return jsonRpcError(
+                        id,
+                        -32602,
+                        "Invalid initialize params: expected protocolVersion, capabilities, and clientInfo.{name,version}.",
+                    );
+                }
+                const state = loadState();
+                return {
+                    jsonrpc: "2.0",
+                    id,
+                    result: {
+                        protocolVersion: PROTOCOL_VERSION,
+                        capabilities: {
+                            tools: {},
+                            resources: {},
+                        },
+                        serverInfo: {
+                            name: "@wtasnorg/ui-mcp",
+                            version: state.catalog.packageVersion,
+                        },
                     },
-                    serverInfo: {
-                        name: "@wtasnorg/ui-mcp",
-                        version: state.catalog.packageVersion,
-                    },
-                },
-            };
-        }
-
-        if (method === "ping") {
-            return { jsonrpc: "2.0", id, result: {} };
-        }
-
-        if (method === "tools/list") {
-            return { jsonrpc: "2.0", id, result: { tools: TOOL_DEFINITIONS } };
-        }
-
-        if (method === "tools/call") {
-            return callTool(id, params);
-        }
-
-        if (method === "resources/list") {
-            const state = loadState();
-            const resources = [
-                {
-                    uri: "ui://catalog",
-                    name: "Component Catalog (JSON)",
-                    mimeType: "application/json",
-                },
-                { uri: "ui://llms.txt", name: "LLMs Index", mimeType: "text/plain" },
-                { uri: "ui://tokens", name: "Design Tokens (JSON)", mimeType: "application/json" },
-                ...state.catalog.modules.map((mod) => ({
-                    uri: `ui://docs/${mod.docName}`,
-                    name: `${mod.docName} Docs`,
-                    mimeType: "text/markdown",
-                })),
-            ];
-            return { jsonrpc: "2.0", id, result: { resources } };
-        }
-
-        if (method === "resources/read") {
-            const uri = params?.uri;
-            const resource = readResource(uri);
-            if (resource.error) {
-                return jsonRpcError(id, -32002, resource.error);
+                };
             }
-            return { jsonrpc: "2.0", id, result: { contents: [resource] } };
-        }
 
-        return jsonRpcError(id, -32601, `Method not found: "${String(method)}".`);
+            if (method === "ping") {
+                return { jsonrpc: "2.0", id, result: {} };
+            }
+
+            if (method === "tools/list") {
+                return { jsonrpc: "2.0", id, result: { tools: TOOL_DEFINITIONS } };
+            }
+
+            if (method === "tools/call") {
+                return callTool(id, params);
+            }
+
+            if (method === "resources/list") {
+                const state = loadState();
+                const resources = [
+                    {
+                        uri: "ui://catalog",
+                        name: "Component Catalog (JSON)",
+                        mimeType: "application/json",
+                    },
+                    { uri: "ui://llms.txt", name: "LLMs Index", mimeType: "text/plain" },
+                    {
+                        uri: "ui://tokens",
+                        name: "Design Tokens (JSON)",
+                        mimeType: "application/json",
+                    },
+                    ...state.catalog.modules.map((mod) => ({
+                        uri: `ui://docs/${mod.docName}`,
+                        name: `${mod.docName} Docs`,
+                        mimeType: "text/markdown",
+                    })),
+                ];
+                return { jsonrpc: "2.0", id, result: { resources } };
+            }
+
+            if (method === "resources/read") {
+                if (!isPlainObject(params) || typeof params.uri !== "string" || !params.uri) {
+                    return jsonRpcError(id, -32602, "Invalid params: expected { uri: string }.");
+                }
+                const resource = readResource(params.uri);
+                if (resource.error) {
+                    return jsonRpcError(id, -32002, resource.error);
+                }
+                return { jsonrpc: "2.0", id, result: { contents: [resource] } };
+            }
+
+            return jsonRpcError(id, -32601, `Method not found: "${method}".`);
+        } catch (error) {
+            process.stderr.write(
+                `[wtasnorg-ui-mcp] ${error instanceof Error ? error.message : String(error)}\n`,
+            );
+            return jsonRpcError(id, -32603, "Internal error.");
+        }
     };
 
     return { handleMessage };

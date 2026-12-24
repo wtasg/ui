@@ -406,8 +406,66 @@
         "presets": {
           "type": "array",
           "items": {
-            "type": "object"
+            "$ref": "#/$defs/themePreset"
           }
+        }
+      }
+    },
+    "themePreset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "primary",
+        "primaryHover",
+        "accent",
+        "background",
+        "foreground",
+        "surface",
+        "border",
+        "radiusPx",
+        "fontScale"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "primaryHover": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "foreground": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "surface": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "border": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "radiusPx": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fontScale": {
+          "type": "number",
+          "minimum": 50
         }
       }
     },
