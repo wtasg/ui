@@ -299,6 +299,7 @@ function buildOpenApiSpec(catalog) {
                         importPath: { type: "string" },
                         clientBoundary: { type: "boolean" },
                         keywords: { type: "array", items: { type: "string" } },
+                        propNames: { type: "array", items: { type: "string" } },
                         summary: { type: "string" },
                         apiUrl: { type: "string" },
                         docsUrl: { type: "string" },
@@ -488,6 +489,18 @@ export function buildDocsApiFiles(catalog, moduleMarkdownByFile = new Map()) {
         }),
     );
 
+    const collectPropNames = (mod) => {
+        const names = new Set();
+        for (const comp of mod.props ?? []) {
+            for (const prop of comp.props ?? []) {
+                if (prop?.name) {
+                    names.add(prop.name);
+                }
+            }
+        }
+        return [...names].sort();
+    };
+
     const searchEntries = catalog.modules.map((mod) => ({
         docName: mod.docName,
         category: mod.category,
@@ -495,6 +508,7 @@ export function buildDocsApiFiles(catalog, moduleMarkdownByFile = new Map()) {
         importPath: mod.importPath,
         clientBoundary: mod.clientBoundary,
         keywords: mod.keywords,
+        propNames: collectPropNames(mod),
         summary: mod.description.replace(/\s+/g, " ").trim(),
         apiUrl: mod.apiUrl,
         docsUrl: mod.docsUrl,

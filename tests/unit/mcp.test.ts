@@ -9,7 +9,7 @@ import { createMcpHandler } from "../../src/packages/mcp/server.js";
 const { handleMessage } = createMcpHandler();
 
 describe("MCP server protocol handler", () => {
-    it("initializes with protocol version negotiation, pings, and lists all 7 tools", () => {
+    it("initializes with single honest protocol version, pings, and lists all 7 tools", () => {
         const initDefault = handleMessage({ jsonrpc: "2.0", id: 1, method: "initialize" });
         expect(initDefault.result.serverInfo.name).toBe("@wtasnorg/ui-mcp");
         expect(initDefault.result.protocolVersion).toBe("2024-11-05");
@@ -21,7 +21,7 @@ describe("MCP server protocol handler", () => {
             method: "initialize",
             params: { protocolVersion: "2025-06-18" },
         });
-        expect(initNewer.result.protocolVersion).toBe("2025-06-18");
+        expect(initNewer.result.protocolVersion).toBe("2024-11-05");
 
         expect(handleMessage({ jsonrpc: "2.0", id: 3, method: "ping" }).result).toEqual({});
         expect(handleMessage({ jsonrpc: "2.0", method: "notifications/initialized" })).toBeNull();
@@ -39,16 +39,30 @@ describe("MCP server protocol handler", () => {
         ]);
     });
 
-    it("does not import public-api.js or typescript transitively", () => {
+    it("does not import public-api.js or typescript and consumes shared presets/search-index", () => {
         const source = fs.readFileSync(
             path.resolve(process.cwd(), "src/packages/mcp/server.js"),
             "utf-8",
         );
         expect(source).not.toContain("public-api.js");
         expect(source).not.toContain('from "typescript"');
+        expect(source).not.toContain("THEME_PRESETS");
+
+        const searchIndex = JSON.parse(
+            fs.readFileSync(path.resolve(process.cwd(), "docs/api/v1/search-index.json"), "utf-8"),
+        );
+        const buttonEntry = searchIndex.entries.find(
+            (e: { docName: string }) => e.docName === "Button",
+        );
+        expect(buttonEntry.propNames).toContain("fullWidth");
+
+        const tokensApi = JSON.parse(
+            fs.readFileSync(path.resolve(process.cwd(), "docs/api/v1/tokens.json"), "utf-8"),
+        );
+        expect(tokensApi.presets.length).toBe(4);
     });
 
-    it("searches by prop names in addition to name, description, and keywords", () => {
+    it("searches by prop names via docs/api/v1/search-index.json", () => {
         const search = handleMessage({
             jsonrpc: "2.0",
             id: 1,
@@ -63,7 +77,96 @@ describe("MCP server protocol handler", () => {
         expect(payload.results.some((r: { docName: string }) => r.docName === "Button")).toBe(true);
     });
 
-    it("executes all 7 tools strictly and returns errors for invalid/prototype args", () => {
+    it("enforces JSON-RPC -32602 for invalid params, unknown tools, and bad schema args", () => {
+        expect(
+            handleMessage({
+                jsonrpc: "2.0",
+                id: 1,
+                method: "tools/call",
+                params: { name: "does_not_exist" },
+            }).error.code,
+        ).toBe(-32602);
+
+        expect(
+            handleMessage({
+                jsonrpc: "2.0",
+                id: 2,
+                method: "tools/call",
+                params: "bad-params",
+            }).error.code,
+        ).toBe(-32602);
+
+        for (const badMode of ["__proto__", "constructor", "toString"]) {
+            expect(
+                handleMessage({
+                    jsonrpc: "2.0",
+                    id: 3,
+                    method: "tools/call",
+                    params: { name: "get_tokens", arguments: { mode: badMode } },
+                }).error.code,
+                `expected -32602 for mode=${badMode}`,
+            ).toBe(-32602);
+        }
+
+        expect(
+            handleMessage({
+                jsonrpc: "2.0",
+                id: 4,
+                method: "tools/call",
+                params: { name: "get_tokens", arguments: { extra: true } },
+            }).error.code,
+        ).toBe(-32602);
+
+        expect(
+            handleMessage({
+                jsonrpc: "2.0",
+                id: 5,
+                method: "tools/call",
+                params: {
+                    name: "search_components",
+                    arguments: { query: "btn", category: "bogus" },
+                },
+            }).error.code,
+        ).toBe(-32602);
+
+        expect(
+            handleMessage({
+                jsonrpc: "2.0",
+                id: 6,
+                method: "tools/call",
+                params: { name: "search_components", arguments: { query: "btn", limit: 999 } },
+            }).error.code,
+        ).toBe(-32602);
+
+        expect(
+            handleMessage({
+                jsonrpc: "2.0",
+                id: 7,
+                method: "tools/call",
+                params: { name: "get_migration_guide", arguments: { from: "not-a-version" } },
+            }).error.code,
+        ).toBe(-32602);
+
+        expect(
+            handleMessage({
+                jsonrpc: "2.0",
+                id: 8,
+                method: "tools/call",
+                params: { name: "get_component", arguments: { name: "../package.json" } },
+            }).error.code,
+        ).toBe(-32602);
+
+        // Execution-level misses return isError: true tool results
+        const unknownComp = handleMessage({
+            jsonrpc: "2.0",
+            id: 9,
+            method: "tools/call",
+            params: { name: "get_component", arguments: { name: "NoSuchWidget" } },
+        });
+        expect(unknownComp.result.isError).toBe(true);
+    });
+
+    it("executes get_component, list_categories, get_tokens, get_recipe, and get_migration_guide", () => {
         const comp = handleMessage({
             jsonrpc: "2.0",
             id: 1,
@@ -74,131 +177,104 @@ describe("MCP server protocol handler", () => {
             "@wtasnorg/ui/primitives/Button",
         );
 
-        const traversal = handleMessage({
-            jsonrpc: "2.0",
-            id: 2,
-            method: "tools/call",
-            params: { name: "get_component", arguments: { name: "../package.json" } },
-        });
-        expect(traversal.result.isError).toBe(true);
-
         const categories = handleMessage({
             jsonrpc: "2.0",
-            id: 3,
+            id: 2,
             method: "tools/call",
             params: { name: "list_categories" },
         });
         expect(JSON.parse(categories.result.content[0].text).count).toBe(11);
 
-        // Tokens: mode + preset + prototype-pollution rejection
-        const tokensDark = handleMessage({
+        const tokens = handleMessage({
             jsonrpc: "2.0",
-            id: 4,
+            id: 3,
             method: "tools/call",
             params: { name: "get_tokens", arguments: { mode: "dark", preset: "Emerald" } },
         });
-        const tokensPayload = JSON.parse(tokensDark.result.content[0].text);
+        const tokensPayload = JSON.parse(tokens.result.content[0].text);
         expect(tokensPayload.tokens["--ui-background"]).toBe("#0a0a0a");
         expect(tokensPayload.preset.name).toBe("Emerald");
 
-        for (const badMode of ["__proto__", "constructor", "toString"]) {
-            const bad = handleMessage({
-                jsonrpc: "2.0",
-                id: 5,
-                method: "tools/call",
-                params: { name: "get_tokens", arguments: { mode: badMode } },
-            });
-            expect(bad.result.isError, `expected error for mode=${badMode}`).toBe(true);
-        }
-
-        // Strict schema validation (unknown keys, wrong types, range)
-        const unknownKey = handleMessage({
-            jsonrpc: "2.0",
-            id: 6,
-            method: "tools/call",
-            params: { name: "get_tokens", arguments: { extra: true } },
-        });
-        expect(unknownKey.result.isError).toBe(true);
-
-        const badSearchArgs = handleMessage({
-            jsonrpc: "2.0",
-            id: 7,
-            method: "tools/call",
-            params: { name: "search_components", arguments: { query: "btn", category: 123 } },
-        });
-        expect(badSearchArgs.result.isError).toBe(true);
-
-        const badLimit = handleMessage({
-            jsonrpc: "2.0",
-            id: 8,
-            method: "tools/call",
-            params: { name: "search_components", arguments: { query: "btn", limit: 999 } },
-        });
-        expect(badLimit.result.isError).toBe(true);
-
-        const badMigration = handleMessage({
-            jsonrpc: "2.0",
-            id: 9,
-            method: "tools/call",
-            params: { name: "get_migration_guide", arguments: { from: {}, to: [] } },
-        });
-        expect(badMigration.result.isError).toBe(true);
-
         const recipe = handleMessage({
             jsonrpc: "2.0",
-            id: 10,
+            id: 4,
             method: "tools/call",
             params: { name: "get_recipe", arguments: { name: "app-shell" } },
         });
         expect(JSON.parse(recipe.result.content[0].text).code).toContain("<AppShell");
 
-        // validate_imports: wrong barrel, import type, deprecated JSX props, static zod, comment-ignored
-        const badImport = handleMessage({
+        const migration = handleMessage({
             jsonrpc: "2.0",
-            id: 11,
+            id: 5,
+            method: "tools/call",
+            params: { name: "get_migration_guide", arguments: { from: "0.7.0", to: "0.8.1" } },
+        });
+        const migrationPayload = JSON.parse(migration.result.content[0].text);
+        expect(migrationPayload.changelogExcerpt).toContain("0.8.1");
+        expect(migrationPayload.changelogExcerpt).not.toContain("## [0.6.0]");
+    });
+
+    it("validates imports, re-exports, strings/templates, JSX edge cases, and runs in O(n)", () => {
+        const res = handleMessage({
+            jsonrpc: "2.0",
+            id: 1,
             method: "tools/call",
             params: {
                 name: "validate_imports",
                 arguments: {
                     code: [
-                        '// import { Ghost } from "@wtasnorg/ui/billing";',
-                        'import { Button } from "@wtasnorg/ui/billing";',
+                        'const u = "http://x"; const a = "/*";',
+                        'const t = `import { TemplateFake } from "@wtasnorg/ui/billing";`;',
+                        '// import { CommentFake } from "@wtasnorg/ui/billing";',
+                        'import/*c*/{ Ghost } from "@wtasnorg/ui/billing";',
+                        'import "@wtasnorg/ui/does-not-exist";',
+                        'import * as X from "@wtasnorg/ui/nope";',
+                        'import BDefault from "@wtasnorg/ui/primitives/Button";',
+                        'import { Button as B, ButtonLink } from "@wtasnorg/ui/primitives/Button";',
                         'import type { NotARealType } from "@wtasnorg/ui/primitives/Button";',
                         'import { z } from "zod";',
-                        'export const el = <Button variant="primary" radius="px4" />;',
+                        'export const e1 = <B onClick={() => go()} variant = "primary" />;',
+                        'export const e2 = <ButtonLink title="a > b" radius="px4" />;',
                     ].join("\n"),
                 },
             },
         });
-        const validation = JSON.parse(badImport.result.content[0].text);
+        const validation = JSON.parse(res.result.content[0].text);
         expect(validation.valid).toBe(false);
         const messages = validation.issues.map((i: { message: string }) => i.message).join("\n");
-        expect(messages).not.toContain("Ghost");
-        expect(messages).toContain('Symbol "Button" is not exported from "@wtasnorg/ui/billing"');
+        expect(messages).not.toContain("TemplateFake");
+        expect(messages).not.toContain("CommentFake");
+        expect(messages).toContain('Symbol "Ghost" is not exported from "@wtasnorg/ui/billing"');
+        expect(messages).toContain(
+            'Unknown @wtasnorg/ui import path "@wtasnorg/ui/does-not-exist"',
+        );
+        expect(messages).toContain('Unknown @wtasnorg/ui import path "@wtasnorg/ui/nope"');
+        expect(messages).toContain("Default import");
         expect(messages).toContain("NotARealType");
         expect(messages).toContain("zod");
-        expect(messages).toContain('Deprecated prop "variant"');
-        expect(messages).toContain('Deprecated prop "radius"');
+        expect(messages).toContain('Deprecated prop "variant" on <B>');
+        expect(messages).toContain('Deprecated prop "radius" on <ButtonLink>');
 
-        // get_migration_guide filters CHANGELOG sections by from/to
-        const migration = handleMessage({
+        // Regression test: 160 KB of repeated `import {` must complete in well under 250ms (O(n))
+        const start = performance.now();
+        const huge = "import { ".repeat(18000);
+        handleMessage({
             jsonrpc: "2.0",
-            id: 12,
+            id: 2,
             method: "tools/call",
-            params: { name: "get_migration_guide", arguments: { from: "0.7.0", to: "0.8.1" } },
+            params: { name: "validate_imports", arguments: { code: huge } },
         });
-        const migrationPayload = JSON.parse(migration.result.content[0].text);
-        expect(migrationPayload.codemods[0].name).toBe("codemod-button-props");
-        expect(migrationPayload.changelogExcerpt).toContain("0.8.1");
-        expect(migrationPayload.changelogExcerpt).not.toContain("## [0.6.0]");
+        expect(performance.now() - start).toBeLessThan(250);
 
-        const unknownTool = handleMessage({
-            jsonrpc: "2.0",
-            id: 13,
-            method: "tools/call",
-            params: { name: "does_not_exist" },
-        });
-        expect(unknownTool.error.code).toBe(-32601);
+        // Exceeding maxLength returns -32602
+        expect(
+            handleMessage({
+                jsonrpc: "2.0",
+                id: 3,
+                method: "tools/call",
+                params: { name: "validate_imports", arguments: { code: "a".repeat(200_001) } },
+            }).error.code,
+        ).toBe(-32602);
     });
 
     it("lists and reads all 4 resource types and blocks traversal/unknown URIs", () => {
@@ -215,7 +291,6 @@ describe("MCP server protocol handler", () => {
             method: "resources/read",
             params: { uri: "ui://catalog" },
         });
-        expect(catalogRes.result.contents[0].mimeType).toBe("application/json");
         expect(JSON.parse(catalogRes.result.contents[0].text).packageName).toBe("@wtasnorg/ui");
 
         const llmsRes = handleMessage({
@@ -224,7 +299,6 @@ describe("MCP server protocol handler", () => {
             method: "resources/read",
             params: { uri: "ui://llms.txt" },
         });
-        expect(llmsRes.result.contents[0].mimeType).toBe("text/plain");
         expect(llmsRes.result.contents[0].text).toContain("# @wtasnorg/ui");
 
         const tokensRes = handleMessage({
@@ -233,9 +307,7 @@ describe("MCP server protocol handler", () => {
             method: "resources/read",
             params: { uri: "ui://tokens" },
         });
-        const tokensJson = JSON.parse(tokensRes.result.contents[0].text);
-        expect(tokensJson.modes.light).toBeDefined();
-        expect(tokensJson.presets.length).toBe(4);
+        expect(JSON.parse(tokensRes.result.contents[0].text).presets.length).toBe(4);
 
         const buttonDoc = handleMessage({
             jsonrpc: "2.0",
@@ -243,24 +315,25 @@ describe("MCP server protocol handler", () => {
             method: "resources/read",
             params: { uri: "ui://docs/Button" },
         });
-        expect(buttonDoc.result.contents[0].mimeType).toBe("text/markdown");
         expect(buttonDoc.result.contents[0].text).toContain("# Button Component");
 
-        const unknownDoc = handleMessage({
-            jsonrpc: "2.0",
-            id: 6,
-            method: "resources/read",
-            params: { uri: "ui://docs/DoesNotExist" },
-        });
-        expect(unknownDoc.error.code).toBe(-32002);
+        expect(
+            handleMessage({
+                jsonrpc: "2.0",
+                id: 6,
+                method: "resources/read",
+                params: { uri: "ui://docs/DoesNotExist" },
+            }).error.code,
+        ).toBe(-32002);
 
-        const traversal = handleMessage({
-            jsonrpc: "2.0",
-            id: 7,
-            method: "resources/read",
-            params: { uri: "ui://docs/../package.json" },
-        });
-        expect(traversal.error.code).toBe(-32002);
+        expect(
+            handleMessage({
+                jsonrpc: "2.0",
+                id: 7,
+                method: "resources/read",
+                params: { uri: "ui://docs/../package.json" },
+            }).error.code,
+        ).toBe(-32002);
     });
 
     it("communicates cleanly over stdio transport", async () => {

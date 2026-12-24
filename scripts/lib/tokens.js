@@ -7,6 +7,10 @@ const DEFAULT_GLOBALS_CSS_PATH = path.resolve(
     __dirname,
     "../../src/packages/ui/src/styles/globals.css",
 );
+const DEFAULT_PRESETS_PATH = path.resolve(
+    __dirname,
+    "../../src/packages/ui/src/theming/presets.json",
+);
 
 function extractBlock(css, selector) {
     let searchFrom = 0;
@@ -74,6 +78,10 @@ export function loadThemeTokens(cssPath = DEFAULT_GLOBALS_CSS_PATH) {
         }
     }
 
+    const presets = fs.existsSync(DEFAULT_PRESETS_PATH)
+        ? JSON.parse(fs.readFileSync(DEFAULT_PRESETS_PATH, "utf-8"))
+        : [];
+
     return {
         source: "src/packages/ui/src/styles/globals.css",
         modes: {
@@ -89,6 +97,7 @@ export function loadThemeTokens(cssPath = DEFAULT_GLOBALS_CSS_PATH) {
         },
         shadows,
         animations,
+        presets,
     };
 }
 

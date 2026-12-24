@@ -177,6 +177,7 @@ export function buildCatalogSchema() {
                     palette: { type: "object" },
                     shadows: { type: "object" },
                     animations: { type: "object" },
+                    presets: { type: "array", items: { type: "object" } },
                 },
             },
             recipe: {

@@ -545,6 +545,12 @@
               "type": "string"
             }
           },
+          "propNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "summary": {
             "type": "string"
           },

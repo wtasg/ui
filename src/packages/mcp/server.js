@@ -8,75 +8,16 @@ const ENTRY_PATH = fileURLToPath(import.meta.url);
 const ROOT_DIR = path.resolve(path.dirname(ENTRY_PATH), "../../..");
 const DEFAULT_DOCS_DIR = path.join(ROOT_DIR, "docs");
 
-const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
-const DEFAULT_PROTOCOL_VERSION = "2024-11-05";
+// This server handles single JSON-RPC 2.0 messages (no batch arrays).
+const PROTOCOL_VERSION = "2024-11-05";
+const MAX_VALIDATE_CODE_LENGTH = 200_000;
+const SEMVER_PATTERN = "^v?\\d+\\.\\d+\\.\\d+$";
 
-/**
- * Curated Theme Studio presets matching `src/apps/showcase/src/ThemeStudioPage.tsx`.
- */
-const THEME_PRESETS = Object.freeze({
-    ocean: {
-        name: "Ocean",
-        primary: "#2563eb",
-        primaryHover: "#1d4ed8",
-        accent: "#c026d3",
-        background: "#ffffff",
-        foreground: "#171717",
-        surface: "#ffffff",
-        border: "#e5e5e5",
-        radiusPx: 8,
-        fontScale: 100,
-    },
-    emerald: {
-        name: "Emerald",
-        primary: "#059669",
-        primaryHover: "#047857",
-        accent: "#0284c7",
-        background: "#f8fafc",
-        foreground: "#0f172a",
-        surface: "#ffffff",
-        border: "#e2e8f0",
-        radiusPx: 10,
-        fontScale: 100,
-    },
-    violet: {
-        name: "Violet",
-        primary: "#7c3aed",
-        primaryHover: "#6d28d9",
-        accent: "#db2777",
-        background: "#faf5ff",
-        foreground: "#1e1b4b",
-        surface: "#ffffff",
-        border: "#e9d5ff",
-        radiusPx: 12,
-        fontScale: 100,
-    },
-    amber: {
-        name: "Amber",
-        primary: "#b45309",
-        primaryHover: "#92400e",
-        accent: "#0f766e",
-        background: "#fffbeb",
-        foreground: "#1c1917",
-        surface: "#ffffff",
-        border: "#fde68a",
-        radiusPx: 6,
-        fontScale: 100,
-    },
-});
-
-const DEPRECATED_COMPONENT_PROPS = [
-    {
-        component: "Button",
-        prop: "variant",
-        replacement: "priority (run `npm run codemod:button -- <path>` to migrate)",
-    },
-    {
-        component: "Button",
-        prop: "radius",
-        replacement: "rounded",
-    },
-];
+const BUTTON_FAMILY_COMPONENTS = new Set(["Button", "ButtonLink", "IconButton"]);
+const DEPRECATED_BUTTON_PROPS = new Map([
+    ["variant", "priority (run `npm run codemod:button -- <path>` to migrate)"],
+    ["radius", "rounded"],
+]);
 
 const TOOL_DEFINITIONS = [
     {
@@ -88,7 +29,7 @@ const TOOL_DEFINITIONS = [
             additionalProperties: false,
             properties: {
                 query: { type: "string", description: "Search keyword, component, or prop name." },
-                category: { type: "string", description: "Optional category id filter." },
+                category: { type: "string", description: "Optional valid category id filter." },
                 status: {
                     type: "string",
                     enum: ["stable", "experimental", "deprecated"],
@@ -129,7 +70,7 @@ const TOOL_DEFINITIONS = [
     {
         name: "get_tokens",
         description:
-            "Return design tokens extracted from globals.css and Theme Studio presets, optionally filtered by `preset` and/or `mode`.",
+            "Return design tokens extracted from globals.css and Theme Studio presets from catalog.json, optionally filtered by `preset` and/or `mode`.",
         inputSchema: {
             type: "object",
             additionalProperties: false,
@@ -141,8 +82,7 @@ const TOOL_DEFINITIONS = [
                 },
                 preset: {
                     type: "string",
-                    enum: ["Ocean", "Emerald", "Violet", "Amber"],
-                    description: "Optional Theme Studio preset name.",
+                    description: "Optional Theme Studio preset name from catalog.tokens.presets.",
                 },
             },
         },
@@ -167,12 +107,16 @@ const TOOL_DEFINITIONS = [
     {
         name: "validate_imports",
         description:
-            "Statically validate @wtasnorg/ui named & type imports against real subpath exports, flag static zod imports, and detect known deprecated props.",
+            "Linear O(n) validator for @wtasnorg/ui static imports/re-exports (named, type, default, namespace, side-effect), static zod imports, and deprecated Button-family JSX props.",
         inputSchema: {
             type: "object",
             additionalProperties: false,
             properties: {
-                code: { type: "string", description: "TypeScript/TSX snippet to validate." },
+                code: {
+                    type: "string",
+                    maxLength: MAX_VALIDATE_CODE_LENGTH,
+                    description: "TypeScript/TSX snippet to validate.",
+                },
             },
             required: ["code"],
         },
@@ -185,14 +129,23 @@ const TOOL_DEFINITIONS = [
             type: "object",
             additionalProperties: false,
             properties: {
-                from: { type: "string", description: "Optional current version (e.g. 0.7.0)." },
-                to: { type: "string", description: "Optional target version (e.g. 0.8.1)." },
+                from: {
+                    type: "string",
+                    pattern: SEMVER_PATTERN,
+                    description: "Optional current semver version (e.g. 0.7.0).",
+                },
+                to: {
+                    type: "string",
+                    pattern: SEMVER_PATTERN,
+                    description: "Optional target semver version (e.g. 0.8.1).",
+                },
             },
         },
     },
 ];
 
 const TOOL_BY_NAME = new Map(TOOL_DEFINITIONS.map((tool) => [tool.name, tool]));
+const SEMVER_RE = /^v?\d+\.\d+\.\d+$/;
 
 function isSafeDocName(name) {
     if (typeof name !== "string" || name.length === 0) {
@@ -236,8 +189,22 @@ function validateToolArgs(schema, rawArgs) {
             continue;
         }
         const propSchema = properties[key];
-        if (propSchema.type === "string" && typeof value !== "string") {
-            return { ok: false, message: `Argument "${key}" must be a string.` };
+        if (propSchema.type === "string") {
+            if (typeof value !== "string") {
+                return { ok: false, message: `Argument "${key}" must be a string.` };
+            }
+            if (propSchema.maxLength !== undefined && value.length > propSchema.maxLength) {
+                return {
+                    ok: false,
+                    message: `Argument "${key}" exceeds maxLength of ${propSchema.maxLength}.`,
+                };
+            }
+            if (propSchema.pattern === SEMVER_PATTERN && !SEMVER_RE.test(value)) {
+                return {
+                    ok: false,
+                    message: `Argument "${key}" must match semver pattern (e.g. 0.8.1).`,
+                };
+            }
         }
         if (propSchema.type === "integer") {
             if (typeof value !== "number" || !Number.isInteger(value)) {
@@ -267,30 +234,313 @@ function validateToolArgs(schema, rawArgs) {
     return { ok: true, args: rawArgs };
 }
 
-function stripComments(code) {
-    let out = "";
+/**
+ * Single-pass linear tokenizer that replaces comments (keeping whitespace for
+ * block comments so `import/*c*\/{` remains `import {`), and masks string and
+ * template-literal bodies so regexes/scanners never confuse strings with code.
+ */
+function scanImportsAndJsx(source, exportsByPath) {
+    const issues = [];
+    const tokens = [];
+    const n = source.length;
     let i = 0;
-    while (i < code.length) {
-        const ch = code[i];
-        const next = code[i + 1];
+
+    while (i < n) {
+        const ch = source[i];
+        const next = source[i + 1];
+
         if (ch === "/" && next === "/") {
-            while (i < code.length && code[i] !== "\n") {
+            while (i < n && source[i] !== "\n") {
                 i += 1;
             }
             continue;
         }
         if (ch === "/" && next === "*") {
             i += 2;
-            while (i < code.length && !(code[i] === "*" && code[i + 1] === "/")) {
+            while (i < n && !(source[i] === "*" && source[i + 1] === "/")) {
                 i += 1;
             }
             i += 2;
+            tokens.push({ type: "ws", value: " " });
             continue;
         }
-        out += ch;
+        if (ch === "'" || ch === '"' || ch === "`") {
+            const quote = ch;
+            let value = "";
+            i += 1;
+            while (i < n && source[i] !== quote) {
+                if (source[i] === "\\" && i + 1 < n) {
+                    value += source[i + 1];
+                    i += 2;
+                    continue;
+                }
+                value += source[i];
+                i += 1;
+            }
+            i += 1;
+            tokens.push({ type: quote === "`" ? "template" : "string", value });
+            continue;
+        }
+        if (/[A-Za-z_$]/.test(ch)) {
+            let ident = ch;
+            i += 1;
+            while (i < n && /[A-Za-z0-9_$-]/.test(source[i])) {
+                ident += source[i];
+                i += 1;
+            }
+            tokens.push({ type: "ident", value: ident });
+            continue;
+        }
+        if (/\s/.test(ch)) {
+            i += 1;
+            continue;
+        }
+        tokens.push({ type: "punct", value: ch });
         i += 1;
     }
-    return out;
+
+    const codeTokens = tokens.filter((t) => t.type !== "ws");
+    const buttonAliases = new Set(BUTTON_FAMILY_COMPONENTS);
+
+    const checkSpecifier = (specifier, namedItems, { isDefault = false } = {}) => {
+        if (specifier === "zod") {
+            issues.push({
+                severity: "warning",
+                message:
+                    'Static import from "zod" detected. `zod` is an optional peer dependency; prefer dynamic `await import("zod")` inside library code.',
+            });
+            return;
+        }
+        if (specifier !== "@wtasnorg/ui" && !specifier.startsWith("@wtasnorg/ui/")) {
+            return;
+        }
+
+        const allowed = exportsByPath.get(specifier);
+        if (!allowed) {
+            issues.push({
+                severity: "error",
+                message: `Unknown @wtasnorg/ui import path "${specifier}".`,
+            });
+            return;
+        }
+        if (isDefault) {
+            issues.push({
+                severity: "error",
+                message: `Default import from "${specifier}" is not supported; use named exports.`,
+            });
+            return;
+        }
+        for (const item of namedItems) {
+            if (!allowed.has(item.imported)) {
+                issues.push({
+                    severity: "error",
+                    message: `Symbol "${item.imported}" is not exported from "${specifier}".`,
+                });
+            } else if (BUTTON_FAMILY_COMPONENTS.has(item.imported) && item.local) {
+                buttonAliases.add(item.local);
+            }
+        }
+    };
+
+    // Single linear pass over tokens for import / export ... from statements.
+    for (let idx = 0; idx < codeTokens.length; idx += 1) {
+        const tok = codeTokens[idx];
+        if (tok.type !== "ident" || (tok.value !== "import" && tok.value !== "export")) {
+            continue;
+        }
+
+        const isImport = tok.value === "import";
+        let cursor = idx + 1;
+        if (cursor >= codeTokens.length) {
+            continue;
+        }
+
+        // Side-effect import: `import "@wtasnorg/ui/..."`
+        if (isImport && codeTokens[cursor].type === "string") {
+            checkSpecifier(codeTokens[cursor].value, []);
+            idx = cursor;
+            continue;
+        }
+
+        // Skip optional `type` modifier
+        if (codeTokens[cursor].type === "ident" && codeTokens[cursor].value === "type") {
+            cursor += 1;
+            if (cursor >= codeTokens.length) {
+                continue;
+            }
+        }
+
+        const namedItems = [];
+        let hasDefault = false;
+        let hasClause = false;
+
+        // Default import identifier before optional comma
+        if (
+            isImport &&
+            codeTokens[cursor].type === "ident" &&
+            codeTokens[cursor].value !== "from"
+        ) {
+            hasDefault = true;
+            hasClause = true;
+            cursor += 1;
+            if (codeTokens[cursor]?.value === ",") {
+                cursor += 1;
+            }
+        }
+
+        // Namespace import/export: `* as X` or `*`
+        if (codeTokens[cursor]?.value === "*") {
+            hasClause = true;
+            cursor += 1;
+            if (codeTokens[cursor]?.value === "as") {
+                cursor += 2;
+            }
+        } else if (codeTokens[cursor]?.value === "{") {
+            hasClause = true;
+            cursor += 1;
+            let closed = false;
+            while (cursor < codeTokens.length) {
+                const cur = codeTokens[cursor];
+                if (cur.value === "}") {
+                    closed = true;
+                    cursor += 1;
+                    break;
+                }
+                if (cur.value === ";") {
+                    break;
+                }
+                if (cur.type === "ident" && (cur.value === "import" || cur.value === "export")) {
+                    break;
+                }
+                if (cur.value === ",") {
+                    cursor += 1;
+                    continue;
+                }
+                if (cur.type === "ident" && cur.value === "type") {
+                    cursor += 1;
+                }
+                if (codeTokens[cursor]?.type === "ident") {
+                    const imported = codeTokens[cursor].value;
+                    let local = imported;
+                    cursor += 1;
+                    if (
+                        codeTokens[cursor]?.value === "as" &&
+                        codeTokens[cursor + 1]?.type === "ident"
+                    ) {
+                        local = codeTokens[cursor + 1].value;
+                        cursor += 2;
+                    }
+                    namedItems.push({ imported, local });
+                } else {
+                    cursor += 1;
+                }
+            }
+            if (!closed) {
+                idx = cursor - 1;
+                continue;
+            }
+        }
+
+        if (
+            hasClause &&
+            codeTokens[cursor]?.value === "from" &&
+            codeTokens[cursor + 1]?.type === "string"
+        ) {
+            const specifier = codeTokens[cursor + 1].value;
+            checkSpecifier(specifier, namedItems, {
+                isDefault: hasDefault && namedItems.length === 0,
+            });
+            idx = cursor + 1;
+        }
+    }
+
+    // Quote- and brace-aware linear JSX opening-tag scan for deprecated Button-family props.
+    let p = 0;
+    while (p < n) {
+        const ch = source[p];
+        const next = source[p + 1];
+        if (ch === "/" && next === "/") {
+            while (p < n && source[p] !== "\n") p += 1;
+            continue;
+        }
+        if (ch === "/" && next === "*") {
+            p += 2;
+            while (p < n && !(source[p] === "*" && source[p + 1] === "/")) p += 1;
+            p += 2;
+            continue;
+        }
+        if (ch === "'" || ch === '"' || ch === "`") {
+            const quote = ch;
+            p += 1;
+            while (p < n && source[p] !== quote) {
+                if (source[p] === "\\") p += 2;
+                else p += 1;
+            }
+            p += 1;
+            continue;
+        }
+        if (ch === "<" && /[A-Za-z]/.test(next ?? "")) {
+            let tagStart = p + 1;
+            let tagEnd = tagStart;
+            while (tagEnd < n && /[A-Za-z0-9_.]/.test(source[tagEnd])) tagEnd += 1;
+            const tagName = source.slice(tagStart, tagEnd);
+            p = tagEnd;
+
+            if (!buttonAliases.has(tagName)) {
+                continue;
+            }
+
+            // Parse attributes until unquoted/unbraced `>` or `/>`
+            let braceDepth = 0;
+            while (p < n) {
+                const c = source[p];
+                if (c === "'" || c === '"' || c === "`") {
+                    const q = c;
+                    p += 1;
+                    while (p < n && source[p] !== q) {
+                        if (source[p] === "\\") p += 2;
+                        else p += 1;
+                    }
+                    p += 1;
+                    continue;
+                }
+                if (c === "{") {
+                    braceDepth += 1;
+                    p += 1;
+                    continue;
+                }
+                if (c === "}") {
+                    braceDepth = Math.max(0, braceDepth - 1);
+                    p += 1;
+                    continue;
+                }
+                if (braceDepth === 0 && c === ">") {
+                    p += 1;
+                    break;
+                }
+                if (braceDepth === 0 && /[A-Za-z_]/.test(c)) {
+                    let attrEnd = p + 1;
+                    while (attrEnd < n && /[A-Za-z0-9_-]/.test(source[attrEnd])) attrEnd += 1;
+                    const attrName = source.slice(p, attrEnd);
+                    let afterAttr = attrEnd;
+                    while (afterAttr < n && /\s/.test(source[afterAttr])) afterAttr += 1;
+                    if (source[afterAttr] === "=" && DEPRECATED_BUTTON_PROPS.has(attrName)) {
+                        issues.push({
+                            severity: "warning",
+                            message: `Deprecated prop "${attrName}" on <${tagName}>. Use ${DEPRECATED_BUTTON_PROPS.get(attrName)}.`,
+                        });
+                    }
+                    p = attrEnd;
+                    continue;
+                }
+                p += 1;
+            }
+            continue;
+        }
+        p += 1;
+    }
+
+    return issues;
 }
 
 function compareSemver(a, b) {
@@ -346,9 +596,6 @@ function extractChangelogExcerpt(changelogText, fromVersion, toVersion) {
         return true;
     });
 
-    if (filtered.length === 0) {
-        return "";
-    }
     return filtered.map((s) => s.lines.join("\n").trim()).join("\n\n");
 }
 
@@ -372,18 +619,6 @@ function buildExportsByPath(catalog) {
         }
     }
     return map;
-}
-
-function collectPropNames(mod) {
-    const names = new Set();
-    for (const comp of mod.props ?? []) {
-        for (const prop of comp.props ?? []) {
-            if (prop?.name) {
-                names.add(prop.name);
-            }
-        }
-    }
-    return [...names].sort();
 }
 
 function textResult(data) {
@@ -422,23 +657,15 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
         }
         const catalogPath = path.join(resolvedDocsDir, "catalog.json");
         const llmsPath = path.join(resolvedDocsDir, "llms.txt");
+        const searchIndexPath = path.join(resolvedDocsDir, "api", "v1", "search-index.json");
 
         const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf-8"));
         const llmsTxt = fs.existsSync(llmsPath) ? fs.readFileSync(llmsPath, "utf-8") : "";
+        const searchEntries = JSON.parse(fs.readFileSync(searchIndexPath, "utf-8")).entries ?? [];
 
-        const searchEntries = catalog.modules.map((mod) => ({
-            docName: mod.docName,
-            category: mod.category,
-            status: mod.status,
-            importPath: mod.importPath,
-            clientBoundary: mod.clientBoundary,
-            keywords: mod.keywords,
-            propNames: collectPropNames(mod),
-            summary: mod.description.replace(/\s+/g, " ").trim(),
-            apiUrl: mod.apiUrl,
-            docsUrl: mod.docsUrl,
-            storybookUrl: mod.storybookUrl,
-        }));
+        const categoryIds = new Set(catalog.categories.map((cat) => cat.id));
+        const presets = Array.isArray(catalog.tokens?.presets) ? catalog.tokens.presets : [];
+        const presetsByName = new Map(presets.map((p) => [p.name.toLowerCase(), p]));
 
         const modulesByName = new Map();
         for (const mod of catalog.modules) {
@@ -449,43 +676,73 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
         const recipesById = new Map(catalog.recipes.map((r) => [r.id.toLowerCase(), r]));
         const exportsByPath = buildExportsByPath(catalog);
 
-        cache = { catalog, llmsTxt, searchEntries, modulesByName, recipesById, exportsByPath };
+        cache = {
+            catalog,
+            llmsTxt,
+            searchEntries,
+            categoryIds,
+            presets,
+            presetsByName,
+            modulesByName,
+            recipesById,
+            exportsByPath,
+        };
         return cache;
     };
 
-    const callTool = (name, rawArgs) => {
-        const toolDef = TOOL_BY_NAME.get(name);
-        if (!toolDef) {
-            return null;
+    const callTool = (id, params) => {
+        if (!params || typeof params !== "object" || Array.isArray(params)) {
+            return jsonRpcError(id, -32602, "Invalid params: expected object.");
+        }
+        const toolName = params.name;
+        if (typeof toolName !== "string" || !TOOL_BY_NAME.has(toolName)) {
+            return jsonRpcError(id, -32602, `Unknown tool: "${String(toolName)}".`);
         }
 
-        const validation = validateToolArgs(toolDef.inputSchema, rawArgs);
+        const toolDef = TOOL_BY_NAME.get(toolName);
+        const validation = validateToolArgs(toolDef.inputSchema, params.arguments);
         if (!validation.ok) {
-            return errorResult(validation.message);
+            return jsonRpcError(id, -32602, validation.message);
         }
+
         const args = validation.args;
         const state = loadState();
 
-        switch (name) {
+        switch (toolName) {
             case "search_components": {
+                if (args.category !== undefined && !state.categoryIds.has(args.category)) {
+                    return jsonRpcError(
+                        id,
+                        -32602,
+                        `Unknown category "${args.category}". Valid: ${[...state.categoryIds].join(", ")}`,
+                    );
+                }
                 const results = searchDocsIndex(state.searchEntries, {
                     q: args.query,
                     category: args.category ?? "",
                     status: args.status ?? "",
                     limit: args.limit ?? 25,
                 });
-                return textResult({ count: results.length, results });
+                return {
+                    jsonrpc: "2.0",
+                    id,
+                    result: textResult({ count: results.length, results }),
+                };
             }
 
             case "get_component": {
                 if (!isSafeDocName(args.name)) {
-                    return errorResult("Invalid component name.");
+                    return jsonRpcError(id, -32602, "Invalid component name.");
                 }
                 const mod = state.modulesByName.get(args.name.toLowerCase());
                 if (!mod) {
-                    return errorResult(`Unknown component or module: "${args.name}".`);
+                    return {
+                        jsonrpc: "2.0",
+                        id,
+                        result: errorResult(`Unknown component or module: "${args.name}".`),
+                    };
                 }
-                return textResult(mod);
+                return { jsonrpc: "2.0", id, result: textResult(mod) };
             }
 
             case "list_categories": {
@@ -493,7 +750,11 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
                     ...cat,
                     moduleCount: state.catalog.modules.filter((m) => m.category === cat.id).length,
                 }));
-                return textResult({ count: categories.length, categories });
+                return {
+                    jsonrpc: "2.0",
+                    id,
+                    result: textResult({ count: categories.length, categories }),
+                };
             }
 
             case "get_tokens": {
@@ -502,111 +763,57 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
 
                 if (args.mode !== undefined) {
                     if (!Object.hasOwn(modes, args.mode)) {
-                        return errorResult(`Unknown theme mode: "${args.mode}".`);
+                        return jsonRpcError(id, -32602, `Unknown theme mode: "${args.mode}".`);
                     }
                     payload.mode = args.mode;
                     payload.tokens = modes[args.mode];
                 }
 
                 if (args.preset !== undefined) {
-                    const presetKey = args.preset.toLowerCase();
-                    if (!Object.hasOwn(THEME_PRESETS, presetKey)) {
-                        return errorResult(`Unknown theme preset: "${args.preset}".`);
+                    const preset = state.presetsByName.get(args.preset.toLowerCase());
+                    if (!preset) {
+                        const available = state.presets.map((p) => p.name).join(", ");
+                        return jsonRpcError(
+                            id,
+                            -32602,
+                            `Unknown theme preset "${args.preset}". Available: ${available}`,
+                        );
                     }
-                    payload.preset = THEME_PRESETS[presetKey];
+                    payload.preset = preset;
                 }
 
                 if (args.mode === undefined && args.preset === undefined) {
-                    return textResult({
-                        ...state.catalog.tokens,
-                        presets: Object.values(THEME_PRESETS),
-                    });
+                    return { jsonrpc: "2.0", id, result: textResult(state.catalog.tokens) };
                 }
 
-                return textResult(payload);
+                return { jsonrpc: "2.0", id, result: textResult(payload) };
             }
 
             case "get_recipe": {
                 if (!args.name.trim()) {
-                    return errorResult("Argument 'name' must be a non-empty string.");
+                    return jsonRpcError(id, -32602, "Argument 'name' must be a non-empty string.");
                 }
                 const recipe = state.recipesById.get(args.name.trim().toLowerCase());
                 if (!recipe) {
                     const available = state.catalog.recipes.map((r) => r.id).join(", ");
-                    return errorResult(`Unknown recipe "${args.name}". Available: ${available}`);
+                    return {
+                        jsonrpc: "2.0",
+                        id,
+                        result: errorResult(
+                            `Unknown recipe "${args.name}". Available: ${available}`,
+                        ),
+                    };
                 }
-                return textResult(recipe);
+                return { jsonrpc: "2.0", id, result: textResult(recipe) };
             }
 
             case "validate_imports": {
-                const cleaned = stripComments(args.code);
-                const issues = [];
-                const importMatches = [
-                    ...cleaned.matchAll(
-                        /import\s+\{([^}]+)\}\s*from\s*["'](@wtasnorg\/ui[^"']*)["']/g,
-                    ),
-                    ...cleaned.matchAll(
-                        /import\s+type\s+\{([^}]+)\}\s*from\s*["'](@wtasnorg\/ui[^"']*)["']/g,
-                    ),
-                ];
-                for (const match of importMatches) {
-                    const specifier = match[2];
-                    const allowed = state.exportsByPath.get(specifier);
-                    if (!allowed) {
-                        issues.push({
-                            severity: "error",
-                            message: `Unknown @wtasnorg/ui import path "${specifier}".`,
-                        });
-                        continue;
-                    }
-                    for (const rawItem of match[1].split(",")) {
-                        const symbol = rawItem
-                            .replace(/\btype\s+/, "")
-                            .split(/\s+as\s+/)[0]
-                            .trim();
-                        if (symbol && !allowed.has(symbol)) {
-                            issues.push({
-                                severity: "error",
-                                message: `Symbol "${symbol}" is not exported from "${specifier}".`,
-                            });
-                        }
-                    }
-                }
-
-                if (/import\s+[^;]*\s+from\s+["']zod["']/.test(cleaned)) {
-                    issues.push({
-                        severity: "warning",
-                        message:
-                            'Static import from "zod" detected. `zod` is an optional peer dependency; prefer dynamic `await import("zod")` inside library code.',
-                    });
-                }
-
-                for (const dep of DEPRECATED_COMPONENT_PROPS) {
-                    const jsxTagStart = `<${dep.component}`;
-                    let idx = cleaned.indexOf(jsxTagStart);
-                    while (idx !== -1) {
-                        const after = cleaned[idx + jsxTagStart.length];
-                        if (after && /\s/.test(after)) {
-                            const tagEnd = cleaned.indexOf(">", idx);
-                            if (tagEnd !== -1) {
-                                const tagSnippet = cleaned.slice(idx, tagEnd);
-                                if (
-                                    tagSnippet.includes(` ${dep.prop}=`) ||
-                                    tagSnippet.includes(`\n${dep.prop}=`) ||
-                                    tagSnippet.includes(`\t${dep.prop}=`)
-                                ) {
-                                    issues.push({
-                                        severity: "warning",
-                                        message: `Deprecated prop "${dep.prop}" on <${dep.component}>. Use ${dep.replacement}.`,
-                                    });
-                                }
-                            }
-                        }
-                        idx = cleaned.indexOf(jsxTagStart, idx + jsxTagStart.length);
-                    }
-                }
-
-                return textResult({ valid: issues.length === 0, issues });
+                const issues = scanImportsAndJsx(args.code, state.exportsByPath);
+                return {
+                    jsonrpc: "2.0",
+                    id,
+                    result: textResult({ valid: issues.length === 0, issues }),
+                };
             }
 
             case "get_migration_guide": {
@@ -615,23 +822,27 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
                     ? fs.readFileSync(changelogPath, "utf-8")
                     : "";
                 const changelogExcerpt = extractChangelogExcerpt(changelogText, args.from, args.to);
-                return textResult({
-                    from: args.from ?? null,
-                    to: args.to ?? state.catalog.packageVersion,
-                    codemods: [
-                        {
-                            name: "codemod-button-props",
-                            command: "npm run codemod:button -- <path>",
-                            description:
-                                "Migrates legacy Button props to current priority/size API.",
-                        },
-                    ],
-                    changelogExcerpt,
-                });
+                return {
+                    jsonrpc: "2.0",
+                    id,
+                    result: textResult({
+                        from: args.from ?? null,
+                        to: args.to ?? state.catalog.packageVersion,
+                        codemods: [
+                            {
+                                name: "codemod-button-props",
+                                command: "npm run codemod:button -- <path>",
+                                description:
+                                    "Migrates legacy Button props to current priority/size API.",
+                            },
+                        ],
+                        changelogExcerpt,
+                    }),
+                };
             }
 
             default:
-                return null;
+                return jsonRpcError(id, -32602, `Unknown tool: "${toolName}".`);
         }
     };
 
@@ -651,11 +862,7 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
             return {
                 uri,
                 mimeType: "application/json",
-                text: JSON.stringify(
-                    { ...state.catalog.tokens, presets: Object.values(THEME_PRESETS) },
-                    null,
-                    2,
-                ),
+                text: JSON.stringify(state.catalog.tokens, null, 2),
             };
         }
         if (typeof uri === "string" && uri.startsWith("ui://docs/")) {
@@ -681,7 +888,12 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
     };
 
     const handleMessage = (message) => {
-        if (!message || typeof message !== "object" || message.jsonrpc !== "2.0") {
+        if (
+            !message ||
+            typeof message !== "object" ||
+            Array.isArray(message) ||
+            message.jsonrpc !== "2.0"
+        ) {
             return jsonRpcError(message?.id, -32600, "Invalid JSON-RPC request.");
         }
 
@@ -693,15 +905,11 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
 
         if (method === "initialize") {
             const state = loadState();
-            const requested = params?.protocolVersion;
-            const protocolVersion = SUPPORTED_PROTOCOL_VERSIONS.includes(requested)
-                ? requested
-                : DEFAULT_PROTOCOL_VERSION;
             return {
                 jsonrpc: "2.0",
                 id,
                 result: {
-                    protocolVersion,
+                    protocolVersion: PROTOCOL_VERSION,
                     capabilities: {
                         tools: {},
                         resources: {},
@@ -723,12 +931,7 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR } = {}) {
         }
 
         if (method === "tools/call") {
-            const toolName = params?.name;
-            const result = callTool(toolName, params?.arguments);
-            if (!result) {
-                return jsonRpcError(id, -32601, `Unknown tool: "${String(toolName)}".`);
-            }
-            return { jsonrpc: "2.0", id, result };
+            return callTool(id, params);
         }
 
         if (method === "resources/list") {
