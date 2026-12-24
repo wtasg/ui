@@ -116,17 +116,18 @@ function NotificationCenter({
             <PopoverTrigger asChild>
                 <button
                     type="button"
-                    aria-label={
-                        unreadCount > 0 ? `${ariaLabel} (${unreadCount} unread)` : ariaLabel
-                    }
                     className={cn(
                         "relative inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
                         className,
                     )}
                 >
+                    <span className="sr-only">
+                        {unreadCount > 0 ? `${ariaLabel} (${unreadCount} unread)` : ariaLabel}
+                    </span>
                     <Bell aria-hidden="true" className="h-4 w-4" />
                     {unreadCount > 0 && (
                         <Badge
+                            aria-hidden="true"
                             size="sm"
                             variant="destructive"
                             className="absolute -end-1.5 -top-1.5 h-5 min-w-5 justify-center px-1 text-[10px]"

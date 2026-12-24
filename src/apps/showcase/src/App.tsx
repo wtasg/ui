@@ -1,5 +1,4 @@
 import * as React from "react";
-import catalogJson from "../../../../docs/catalog.json";
 
 const AppShellDemoPage = React.lazy(() => import("./AppShellDemoPage"));
 const AuthDemoPage = React.lazy(() => import("./AuthDemoPage"));
@@ -75,8 +74,62 @@ type Route =
     | { page: "auth" }
     | { page: "theme-studio" };
 
-const catalog = catalogJson as Catalog;
-const categoryById = new Map(catalog.categories.map((category) => [category.id, category]));
+let catalogPromise: Promise<Catalog> | null = null;
+let cachedCatalog: Catalog | null = null;
+
+function loadCatalog(): Promise<Catalog> {
+    if (cachedCatalog) {
+        return Promise.resolve(cachedCatalog);
+    }
+    if (!catalogPromise) {
+        catalogPromise = fetch(`${import.meta.env.BASE_URL}catalog.json`)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`Failed to load catalog (${response.status})`);
+                }
+                return response.json() as Promise<Catalog>;
+            })
+            .then((data) => {
+                cachedCatalog = data;
+                return data;
+            })
+            .catch((error: unknown) => {
+                catalogPromise = null;
+                throw error;
+            });
+    }
+    return catalogPromise;
+}
+
+function useCatalog(enabled: boolean): { catalog: Catalog | null; error: string | null } {
+    const [catalog, setCatalog] = React.useState<Catalog | null>(cachedCatalog);
+    const [error, setError] = React.useState<string | null>(null);
+
+    React.useEffect(() => {
+        if (!enabled || cachedCatalog) {
+            return;
+        }
+        let cancelled = false;
+        loadCatalog()
+            .then((data) => {
+                if (!cancelled) {
+                    setCatalog(data);
+                    setError(null);
+                }
+            })
+            .catch((err: unknown) => {
+                if (!cancelled) {
+                    setError(err instanceof Error ? err.message : "Failed to load catalog.");
+                }
+            });
+        return () => {
+            cancelled = true;
+        };
+    }, [enabled]);
+
+    return { catalog, error };
+}
+
 const storybookBaseUrl = import.meta.env.DEV
     ? "http://localhost:6006/"
     : `${import.meta.env.BASE_URL}storybook/`;
@@ -332,7 +385,7 @@ function SearchSummary({ query, count }: { query: string; count: number }) {
     );
 }
 
-function HomePage() {
+function HomePage({ catalog }: { catalog: Catalog }) {
     const componentCount = catalog.modules.filter((module) =>
         module.exports.some((entry) => entry.kind === "component"),
     ).length;
@@ -550,11 +603,15 @@ export function Example() {
 }
 
 function CatalogPage({
+    catalog,
+    categoryById,
     title,
     description,
     categoryId,
     query,
 }: {
+    catalog: Catalog;
+    categoryById: Map<string, CategoryInfo>;
     title: string;
     description: string;
     categoryId?: string;
@@ -751,7 +808,15 @@ function PropsSection({ module }: { module: CatalogModule }) {
     );
 }
 
-function ComponentDetailPage({ name }: { name: string }) {
+function ComponentDetailPage({
+    catalog,
+    categoryById,
+    name,
+}: {
+    catalog: Catalog;
+    categoryById: Map<string, CategoryInfo>;
+    name: string;
+}) {
     const module = catalog.modules.find((entry) => entry.docName === name || entry.key === name);
 
     if (!module) {
@@ -918,6 +983,31 @@ export default function App() {
         navigate(nextHash, { replace: true });
     };
 
+    const needsCatalog =
+        route.page === "home" ||
+        route.page === "catalog" ||
+        route.page === "category" ||
+        route.page === "component";
+    const { catalog, error: catalogError } = useCatalog(needsCatalog);
+    const categoryById = React.useMemo(
+        () =>
+            catalog
+                ? new Map(catalog.categories.map((category) => [category.id, category]))
+                : new Map<string, CategoryInfo>(),
+        [catalog],
+    );
+
+    const renderCatalogFallback = () =>
+        catalogError ? (
+            <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-sm text-red-800">
+                Unable to load component catalog: {catalogError}
+            </div>
+        ) : (
+            <div className="py-12 text-center text-sm text-neutral-500">
+                Loading component catalog...
+            </div>
+        );
+
     return (
         <div className="flex min-h-screen flex-col bg-neutral-50">
             <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur-md">
@@ -977,23 +1067,43 @@ export default function App() {
             </header>
 
             <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6">
-                {route.page === "home" && <HomePage />}
-                {route.page === "catalog" && (
-                    <CatalogPage
-                        title="Component index"
-                        description="Search every public module, inspect status metadata, and jump to generated prop tables, copyable examples, or the canonical Storybook docs page."
-                        query={route.query}
-                    />
-                )}
-                {route.page === "category" && (
-                    <CatalogPage
-                        title="Component category"
-                        description="Browse modules in this category."
-                        categoryId={route.category}
-                        query={route.query}
-                    />
-                )}
-                {route.page === "component" && <ComponentDetailPage name={route.name} />}
+                {route.page === "home" &&
+                    (catalog ? <HomePage catalog={catalog} /> : renderCatalogFallback())}
+                {route.page === "catalog" &&
+                    (catalog ? (
+                        <CatalogPage
+                            catalog={catalog}
+                            categoryById={categoryById}
+                            title="Component index"
+                            description="Search every public module, inspect status metadata, and jump to generated prop tables, copyable examples, or the canonical Storybook docs page."
+                            query={route.query}
+                        />
+                    ) : (
+                        renderCatalogFallback()
+                    ))}
+                {route.page === "category" &&
+                    (catalog ? (
+                        <CatalogPage
+                            catalog={catalog}
+                            categoryById={categoryById}
+                            title="Component category"
+                            description="Browse modules in this category."
+                            categoryId={route.category}
+                            query={route.query}
+                        />
+                    ) : (
+                        renderCatalogFallback()
+                    ))}
+                {route.page === "component" &&
+                    (catalog ? (
+                        <ComponentDetailPage
+                            catalog={catalog}
+                            categoryById={categoryById}
+                            name={route.name}
+                        />
+                    ) : (
+                        renderCatalogFallback()
+                    ))}
                 {route.page === "saas" && (
                     <React.Suspense
                         fallback={
