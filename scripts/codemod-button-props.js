@@ -211,10 +211,12 @@ export function transformButtonProps(sourceText, fileName = "component.tsx") {
 }
 
 function runCli() {
-    const files = process.argv.slice(2);
+    const argv = process.argv.slice(2);
+    const dryRun = argv.includes("--dry-run");
+    const files = argv.filter((arg) => arg !== "--dry-run");
     if (files.length === 0) {
         console.error(
-            "Usage: node scripts/codemod-button-props.js <files...>\n" +
+            "Usage: node scripts/codemod-button-props.js [--dry-run] <files...>\n" +
                 "Rewrites legacy <Button variant> / <Button radius> props to priority / shape.",
         );
         process.exitCode = 1;
@@ -226,15 +228,17 @@ function runCli() {
         const original = fs.readFileSync(file, "utf-8");
         const next = transformButtonProps(original, file);
         if (next !== original) {
-            fs.writeFileSync(file, next, "utf-8");
+            if (!dryRun) {
+                fs.writeFileSync(file, next, "utf-8");
+            }
             changedFiles += 1;
-            console.log(`Updated ${file}`);
+            console.log(`${dryRun ? "Would update" : "Updated"} ${file}`);
         }
     }
     console.log(
         changedFiles === 0
             ? "No legacy Button props found."
-            : `Updated ${changedFiles} file${changedFiles === 1 ? "" : "s"}.`,
+            : `${dryRun ? "Would update" : "Updated"} ${changedFiles} file${changedFiles === 1 ? "" : "s"}.`,
     );
 }
 
