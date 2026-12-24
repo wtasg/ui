@@ -192,7 +192,8 @@ export function parseRoute(hash: string): Route {
         return { page: "auth" };
     }
     if (segments[0] === "theme-studio") {
-        return { page: "theme-studio" };
+        const preset = new URLSearchParams(queryPart).get("preset")?.trim();
+        return preset ? { page: "theme-studio", preset } : { page: "theme-studio" };
     }
     if (segments[0] === "category" && segments[1]) {
         return { page: "category", category: segments[1], query };

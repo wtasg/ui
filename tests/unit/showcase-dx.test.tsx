@@ -1,5 +1,6 @@
 import * as React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import ts from "typescript";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import catalogData from "../../docs/catalog.json";
 import { DEMO_DX_META } from "../../src/apps/showcase/src/App";
@@ -73,13 +74,60 @@ describe("DEMO_DX_META integrity", () => {
     it("references real catalog modules, story IDs, and exported symbols", () => {
         const byDocName = new Map(catalogData.modules.map((mod) => [mod.docName, mod]));
         const exportCategoryByName = new Map<string, Set<string>>();
+        const componentPropTables = new Map<
+            string,
+            { required: Set<string>; allowed: Set<string> }
+        >();
         for (const mod of catalogData.modules) {
             for (const entry of mod.exports) {
                 const cats = exportCategoryByName.get(entry.name) ?? new Set<string>();
                 cats.add(mod.category);
                 exportCategoryByName.set(entry.name, cats);
             }
+            for (const table of mod.props) {
+                const info = componentPropTables.get(table.name) ?? {
+                    required: new Set<string>(),
+                    allowed: new Set<string>(),
+                };
+                for (const prop of table.props) {
+                    info.allowed.add(prop.name);
+                    if (prop.required) {
+                        info.required.add(prop.name);
+                    }
+                }
+                componentPropTables.set(table.name, info);
+            }
         }
+
+        const parseJsxSnippets = (code: string) => {
+            const source = ts.createSourceFile(
+                "snippet.tsx",
+                `const __snippet = (${code});`,
+                ts.ScriptTarget.Latest,
+                true,
+                ts.ScriptKind.TSX,
+            );
+            const elements: Array<{
+                tag: string;
+                attrs: string[];
+                hasChildren: boolean;
+            }> = [];
+            const visit = (node: ts.Node) => {
+                if (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) {
+                    const opening = ts.isJsxElement(node) ? node.openingElement : node;
+                    elements.push({
+                        tag: opening.tagName.getText(source),
+                        attrs: opening.attributes.properties
+                            .filter(ts.isJsxAttribute)
+                            .map((attr) => attr.name.getText(source)),
+                        hasChildren: ts.isJsxElement(node) && node.children.length > 0,
+                    });
+                }
+                ts.forEachChild(node, visit);
+            };
+            visit(source);
+            return elements;
+        };
 
         for (const [routeKey, meta] of Object.entries(DEMO_DX_META)) {
             const mod = byDocName.get(meta.docName);
@@ -118,6 +166,44 @@ describe("DEMO_DX_META integrity", () => {
                         cats!.has(subpath),
                         `${routeKey}: ${symbol} is not exported from @wtasnorg/ui/${subpath}`,
                     ).toBe(true);
+                }
+            }
+
+            const snippets = parseJsxSnippets(meta.exampleCode);
+            expect(snippets.length, `${routeKey}: exampleCode has no JSX element`).toBeGreaterThan(
+                0,
+            );
+            for (const snippet of snippets) {
+                expect(
+                    names.includes(snippet.tag),
+                    `${routeKey}: example uses unimported component ${snippet.tag}`,
+                ).toBe(true);
+                const table = componentPropTables.get(snippet.tag);
+                expect(table, `${routeKey}: no catalog props for ${snippet.tag}`).toBeTruthy();
+                for (const attr of snippet.attrs) {
+                    const isGlobal =
+                        attr === "key" ||
+                        attr === "style" ||
+                        attr === "role" ||
+                        attr.startsWith("aria-") ||
+                        attr.startsWith("data-");
+                    expect(
+                        table!.allowed.has(attr) || isGlobal,
+                        `${routeKey}: ${snippet.tag} does not accept prop ${attr}`,
+                    ).toBe(true);
+                }
+                for (const required of table!.required) {
+                    if (required === "children") {
+                        expect(
+                            snippet.hasChildren,
+                            `${routeKey}: ${snippet.tag} requires children`,
+                        ).toBe(true);
+                    } else {
+                        expect(
+                            snippet.attrs.includes(required),
+                            `${routeKey}: ${snippet.tag} missing required prop ${required}`,
+                        ).toBe(true);
+                    }
                 }
             }
         }
@@ -166,6 +252,9 @@ describe("showcase GlobalCommandPalette & cache hook", () => {
         expect(screen.getByText("Theme Studio — Ocean preset")).toBeTruthy();
         expect(screen.getByText("Theme Studio — Emerald preset")).toBeTruthy();
         expect(screen.getByText("Open Storybook workbench")).toBeTruthy();
+
+        fireEvent.click(screen.getByText("Theme Studio — Emerald preset"));
+        expect(onNavigate).toHaveBeenCalledWith("#/theme-studio?preset=Emerald");
 
         fireEvent.click(buttonItem);
         expect(onNavigate).toHaveBeenCalledWith("#/component/Button");

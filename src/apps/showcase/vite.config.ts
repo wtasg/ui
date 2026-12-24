@@ -40,7 +40,15 @@ function catalogAssetPlugin(): Plugin {
                       ? "/api/v1/modules/"
                       : null;
                 if (modulePrefix) {
-                    const fileName = path.basename(urlPath.slice(modulePrefix.length));
+                    let fileName;
+                    try {
+                        fileName = decodeURIComponent(
+                            path.basename(urlPath.slice(modulePrefix.length)),
+                        );
+                    } catch {
+                        next();
+                        return;
+                    }
                     if (/^[A-Za-z0-9._-]+\.json$/.test(fileName)) {
                         const modulePath = path.join(apiModulesDir, fileName);
                         if (fs.existsSync(modulePath)) {

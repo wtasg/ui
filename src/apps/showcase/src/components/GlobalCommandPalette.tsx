@@ -79,7 +79,7 @@ const THEME_STUDIO_ITEMS: Array<{
         id: `theme-preset-${preset.name.toLowerCase()}`,
         label: `Theme Studio — ${preset.name} preset`,
         description: `Preview the ${preset.name} palette (${preset.primary} / ${preset.accent})`,
-        href: "#/theme-studio",
+        href: `#/theme-studio?preset=${encodeURIComponent(preset.name)}`,
         keywords: ["theme", "preset", preset.name.toLowerCase(), "palette", "studio"],
     })),
 ];

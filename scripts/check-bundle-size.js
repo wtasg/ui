@@ -72,6 +72,7 @@ function main() {
     for (const rel of targets) {
         const stats = measureFile(rel);
         if (!stats) {
+            failures.push(`dist/${rel}: missing expected entrypoint`);
             continue;
         }
         const budget = budgetFor(rel);
@@ -97,7 +98,7 @@ function main() {
     }
 
     if (failures.length > 0) {
-        console.error("\nBundle size budget exceeded:");
+        console.error("\nBundle size check failed:");
         for (const failure of failures) {
             console.error(`- ${failure}`);
         }

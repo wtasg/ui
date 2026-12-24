@@ -9,6 +9,14 @@ describe("ThemeStudioPage", () => {
         expect(getContrastRatio("#2563eb", "#ffffff")).toBeGreaterThan(4.5);
     });
 
+    it("selects a preset from the route parameter", () => {
+        const { rerender } = render(<ThemeStudioPage preset="Emerald" />);
+        expect(screen.getByText(/--color-primary-600: #059669/)).toBeTruthy();
+
+        rerender(<ThemeStudioPage preset="Violet" />);
+        expect(screen.getByText(/--color-primary-600: #7c3aed/)).toBeTruthy();
+    });
+
     it("switches presets, toggles dark/high-contrast/RTL modes, and updates exported CSS", () => {
         render(<ThemeStudioPage />);
 

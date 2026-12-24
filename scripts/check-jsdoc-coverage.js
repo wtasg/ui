@@ -93,6 +93,8 @@ function main() {
     priorityReport.sort(
         (a, b) => PRIORITY_MODULES.indexOf(a.docName) - PRIORITY_MODULES.indexOf(b.docName),
     );
+    const reportedPriority = new Set(priorityReport.map((item) => item.docName));
+    const missingPriority = PRIORITY_MODULES.filter((docName) => !reportedPriority.has(docName));
 
     const overallPercent =
         totalProps === 0 ? 100 : Number(((documentedProps / totalProps) * 100).toFixed(1));
@@ -120,6 +122,7 @@ function main() {
                     },
                     categories,
                     priority: priorityReport,
+                    missingPriority,
                 },
                 null,
                 2,
@@ -145,16 +148,25 @@ function main() {
                 console.log(`           missing: ${item.missing.join(", ")}`);
             }
         }
+        for (const docName of missingPriority) {
+            console.log(`  [${"MISSING".padEnd(7)}] ${docName.padEnd(16)} not found in catalog`);
+        }
     }
 
+    const undocumentedPriority = priorityReport.filter((item) => item.documented < item.total);
     const failedPriority =
-        strictPriority && priorityReport.some((item) => item.documented < item.total);
+        strictPriority && (missingPriority.length > 0 || undocumentedPriority.length > 0);
     const failedMin = minPercent !== null && overallPercent < minPercent;
 
     if (failedPriority) {
-        console.error(
-            "\nPriority module JSDoc check failed: one or more target components have undocumented props.",
-        );
+        const reasons = [];
+        if (missingPriority.length > 0) {
+            reasons.push(`missing priority modules: ${missingPriority.join(", ")}`);
+        }
+        if (undocumentedPriority.length > 0) {
+            reasons.push("one or more target components have undocumented props");
+        }
+        console.error(`\nPriority module JSDoc check failed: ${reasons.join("; ")}.`);
         process.exitCode = 1;
     } else if (failedMin) {
         console.error(

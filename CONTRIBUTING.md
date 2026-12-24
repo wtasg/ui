@@ -22,24 +22,27 @@ Use `npm install` instead of `npm ci` when adding or updating dependencies, and 
 
 ## Local quality gates
 
-| Command                      | Purpose                                                                                                |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `npm run format`             | Format the repository with Prettier                                                                    |
-| `npm run format:check`       | Verify formatting without changing files                                                               |
-| `npm run lint`               | Run ESLint across source, scripts, stories, and tests                                                  |
-| `npm run typecheck`          | Type-check the library, Storybook stories, and Storybook config                                        |
-| `npm run test`               | Run the Vitest suite                                                                                   |
-| `npm run test:coverage`      | Run Vitest with aggregate coverage thresholds and per-file floors                                      |
-| `npm run check:stories`      | Verify every public component, hook, and utility has a story and status metadata                       |
-| `npm run build`              | Build the package, generate docs, and build the showcase                                               |
-| `npm run build-storybook`    | Build the static Storybook workbench                                                                   |
-| `npm run validate:package`   | Build the library, run `publint` and `attw`, and smoke-test the `npm pack` tarball                     |
-| `npm run release:provenance` | Write the local release provenance manifest with tarball checksums and git metadata                    |
-| `npm run perf:test:node`     | Verify bundle/CSS size budgets and microbenchmarks without a browser                                   |
-| `npm run perf:test`          | Verify all performance budgets including Playwright browser scenes                                     |
-| `npm run test:e2e`           | Run Playwright interaction, accessibility, and visual regression tests against the built Storybook     |
-| `npm run test:storybook`     | Run Storybook interaction (`play`) tests in Chromium through Vitest browser mode                       |
-| `npm run check`              | Run the aggregate local gate: format, lint, typecheck, tests, coverage, builds, and package validation |
+| Command                      | Purpose                                                                                                                            |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run format`             | Format the repository with Prettier                                                                                                |
+| `npm run format:check`       | Verify formatting without changing files                                                                                           |
+| `npm run lint`               | Run ESLint across source, scripts, stories, and tests                                                                              |
+| `npm run typecheck`          | Type-check the library, Storybook stories, and Storybook config                                                                    |
+| `npm run test`               | Run the Vitest suite                                                                                                               |
+| `npm run test:coverage`      | Run Vitest with aggregate coverage thresholds and per-file floors                                                                  |
+| `npm run check:stories`      | Verify every public component, hook, and utility has a story and status metadata                                                   |
+| `npm run check:docs`         | Verify generated docs, catalog, and Docs API artifacts are up to date                                                              |
+| `npm run check:jsdoc`        | Report prop JSDoc coverage across public modules and priority modules                                                              |
+| `npm run check:bundle-size`  | Verify built ESM/CJS/CSS entrypoints stay within gzip size budgets (run after `build`)                                             |
+| `npm run build`              | Build the package, generate docs, and build the showcase                                                                           |
+| `npm run build-storybook`    | Build the static Storybook workbench                                                                                               |
+| `npm run validate:package`   | Build the library, run `publint` and `attw`, and smoke-test the `npm pack` tarball                                                 |
+| `npm run release:provenance` | Write the local release provenance manifest with tarball checksums and git metadata                                                |
+| `npm run perf:test:node`     | Verify bundle/CSS size budgets and microbenchmarks without a browser                                                               |
+| `npm run perf:test`          | Verify all performance budgets including Playwright browser scenes                                                                 |
+| `npm run test:e2e`           | Run Playwright interaction, accessibility, and visual regression tests against the built Storybook                                 |
+| `npm run test:storybook`     | Run Storybook interaction (`play`) tests in Chromium through Vitest browser mode                                                   |
+| `npm run check`              | Run the aggregate local gate: format, lint, typecheck, tests, coverage, docs/JSDoc, builds, bundle budgets, and package validation |
 
 Before opening a pull request, run:
 

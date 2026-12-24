@@ -25,7 +25,7 @@ export const DEMO_DX_META: Record<
     saas: {
         importStatement:
             'import { DataTable, Pagination, EmptyState, Stepper, MultiSelect, FileUpload } from "@wtasnorg/ui";',
-        exampleCode: `<DataTable columns={columns} data={rows} />`,
+        exampleCode: `<DataTable columns={columns} data={rows} rowKey="id" />`,
         docName: "Table",
         storyId: "primitives-table--docs",
     },
@@ -38,21 +38,21 @@ export const DEMO_DX_META: Record<
     },
     workspace: {
         importStatement: 'import { PanelWorkspace, SplitPane } from "@wtasnorg/ui/components";',
-        exampleCode: `<PanelWorkspace storageKey="demo-workspace" left={left} main={main} />`,
+        exampleCode: `<PanelWorkspace panels={panels} persistenceKey="demo-workspace" />`,
         docName: "PanelWorkspace",
         storyId: "components-panelworkspace--docs",
     },
     "app-shell": {
         importStatement:
             'import { AppShell, Sidebar, StickyHeader, WorkspaceSwitcher, NotificationCenter } from "@wtasnorg/ui/layouts";',
-        exampleCode: `<AppShell sidebar={<Sidebar items={navItems} />} header={<StickyHeader />}>{children}</AppShell>`,
+        exampleCode: `<AppShell sidebar={<Sidebar groups={navGroups} />} header={<StickyHeader />}>{children}</AppShell>`,
         docName: "AppShell",
         storyId: "layouts-appshell--docs",
     },
     auth: {
         importStatement:
             'import { SignInForm, OtpInput, OAuthButtons, ApiKeysPanel, TeamMembersTable } from "@wtasnorg/ui/auth";',
-        exampleCode: `<SignInForm onSubmit={(values) => signIn(values)} />`,
+        exampleCode: `<SignInForm onSubmit={async (values) => { await signIn(values); }} />`,
         docName: "AuthForms",
         storyId: "auth-overview--docs",
     },
@@ -65,14 +65,13 @@ export const DEMO_DX_META: Record<
     features: {
         importStatement:
             'import { OfferingComparison, PanelFrame, PanelDockProvider, PanelDockTray } from "@wtasnorg/ui";',
-        exampleCode: `<OfferingComparison height="normal">{cards}</OfferingComparison>`,
+        exampleCode: `<OfferingComparison title="Choose a plan" height="normal">{cards}</OfferingComparison>`,
         docName: "OfferingComparison",
         storyId: "features-offering-comparison--docs",
     },
     panels: {
-        importStatement:
-            'import { PanelFrame, PanelDockProvider, PanelDockTray } from "@wtasnorg/ui";',
-        exampleCode: `<PanelDockProvider><PanelFrame title="Inspector">{content}</PanelFrame><PanelDockTray /></PanelDockProvider>`,
+        importStatement: 'import { PanelFrame, PanelDockProvider } from "@wtasnorg/ui";',
+        exampleCode: `<PanelDockProvider><PanelFrame title="Inspector">{content}</PanelFrame></PanelDockProvider>`,
         docName: "PanelFrame",
         storyId: "components-panelframe--docs",
     },
@@ -299,7 +298,7 @@ export default function App() {
                 )}
                 {route.page === "theme-studio" && (
                     <React.Suspense fallback={renderRouteFallback("theme studio")}>
-                        <ThemeStudioPage />
+                        <ThemeStudioPage preset={route.preset} />
                     </React.Suspense>
                 )}
                 {(route.page === "panels" || route.page === "features") && (

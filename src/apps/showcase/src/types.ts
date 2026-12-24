@@ -88,4 +88,4 @@ export type Route =
     | { page: "workspace" }
     | { page: "app-shell" }
     | { page: "auth" }
-    | { page: "theme-studio" };
+    | { page: "theme-studio"; preset?: string };

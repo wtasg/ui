@@ -102,11 +102,26 @@ function generateCssExport(tokens: TokenConfig): string {
 }`;
 }
 
-export default function ThemeStudioPage() {
-    const [tokens, setTokens] = React.useState<TokenConfig>(PRESETS[0]!);
+function resolvePreset(preset?: string): TokenConfig | undefined {
+    if (!preset) return undefined;
+    const normalized = preset.trim().toLowerCase();
+    return PRESETS.find((item) => item.name.toLowerCase() === normalized);
+}
+
+export default function ThemeStudioPage({ preset }: { preset?: string } = {}) {
+    const [tokens, setTokens] = React.useState<TokenConfig>(
+        () => resolvePreset(preset) ?? PRESETS[0]!,
+    );
     const [theme, setTheme] = React.useState<Theme>("light");
     const [contrast, setContrast] = React.useState<Contrast>("standard");
     const [direction, setDirection] = React.useState<Direction>("ltr");
+
+    React.useEffect(() => {
+        const matched = resolvePreset(preset);
+        if (matched) {
+            setTokens(matched);
+        }
+    }, [preset]);
 
     const cssOutput = React.useMemo(() => generateCssExport(tokens), [tokens]);
 
