@@ -210,19 +210,54 @@ export function transformButtonProps(sourceText, fileName = "component.tsx") {
     }
 }
 
+const SOURCE_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]);
+
+function expandInputFiles(inputs) {
+    const files = [];
+    const walk = (target) => {
+        const stat = fs.statSync(target);
+        if (stat.isFile()) {
+            files.push(target);
+            return;
+        }
+        if (!stat.isDirectory()) {
+            return;
+        }
+        for (const entry of fs.readdirSync(target, { withFileTypes: true })) {
+            if (entry.name === "node_modules" || entry.name === "dist" || entry.name === ".git") {
+                continue;
+            }
+            const full = `${target}/${entry.name}`;
+            if (entry.isDirectory()) {
+                walk(full);
+            } else if (
+                entry.isFile() &&
+                SOURCE_EXTENSIONS.has(entry.name.slice(entry.name.lastIndexOf(".")))
+            ) {
+                files.push(full);
+            }
+        }
+    };
+    for (const input of inputs) {
+        walk(input);
+    }
+    return files;
+}
+
 function runCli() {
     const argv = process.argv.slice(2);
     const dryRun = argv.includes("--dry-run");
-    const files = argv.filter((arg) => arg !== "--dry-run");
-    if (files.length === 0) {
+    const targets = argv.filter((arg) => arg !== "--dry-run");
+    if (targets.length === 0) {
         console.error(
-            "Usage: node scripts/codemod-button-props.js [--dry-run] <files...>\n" +
+            "Usage: node scripts/codemod-button-props.js [--dry-run] <files-or-dirs...>\n" +
                 "Rewrites legacy <Button variant> / <Button radius> props to priority / shape.",
         );
         process.exitCode = 1;
         return;
     }
 
+    const files = expandInputFiles(targets);
     let changedFiles = 0;
     for (const file of files) {
         const original = fs.readFileSync(file, "utf-8");

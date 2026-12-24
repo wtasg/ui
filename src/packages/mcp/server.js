@@ -1001,7 +1001,7 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR, changelogPath = n
                                 name: "button-props",
                                 command: "npm run dx -- codemod button-props <path> --dry-run",
                                 description:
-                                    "Migrates legacy Button props to current priority/size API (also available via `npm run codemod:button -- <path>`).",
+                                    "Migrates legacy Button props to current priority/shape API (also available via `npm run codemod:button -- <path>`).",
                             },
                         ],
                         changelogExcerpt,

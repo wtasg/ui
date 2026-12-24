@@ -18,6 +18,29 @@ const CODEMODS = Object.freeze({
 });
 
 const SOURCE_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]);
+const STYLE_EXTENSIONS = new Set([".css"]);
+const SCAN_ROOT_DIRS = ["src", "app", "pages", "components"];
+
+function stripCommentsSimple(code) {
+    let out = "";
+    let i = 0;
+    while (i < code.length) {
+        if (code[i] === "/" && code[i + 1] === "/") {
+            while (i < code.length && code[i] !== "\n") i += 1;
+            continue;
+        }
+        if (code[i] === "/" && code[i + 1] === "*") {
+            i += 2;
+            while (i < code.length && !(code[i] === "*" && code[i + 1] === "/")) i += 1;
+            i += 2;
+            out += " ";
+            continue;
+        }
+        out += code[i];
+        i += 1;
+    }
+    return out;
+}
 
 function loadCatalog(docsDir = DEFAULT_DOCS_DIR) {
     return JSON.parse(fs.readFileSync(path.join(docsDir, "catalog.json"), "utf-8"));
@@ -52,7 +75,7 @@ function buildValidImportPaths(catalog, rootPkgPath = path.join(ROOT_DIR, "packa
     return valid;
 }
 
-function walkSourceFiles(dir, out = []) {
+function walkSourceFiles(dir, out = [], extensions = SOURCE_EXTENSIONS) {
     if (!fs.existsSync(dir)) {
         return out;
     }
@@ -62,8 +85,8 @@ function walkSourceFiles(dir, out = []) {
         }
         const full = path.join(dir, entry.name);
         if (entry.isDirectory()) {
-            walkSourceFiles(full, out);
-        } else if (entry.isFile() && SOURCE_EXTENSIONS.has(path.extname(entry.name))) {
+            walkSourceFiles(full, out, extensions);
+        } else if (entry.isFile() && extensions.has(path.extname(entry.name))) {
             out.push(full);
         }
     }
@@ -157,19 +180,33 @@ export function runDoctor(targetDir = process.cwd(), { docsDir = DEFAULT_DOCS_DI
 
     const catalog = loadCatalog(docsDir);
     const validPaths = buildValidImportPaths(catalog);
-    const srcDir = path.join(resolvedDir, "src");
-    const files = walkSourceFiles(srcDir);
+    const files = [];
+    const cssFiles = [];
+    for (const rootName of SCAN_ROOT_DIRS) {
+        const candidate = path.join(resolvedDir, rootName);
+        walkSourceFiles(candidate, files, SOURCE_EXTENSIONS);
+        walkSourceFiles(candidate, cssFiles, STYLE_EXTENSIONS);
+    }
     let sawStylesImport = false;
     const invalidImports = [];
 
+    for (const cssFile of cssFiles) {
+        const cssText = stripCommentsSimple(fs.readFileSync(cssFile, "utf-8"));
+        if (cssText.includes("@wtasnorg/ui/styles.css")) {
+            sawStylesImport = true;
+        }
+    }
+
     for (const file of files) {
-        const text = fs.readFileSync(file, "utf-8");
+        const text = stripCommentsSimple(fs.readFileSync(file, "utf-8"));
         if (text.includes("@wtasnorg/ui/styles.css")) {
             sawStylesImport = true;
         }
-        const matches = text.matchAll(/from\s+["'](@wtasnorg\/ui[^"']*)["']/g);
-        for (const match of matches) {
-            const specifier = match[1];
+        const specifiers = [
+            ...[...text.matchAll(/from\s+["'](@wtasnorg\/ui[^"']*)["']/g)].map((m) => m[1]),
+            ...[...text.matchAll(/\bimport\s+["'](@wtasnorg\/ui[^"']*)["']/g)].map((m) => m[1]),
+        ];
+        for (const specifier of specifiers) {
             if (!validPaths.has(specifier)) {
                 invalidImports.push({
                     file: path.relative(resolvedDir, file),
@@ -179,17 +216,19 @@ export function runDoctor(targetDir = process.cwd(), { docsDir = DEFAULT_DOCS_DI
         }
     }
 
-    if (files.length > 0) {
+    if (files.length > 0 || cssFiles.length > 0) {
         checks.push({
             id: "styles-import",
             ok: sawStylesImport,
-            detail: sawStylesImport ? "found @wtasnorg/ui/styles.css" : "not found under src/",
+            detail: sawStylesImport
+                ? "found @wtasnorg/ui/styles.css"
+                : "not found under src/app/pages/components",
         });
         if (!sawStylesImport) {
             issues.push({
                 severity: "warning",
                 check: "styles-import",
-                message: "No `@wtasnorg/ui/styles.css` import detected under src/.",
+                message: "No `@wtasnorg/ui/styles.css` import detected.",
             });
         }
     }
@@ -269,9 +308,13 @@ export function runSnippet(name, { docsDir = DEFAULT_DOCS_DIR } = {}) {
         };
     }
 
-    const mod = catalog.modules.find(
-        (m) => m.docName.toLowerCase() === needle || m.key.toLowerCase() === needle,
-    );
+    const mod =
+        catalog.modules.find(
+            (m) => m.docName.toLowerCase() === needle || m.key.toLowerCase() === needle,
+        ) ??
+        catalog.modules.find((m) =>
+            (m.exports ?? []).some((entry) => entry.name.toLowerCase() === needle),
+        );
     if (!mod) {
         return { ok: false, error: `Unknown component or recipe: "${name}".` };
     }
@@ -316,17 +359,27 @@ function parseArgs(argv) {
     const flags = { json: false, dryRun: false, category: "", status: "", limit: 25 };
     const positional = [];
 
-    for (const token of argv) {
+    for (let i = 0; i < argv.length; i += 1) {
+        const token = argv[i];
         if (token === "--json") {
             flags.json = true;
         } else if (token === "--dry-run") {
             flags.dryRun = true;
         } else if (token.startsWith("--category=")) {
             flags.category = token.slice("--category=".length);
+        } else if (token === "--category" && argv[i + 1] !== undefined) {
+            flags.category = argv[i + 1];
+            i += 1;
         } else if (token.startsWith("--status=")) {
             flags.status = token.slice("--status=".length);
+        } else if (token === "--status" && argv[i + 1] !== undefined) {
+            flags.status = argv[i + 1];
+            i += 1;
         } else if (token.startsWith("--limit=")) {
             flags.limit = Number.parseInt(token.slice("--limit=".length), 10) || 25;
+        } else if (token === "--limit" && argv[i + 1] !== undefined) {
+            flags.limit = Number.parseInt(argv[i + 1], 10) || 25;
+            i += 1;
         } else {
             positional.push(token);
         }
@@ -429,13 +482,15 @@ function main() {
             return;
         }
 
-        default: {
+        case "help":
+        case "--help":
+        case "-h": {
             const help = {
                 usage: "npm run dx -- <command> [args] [--json]",
                 commands: [
                     "doctor [dir]",
-                    "list [--category=<id>]",
-                    "search <query> [--category=<id>] [--status=<status>] [--limit=<n>]",
+                    "list [--category <id>]",
+                    "search <query> [--category <id>] [--status <status>] [--limit <n>]",
                     "snippet <component-or-recipe>",
                     "codemod button-props [path] [--dry-run]",
                 ],
@@ -445,6 +500,16 @@ function main() {
                     "\n",
                 ),
             );
+            return;
+        }
+
+        default: {
+            printOutput(
+                { ok: false, error: `Unknown command "${command}". Run with --help.` },
+                flags.json,
+                (err) => err.error,
+            );
+            process.exitCode = 1;
         }
     }
 }

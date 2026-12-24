@@ -54,10 +54,14 @@ describe("DX CLI (scripts/dx-cli.js)", () => {
                 dependencies: { react: "^17.0.0", tailwindcss: "^3.4.0" },
             }),
         );
-        fs.mkdirSync(path.join(badDir, "src"), { recursive: true });
+        fs.mkdirSync(path.join(badDir, "app"), { recursive: true });
         fs.writeFileSync(
-            path.join(badDir, "src", "App.tsx"),
-            'import { Nope } from "@wtasnorg/ui/does-not-exist";\n',
+            path.join(badDir, "app", "page.tsx"),
+            [
+                '// import { Ignored } from "@wtasnorg/ui/commented-out";',
+                'import "@wtasnorg/ui/also-invalid";',
+                'import { Nope } from "@wtasnorg/ui/does-not-exist";',
+            ].join("\n"),
         );
 
         const badReport = runDoctor(badDir);
@@ -65,11 +69,28 @@ describe("DX CLI (scripts/dx-cli.js)", () => {
         const messages = badReport.issues.map((i: { message: string }) => i.message).join("\n");
         expect(messages).toContain("react");
         expect(messages).toContain("tailwindcss");
+        expect(messages).not.toContain("commented-out");
+        expect(messages).toContain("@wtasnorg/ui/also-invalid");
         expect(messages).toContain("@wtasnorg/ui/does-not-exist");
         expect(messages).toContain("@wtasnorg/ui/styles.css");
+
+        // CSS @import counts as styles-import found
+        const cssDir = makeTempDir("wtasg-doctor-css-");
+        fs.writeFileSync(
+            path.join(cssDir, "package.json"),
+            JSON.stringify({ dependencies: { react: "^19.0.0", tailwindcss: "^4.1.0" } }),
+        );
+        fs.mkdirSync(path.join(cssDir, "src"), { recursive: true });
+        fs.writeFileSync(
+            path.join(cssDir, "src", "globals.css"),
+            '@import "@wtasnorg/ui/styles.css";\n',
+        );
+        const cssReport = runDoctor(cssDir);
+        expect(cssReport.ok).toBe(true);
+        expect(cssReport.issues).toEqual([]);
     });
 
-    it("lists, searches, and prints module/recipe snippets", () => {
+    it("lists, searches, and prints module, subcomponent, and recipe snippets", () => {
         const listed = runList({ category: "auth" });
         expect(listed.moduleCount).toBeGreaterThan(0);
         expect(listed.modules.every((m: { category: string }) => m.category === "auth")).toBe(true);
@@ -85,6 +106,10 @@ describe("DX CLI (scripts/dx-cli.js)", () => {
         expect(modSnippet.kind).toBe("module");
         expect(modSnippet.importPath).toBe("@wtasnorg/ui/primitives/Button");
 
+        const subSnippet = runSnippet("ButtonLink");
+        expect(subSnippet.ok).toBe(true);
+        expect(subSnippet.name).toBe("Button");
+
         const recipeSnippet = runSnippet("app-shell");
         expect(recipeSnippet.ok).toBe(true);
         expect(recipeSnippet.kind).toBe("recipe");
@@ -93,7 +118,7 @@ describe("DX CLI (scripts/dx-cli.js)", () => {
         expect(runSnippet("DefinitelyMissing").ok).toBe(false);
     });
 
-    it("supports codemod button-props in --dry-run mode and --json CLI output", () => {
+    it("supports codemod button-props (dry-run, write, directory) and CLI flags/errors", () => {
         const dir = makeTempDir("wtasg-codemod-");
         const sampleFile = path.join(dir, "Sample.tsx");
         fs.writeFileSync(
@@ -101,19 +126,32 @@ describe("DX CLI (scripts/dx-cli.js)", () => {
             'import { Button } from "@wtasnorg/ui/primitives/Button";\nexport const El = () => <Button variant="destructive" radius="full">Delete</Button>;\n',
         );
 
-        const codemodRes = runCodemod("button-props", sampleFile, { dryRun: true });
-        expect(codemodRes.ok).toBe(true);
-        expect(codemodRes.dryRun).toBe(true);
-        // Dry-run must not mutate the file on disk
+        const dryRes = runCodemod("button-props", dir, { dryRun: true });
+        expect(dryRes.ok).toBe(true);
+        expect(dryRes.dryRun).toBe(true);
         expect(fs.readFileSync(sampleFile, "utf-8")).toContain('variant="destructive"');
 
+        const writeRes = runCodemod("button-props", dir, { dryRun: false });
+        expect(writeRes.ok).toBe(true);
+        const transformed = fs.readFileSync(sampleFile, "utf-8");
+        expect(transformed).toContain('priority="danger"');
+        expect(transformed).toContain('shape="round"');
+
+        expect(runCodemod("unknown-codemod", dir).ok).toBe(false);
+
         const cliPath = path.resolve(process.cwd(), "scripts/dx-cli.js");
-        const proc = spawnSync(process.execPath, [cliPath, "snippet", "app-shell", "--json"], {
+        const spaceFlag = spawnSync(
+            process.execPath,
+            [cliPath, "list", "--category", "auth", "--json"],
+            { encoding: "utf-8" },
+        );
+        expect(spaceFlag.status).toBe(0);
+        expect(JSON.parse(spaceFlag.stdout).category).toBe("auth");
+
+        const badCmd = spawnSync(process.execPath, [cliPath, "nonexistent", "--json"], {
             encoding: "utf-8",
         });
-        expect(proc.status).toBe(0);
-        const parsed = JSON.parse(proc.stdout);
-        expect(parsed.ok).toBe(true);
-        expect(parsed.name).toBe("app-shell");
+        expect(badCmd.status).toBe(1);
+        expect(JSON.parse(badCmd.stdout).ok).toBe(false);
     });
 });

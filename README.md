@@ -725,7 +725,7 @@ If you need public dynamic `?q=` filtering, wrap `searchDocsIndex()` from `scrip
 
 For local AI editor integration (Claude Desktop, Cursor, VS Code, Gemini/Antigravity CLI), see the repo-local zero-dependency MCP server in [`src/packages/mcp/README.md`](./src/packages/mcp/README.md) (`npm run mcp`).
 
-### DX CLI (`--json` mode)
+### DX CLI (`--json` mode, repo-local)
 
 ```bash
 npm run dx -- doctor [dir] [--json]
