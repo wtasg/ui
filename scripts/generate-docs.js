@@ -13,6 +13,7 @@ import {
 } from "./lib/public-api.js";
 import { loadComponentProps } from "./lib/props.js";
 import { buildCatalog } from "./lib/catalog.js";
+import { buildCatalogSchema } from "./lib/catalog-schema.js";
 import { escapeMarkdownText, escapeTableCell, formatCodeSpan } from "./lib/markdown.js";
 
 export const DOCS_DIR = path.join(ROOT_DIR, "docs");
@@ -145,6 +146,7 @@ export function renderModule(moduleRecord, meta, componentProps) {
 export function generateDocs({
     docsDir = DOCS_DIR,
     catalogPath = path.join(docsDir, "catalog.json"),
+    schemaPath = path.join(docsDir, "catalog.schema.json"),
     check = false,
 } = {}) {
     const meta = loadComponentMeta();
@@ -162,9 +164,21 @@ export function generateDocs({
         );
     }
     const catalogContents = `${JSON.stringify(catalog, null, 2)}\n`;
-    const expectedFiles = new Map([...generated.entries(), ["catalog.json", catalogContents]]);
-    const outputPathFor = (fileName) =>
-        fileName === "catalog.json" ? catalogPath : path.join(docsDir, fileName);
+    const schemaContents = `${JSON.stringify(buildCatalogSchema(), null, 2)}\n`;
+    const expectedFiles = new Map([
+        ...generated.entries(),
+        ["catalog.json", catalogContents],
+        ["catalog.schema.json", schemaContents],
+    ]);
+    const outputPathFor = (fileName) => {
+        if (fileName === "catalog.json") {
+            return catalogPath;
+        }
+        if (fileName === "catalog.schema.json") {
+            return schemaPath;
+        }
+        return path.join(docsDir, fileName);
+    };
     const formatProjectPath = (filePath) => path.relative(ROOT_DIR, filePath) || filePath;
 
     if (check) {
@@ -198,6 +212,7 @@ export function generateDocs({
 
     fs.mkdirSync(docsDir, { recursive: true });
     fs.mkdirSync(path.dirname(catalogPath), { recursive: true });
+    fs.mkdirSync(path.dirname(schemaPath), { recursive: true });
 
     for (const [fileName, contents] of expectedFiles) {
         fs.writeFileSync(outputPathFor(fileName), contents, "utf-8");

@@ -1,0 +1,449 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wtasg.github.io/ui/docs/catalog.schema.json",
+  "title": "@wtasnorg/ui Component Catalog",
+  "description": "Single-source-of-truth catalog describing public modules, props, imports, tokens, and recipes for @wtasnorg/ui.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "schemaVersion",
+    "packageName",
+    "packageVersion",
+    "peerDependencies",
+    "categories",
+    "modules",
+    "tokens",
+    "recipes"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "packageName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "packageVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "peerDependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/peerDependency"
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/category"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/module"
+      }
+    },
+    "tokens": {
+      "$ref": "#/$defs/tokens"
+    },
+    "recipes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/recipe"
+      }
+    }
+  },
+  "$defs": {
+    "peerDependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "optional"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "optional": {
+          "type": "boolean"
+        }
+      }
+    },
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "exportEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "kind",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "component",
+            "hook",
+            "utility",
+            "type"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "typeEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "propEntry": {
+      "type": "object",
+      "required": [
+        "name",
+        "type",
+        "required",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "componentProps": {
+      "type": "object",
+      "required": [
+        "name",
+        "props",
+        "inheritsDomAttributes"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/propEntry"
+          }
+        },
+        "inheritsDomAttributes": {
+          "type": "boolean"
+        }
+      }
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "docName",
+        "category",
+        "status",
+        "description",
+        "example",
+        "importPath",
+        "categoryImportPath",
+        "clientBoundary",
+        "peerDependencies",
+        "subcomponents",
+        "tokens",
+        "a11y",
+        "keywords",
+        "docsUrl",
+        "apiUrl",
+        "storybookUrl",
+        "exports",
+        "types",
+        "props",
+        "storyTitle",
+        "storyId",
+        "storyFile"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "docName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "stable",
+            "experimental",
+            "deprecated"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "example": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "importPath": {
+          "type": "string",
+          "pattern": "^@wtasnorg/ui/"
+        },
+        "categoryImportPath": {
+          "type": "string",
+          "pattern": "^@wtasnorg/ui/"
+        },
+        "clientBoundary": {
+          "type": "boolean"
+        },
+        "peerDependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "optional"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "optional": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "subcomponents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tokens": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^--"
+          }
+        },
+        "a11y": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "docsUrl": {
+          "type": "string",
+          "pattern": "^docs/[^/\\\\]+\\.md$"
+        },
+        "apiUrl": {
+          "type": "string",
+          "pattern": "^api/v1/modules/[^/\\\\]+\\.json$"
+        },
+        "storybookUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exportEntry"
+          }
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typeEntry"
+          }
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/componentProps"
+          }
+        },
+        "storyTitle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "storyId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "storyFile": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "required": [
+        "source",
+        "modes",
+        "semanticColors",
+        "palette",
+        "shadows",
+        "animations"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "modes": {
+          "type": "object"
+        },
+        "semanticColors": {
+          "type": "object"
+        },
+        "palette": {
+          "type": "object"
+        },
+        "shadows": {
+          "type": "object"
+        },
+        "animations": {
+          "type": "object"
+        }
+      }
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "description",
+        "modules",
+        "importPath",
+        "code"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "importPath": {
+          "type": "string",
+          "pattern": "^@wtasnorg/ui/"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

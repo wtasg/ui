@@ -9,6 +9,8 @@ import { DOCS_DIR, generateDocs } from "../../scripts/generate-docs.js";
 import { loadPublicModules } from "../../scripts/lib/public-api.js";
 // @ts-expect-error - docs tooling is plain ESM JavaScript
 import { loadComponentProps } from "../../scripts/lib/props.js";
+// @ts-expect-error - docs tooling is plain ESM JavaScript
+import { buildCatalogSchema, validateCatalog } from "../../scripts/lib/catalog-schema.js";
 
 type ExtractedProp = {
     name: string;
@@ -161,4 +163,100 @@ describe("documentation generator", () => {
         expect(result.differences).toEqual([]);
         expect(result.generated).toBeGreaterThan(20);
     }, 60000);
+});
+
+describe("enriched catalog metadata and schema", () => {
+    it("produces a valid enriched catalog with import paths, tokens, and recipes", () => {
+        const catalogPath = path.join(DOCS_DIR, "catalog.json");
+        const schemaPath = path.join(DOCS_DIR, "catalog.schema.json");
+        const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+        const schema = JSON.parse(fs.readFileSync(schemaPath, "utf8"));
+
+        expect(validateCatalog(catalog)).toEqual([]);
+        expect(schema).toEqual(buildCatalogSchema());
+        expect(schema.$schema).toBe("https://json-schema.org/draft/2020-12/schema");
+        expect(catalog.schemaVersion).toBe("1.1.0");
+        expect(catalog.packageName).toBe("@wtasnorg/ui");
+        expect(catalog.recipes.length).toBeGreaterThanOrEqual(5);
+        expect(Object.keys(catalog.tokens.modes)).toEqual([
+            "light",
+            "dark",
+            "highContrast",
+            "darkHighContrast",
+        ]);
+        for (const mode of Object.values(catalog.tokens.modes) as Record<string, string>[]) {
+            expect(Object.keys(mode).length).toBeGreaterThan(0);
+        }
+        expect(Object.keys(catalog.tokens.semanticColors).length).toBeGreaterThan(0);
+        expect(Object.keys(catalog.tokens.palette.primary).length).toBeGreaterThan(0);
+        expect(Object.keys(catalog.tokens.palette.accent).length).toBeGreaterThan(0);
+        expect(Object.keys(catalog.tokens.shadows).length).toBeGreaterThan(0);
+        expect(Object.keys(catalog.tokens.animations).length).toBeGreaterThan(0);
+
+        const button = catalog.modules.find((mod: { docName: string }) => mod.docName === "Button");
+        expect(button).toMatchObject({
+            importPath: "@wtasnorg/ui/primitives/Button",
+            categoryImportPath: "@wtasnorg/ui/primitives",
+            docsUrl: "docs/Button.md",
+            apiUrl: "api/v1/modules/Button.json",
+        });
+
+        const authValidation = catalog.modules.find(
+            (mod: { docName: string }) => mod.docName === "auth.validation",
+        );
+        expect(authValidation?.peerDependencies).toContainEqual({
+            name: "zod",
+            optional: true,
+        });
+
+        const dialog = catalog.modules.find((mod: { docName: string }) => mod.docName === "Dialog");
+        expect(dialog?.clientBoundary).toBe(true);
+        expect(dialog?.subcomponents.length).toBeGreaterThan(0);
+        expect(catalog.modules.some((mod: { tokens: string[] }) => mod.tokens.length > 0)).toBe(
+            true,
+        );
+    });
+
+    it("rejects unsafe URLs, empty/invalid recipe code, and unknown module references", () => {
+        const catalog = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, "catalog.json"), "utf8"));
+        const mutated = structuredClone(catalog);
+        mutated.modules[0].docsUrl = "../secrets.md";
+        mutated.modules[0].apiUrl = ["javascript", "alert(1)"].join(":");
+        mutated.recipes.push({
+            id: "bad-recipe",
+            title: "Bad",
+            description: "Invalid ref",
+            modules: ["DoesNotExist"],
+            importPath: "@wtasnorg/ui/primitives",
+            code: "",
+        });
+        mutated.recipes.push({
+            id: "hallucinated-import",
+            title: "Hallucinated",
+            description: "Invalid import symbol",
+            modules: ["Button"],
+            importPath: "@wtasnorg/ui/primitives",
+            code: 'import { NonExistentWidget } from "@wtasnorg/ui/primitives";',
+        });
+        mutated.recipes.push({
+            id: "wrong-path-import",
+            title: "Wrong path",
+            description: "Valid symbol imported from wrong category barrel",
+            modules: ["Button"],
+            importPath: "@wtasnorg/ui/billing",
+            code: 'import { Button } from "@wtasnorg/ui/billing";',
+        });
+
+        const errors = validateCatalog(mutated);
+        expect(errors.some((msg: string) => msg.includes("unsafe docsUrl"))).toBe(true);
+        expect(errors.some((msg: string) => msg.includes("unsafe apiUrl"))).toBe(true);
+        expect(errors.some((msg: string) => msg.includes("DoesNotExist"))).toBe(true);
+        expect(errors.some((msg: string) => msg.includes("empty code"))).toBe(true);
+        expect(errors.some((msg: string) => msg.includes("NonExistentWidget"))).toBe(true);
+        expect(
+            errors.some(
+                (msg: string) => msg.includes("Button") && msg.includes("@wtasnorg/ui/billing"),
+            ),
+        ).toBe(true);
+    });
 });

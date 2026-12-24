@@ -1,5 +1,35 @@
 {
   "version": 1,
+  "schemaVersion": "1.1.0",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "peerDependencies": [
+    {
+      "name": "lucide-react",
+      "version": "^1.94.0",
+      "optional": false
+    },
+    {
+      "name": "react",
+      "version": "^18.2.0 || ^19.0.0",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "version": "^18.2.0 || ^19.0.0",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "version": "^4.0.0",
+      "optional": false
+    },
+    {
+      "name": "zod",
+      "version": "^4.0.0",
+      "optional": true
+    }
+  ],
   "categories": [
     {
       "id": "primitives",
@@ -65,6 +95,40 @@
       "status": "stable",
       "description": "Inline semantic alert with info, success, warning, and destructive variants plus title and description helpers.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Alert",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "AlertDescription",
+        "AlertTitle"
+      ],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-surface"
+      ],
+      "a11y": null,
+      "keywords": [
+        "alert",
+        "primitives"
+      ],
+      "docsUrl": "docs/Alert.md",
+      "apiUrl": "api/v1/modules/Alert.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
       "exports": [
         {
           "name": "Alert",
@@ -134,6 +198,33 @@
       "status": "stable",
       "description": "User avatar component with image loading, alt-based initials fallback, and multiple sizes.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Avatar",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "avatar",
+        "primitives"
+      ],
+      "docsUrl": "docs/Avatar.md",
+      "apiUrl": "api/v1/modules/Avatar.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-avatar--docs",
       "exports": [
         {
           "name": "Avatar",
@@ -195,6 +286,36 @@
       "status": "stable",
       "description": "Compact status label with visual variants and sizes.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Badge",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-primary-500",
+        "--color-primary-600"
+      ],
+      "a11y": null,
+      "keywords": [
+        "badge",
+        "primitives"
+      ],
+      "docsUrl": "docs/Badge.md",
+      "apiUrl": "api/v1/modules/Badge.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-badge--docs",
       "exports": [
         {
           "name": "Badge",
@@ -244,6 +365,41 @@
       "status": "stable",
       "description": "Accessible breadcrumb navigation supporting links, button actions, current-page semantics, custom separators, and collapsing for long trails.",
       "example": "import { Breadcrumbs } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Breadcrumbs\n      items={[\n        { label: \"Workspace\", href: \"/workspace\" },\n        { label: \"Settings\", href: \"/workspace/settings\" },\n        { label: \"Billing\" },\n      ]}\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/primitives/Breadcrumbs",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500"
+      ],
+      "a11y": null,
+      "keywords": [
+        "breadcrumbs",
+        "primitives"
+      ],
+      "docsUrl": "docs/Breadcrumbs.md",
+      "apiUrl": "api/v1/modules/Breadcrumbs.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-breadcrumbs--docs",
       "exports": [
         {
           "name": "Breadcrumbs",
@@ -304,6 +460,37 @@
       "status": "stable",
       "description": "Button component for triggering actions or navigating to links, with priorities, shapes, sizes, icons, and loading states.",
       "example": "import { Button, ButtonGroup, ButtonLink, IconButton } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ButtonGroup>\n      <Button priority=\"primary\" size=\"default\">Save</Button>\n      <Button priority=\"secondary\" size=\"default\">Cancel</Button>\n      <ButtonLink href=\"/docs\" priority=\"tertiary\">Docs</ButtonLink>\n      <IconButton ariaLabel=\"Add item\" icon={<span aria-hidden=\"true\">+</span>} />\n    </ButtonGroup>\n  );\n}",
+      "importPath": "@wtasnorg/ui/primitives/Button",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "ButtonGroup",
+        "ButtonLink",
+        "IconButton"
+      ],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "button",
+        "primitives"
+      ],
+      "docsUrl": "docs/Button.md",
+      "apiUrl": "api/v1/modules/Button.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-button--docs",
       "exports": [
         {
           "name": "Button",
@@ -734,6 +921,42 @@
       "status": "stable",
       "description": "Card component for grouping related content with header, title, description, content, and footer sections.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Card",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "CardHeader",
+        "CardFooter",
+        "CardTitle",
+        "CardDescription",
+        "CardContent"
+      ],
+      "tokens": [
+        "--shadow-medium",
+        "--shadow-soft"
+      ],
+      "a11y": null,
+      "keywords": [
+        "card",
+        "primitives"
+      ],
+      "docsUrl": "docs/Card.md",
+      "apiUrl": "api/v1/modules/Card.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-card--docs",
       "exports": [
         {
           "name": "Card",
@@ -839,6 +1062,45 @@
       "status": "stable",
       "description": "Accessible checkbox with checked, indeterminate, disabled, and form states plus optional label and description.",
       "example": "import { Checkbox } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Checkbox\n      label=\"Email notifications\"\n      description=\"Receive updates about your account.\"\n      defaultChecked\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/primitives/Checkbox",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-surface",
+        "--shadow-subtle"
+      ],
+      "a11y": null,
+      "keywords": [
+        "checkbox",
+        "primitives"
+      ],
+      "docsUrl": "docs/Checkbox.md",
+      "apiUrl": "api/v1/modules/Checkbox.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
       "exports": [
         {
           "name": "Checkbox",
@@ -919,6 +1181,42 @@
       "status": "stable",
       "description": "Monospaced code block with optional header label and language, line numbers, highlighted lines, wrapping, and accessible copy-to-clipboard feedback.",
       "example": "import { CodeBlock } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CodeBlock\n      label=\"Install\"\n      language=\"bash\"\n      showLineNumbers\n      code=\"npm install @wtasnorg/ui\"\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/primitives/CodeBlock",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-primary-400",
+        "--color-primary-500",
+        "--shadow-subtle"
+      ],
+      "a11y": null,
+      "keywords": [
+        "block",
+        "code",
+        "primitives"
+      ],
+      "docsUrl": "docs/CodeBlock.md",
+      "apiUrl": "api/v1/modules/CodeBlock.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-codeblock--docs",
       "exports": [
         {
           "name": "CodeBlock",
@@ -1017,6 +1315,33 @@
       "status": "stable",
       "description": "Responsive centered container with configurable maximum widths and horizontal padding.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Container",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "container",
+        "primitives"
+      ],
+      "docsUrl": "docs/Container.md",
+      "apiUrl": "api/v1/modules/Container.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-container--docs",
       "exports": [
         {
           "name": "Container",
@@ -1066,6 +1391,44 @@
       "status": "stable",
       "description": "Read-only copyable field with clipboard feedback, optional masking and reveal controls, and accessibility labels for API keys, webhook URLs, and connection strings.",
       "example": "import { CopyField } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CopyField\n      label=\"Webhook signing secret\"\n      value=\"whsec_1234567890\"\n      copyLabel=\"Copy secret\"\n      description=\"Keep this secret secure and rotate it if it is exposed.\"\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/primitives/CopyField",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface-muted"
+      ],
+      "a11y": null,
+      "keywords": [
+        "copy",
+        "field",
+        "primitives"
+      ],
+      "docsUrl": "docs/CopyField.md",
+      "apiUrl": "api/v1/modules/CopyField.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-copyfield--docs",
       "exports": [
         {
           "name": "CopyField",
@@ -1170,6 +1533,52 @@
       "status": "stable",
       "description": "Full-featured, accessible SaaS data grid composing `Table`, `Checkbox`, `Input`, `DropdownMenu`, `Pagination`, and `EmptyState` with filtering, pinned columns, column visibility, row selection + bulk actions, density modes, optional virtualization, and a unified server-side state contract.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/DataGrid",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-100",
+        "--color-primary-200",
+        "--color-primary-300",
+        "--color-primary-50",
+        "--color-primary-500",
+        "--color-primary-700",
+        "--color-primary-800",
+        "--color-primary-900",
+        "--color-primary-950",
+        "--color-surface"
+      ],
+      "a11y": null,
+      "keywords": [
+        "data",
+        "grid",
+        "primitives"
+      ],
+      "docsUrl": "docs/DataGrid.md",
+      "apiUrl": "api/v1/modules/DataGrid.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-datagrid--docs",
       "exports": [
         {
           "name": "DataGrid",
@@ -1404,6 +1813,33 @@
       "status": "stable",
       "description": "Horizontal or vertical divider with configurable spacing and optional semantic separator semantics.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Divider",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "divider",
+        "primitives"
+      ],
+      "docsUrl": "docs/Divider.md",
+      "apiUrl": "api/v1/modules/Divider.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-divider--docs",
       "exports": [
         {
           "name": "Divider",
@@ -1459,6 +1895,38 @@
       "status": "stable",
       "description": "Composable empty-state panel with an optional icon, description, actions, and size variants for empty tables, search results, and onboarding flows.",
       "example": "import { Button, EmptyState } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <EmptyState\n      title=\"No invoices yet\"\n      description=\"Create your first invoice to start collecting payments.\"\n      action={<Button>New invoice</Button>}\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/primitives/EmptyState",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface-muted"
+      ],
+      "a11y": null,
+      "keywords": [
+        "empty",
+        "primitives",
+        "state"
+      ],
+      "docsUrl": "docs/EmptyState.md",
+      "apiUrl": "api/v1/modules/EmptyState.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-emptystate--docs",
       "exports": [
         {
           "name": "EmptyState",
@@ -1527,6 +1995,51 @@
       "status": "stable",
       "description": "Accessible file upload and drag-and-drop dropzone with single or multiple selection, size and count validation, controlled or uncontrolled files, and a removable file list.",
       "example": "import { FileUpload } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <FileUpload\n      label=\"Upload documents\"\n      hint=\"PDF or PNG up to 5 MB\"\n      accept=\".pdf,.png\"\n      multiple\n      maxFiles={3}\n      maxSize={5 * 1024 * 1024}\n      onFilesChange={(files) => console.log(files)}\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/primitives/FileUpload",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "Dropzone"
+      ],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-400",
+        "--color-primary-50",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-primary-950",
+        "--color-surface",
+        "--color-surface-muted"
+      ],
+      "a11y": null,
+      "keywords": [
+        "file",
+        "primitives",
+        "upload"
+      ],
+      "docsUrl": "docs/FileUpload.md",
+      "apiUrl": "api/v1/modules/FileUpload.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-fileupload--docs",
       "exports": [
         {
           "name": "FileUpload",
@@ -1762,6 +2275,33 @@
       "status": "stable",
       "description": "Responsive CSS grid layout with configurable column counts and gaps.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Grid",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "grid",
+        "primitives"
+      ],
+      "docsUrl": "docs/Grid.md",
+      "apiUrl": "api/v1/modules/Grid.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-grid--docs",
       "exports": [
         {
           "name": "Grid",
@@ -1817,6 +2357,33 @@
       "status": "stable",
       "description": "Semantic heading component with sizes from extra small to extra large and asChild composition support.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Heading",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "heading",
+        "primitives"
+      ],
+      "docsUrl": "docs/Heading.md",
+      "apiUrl": "api/v1/modules/Heading.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-heading--docs",
       "exports": [
         {
           "name": "Heading",
@@ -1872,6 +2439,35 @@
       "status": "stable",
       "description": "Text input component with sizes and default/error variants.",
       "example": "import { Input } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return <Input type=\"text\" placeholder=\"Enter your name...\" />;\n}",
+      "importPath": "@wtasnorg/ui/primitives/Input",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-primary-500"
+      ],
+      "a11y": null,
+      "keywords": [
+        "input",
+        "primitives"
+      ],
+      "docsUrl": "docs/Input.md",
+      "apiUrl": "api/v1/modules/Input.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-input--docs",
       "exports": [
         {
           "name": "Input",
@@ -1921,6 +2517,35 @@
       "status": "stable",
       "description": "Accessible form label built on Radix Label with optional required indicator.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Label",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-foreground"
+      ],
+      "a11y": null,
+      "keywords": [
+        "label",
+        "primitives"
+      ],
+      "docsUrl": "docs/Label.md",
+      "apiUrl": "api/v1/modules/Label.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
       "exports": [
         {
           "name": "Label",
@@ -1965,6 +2590,47 @@
       "status": "stable",
       "description": "Accessible multi-select combobox with removable tags, filtering, keyboard navigation, controlled or uncontrolled state, disabled options, and selection limits.",
       "example": "import { MultiSelect } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <MultiSelect\n      inputLabel=\"Assign reviewers\"\n      defaultValue={[\"design\"]}\n      options={[\n        { value: \"design\", label: \"Design\" },\n        { value: \"engineering\", label: \"Engineering\" },\n        { value: \"support\", label: \"Support\" },\n      ]}\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/primitives/MultiSelect",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-surface",
+        "--color-surface-muted",
+        "--shadow-medium"
+      ],
+      "a11y": null,
+      "keywords": [
+        "multi",
+        "primitives",
+        "select"
+      ],
+      "docsUrl": "docs/MultiSelect.md",
+      "apiUrl": "api/v1/modules/MultiSelect.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-multiselect--docs",
       "exports": [
         {
           "name": "MultiSelect",
@@ -2073,6 +2739,38 @@
       "status": "stable",
       "description": "Page-level header composition with breadcrumbs, title, badge, description, metadata, and action slots.",
       "example": "import { Button, PageHeader } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PageHeader\n      title=\"Team members\"\n      description=\"Invite teammates and manage their workspace roles.\"\n      actions={<Button>Invite member</Button>}\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/primitives/PageHeader",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground"
+      ],
+      "a11y": null,
+      "keywords": [
+        "header",
+        "page",
+        "primitives"
+      ],
+      "docsUrl": "docs/PageHeader.md",
+      "apiUrl": "api/v1/modules/PageHeader.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-pageheader--docs",
       "exports": [
         {
           "name": "PageHeader",
@@ -2147,6 +2845,45 @@
       "status": "stable",
       "description": "Accessible pagination navigation with first/previous/next/last controls, compact page ranges, ellipsis handling, and current-page semantics.",
       "example": "import { useState } from \"react\";\nimport { Pagination } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [page, setPage] = useState(1);\n  return <Pagination page={page} pageCount={12} onPageChange={setPage} />;\n}",
+      "importPath": "@wtasnorg/ui/primitives/Pagination",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-surface",
+        "--color-surface-muted"
+      ],
+      "a11y": null,
+      "keywords": [
+        "pagination",
+        "primitives"
+      ],
+      "docsUrl": "docs/Pagination.md",
+      "apiUrl": "api/v1/modules/Pagination.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-pagination--docs",
       "exports": [
         {
           "name": "Pagination",
@@ -2221,6 +2958,36 @@
       "status": "stable",
       "description": "Accessible determinate or indeterminate progress bar with customizable indicator styling.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Progress",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--animate-progress-indeterminate",
+        "--color-primary-600"
+      ],
+      "a11y": null,
+      "keywords": [
+        "primitives",
+        "progress"
+      ],
+      "docsUrl": "docs/Progress.md",
+      "apiUrl": "api/v1/modules/Progress.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
       "exports": [
         {
           "name": "Progress",
@@ -2283,6 +3050,43 @@
       "status": "stable",
       "description": "Mutually exclusive radio group and radio item components with optional labels and descriptions.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/RadioGroup",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "RadioGroupItem"
+      ],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--shadow-subtle"
+      ],
+      "a11y": null,
+      "keywords": [
+        "group",
+        "primitives",
+        "radio"
+      ],
+      "docsUrl": "docs/RadioGroup.md",
+      "apiUrl": "api/v1/modules/RadioGroup.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
       "exports": [
         {
           "name": "RadioGroup",
@@ -2438,6 +3242,38 @@
       "status": "stable",
       "description": "Page section wrapper with configurable vertical spacing, backgrounds, and semantic elements.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Section",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-accent-50",
+        "--color-accent-950",
+        "--color-primary-50",
+        "--color-primary-950"
+      ],
+      "a11y": null,
+      "keywords": [
+        "primitives",
+        "section"
+      ],
+      "docsUrl": "docs/Section.md",
+      "apiUrl": "api/v1/modules/Section.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-section--docs",
       "exports": [
         {
           "name": "Section",
@@ -2499,6 +3335,52 @@
       "status": "stable",
       "description": "Accessible custom select built on Radix Select with trigger, portal content, groups, labels, items, and separators.",
       "example": "import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Select defaultValue=\"design\">\n      <SelectTrigger aria-label=\"Team\">\n        <SelectValue placeholder=\"Select a team\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"design\">Design</SelectItem>\n        <SelectItem value=\"engineering\">Engineering</SelectItem>\n      </SelectContent>\n    </Select>\n  );\n}",
+      "importPath": "@wtasnorg/ui/primitives/Select",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "SelectContent",
+        "SelectGroup",
+        "SelectItem",
+        "SelectLabel",
+        "SelectSeparator",
+        "SelectTrigger",
+        "SelectValue"
+      ],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface",
+        "--shadow-medium"
+      ],
+      "a11y": null,
+      "keywords": [
+        "primitives",
+        "select"
+      ],
+      "docsUrl": "docs/Select.md",
+      "apiUrl": "api/v1/modules/Select.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
       "exports": [
         {
           "name": "Select",
@@ -2849,6 +3731,33 @@
       "status": "stable",
       "description": "Animated loading placeholder with rectangle, circle, and text shapes.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Skeleton",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "primitives",
+        "skeleton"
+      ],
+      "docsUrl": "docs/Skeleton.md",
+      "apiUrl": "api/v1/modules/Skeleton.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
       "exports": [
         {
           "name": "Skeleton",
@@ -2892,6 +3801,39 @@
       "status": "stable",
       "description": "Accessible single-value or range slider with optional value display and custom formatting.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Slider",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-surface",
+        "--shadow-soft"
+      ],
+      "a11y": null,
+      "keywords": [
+        "primitives",
+        "slider"
+      ],
+      "docsUrl": "docs/Slider.md",
+      "apiUrl": "api/v1/modules/Slider.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
       "exports": [
         {
           "name": "Slider",
@@ -3044,6 +3986,37 @@
       "status": "stable",
       "description": "Accessible loading spinner with size variants and a screen-reader status label.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Spinner",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "primitives",
+        "spinner"
+      ],
+      "docsUrl": "docs/Spinner.md",
+      "apiUrl": "api/v1/modules/Spinner.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
       "exports": [
         {
           "name": "Spinner",
@@ -3093,6 +4066,33 @@
       "status": "stable",
       "description": "Flexbox layout primitive for arranging items vertically or horizontally with consistent spacing.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Stack",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "primitives",
+        "stack"
+      ],
+      "docsUrl": "docs/Stack.md",
+      "apiUrl": "api/v1/modules/Stack.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-stack--docs",
       "exports": [
         {
           "name": "Stack",
@@ -3166,6 +4166,45 @@
       "status": "stable",
       "description": "Compact metric card with label, value, optional icon, description, trend direction and sentiment, loading placeholders, and footer content.",
       "example": "import { StatCard } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <StatCard\n      label=\"Monthly recurring revenue\"\n      value=\"$48,290\"\n      trend={{ value: \"+12.5%\", direction: \"up\", label: \"vs last month\" }}\n      description=\"Active subscriptions across all plans.\"\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/primitives/StatCard",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface",
+        "--color-surface-muted",
+        "--shadow-subtle"
+      ],
+      "a11y": null,
+      "keywords": [
+        "card",
+        "primitives",
+        "stat"
+      ],
+      "docsUrl": "docs/StatCard.md",
+      "apiUrl": "api/v1/modules/StatCard.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-statcard--docs",
       "exports": [
         {
           "name": "StatCard",
@@ -3252,6 +4291,48 @@
       "status": "stable",
       "description": "Multi-step progress indicator with automatic complete/current/upcoming states, error states, horizontal or vertical layouts, and optional step navigation.",
       "example": "import { useState } from \"react\";\nimport { Stepper } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [step, setStep] = useState(1);\n  return (\n    <Stepper\n      currentStep={step}\n      onStepChange={setStep}\n      steps={[\n        { id: \"account\", label: \"Account\" },\n        { id: \"workspace\", label: \"Workspace\" },\n        { id: \"billing\", label: \"Billing\" },\n      ]}\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/primitives/Stepper",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-300",
+        "--color-primary-50",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-primary-700",
+        "--color-primary-950",
+        "--color-surface"
+      ],
+      "a11y": null,
+      "keywords": [
+        "primitives",
+        "stepper"
+      ],
+      "docsUrl": "docs/Stepper.md",
+      "apiUrl": "api/v1/modules/Stepper.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-stepper--docs",
       "exports": [
         {
           "name": "Stepper",
@@ -3322,6 +4403,39 @@
       "status": "stable",
       "description": "Accessible on/off switch with optional label, description, and controlled or uncontrolled state.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Switch",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--shadow-soft"
+      ],
+      "a11y": null,
+      "keywords": [
+        "primitives",
+        "switch"
+      ],
+      "docsUrl": "docs/Switch.md",
+      "apiUrl": "api/v1/modules/Switch.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
       "exports": [
         {
           "name": "Switch",
@@ -3402,6 +4516,52 @@
       "status": "stable",
       "description": "Semantic table primitives plus a generic DataTable with typed columns, optional sorting, loading and empty states, and keyboard-accessible row actions.",
       "example": "import { DataTable } from \"@wtasnorg/ui\";\n\nconst rows = [\n  { id: \"1\", name: \"Acme Inc.\", plan: \"Team\" },\n  { id: \"2\", name: \"Globex\", plan: \"Starter\" },\n];\n\nfunction Example() {\n  return (\n    <DataTable\n      caption=\"Workspaces\"\n      columns={[\n        { key: \"name\", header: \"Name\", sortable: true },\n        { key: \"plan\", header: \"Plan\", accessor: \"plan\" },\n      ]}\n      data={rows}\n      rowKey=\"id\"\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/primitives/Table",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "TableHeader",
+        "TableBody",
+        "TableFooter",
+        "TableRow",
+        "TableHead",
+        "TableCell",
+        "TableCaption",
+        "DataTable"
+      ],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface-muted"
+      ],
+      "a11y": null,
+      "keywords": [
+        "primitives",
+        "table"
+      ],
+      "docsUrl": "docs/Table.md",
+      "apiUrl": "api/v1/modules/Table.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-table--docs",
       "exports": [
         {
           "name": "Table",
@@ -3615,6 +4775,38 @@
       "status": "stable",
       "description": "Typography primitive for body copy with semantic elements, sizes, weights, colors, and leading options.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Text",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-accent-400",
+        "--color-accent-600",
+        "--color-primary-400",
+        "--color-primary-600"
+      ],
+      "a11y": null,
+      "keywords": [
+        "primitives",
+        "text"
+      ],
+      "docsUrl": "docs/Text.md",
+      "apiUrl": "api/v1/modules/Text.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-text--docs",
       "exports": [
         {
           "name": "Text",
@@ -3688,6 +4880,35 @@
       "status": "stable",
       "description": "Multi-line text input component with default and error variants.",
       "example": null,
+      "importPath": "@wtasnorg/ui/primitives/Textarea",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-primary-500"
+      ],
+      "a11y": null,
+      "keywords": [
+        "primitives",
+        "textarea"
+      ],
+      "docsUrl": "docs/Textarea.md",
+      "apiUrl": "api/v1/modules/Textarea.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-textarea--docs",
       "exports": [
         {
           "name": "Textarea",
@@ -3731,6 +4952,42 @@
       "status": "stable",
       "description": "Vertical activity timeline with semantic list markup, status markers, custom icons, timestamps, descriptions, and trailing actions.",
       "example": "import { Timeline } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Timeline\n      items={[\n        { title: \"Deployment started\", timestamp: \"10:00\", status: \"info\" },\n        { title: \"Build completed\", timestamp: \"10:02\", status: \"success\" },\n        { title: \"Health check failed\", timestamp: \"10:03\", status: \"error\" },\n      ]}\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/primitives/Timeline",
+      "categoryImportPath": "@wtasnorg/ui/primitives",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface"
+      ],
+      "a11y": null,
+      "keywords": [
+        "primitives",
+        "timeline"
+      ],
+      "docsUrl": "docs/Timeline.md",
+      "apiUrl": "api/v1/modules/Timeline.json",
+      "storybookUrl": "storybook/?path=/docs/primitives-timeline--docs",
       "exports": [
         {
           "name": "Timeline",
@@ -3783,6 +5040,41 @@
       "status": "stable",
       "description": "Collapsible content panels with single or multiple expansion modes and a rotating chevron indicator.",
       "example": "import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Accordion type=\"single\" collapsible>\n      <AccordionItem value=\"item-1\">\n        <AccordionTrigger>Is it accessible?</AccordionTrigger>\n        <AccordionContent>Yes. It adheres to the WAI-ARIA design pattern.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}",
+      "importPath": "@wtasnorg/ui/components/Accordion",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "AccordionItem",
+        "AccordionTrigger",
+        "AccordionContent"
+      ],
+      "tokens": [
+        "--animate-accordion-down",
+        "--animate-accordion-up",
+        "--color-border"
+      ],
+      "a11y": null,
+      "keywords": [
+        "accordion",
+        "components"
+      ],
+      "docsUrl": "docs/Accordion.md",
+      "apiUrl": "api/v1/modules/Accordion.json",
+      "storybookUrl": "storybook/?path=/docs/components-accordion--docs",
       "exports": [
         {
           "name": "Accordion",
@@ -3939,6 +5231,34 @@
       "status": "stable",
       "description": "Layout component that constrains children to a fixed width-to-height ratio.",
       "example": null,
+      "importPath": "@wtasnorg/ui/components/AspectRatio",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "aspect",
+        "components",
+        "ratio"
+      ],
+      "docsUrl": "docs/AspectRatio.md",
+      "apiUrl": "api/v1/modules/AspectRatio.json",
+      "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs",
       "exports": [
         {
           "name": "AspectRatio",
@@ -3989,6 +5309,44 @@
       "status": "stable",
       "description": "Accessible month calendar for single date selection with min/max bounds, weekend disabling, and controlled month navigation.",
       "example": "import { Calendar } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return <Calendar defaultMonth={new Date(2027, 0, 1)} onChange={(date) => console.log(date)} />;\n}",
+      "importPath": "@wtasnorg/ui/components/Calendar",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-surface"
+      ],
+      "a11y": null,
+      "keywords": [
+        "calendar",
+        "components"
+      ],
+      "docsUrl": "docs/Calendar.md",
+      "apiUrl": "api/v1/modules/Calendar.json",
+      "storybookUrl": "storybook/?path=/docs/components-date-and-command--docs",
       "exports": [
         {
           "name": "Calendar",
@@ -4087,6 +5445,39 @@
       "status": "stable",
       "description": "Accessible collapsible content region with trigger and animated content helpers.",
       "example": null,
+      "importPath": "@wtasnorg/ui/components/Collapsible",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "CollapsibleContent",
+        "CollapsibleTrigger"
+      ],
+      "tokens": [
+        "--animate-accordion-down",
+        "--animate-accordion-up"
+      ],
+      "a11y": null,
+      "keywords": [
+        "collapsible",
+        "components"
+      ],
+      "docsUrl": "docs/Collapsible.md",
+      "apiUrl": "api/v1/modules/Collapsible.json",
+      "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs",
       "exports": [
         {
           "name": "Collapsible",
@@ -4184,6 +5575,44 @@
       "status": "stable",
       "description": "Searchable combobox with filtering, keyboard navigation, descriptions, disabled options, and optional clear action.",
       "example": null,
+      "importPath": "@wtasnorg/ui/components/Combobox",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface",
+        "--shadow-medium"
+      ],
+      "a11y": null,
+      "keywords": [
+        "combobox",
+        "components"
+      ],
+      "docsUrl": "docs/Combobox.md",
+      "apiUrl": "api/v1/modules/Combobox.json",
+      "storybookUrl": "storybook/?path=/docs/components-date-and-command--docs",
       "exports": [
         {
           "name": "Combobox",
@@ -4304,6 +5733,45 @@
       "status": "stable",
       "description": "Accessible command palette dialog with search filtering, grouping, keyboard navigation, and disabled items.",
       "example": "import { CommandPalette } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CommandPalette\n      defaultOpen\n      items={[\n        { id: \"docs\", label: \"Open documentation\", onSelect: () => console.log(\"docs\") },\n        { id: \"new\", label: \"Create project\", onSelect: () => console.log(\"new\") },\n      ]}\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/components/CommandPalette",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--animate-fade-in",
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface",
+        "--shadow-heavy"
+      ],
+      "a11y": null,
+      "keywords": [
+        "command",
+        "components",
+        "palette"
+      ],
+      "docsUrl": "docs/CommandPalette.md",
+      "apiUrl": "api/v1/modules/CommandPalette.json",
+      "storybookUrl": "storybook/?path=/docs/components-date-and-command--docs",
       "exports": [
         {
           "name": "CommandPalette",
@@ -4418,6 +5886,41 @@
       "status": "stable",
       "description": "Accessible confirmation dialog built on Dialog with async confirmation, busy state, error handling, cancel support, and default or destructive styling.",
       "example": "import { useState } from \"react\";\nimport { Button, ConfirmDialog } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Delete workspace</Button>\n      <ConfirmDialog\n        open={open}\n        onOpenChange={setOpen}\n        variant=\"destructive\"\n        title=\"Delete workspace?\"\n        description=\"This action cannot be undone.\"\n        confirmLabel=\"Delete\"\n        onConfirm={() => console.log(\"deleted\")}\n      />\n    </>\n  );\n}",
+      "importPath": "@wtasnorg/ui/components/ConfirmDialog",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-muted-foreground",
+        "--color-surface-muted"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "confirm",
+        "dialog"
+      ],
+      "docsUrl": "docs/ConfirmDialog.md",
+      "apiUrl": "api/v1/modules/ConfirmDialog.json",
+      "storybookUrl": "storybook/?path=/docs/components-confirmdialog--docs",
       "exports": [
         {
           "name": "ConfirmDialog",
@@ -4562,6 +6065,44 @@
       "status": "stable",
       "description": "Popover date picker combining Calendar with a formatted trigger, optional label, and clear action.",
       "example": "import { DatePicker } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [date, setDate] = React.useState<Date | null>(new Date());\n  return <DatePicker label=\"Due date\" value={date} onChange={setDate} />;\n}",
+      "importPath": "@wtasnorg/ui/components/DatePicker",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "date",
+        "picker"
+      ],
+      "docsUrl": "docs/DatePicker.md",
+      "apiUrl": "api/v1/modules/DatePicker.json",
+      "storybookUrl": "storybook/?path=/docs/components-date-and-command--docs",
       "exports": [
         {
           "name": "DatePicker",
@@ -4660,6 +6201,53 @@
       "status": "stable",
       "description": "Accessible modal dialog with overlay, portal, header/footer helpers, title, description, and close controls.",
       "example": "import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Dialog>\n      <DialogTrigger asChild>\n        <Button>Open dialog</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Example dialog</DialogTitle>\n          <DialogDescription>This is a modal dialog example.</DialogDescription>\n        </DialogHeader>\n        <DialogFooter>\n          <DialogClose asChild>\n            <Button priority=\"tertiary\">Cancel</Button>\n          </DialogClose>\n          <Button>Confirm</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n}",
+      "importPath": "@wtasnorg/ui/components/Dialog",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "DialogPortal",
+        "DialogOverlay",
+        "DialogClose",
+        "DialogTrigger",
+        "DialogContent",
+        "DialogHeader",
+        "DialogFooter",
+        "DialogTitle",
+        "DialogDescription"
+      ],
+      "tokens": [
+        "--animate-fade-in",
+        "--animate-fade-out",
+        "--animate-scale-in",
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface",
+        "--shadow-heavy"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "dialog"
+      ],
+      "docsUrl": "docs/Dialog.md",
+      "apiUrl": "api/v1/modules/Dialog.json",
+      "storybookUrl": "storybook/?path=/docs/components-dialog--docs",
       "exports": [
         {
           "name": "Dialog",
@@ -4922,6 +6510,55 @@
       "status": "stable",
       "description": "Accessible dropdown menu with groups, labels, shortcuts, checkbox and radio items, submenus, and portals.",
       "example": null,
+      "importPath": "@wtasnorg/ui/components/DropdownMenu",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "DropdownMenuTrigger",
+        "DropdownMenuContent",
+        "DropdownMenuItem",
+        "DropdownMenuCheckboxItem",
+        "DropdownMenuRadioItem",
+        "DropdownMenuLabel",
+        "DropdownMenuSeparator",
+        "DropdownMenuShortcut",
+        "DropdownMenuGroup",
+        "DropdownMenuPortal",
+        "DropdownMenuSub",
+        "DropdownMenuSubContent",
+        "DropdownMenuSubTrigger",
+        "DropdownMenuRadioGroup"
+      ],
+      "tokens": [
+        "--animate-scale-in",
+        "--color-border",
+        "--color-foreground",
+        "--color-surface",
+        "--shadow-medium"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "dropdown",
+        "menu"
+      ],
+      "docsUrl": "docs/DropdownMenu.md",
+      "apiUrl": "api/v1/modules/DropdownMenu.json",
+      "storybookUrl": "storybook/?path=/docs/components-dropdown-menu--docs",
       "exports": [
         {
           "name": "DropdownMenu",
@@ -5576,6 +7213,43 @@
       "status": "stable",
       "description": "Accessible hover and focus card with portal content and configurable alignment.",
       "example": null,
+      "importPath": "@wtasnorg/ui/components/HoverCard",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "HoverCardContent",
+        "HoverCardTrigger"
+      ],
+      "tokens": [
+        "--animate-fade-in",
+        "--color-border",
+        "--color-foreground",
+        "--color-surface",
+        "--shadow-medium"
+      ],
+      "a11y": null,
+      "keywords": [
+        "card",
+        "components",
+        "hover"
+      ],
+      "docsUrl": "docs/HoverCard.md",
+      "apiUrl": "api/v1/modules/HoverCard.json",
+      "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs",
       "exports": [
         {
           "name": "HoverCard",
@@ -5775,6 +7449,44 @@
       "status": "stable",
       "description": "Component-scoped layered container with centered Previous, Drawer, and Next controls in its top bar. Compatible with PanelFrame via the `panel` prop. Layer children are absolutely positioned and overlap, so the frame or stack needs an explicit height (for example via `className=\"h-64\"`).",
       "example": null,
+      "importPath": "@wtasnorg/ui/components/LayerFrame",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "LayerStack",
+        "LayerItem"
+      ],
+      "tokens": [
+        "--shadow-medium",
+        "--shadow-soft"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "frame",
+        "layer"
+      ],
+      "docsUrl": "docs/LayerFrame.md",
+      "apiUrl": "api/v1/modules/LayerFrame.json",
+      "storybookUrl": "storybook/?path=/docs/components-layerframe--docs",
       "exports": [
         {
           "name": "LayerFrame",
@@ -5984,6 +7696,50 @@
       "status": "stable",
       "description": "Responsive navigation menu with flyout content, shared trigger styling, viewport, and indicator helpers.",
       "example": null,
+      "importPath": "@wtasnorg/ui/components/NavigationMenu",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "NavigationMenuList",
+        "NavigationMenuItem",
+        "NavigationMenuContent",
+        "NavigationMenuTrigger",
+        "NavigationMenuLink",
+        "NavigationMenuIndicator",
+        "NavigationMenuViewport"
+      ],
+      "tokens": [
+        "--animate-fade-in",
+        "--animate-fade-out",
+        "--animate-scale-in",
+        "--color-border",
+        "--color-foreground",
+        "--color-surface",
+        "--shadow-medium"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "menu",
+        "navigation"
+      ],
+      "docsUrl": "docs/NavigationMenu.md",
+      "apiUrl": "api/v1/modules/NavigationMenu.json",
+      "storybookUrl": "storybook/?path=/docs/components-navigation-menu--docs",
       "exports": [
         {
           "name": "NavigationMenu",
@@ -6255,6 +8011,42 @@
       "status": "stable",
       "description": "Shared dock provider and floating footer tray that collects restore triggers for minimized or closed panels and groups status buckets of 2+ items into expandable drawers.",
       "example": "import { Card, CardHeader, CardTitle, PanelDockProvider } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PanelDockProvider>\n      <Card panel={{ title: \"Metrics\", minimizable: true, defaultMinimized: true }}>\n        <CardHeader>\n          <CardTitle>Weekly summary</CardTitle>\n        </CardHeader>\n      </Card>\n      <Card panel={{ title: \"Activity\", minimizable: true, defaultMinimized: true }}>\n        <CardHeader>\n          <CardTitle>Recent activity</CardTitle>\n        </CardHeader>\n      </Card>\n    </PanelDockProvider>\n  );\n}",
+      "importPath": "@wtasnorg/ui/components/PanelDock",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "PanelDockTray"
+      ],
+      "tokens": [
+        "--shadow-medium"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "dock",
+        "panel"
+      ],
+      "docsUrl": "docs/PanelDock.md",
+      "apiUrl": "api/v1/modules/PanelDock.json",
+      "storybookUrl": "storybook/?path=/docs/components-paneldock--docs",
       "exports": [
         {
           "name": "PanelDockProvider",
@@ -6345,6 +8137,42 @@
       "status": "stable",
       "description": "Composable panel chrome wrapper adding opt-in floatable, left/right fixed, maximizable, minimizable, and closeable controls via code flags, with sync/async event callbacks and built-in Toast error notifications.",
       "example": "import { Card, CardContent, CardHeader, CardTitle, PanelDockProvider, PanelFrame } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PanelDockProvider>\n      {/* Wrap any custom block */}\n      <PanelFrame\n        title=\"Inspector\"\n        floatable\n        fixed=\"right\"\n        maximizable\n        minimizable\n        closeable\n        callbacks={{\n          onPanelMinimize: async () => {\n            await fetch(\"/api/panel\", { method: \"POST\" });\n          },\n        }}\n      >\n        <div className=\"p-4\">Detachable panel content</div>\n      </PanelFrame>\n\n      {/* Or enable per-instance via the panel prop */}\n      <Card panel={{ title: \"Metrics\", floatable: true, minimizable: true, closeable: true }}>\n        <CardHeader>\n          <CardTitle>Weekly summary</CardTitle>\n        </CardHeader>\n        <CardContent>Independent panel state per component instance.</CardContent>\n      </Card>\n    </PanelDockProvider>\n  );\n}",
+      "importPath": "@wtasnorg/ui/components/PanelFrame",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-primary-500",
+        "--shadow-medium",
+        "--shadow-soft"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "frame",
+        "panel"
+      ],
+      "docsUrl": "docs/PanelFrame.md",
+      "apiUrl": "api/v1/modules/PanelFrame.json",
+      "storybookUrl": "storybook/?path=/docs/components-panelframe--docs",
       "exports": [
         {
           "name": "PanelFrame",
@@ -6594,6 +8422,44 @@
       "status": "stable",
       "description": "Declarative multi-slot workspace layout engine composing SplitPane, PanelFrame, tabbed slots, drag-and-drop reparenting, floating panels, undo/redo, presets, keyboard window management, and optional CommandPalette integration.",
       "example": null,
+      "importPath": "@wtasnorg/ui/components/PanelWorkspace",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-primary-300",
+        "--color-primary-400",
+        "--color-primary-500",
+        "--color-primary-700",
+        "--shadow-subtle"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "panel",
+        "workspace"
+      ],
+      "docsUrl": "docs/PanelWorkspace.md",
+      "apiUrl": "api/v1/modules/PanelWorkspace.json",
+      "storybookUrl": "storybook/?path=/docs/components-panelworkspace--docs",
       "exports": [
         {
           "name": "PanelWorkspace",
@@ -6730,6 +8596,44 @@
       "status": "stable",
       "description": "Accessible anchored popover with portal content, trigger, anchor, and close helpers.",
       "example": null,
+      "importPath": "@wtasnorg/ui/components/Popover",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "PopoverAnchor",
+        "PopoverClose",
+        "PopoverContent",
+        "PopoverTrigger"
+      ],
+      "tokens": [
+        "--animate-fade-in",
+        "--color-border",
+        "--color-foreground",
+        "--color-surface",
+        "--shadow-medium"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "popover"
+      ],
+      "docsUrl": "docs/Popover.md",
+      "apiUrl": "api/v1/modules/Popover.json",
+      "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs",
       "exports": [
         {
           "name": "Popover",
@@ -6981,6 +8885,38 @@
       "status": "stable",
       "description": "Custom scroll container with styled vertical, horizontal, or bidirectional Radix scrollbars.",
       "example": null,
+      "importPath": "@wtasnorg/ui/components/ScrollArea",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "ScrollBar"
+      ],
+      "tokens": [
+        "--color-border"
+      ],
+      "a11y": null,
+      "keywords": [
+        "area",
+        "components",
+        "scroll"
+      ],
+      "docsUrl": "docs/ScrollArea.md",
+      "apiUrl": "api/v1/modules/ScrollArea.json",
+      "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs",
       "exports": [
         {
           "name": "ScrollArea",
@@ -7078,6 +9014,56 @@
       "status": "stable",
       "description": "Accessible drawer/sheet built on Radix Dialog with top, bottom, left, and right sides, header, footer, and close controls.",
       "example": null,
+      "importPath": "@wtasnorg/ui/components/Sheet",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "SheetClose",
+        "SheetContent",
+        "SheetDescription",
+        "SheetFooter",
+        "SheetHeader",
+        "SheetOverlay",
+        "SheetPortal",
+        "SheetTitle",
+        "SheetTrigger"
+      ],
+      "tokens": [
+        "--animate-fade-in",
+        "--animate-fade-out",
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface",
+        "--shadow-heavy"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "sheet"
+      ],
+      "docsUrl": "docs/Sheet.md",
+      "apiUrl": "api/v1/modules/Sheet.json",
+      "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs",
       "exports": [
         {
           "name": "Sheet",
@@ -7356,6 +9342,38 @@
       "status": "stable",
       "description": "Resizable horizontal or vertical split container with keyboard-accessible `role=\"separator\"` handles, min/max constraints, collapsible panes, RTL-aware drag direction, and Escape gesture cancel.",
       "example": null,
+      "importPath": "@wtasnorg/ui/components/SplitPane",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "SplitPanePanel"
+      ],
+      "tokens": [
+        "--color-primary-500"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "pane",
+        "split"
+      ],
+      "docsUrl": "docs/SplitPane.md",
+      "apiUrl": "api/v1/modules/SplitPane.json",
+      "storybookUrl": "storybook/?path=/docs/components-splitpane--docs",
       "exports": [
         {
           "name": "SplitPane",
@@ -7519,6 +9537,43 @@
       "status": "stable",
       "description": "Accessible tabs with keyboard navigation, disabled triggers, and animated content panels.",
       "example": "import { Tabs, TabsList, TabsTrigger, TabsContent } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Tabs defaultValue=\"preview\">\n      <TabsList>\n        <TabsTrigger value=\"preview\">Preview</TabsTrigger>\n        <TabsTrigger value=\"code\">Code</TabsTrigger>\n      </TabsList>\n      <TabsContent value=\"preview\">Preview content</TabsContent>\n      <TabsContent value=\"code\">Code content</TabsContent>\n    </Tabs>\n  );\n}",
+      "importPath": "@wtasnorg/ui/components/Tabs",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "TabsList",
+        "TabsTrigger",
+        "TabsContent"
+      ],
+      "tokens": [
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface",
+        "--color-surface-muted"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "tabs"
+      ],
+      "docsUrl": "docs/Tabs.md",
+      "apiUrl": "api/v1/modules/Tabs.json",
+      "storybookUrl": "storybook/?path=/docs/components-tabs--docs",
       "exports": [
         {
           "name": "Tabs",
@@ -7669,6 +9724,49 @@
       "status": "stable",
       "description": "Notification toast system with provider, viewport, titles, descriptions, actions, close controls, and variants.",
       "example": null,
+      "importPath": "@wtasnorg/ui/components/Toast",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "ToastProvider",
+        "ToastViewport",
+        "ToastTitle",
+        "ToastDescription",
+        "ToastClose",
+        "ToastAction"
+      ],
+      "tokens": [
+        "--animate-fade-out",
+        "--animate-slide-in-from-right",
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface",
+        "--shadow-medium"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "toast"
+      ],
+      "docsUrl": "docs/Toast.md",
+      "apiUrl": "api/v1/modules/Toast.json",
+      "storybookUrl": "storybook/?path=/docs/components-toast--docs",
       "exports": [
         {
           "name": "ToastProvider",
@@ -7946,6 +10044,40 @@
       "status": "stable",
       "description": "Accessible single or multiple toggle group with variant and size-aware toggle items.",
       "example": null,
+      "importPath": "@wtasnorg/ui/components/ToggleGroup",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "ToggleGroupItem"
+      ],
+      "tokens": [
+        "--color-border",
+        "--color-primary-500",
+        "--color-primary-600"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "group",
+        "toggle"
+      ],
+      "docsUrl": "docs/ToggleGroup.md",
+      "apiUrl": "api/v1/modules/ToggleGroup.json",
+      "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs",
       "exports": [
         {
           "name": "ToggleGroup",
@@ -8099,6 +10231,43 @@
       "status": "stable",
       "description": "Accessible hover and focus tooltip with configurable placement and animation.",
       "example": null,
+      "importPath": "@wtasnorg/ui/components/Tooltip",
+      "categoryImportPath": "@wtasnorg/ui/components",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "TooltipTrigger",
+        "TooltipContent",
+        "TooltipProvider"
+      ],
+      "tokens": [
+        "--animate-fade-in",
+        "--color-border",
+        "--color-foreground",
+        "--color-surface",
+        "--shadow-medium"
+      ],
+      "a11y": null,
+      "keywords": [
+        "components",
+        "tooltip"
+      ],
+      "docsUrl": "docs/Tooltip.md",
+      "apiUrl": "api/v1/modules/Tooltip.json",
+      "storybookUrl": "storybook/?path=/docs/components-tooltip--docs",
       "exports": [
         {
           "name": "Tooltip",
@@ -8327,6 +10496,45 @@
       "status": "stable",
       "description": "Authenticated application shell providing skip-to-content navigation, semantic landmarks (`header`, `main`, `aside`), collapsible sidebar slot, optional inspector rail, and optional footer/dock slot.",
       "example": null,
+      "importPath": "@wtasnorg/ui/layouts/AppShell",
+      "categoryImportPath": "@wtasnorg/ui/layouts",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-primary-400",
+        "--color-primary-600",
+        "--color-surface",
+        "--color-surface-muted"
+      ],
+      "a11y": null,
+      "keywords": [
+        "app",
+        "layouts",
+        "shell"
+      ],
+      "docsUrl": "docs/AppShell.md",
+      "apiUrl": "api/v1/modules/AppShell.json",
+      "storybookUrl": "storybook/?path=/docs/layouts-appshell--docs",
       "exports": [
         {
           "name": "AppShell",
@@ -8440,6 +10648,40 @@
       "status": "stable",
       "description": "Blog post grid with default card rendering or a custom renderer.",
       "example": null,
+      "importPath": "@wtasnorg/ui/layouts/BlogGridSection",
+      "categoryImportPath": "@wtasnorg/ui/layouts",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-primary-400",
+        "--color-primary-600",
+        "--shadow-medium",
+        "--shadow-soft"
+      ],
+      "a11y": null,
+      "keywords": [
+        "blog",
+        "grid",
+        "layouts",
+        "section"
+      ],
+      "docsUrl": "docs/BlogGridSection.md",
+      "apiUrl": "api/v1/modules/BlogGridSection.json",
+      "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs",
       "exports": [
         {
           "name": "BlogGridSection",
@@ -8506,6 +10748,35 @@
       "status": "stable",
       "description": "Section wrapper with a heading, subtitle, and responsive card grid.",
       "example": null,
+      "importPath": "@wtasnorg/ui/layouts/CardGridSection",
+      "categoryImportPath": "@wtasnorg/ui/layouts",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "card",
+        "grid",
+        "layouts",
+        "section"
+      ],
+      "docsUrl": "docs/CardGridSection.md",
+      "apiUrl": "api/v1/modules/CardGridSection.json",
+      "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs",
       "exports": [
         {
           "name": "CardGridSection",
@@ -8573,6 +10844,36 @@
       "status": "stable",
       "description": "Call-to-action banner with default, outline, dark, and gradient variants.",
       "example": null,
+      "importPath": "@wtasnorg/ui/layouts/CTASection",
+      "categoryImportPath": "@wtasnorg/ui/layouts",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-accent-600",
+        "--color-primary-600"
+      ],
+      "a11y": null,
+      "keywords": [
+        "ctasection",
+        "layouts"
+      ],
+      "docsUrl": "docs/CTASection.md",
+      "apiUrl": "api/v1/modules/CTASection.json",
+      "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs",
       "exports": [
         {
           "name": "CTASection",
@@ -8646,6 +10947,39 @@
       "status": "stable",
       "description": "Responsive feature grid with icon, title, and description items.",
       "example": null,
+      "importPath": "@wtasnorg/ui/layouts/FeatureSection",
+      "categoryImportPath": "@wtasnorg/ui/layouts",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-primary-100",
+        "--color-primary-400",
+        "--color-primary-600",
+        "--color-primary-900"
+      ],
+      "a11y": null,
+      "keywords": [
+        "feature",
+        "layouts",
+        "section"
+      ],
+      "docsUrl": "docs/FeatureSection.md",
+      "apiUrl": "api/v1/modules/FeatureSection.json",
+      "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs",
       "exports": [
         {
           "name": "FeatureSection",
@@ -8723,6 +11057,33 @@
       "status": "stable",
       "description": "Multi-column page footer with brand content, link columns, social links, and bottom content.",
       "example": null,
+      "importPath": "@wtasnorg/ui/layouts/Footer",
+      "categoryImportPath": "@wtasnorg/ui/layouts",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "footer",
+        "layouts"
+      ],
+      "docsUrl": "docs/Footer.md",
+      "apiUrl": "api/v1/modules/Footer.json",
+      "storybookUrl": "storybook/?path=/docs/layouts-page-chrome--docs",
       "exports": [
         {
           "name": "Footer",
@@ -8789,6 +11150,34 @@
       "status": "stable",
       "description": "Page hero section with heading, subtitle, actions, optional background, height, and alignment options.",
       "example": null,
+      "importPath": "@wtasnorg/ui/layouts/HeroSection",
+      "categoryImportPath": "@wtasnorg/ui/layouts",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "hero",
+        "layouts",
+        "section"
+      ],
+      "docsUrl": "docs/HeroSection.md",
+      "apiUrl": "api/v1/modules/HeroSection.json",
+      "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs",
       "exports": [
         {
           "name": "HeroSection",
@@ -8868,6 +11257,38 @@
       "status": "stable",
       "description": "Responsive navigation header with sticky behavior, desktop links, actions, mobile menu toggle, and custom renderers.",
       "example": null,
+      "importPath": "@wtasnorg/ui/layouts/Navbar",
+      "categoryImportPath": "@wtasnorg/ui/layouts",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface"
+      ],
+      "a11y": null,
+      "keywords": [
+        "layouts",
+        "navbar"
+      ],
+      "docsUrl": "docs/Navbar.md",
+      "apiUrl": "api/v1/modules/Navbar.json",
+      "storybookUrl": "storybook/?path=/docs/layouts-page-chrome--docs",
       "exports": [
         {
           "name": "Navbar",
@@ -8934,6 +11355,45 @@
       "status": "stable",
       "description": "Accessible popover notification center with unread badge, All/Unread tabs, mark-as-read and mark-all-read actions, EmptyState fallback, and sanitized notification links.",
       "example": null,
+      "importPath": "@wtasnorg/ui/layouts/NotificationCenter",
+      "categoryImportPath": "@wtasnorg/ui/layouts",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-primary-500",
+        "--color-primary-700",
+        "--color-surface",
+        "--color-surface-muted"
+      ],
+      "a11y": null,
+      "keywords": [
+        "center",
+        "layouts",
+        "notification"
+      ],
+      "docsUrl": "docs/NotificationCenter.md",
+      "apiUrl": "api/v1/modules/NotificationCenter.json",
+      "storybookUrl": "storybook/?path=/docs/layouts-appshell--docs",
       "exports": [
         {
           "name": "NotificationCenter",
@@ -9006,6 +11466,37 @@
       "status": "stable",
       "description": "Responsive container with desktop, tablet, and mobile layout modes plus an optional interactive preview toolbar.",
       "example": null,
+      "importPath": "@wtasnorg/ui/layouts/ResponsiveWrapper",
+      "categoryImportPath": "@wtasnorg/ui/layouts",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-primary-500",
+        "--color-primary-600"
+      ],
+      "a11y": null,
+      "keywords": [
+        "layouts",
+        "responsive",
+        "wrapper"
+      ],
+      "docsUrl": "docs/ResponsiveWrapper.md",
+      "apiUrl": "api/v1/modules/ResponsiveWrapper.json",
+      "storybookUrl": "storybook/?path=/docs/layouts-page-chrome--docs",
       "exports": [
         {
           "name": "ResponsiveWrapper",
@@ -9096,6 +11587,48 @@
       "status": "stable",
       "description": "Collapsible application navigation sidebar supporting nested groups, active indicators, badges, desktop icon-rail tooltips, persistence, RTL logical positioning, and a mobile Sheet drawer fallback.",
       "example": null,
+      "importPath": "@wtasnorg/ui/layouts/Sidebar",
+      "categoryImportPath": "@wtasnorg/ui/layouts",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-300",
+        "--color-primary-50",
+        "--color-primary-500",
+        "--color-primary-700",
+        "--color-primary-950",
+        "--color-surface",
+        "--color-surface-muted"
+      ],
+      "a11y": null,
+      "keywords": [
+        "layouts",
+        "sidebar"
+      ],
+      "docsUrl": "docs/Sidebar.md",
+      "apiUrl": "api/v1/modules/Sidebar.json",
+      "storybookUrl": "storybook/?path=/docs/layouts-appshell--docs",
       "exports": [
         {
           "name": "Sidebar",
@@ -9208,6 +11741,41 @@
       "status": "stable",
       "description": "Sticky or inline header with expanded and compact collapsed layouts for brand, navigation, breadcrumbs, and actions.",
       "example": null,
+      "importPath": "@wtasnorg/ui/layouts/StickyHeader",
+      "categoryImportPath": "@wtasnorg/ui/layouts",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface",
+        "--shadow-soft",
+        "--shadow-subtle"
+      ],
+      "a11y": null,
+      "keywords": [
+        "header",
+        "layouts",
+        "sticky"
+      ],
+      "docsUrl": "docs/StickyHeader.md",
+      "apiUrl": "api/v1/modules/StickyHeader.json",
+      "storybookUrl": "storybook/?path=/docs/layouts-page-chrome--docs",
       "exports": [
         {
           "name": "StickyHeader",
@@ -9300,6 +11868,36 @@
       "status": "stable",
       "description": "Testimonial grid with quotes, authors, roles, and optional avatars.",
       "example": null,
+      "importPath": "@wtasnorg/ui/layouts/TestimonialSection",
+      "categoryImportPath": "@wtasnorg/ui/layouts",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--shadow-soft"
+      ],
+      "a11y": null,
+      "keywords": [
+        "layouts",
+        "section",
+        "testimonial"
+      ],
+      "docsUrl": "docs/TestimonialSection.md",
+      "apiUrl": "api/v1/modules/TestimonialSection.json",
+      "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs",
       "exports": [
         {
           "name": "TestimonialSection",
@@ -9360,6 +11958,50 @@
       "status": "stable",
       "description": "Accessible workspace/organization switcher built on `Popover` with sanitized avatars, role badges, quick search filtering, and a create-workspace action.",
       "example": null,
+      "importPath": "@wtasnorg/ui/layouts/WorkspaceSwitcher",
+      "categoryImportPath": "@wtasnorg/ui/layouts",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-300",
+        "--color-primary-50",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-primary-700",
+        "--color-primary-950",
+        "--color-surface",
+        "--color-surface-muted"
+      ],
+      "a11y": null,
+      "keywords": [
+        "layouts",
+        "switcher",
+        "workspace"
+      ],
+      "docsUrl": "docs/WorkspaceSwitcher.md",
+      "apiUrl": "api/v1/modules/WorkspaceSwitcher.json",
+      "storybookUrl": "storybook/?path=/docs/layouts-appshell--docs",
       "exports": [
         {
           "name": "WorkspaceSwitcher",
@@ -9444,6 +12086,38 @@
       "status": "stable",
       "description": "Beverage hero composition with eyebrow, heading, description, actions, and background variants.",
       "example": null,
+      "importPath": "@wtasnorg/ui/features/BeverageHeroFeature",
+      "categoryImportPath": "@wtasnorg/ui/features",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-primary-50",
+        "--color-primary-950"
+      ],
+      "a11y": null,
+      "keywords": [
+        "beverage",
+        "feature",
+        "features",
+        "hero"
+      ],
+      "docsUrl": "docs/BeverageHeroFeature.md",
+      "apiUrl": "api/v1/modules/BeverageHeroFeature.json",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs",
       "exports": [
         {
           "name": "BeverageHeroFeature",
@@ -9535,6 +12209,35 @@
       "status": "stable",
       "description": "Contact section composition combining a section heading, card, and ContactForm.",
       "example": null,
+      "importPath": "@wtasnorg/ui/features/ContactUsFeature",
+      "categoryImportPath": "@wtasnorg/ui/features",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "contact",
+        "feature",
+        "features",
+        "us"
+      ],
+      "docsUrl": "docs/ContactUsFeature.md",
+      "apiUrl": "api/v1/modules/ContactUsFeature.json",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs",
       "exports": [
         {
           "name": "ContactUsFeature",
@@ -9603,6 +12306,36 @@
       "status": "stable",
       "description": "Button-style filter chip with default and active variants.",
       "example": null,
+      "importPath": "@wtasnorg/ui/features/FeatureChip",
+      "categoryImportPath": "@wtasnorg/ui/features",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-primary-600"
+      ],
+      "a11y": null,
+      "keywords": [
+        "chip",
+        "feature",
+        "features"
+      ],
+      "docsUrl": "docs/FeatureChip.md",
+      "apiUrl": "api/v1/modules/FeatureChip.json",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs",
       "exports": [
         {
           "name": "FeatureChip",
@@ -9646,6 +12379,35 @@
       "status": "stable",
       "description": "Reusable section heading block with subtitle, actions, and alignment options.",
       "example": null,
+      "importPath": "@wtasnorg/ui/features/FeatureSectionHeader",
+      "categoryImportPath": "@wtasnorg/ui/features",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "feature",
+        "features",
+        "header",
+        "section"
+      ],
+      "docsUrl": "docs/FeatureSectionHeader.md",
+      "apiUrl": "api/v1/modules/FeatureSectionHeader.json",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs",
       "exports": [
         {
           "name": "FeatureSectionHeader",
@@ -9707,6 +12469,37 @@
       "status": "stable",
       "description": "Horizontal scroll container with track and item primitives and configurable snap behavior.",
       "example": null,
+      "importPath": "@wtasnorg/ui/features/HorizontalScroller",
+      "categoryImportPath": "@wtasnorg/ui/features",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "HorizontalScrollerTrack",
+        "HorizontalScrollerItem"
+      ],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "features",
+        "horizontal",
+        "scroller"
+      ],
+      "docsUrl": "docs/HorizontalScroller.md",
+      "apiUrl": "api/v1/modules/HorizontalScroller.json",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs",
       "exports": [
         {
           "name": "HorizontalScroller",
@@ -9778,6 +12571,46 @@
       "status": "stable",
       "description": "Composable product offering and pricing comparison cards with a shared display title, group-owned minimum heights, equal-height growing cards without internal scrolling, a recommended outline, and typed link, popup, and state action rows.",
       "example": "import { OfferingCard, OfferingCardActions, OfferingCardBody, OfferingCardFooter, OfferingComparison } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <OfferingComparison title=\"Choose your plan\" height=\"short\">\n      <OfferingCard>\n        <OfferingCardBody>\n          <h3>Starter</h3>\n          <p>$0 per month</p>\n        </OfferingCardBody>\n        <OfferingCardFooter>\n          <OfferingCardActions\n            actions={[\n              { id: \"starter-guide\", kind: \"link\", label: \"Read the guide\", href: \"/guides/getting-started\" },\n            ]}\n          />\n        </OfferingCardFooter>\n      </OfferingCard>\n      <OfferingCard recommended>\n        <OfferingCardBody>\n          <h3>Team</h3>\n          <p>$24 per seat / month</p>\n        </OfferingCardBody>\n        <OfferingCardFooter>\n          <OfferingCardActions\n            actions={[\n              { id: \"team-details\", kind: \"popup\", label: \"Learn more\", onSelect: () => console.log(\"open details dialog\") },\n              { id: \"team-accept\", kind: \"action\", label: \"Accept plan\", emphasis: \"primary\", onSelect: () => console.log(\"accept\") },\n            ]}\n          />\n        </OfferingCardFooter>\n      </OfferingCard>\n    </OfferingComparison>\n  );\n}",
+      "importPath": "@wtasnorg/ui/features/OfferingComparison",
+      "categoryImportPath": "@wtasnorg/ui/features",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "OfferingCard",
+        "OfferingCardMedia",
+        "OfferingCardBody",
+        "OfferingCardFooter",
+        "OfferingCardActions"
+      ],
+      "tokens": [
+        "--color-primary-600"
+      ],
+      "a11y": null,
+      "keywords": [
+        "comparison",
+        "features",
+        "offering"
+      ],
+      "docsUrl": "docs/OfferingComparison.md",
+      "apiUrl": "api/v1/modules/OfferingComparison.json",
+      "storybookUrl": "storybook/?path=/docs/features-offering-comparison--docs",
       "exports": [
         {
           "name": "OfferingComparison",
@@ -9946,6 +12779,36 @@
       "status": "stable",
       "description": "Product carousel feature with optional category filters, product cards, and view-details callbacks.",
       "example": null,
+      "importPath": "@wtasnorg/ui/features/ProductSideScrollFeature",
+      "categoryImportPath": "@wtasnorg/ui/features",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "feature",
+        "features",
+        "product",
+        "scroll",
+        "side"
+      ],
+      "docsUrl": "docs/ProductSideScrollFeature.md",
+      "apiUrl": "api/v1/modules/ProductSideScrollFeature.json",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs",
       "exports": [
         {
           "name": "ProductSideScrollFeature",
@@ -10030,6 +12893,33 @@
       "status": "stable",
       "description": "Currency, Stripe minor-unit, billing interval, and billing date formatting helpers shared by billing components.",
       "example": "import { formatBillingDate, formatBillingInterval, formatCurrency, formatStripeAmount } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ul>\n      <li>{formatCurrency(49, { currency: \"USD\" })}</li>\n      <li>{formatStripeAmount(4900, { currency: \"USD\" })}</li>\n      <li>{formatBillingInterval(\"month\", 3)}</li>\n      <li>{formatBillingDate(\"2026-12-22\")}</li>\n    </ul>\n  );\n}",
+      "importPath": "@wtasnorg/ui/billing/BillingFormatters",
+      "categoryImportPath": "@wtasnorg/ui/billing",
+      "clientBoundary": false,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "billing",
+        "formatters"
+      ],
+      "docsUrl": "docs/BillingFormatters.md",
+      "apiUrl": "api/v1/modules/BillingFormatters.json",
+      "storybookUrl": "storybook/?path=/docs/billing-billingformatters--docs",
       "exports": [
         {
           "name": "formatCurrency",
@@ -10079,6 +12969,42 @@
       "status": "stable",
       "description": "Stripe checkout order summary with line items, computed subtotal/discount/tax/total, secure payment notice, and integrated checkout action.",
       "example": "import { CheckoutSummary } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CheckoutSummary\n      planName=\"Team\"\n      interval=\"month\"\n      lineItems={[{ id: \"seats\", label: \"Team seats\", amount: 24, quantity: 3 }]}\n      discount={12}\n      tax={5}\n      onCheckout={() => console.log(\"create Stripe Checkout session\")}\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/billing/CheckoutSummary",
+      "categoryImportPath": "@wtasnorg/ui/billing",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground"
+      ],
+      "a11y": null,
+      "keywords": [
+        "billing",
+        "checkout",
+        "summary"
+      ],
+      "docsUrl": "docs/CheckoutSummary.md",
+      "apiUrl": "api/v1/modules/CheckoutSummary.json",
+      "storybookUrl": "storybook/?path=/docs/billing-checkoutsummary--docs",
       "exports": [
         {
           "name": "CheckoutSummary",
@@ -10217,6 +13143,39 @@
       "status": "stable",
       "description": "Invoice history table with status badges, formatted currency, loading and empty states, safe hosted/PDF links, and download/view action callbacks.",
       "example": "import { InvoiceList } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <InvoiceList\n      invoices={[\n        {\n          id: \"in_123\",\n          number: \"INV-0042\",\n          date: \"2026-12-01\",\n          amount: 240,\n          status: \"paid\",\n          pdfUrl: \"https://invoice.stripe.com/i/acct_example/pdf\",\n        },\n      ]}\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/billing/InvoiceList",
+      "categoryImportPath": "@wtasnorg/ui/billing",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface"
+      ],
+      "a11y": null,
+      "keywords": [
+        "billing",
+        "invoice",
+        "list"
+      ],
+      "docsUrl": "docs/InvoiceList.md",
+      "apiUrl": "api/v1/modules/InvoiceList.json",
+      "storybookUrl": "storybook/?path=/docs/billing-invoicelist--docs",
       "exports": [
         {
           "name": "InvoiceList",
@@ -10311,6 +13270,44 @@
       "status": "stable",
       "description": "Stripe payment method card with brand recognition, default state, expiry and billing metadata, and set-default, edit, and remove actions.",
       "example": "import { PaymentMethodCard } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PaymentMethodCard\n      paymentMethod={{\n        id: \"pm_123\",\n        brand: \"visa\",\n        last4: \"4242\",\n        expMonth: 12,\n        expYear: 2028,\n        cardholderName: \"Ada Lovelace\",\n        isDefault: true,\n      }}\n      onRemove={() => console.log(\"remove card\")}\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/billing/PaymentMethodCard",
+      "categoryImportPath": "@wtasnorg/ui/billing",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface-muted"
+      ],
+      "a11y": null,
+      "keywords": [
+        "billing",
+        "card",
+        "method",
+        "payment"
+      ],
+      "docsUrl": "docs/PaymentMethodCard.md",
+      "apiUrl": "api/v1/modules/PaymentMethodCard.json",
+      "storybookUrl": "storybook/?path=/docs/billing-paymentmethodcard--docs",
       "exports": [
         {
           "name": "PaymentMethodCard",
@@ -10381,6 +13378,39 @@
       "status": "stable",
       "description": "Stripe checkout and payment status alert with semantic tones, icons, optional payment reference, custom actions, and retry handling.",
       "example": "import { PaymentStatusAlert } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PaymentStatusAlert\n      status=\"succeeded\"\n      paymentId=\"pi_123\"\n      onRetry={() => console.log(\"retry payment\")}\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/billing/PaymentStatusAlert",
+      "categoryImportPath": "@wtasnorg/ui/billing",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "alert",
+        "billing",
+        "payment",
+        "status"
+      ],
+      "docsUrl": "docs/PaymentStatusAlert.md",
+      "apiUrl": "api/v1/modules/PaymentStatusAlert.json",
+      "storybookUrl": "storybook/?path=/docs/billing-paymentstatusalert--docs",
       "exports": [
         {
           "name": "PaymentStatusAlert",
@@ -10459,6 +13489,49 @@
       "status": "stable",
       "description": "Subscription plan selector with a monthly/annual toggle, optional controlled selection, savings badge, feature lists, and responsive plan cards.",
       "example": "import { PricingPlans } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PricingPlans\n      title=\"Choose a plan\"\n      plans={[\n        {\n          id: \"starter\",\n          name: \"Starter\",\n          monthlyPrice: 0,\n          features: [\"One workspace\", \"Community support\"],\n        },\n        {\n          id: \"team\",\n          name: \"Team\",\n          monthlyPrice: 24,\n          annualPrice: 240,\n          recommended: true,\n          features: [\"Unlimited workspaces\", \"Priority support\"],\n        },\n      ]}\n      onPlanSelect={(plan, interval) => console.log(plan.id, interval)}\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/billing/PricingPlans",
+      "categoryImportPath": "@wtasnorg/ui/billing",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "PricingPlanCard"
+      ],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-primary-600",
+        "--color-surface",
+        "--color-surface-muted",
+        "--shadow-medium"
+      ],
+      "a11y": null,
+      "keywords": [
+        "billing",
+        "plans",
+        "pricing"
+      ],
+      "docsUrl": "docs/PricingPlans.md",
+      "apiUrl": "api/v1/modules/PricingPlans.json",
+      "storybookUrl": "storybook/?path=/docs/billing-pricingplans--docs",
       "exports": [
         {
           "name": "PricingPlans",
@@ -10651,6 +13724,36 @@
       "status": "stable",
       "description": "Stripe Checkout and Customer Portal action buttons supporting server-created session URLs or async callbacks with loading, sanitized links, and error feedback.",
       "example": "import { StripeCheckoutButton, StripePortalButton } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <>\n      <StripeCheckoutButton onCheckout={() => console.log(\"create checkout session\")} />\n      <StripePortalButton portalUrl=\"https://billing.stripe.com/p/session_example\" />\n    </>\n  );\n}",
+      "importPath": "@wtasnorg/ui/billing/StripeActions",
+      "categoryImportPath": "@wtasnorg/ui/billing",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "StripePortalButton"
+      ],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "actions",
+        "billing",
+        "stripe"
+      ],
+      "docsUrl": "docs/StripeActions.md",
+      "apiUrl": "api/v1/modules/StripeActions.json",
+      "storybookUrl": "storybook/?path=/docs/billing-stripeactions--docs",
       "exports": [
         {
           "name": "StripeCheckoutButton",
@@ -10842,6 +13945,38 @@
       "status": "stable",
       "description": "Current subscription summary card with Stripe lifecycle statuses, renewal or cancellation messaging, billing period details, seats, and manage/cancel/resume actions.",
       "example": "import { SubscriptionStatusCard } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <SubscriptionStatusCard\n      subscription={{\n        status: \"active\",\n        planName: \"Team\",\n        price: 24,\n        interval: \"month\",\n        currentPeriodEnd: \"2027-01-22\",\n        cancelAtPeriodEnd: false,\n      }}\n      onManage={() => console.log(\"open Stripe portal\")}\n      onCancel={() => console.log(\"cancel subscription\")}\n    />\n  );\n}",
+      "importPath": "@wtasnorg/ui/billing/SubscriptionStatusCard",
+      "categoryImportPath": "@wtasnorg/ui/billing",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-foreground",
+        "--color-muted-foreground"
+      ],
+      "a11y": null,
+      "keywords": [
+        "billing",
+        "card",
+        "status",
+        "subscription"
+      ],
+      "docsUrl": "docs/SubscriptionStatusCard.md",
+      "apiUrl": "api/v1/modules/SubscriptionStatusCard.json",
+      "storybookUrl": "storybook/?path=/docs/billing-subscriptionstatuscard--docs",
       "exports": [
         {
           "name": "SubscriptionStatusCard",
@@ -10942,6 +14077,39 @@
       "status": "stable",
       "description": "Usage metering panel for subscription quotas with warning and overage thresholds, customizable formatting, and accessible progress feedback.",
       "example": "import { UsageMeter } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return <UsageMeter label=\"API requests\" used={8400} limit={10000} unit=\"requests\" />;\n}",
+      "importPath": "@wtasnorg/ui/billing/UsageMeter",
+      "categoryImportPath": "@wtasnorg/ui/billing",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface"
+      ],
+      "a11y": null,
+      "keywords": [
+        "billing",
+        "meter",
+        "usage"
+      ],
+      "docsUrl": "docs/UsageMeter.md",
+      "apiUrl": "api/v1/modules/UsageMeter.json",
+      "storybookUrl": "storybook/?path=/docs/billing-usagemeter--docs",
       "exports": [
         {
           "name": "UsageMeter",
@@ -11034,6 +14202,44 @@
       "status": "stable",
       "description": "Composable API keys management panel combining `CopyField`, `DataTable`, `ConfirmDialog`, and `CodeBlock`.",
       "example": null,
+      "importPath": "@wtasnorg/ui/auth/ApiKeysPanel",
+      "categoryImportPath": "@wtasnorg/ui/auth",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-surface-muted"
+      ],
+      "a11y": null,
+      "keywords": [
+        "api",
+        "auth",
+        "keys",
+        "panel"
+      ],
+      "docsUrl": "docs/ApiKeysPanel.md",
+      "apiUrl": "api/v1/modules/ApiKeysPanel.json",
+      "storybookUrl": "storybook/?path=/docs/auth-overview--docs",
       "exports": [
         {
           "name": "ApiKeysPanel",
@@ -11112,6 +14318,37 @@
       "status": "stable",
       "description": "Lightweight email validator with zero runtime Zod dependency.",
       "example": null,
+      "importPath": "@wtasnorg/ui/auth/auth.validation",
+      "categoryImportPath": "@wtasnorg/ui/auth",
+      "clientBoundary": false,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "zod",
+          "optional": true
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "auth",
+        "validation"
+      ],
+      "docsUrl": "docs/auth.validation.md",
+      "apiUrl": "api/v1/modules/auth.validation.json",
+      "storybookUrl": "storybook/?path=/docs/auth-overview--docs",
       "exports": [
         {
           "name": "isValidAuthEmail",
@@ -11142,6 +14379,38 @@
       "status": "stable",
       "description": "Accessible sign-in form with `autocomplete=\"email\"` and `\"current-password\"`, built-in client validation, loading state, and `role=\"alert\"` error feedback.",
       "example": null,
+      "importPath": "@wtasnorg/ui/auth/AuthForms",
+      "categoryImportPath": "@wtasnorg/ui/auth",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "SignUpForm",
+        "ForgotPasswordForm",
+        "ResetPasswordForm",
+        "MagicLinkForm"
+      ],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "auth",
+        "forms"
+      ],
+      "docsUrl": "docs/AuthForms.md",
+      "apiUrl": "api/v1/modules/AuthForms.json",
+      "storybookUrl": "storybook/?path=/docs/auth-overview--docs",
       "exports": [
         {
           "name": "SignInForm",
@@ -11386,6 +14655,40 @@
       "status": "stable",
       "description": "Accessible OAuth/SSO provider button group with loading and error feedback.",
       "example": null,
+      "importPath": "@wtasnorg/ui/auth/OAuthButtons",
+      "categoryImportPath": "@wtasnorg/ui/auth",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "PasskeyButton"
+      ],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "auth",
+        "buttons",
+        "oauth"
+      ],
+      "docsUrl": "docs/OAuthButtons.md",
+      "apiUrl": "api/v1/modules/OAuthButtons.json",
+      "storybookUrl": "storybook/?path=/docs/auth-overview--docs",
       "exports": [
         {
           "name": "OAuthButtons",
@@ -11503,6 +14806,45 @@
       "status": "stable",
       "description": "Interactive onboarding checklist built on `Progress` with completable tasks, optional task actions, dismiss button, and completion feedback.",
       "example": null,
+      "importPath": "@wtasnorg/ui/auth/OnboardingChecklist",
+      "categoryImportPath": "@wtasnorg/ui/auth",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground",
+        "--color-primary-500",
+        "--color-surface",
+        "--shadow-subtle"
+      ],
+      "a11y": null,
+      "keywords": [
+        "auth",
+        "checklist",
+        "onboarding"
+      ],
+      "docsUrl": "docs/OnboardingChecklist.md",
+      "apiUrl": "api/v1/modules/OnboardingChecklist.json",
+      "storybookUrl": "storybook/?path=/docs/auth-overview--docs",
       "exports": [
         {
           "name": "OnboardingChecklist",
@@ -11581,6 +14923,39 @@
       "status": "stable",
       "description": "Accessible, paste-friendly, keyboard-navigable one-time passcode (OTP) input with `autoComplete=\"one-time-code\"` and Arrow/Backspace navigation.",
       "example": null,
+      "importPath": "@wtasnorg/ui/auth/OtpInput",
+      "categoryImportPath": "@wtasnorg/ui/auth",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-primary-500",
+        "--color-surface"
+      ],
+      "a11y": null,
+      "keywords": [
+        "auth",
+        "input",
+        "otp"
+      ],
+      "docsUrl": "docs/OtpInput.md",
+      "apiUrl": "api/v1/modules/OtpInput.json",
+      "storybookUrl": "storybook/?path=/docs/auth-overview--docs",
       "exports": [
         {
           "name": "OtpInput",
@@ -11673,6 +15048,45 @@
       "status": "stable",
       "description": "Team members & roles administration table combining `DataTable`, `Avatar`, `Badge`, `InviteMemberDialog`, and destructive removal `ConfirmDialog`.",
       "example": null,
+      "importPath": "@wtasnorg/ui/auth/TeamMembersTable",
+      "categoryImportPath": "@wtasnorg/ui/auth",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [
+        "InviteMemberDialog"
+      ],
+      "tokens": [
+        "--color-border",
+        "--color-foreground",
+        "--color-muted-foreground"
+      ],
+      "a11y": null,
+      "keywords": [
+        "auth",
+        "members",
+        "table",
+        "team"
+      ],
+      "docsUrl": "docs/TeamMembersTable.md",
+      "apiUrl": "api/v1/modules/TeamMembersTable.json",
+      "storybookUrl": "storybook/?path=/docs/auth-overview--docs",
       "exports": [
         {
           "name": "TeamMembersTable",
@@ -11788,6 +15202,34 @@
       "status": "stable",
       "description": "Complete contact form with validation, loading state, success and failure messages, and optional reset after submission.",
       "example": "import { ContactForm, type ContactFormData } from \"@wtasnorg/ui\";\n\nasync function handleSubmit(data: ContactFormData) {\n  await fetch(\"/api/contact\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify(data),\n  });\n}\n\nfunction Example() {\n  return <ContactForm submitLabel=\"Send message\" onSubmit={handleSubmit} />;\n}",
+      "importPath": "@wtasnorg/ui/forms/ContactForm",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "contact",
+        "form",
+        "forms"
+      ],
+      "docsUrl": "docs/ContactForm.md",
+      "apiUrl": "api/v1/modules/ContactForm.json",
+      "storybookUrl": "storybook/?path=/docs/forms-contact-form--docs",
       "exports": [
         {
           "name": "ContactForm",
@@ -11892,6 +15334,35 @@
       "status": "stable",
       "description": "Shared TypeScript data, error, and field-name types for contact forms.",
       "example": null,
+      "importPath": "@wtasnorg/ui/forms/form.types",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": false,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "contact",
+        "form",
+        "forms",
+        "types"
+      ],
+      "docsUrl": "docs/ContactFormTypes.md",
+      "apiUrl": "api/v1/modules/ContactFormTypes.json",
+      "storybookUrl": "storybook/?path=/docs/utilities-form-validation--docs",
       "exports": [],
       "types": [
         {
@@ -11919,6 +15390,35 @@
       "status": "stable",
       "description": "Framework-agnostic validation helpers for contact form data and individual fields.",
       "example": null,
+      "importPath": "@wtasnorg/ui/forms/form.validation",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": false,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "contact",
+        "form",
+        "forms",
+        "validation"
+      ],
+      "docsUrl": "docs/ContactFormValidation.md",
+      "apiUrl": "api/v1/modules/ContactFormValidation.json",
+      "storybookUrl": "storybook/?path=/docs/utilities-form-validation--docs",
       "exports": [
         {
           "name": "hasContactFormErrors",
@@ -11949,6 +15449,38 @@
       "status": "stable",
       "description": "Lazy React Hook Form and Zod integration helpers including on-demand schema validation, a resolver factory, and the useFormAdapter hook.",
       "example": "import { useEffect, useState } from \"react\";\nimport {\n  createContactFormZodSchema,\n  useFormAdapter,\n  type ContactFormData,\n  type SchemaLike,\n} from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [schema, setSchema] = useState<SchemaLike<ContactFormData> | null>(null);\n\n  useEffect(() => {\n    let active = true;\n    void createContactFormZodSchema().then((createdSchema) => {\n      if (active) {\n        setSchema(createdSchema);\n      }\n    });\n    return () => {\n      active = false;\n    };\n  }, []);\n\n  const form = useFormAdapter<ContactFormData>({ schema: schema ?? undefined });\n  return <form onSubmit={form.handleSubmit(console.log)} />;\n}",
+      "importPath": "@wtasnorg/ui/forms/form.integrations",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "zod",
+          "optional": true
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "form",
+        "forms",
+        "integrations"
+      ],
+      "docsUrl": "docs/form.integrations.md",
+      "apiUrl": "api/v1/modules/form.integrations.json",
+      "storybookUrl": "storybook/?path=/docs/forms-integrations--docs",
       "exports": [
         {
           "name": "createContactFormZodSchema",
@@ -11997,6 +15529,34 @@
       "status": "stable",
       "description": "Flexible action row for form buttons and controls.",
       "example": null,
+      "importPath": "@wtasnorg/ui/forms/FormActions",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "actions",
+        "form",
+        "forms"
+      ],
+      "docsUrl": "docs/FormActions.md",
+      "apiUrl": "api/v1/modules/FormActions.json",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
       "exports": [
         {
           "name": "FormActions",
@@ -12028,6 +15588,37 @@
       "status": "stable",
       "description": "Accessible checkbox field with label, hint, and error support.",
       "example": null,
+      "importPath": "@wtasnorg/ui/forms/FormCheckbox",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-primary-500",
+        "--color-primary-600"
+      ],
+      "a11y": null,
+      "keywords": [
+        "checkbox",
+        "form",
+        "forms"
+      ],
+      "docsUrl": "docs/FormCheckbox.md",
+      "apiUrl": "api/v1/modules/FormCheckbox.json",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
       "exports": [
         {
           "name": "FormCheckbox",
@@ -12072,6 +15663,34 @@
       "status": "stable",
       "description": "Form divider with optional centered label text.",
       "example": null,
+      "importPath": "@wtasnorg/ui/forms/FormDivider",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "divider",
+        "form",
+        "forms"
+      ],
+      "docsUrl": "docs/FormDivider.md",
+      "apiUrl": "api/v1/modules/FormDivider.json",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
       "exports": [
         {
           "name": "FormDivider",
@@ -12103,6 +15722,34 @@
       "status": "stable",
       "description": "Form validation error message with alert semantics.",
       "example": null,
+      "importPath": "@wtasnorg/ui/forms/FormError",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "error",
+        "form",
+        "forms"
+      ],
+      "docsUrl": "docs/FormError.md",
+      "apiUrl": "api/v1/modules/FormError.json",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
       "exports": [
         {
           "name": "FormError",
@@ -12134,6 +15781,34 @@
       "status": "stable",
       "description": "Layout wrapper for a label, input, hint, and error message.",
       "example": null,
+      "importPath": "@wtasnorg/ui/forms/FormField",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "field",
+        "form",
+        "forms"
+      ],
+      "docsUrl": "docs/FormField.md",
+      "apiUrl": "api/v1/modules/FormField.json",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
       "exports": [
         {
           "name": "FormField",
@@ -12165,6 +15840,34 @@
       "status": "stable",
       "description": "Helper text associated with a form field.",
       "example": null,
+      "importPath": "@wtasnorg/ui/forms/FormHint",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "form",
+        "forms",
+        "hint"
+      ],
+      "docsUrl": "docs/FormHint.md",
+      "apiUrl": "api/v1/modules/FormHint.json",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
       "exports": [
         {
           "name": "FormHint",
@@ -12196,6 +15899,36 @@
       "status": "stable",
       "description": "Styled form input with error state and accessibility attributes.",
       "example": null,
+      "importPath": "@wtasnorg/ui/forms/FormInput",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-primary-500"
+      ],
+      "a11y": null,
+      "keywords": [
+        "form",
+        "forms",
+        "input"
+      ],
+      "docsUrl": "docs/FormInput.md",
+      "apiUrl": "api/v1/modules/FormInput.json",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
       "exports": [
         {
           "name": "FormInput",
@@ -12234,6 +15967,34 @@
       "status": "stable",
       "description": "Accessible form label with required indicator support.",
       "example": null,
+      "importPath": "@wtasnorg/ui/forms/FormLabel",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "form",
+        "forms",
+        "label"
+      ],
+      "docsUrl": "docs/FormLabel.md",
+      "apiUrl": "api/v1/modules/FormLabel.json",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
       "exports": [
         {
           "name": "FormLabel",
@@ -12265,6 +16026,34 @@
       "status": "stable",
       "description": "Styled form select with error state and accessibility attributes.",
       "example": null,
+      "importPath": "@wtasnorg/ui/forms/FormSelect",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "form",
+        "forms",
+        "select"
+      ],
+      "docsUrl": "docs/FormSelect.md",
+      "apiUrl": "api/v1/modules/FormSelect.json",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
       "exports": [
         {
           "name": "FormSelect",
@@ -12309,6 +16098,34 @@
       "status": "stable",
       "description": "Loading spinner used by form submission controls.",
       "example": null,
+      "importPath": "@wtasnorg/ui/forms/FormSpinner",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "form",
+        "forms",
+        "spinner"
+      ],
+      "docsUrl": "docs/FormSpinner.md",
+      "apiUrl": "api/v1/modules/FormSpinner.json",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
       "exports": [
         {
           "name": "FormSpinner",
@@ -12340,6 +16157,35 @@
       "status": "stable",
       "description": "Success status message with form-friendly styling and live region semantics.",
       "example": null,
+      "importPath": "@wtasnorg/ui/forms/FormSuccessMessage",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "form",
+        "forms",
+        "message",
+        "success"
+      ],
+      "docsUrl": "docs/FormSuccessMessage.md",
+      "apiUrl": "api/v1/modules/FormSuccessMessage.json",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
       "exports": [
         {
           "name": "FormSuccessMessage",
@@ -12371,6 +16217,34 @@
       "status": "stable",
       "description": "Styled form textarea with error state and accessibility attributes.",
       "example": null,
+      "importPath": "@wtasnorg/ui/forms/FormTextarea",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "form",
+        "forms",
+        "textarea"
+      ],
+      "docsUrl": "docs/FormTextarea.md",
+      "apiUrl": "api/v1/modules/FormTextarea.json",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
       "exports": [
         {
           "name": "FormTextarea",
@@ -12409,6 +16283,34 @@
       "status": "stable",
       "description": "Submit button with loading and loading-label support built on Button.",
       "example": null,
+      "importPath": "@wtasnorg/ui/forms/SubmitButton",
+      "categoryImportPath": "@wtasnorg/ui/forms",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "button",
+        "forms",
+        "submit"
+      ],
+      "docsUrl": "docs/SubmitButton.md",
+      "apiUrl": "api/v1/modules/SubmitButton.json",
+      "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
       "exports": [
         {
           "name": "SubmitButton",
@@ -12555,6 +16457,37 @@
       "status": "stable",
       "description": "Provides theme, resolved dark mode, high-contrast, and text-direction state through semantic design tokens and Radix DirectionProvider.",
       "example": "import { Button, Card, ThemeProvider } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ThemeProvider theme=\"dark\" contrast=\"high\" direction=\"rtl\">\n      <Card>\n        <Button>Save changes</Button>\n      </Card>\n    </ThemeProvider>\n  );\n}",
+      "importPath": "@wtasnorg/ui/theming/ThemeProvider",
+      "categoryImportPath": "@wtasnorg/ui/theming",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [
+        "--color-background",
+        "--color-foreground"
+      ],
+      "a11y": null,
+      "keywords": [
+        "provider",
+        "theme",
+        "theming"
+      ],
+      "docsUrl": "docs/ThemeProvider.md",
+      "apiUrl": "api/v1/modules/ThemeProvider.json",
+      "storybookUrl": "storybook/?path=/docs/theming-themeprovider--docs",
       "exports": [
         {
           "name": "ThemeProvider",
@@ -12672,6 +16605,37 @@
       "status": "stable",
       "description": "Accessible Lucide icon wrapper that is decorative by default and becomes a labelled image when a label is supplied.",
       "example": "import { Icon } from \"@wtasnorg/ui\";\nimport { Check } from \"lucide-react\";\n\nfunction Example() {\n  return <Icon icon={Check} label=\"Saved\" className=\"text-green-600\" />;\n}",
+      "importPath": "@wtasnorg/ui/icons/Icon",
+      "categoryImportPath": "@wtasnorg/ui/icons",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        },
+        {
+          "name": "lucide-react",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "icon",
+        "icons"
+      ],
+      "docsUrl": "docs/Icon.md",
+      "apiUrl": "api/v1/modules/Icon.json",
+      "storybookUrl": "storybook/?path=/docs/icons-icon--docs",
       "exports": [
         {
           "name": "Icon",
@@ -12742,6 +16706,34 @@
       "status": "stable",
       "description": "Hook for managing open, close, and toggle disclosure state.",
       "example": "import { useDisclosure } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const { isOpen, open, close, toggle } = useDisclosure();\n  return (\n    <div>\n      <button onClick={toggle}>Toggle</button>\n      {isOpen ? <button onClick={close}>Close</button> : <button onClick={open}>Open</button>}\n    </div>\n  );\n}",
+      "importPath": "@wtasnorg/ui/hooks/useDisclosure",
+      "categoryImportPath": "@wtasnorg/ui/hooks",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "disclosure",
+        "hooks",
+        "use"
+      ],
+      "docsUrl": "docs/useDisclosure.md",
+      "apiUrl": "api/v1/modules/useDisclosure.json",
+      "storybookUrl": "storybook/?path=/docs/hooks-usedisclosure--docs",
       "exports": [
         {
           "name": "useDisclosure",
@@ -12762,6 +16754,35 @@
       "status": "stable",
       "description": "useLayerState is exported from the hooks category.",
       "example": null,
+      "importPath": "@wtasnorg/ui/hooks/useLayerState",
+      "categoryImportPath": "@wtasnorg/ui/hooks",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "hooks",
+        "layer",
+        "state",
+        "use"
+      ],
+      "docsUrl": "docs/useLayerState.md",
+      "apiUrl": "api/v1/modules/useLayerState.json",
+      "storybookUrl": "storybook/?path=/docs/components-layerframe--docs",
       "exports": [
         {
           "name": "useLayerState",
@@ -12796,6 +16817,35 @@
       "status": "stable",
       "description": "Hook for subscribing to a CSS media query and returning whether it matches.",
       "example": "import { useMediaQuery } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const isMobile = useMediaQuery(\"(max-width: 768px)\");\n  return <p>{isMobile ? \"Mobile layout\" : \"Desktop layout\"}</p>;\n}",
+      "importPath": "@wtasnorg/ui/hooks/useMediaQuery",
+      "categoryImportPath": "@wtasnorg/ui/hooks",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "hooks",
+        "media",
+        "query",
+        "use"
+      ],
+      "docsUrl": "docs/useMediaQuery.md",
+      "apiUrl": "api/v1/modules/useMediaQuery.json",
+      "storybookUrl": "storybook/?path=/docs/hooks-usemediaquery--docs",
       "exports": [
         {
           "name": "useMediaQuery",
@@ -12816,6 +16866,35 @@
       "status": "stable",
       "description": "Hook for managing floatable, left/right fixed, maximizable, minimizable, and closeable panel state.",
       "example": "import { usePanelState } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const panel = usePanelState({\n    floatable: true,\n    fixed: \"right\",\n    maximizable: true,\n    minimizable: true,\n    closeable: true,\n  });\n  if (panel.closed) return <button onClick={panel.restore}>Restore</button>;\n  return (\n    <div>\n      <button onClick={panel.toggleFloat}>Float</button>\n      <button onClick={() => panel.dock(\"right\")}>Dock Right</button>\n      <button onClick={panel.toggleMaximize}>Maximize</button>\n      <button onClick={panel.toggleMinimize}>Minimize</button>\n      <button onClick={panel.close}>Close</button>\n    </div>\n  );\n}",
+      "importPath": "@wtasnorg/ui/hooks/usePanelState",
+      "categoryImportPath": "@wtasnorg/ui/hooks",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "hooks",
+        "panel",
+        "state",
+        "use"
+      ],
+      "docsUrl": "docs/usePanelState.md",
+      "apiUrl": "api/v1/modules/usePanelState.json",
+      "storybookUrl": "storybook/?path=/docs/hooks-usepanelstate--docs",
       "exports": [
         {
           "name": "usePanelState",
@@ -12875,6 +16954,35 @@
       "status": "stable",
       "description": "Manages serializable workspace layout state with persistence, schema migration, named presets, undo/redo history, and CommandPalette action helpers.",
       "example": null,
+      "importPath": "@wtasnorg/ui/hooks/useWorkspaceLayout",
+      "categoryImportPath": "@wtasnorg/ui/hooks",
+      "clientBoundary": true,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "hooks",
+        "layout",
+        "use",
+        "workspace"
+      ],
+      "docsUrl": "docs/useWorkspaceLayout.md",
+      "apiUrl": "api/v1/modules/useWorkspaceLayout.json",
+      "storybookUrl": "storybook/?path=/docs/hooks-useworkspacelayout--docs",
       "exports": [
         {
           "name": "useWorkspaceLayout",
@@ -12935,6 +17043,33 @@
       "status": "stable",
       "description": "Utility for merging conditional class names with clsx and deduplicating Tailwind utilities with tailwind-merge.",
       "example": "import { cn } from \"@wtasnorg/ui\";\n\nfunction Example({ active }: { active: boolean }) {\n  return <div className={cn(\"rounded-md px-3 py-2\", active ? \"bg-primary-600 text-white\" : \"bg-neutral-100\")} />;\n}",
+      "importPath": "@wtasnorg/ui/utils/cn",
+      "categoryImportPath": "@wtasnorg/ui/utils",
+      "clientBoundary": false,
+      "peerDependencies": [
+        {
+          "name": "react",
+          "optional": false
+        },
+        {
+          "name": "react-dom",
+          "optional": false
+        },
+        {
+          "name": "tailwindcss",
+          "optional": false
+        }
+      ],
+      "subcomponents": [],
+      "tokens": [],
+      "a11y": null,
+      "keywords": [
+        "cn",
+        "utils"
+      ],
+      "docsUrl": "docs/cn.md",
+      "apiUrl": "api/v1/modules/cn.json",
+      "storybookUrl": "storybook/?path=/docs/utilities-cn--docs",
       "exports": [
         {
           "name": "cn",
@@ -12947,6 +17082,166 @@
       "storyTitle": "Utilities/cn",
       "storyId": "utilities-cn--docs",
       "storyFile": "utils/cn.stories.tsx"
+    }
+  ],
+  "tokens": {
+    "source": "src/packages/ui/src/styles/globals.css",
+    "modes": {
+      "light": {
+        "--ui-background": "#ffffff",
+        "--ui-foreground": "#171717",
+        "--ui-surface": "#ffffff",
+        "--ui-surface-muted": "#f5f5f5",
+        "--ui-border": "#e5e5e5",
+        "--ui-muted-foreground": "#6b6b6b"
+      },
+      "dark": {
+        "--ui-background": "#0a0a0a",
+        "--ui-foreground": "#fafafa",
+        "--ui-surface": "#171717",
+        "--ui-surface-muted": "#262626",
+        "--ui-border": "#404040",
+        "--ui-muted-foreground": "#a3a3a3"
+      },
+      "highContrast": {
+        "--ui-background": "#ffffff",
+        "--ui-foreground": "#000000",
+        "--ui-surface": "#ffffff",
+        "--ui-surface-muted": "#f5f5f5",
+        "--ui-border": "#000000",
+        "--ui-muted-foreground": "#262626"
+      },
+      "darkHighContrast": {
+        "--ui-background": "#000000",
+        "--ui-foreground": "#ffffff",
+        "--ui-surface": "#000000",
+        "--ui-surface-muted": "#1a1a1a",
+        "--ui-border": "#ffffff",
+        "--ui-muted-foreground": "#f5f5f5"
+      }
+    },
+    "semanticColors": {
+      "--color-background": "var(--ui-background)",
+      "--color-foreground": "var(--ui-foreground)",
+      "--color-surface": "var(--ui-surface)",
+      "--color-surface-muted": "var(--ui-surface-muted)",
+      "--color-border": "var(--ui-border)",
+      "--color-muted-foreground": "var(--ui-muted-foreground)",
+      "--color-primary": "var(--color-primary-600)",
+      "--color-ring": "var(--color-primary-500)"
+    },
+    "palette": {
+      "primary": {
+        "--color-primary-50": "#eff6ff",
+        "--color-primary-100": "#dbeafe",
+        "--color-primary-200": "#bfdbfe",
+        "--color-primary-300": "#93c5fd",
+        "--color-primary-400": "#60a5fa",
+        "--color-primary-500": "#3b82f6",
+        "--color-primary-600": "#2563eb",
+        "--color-primary-700": "#1d4ed8",
+        "--color-primary-800": "#1e40af",
+        "--color-primary-900": "#1e3a8a",
+        "--color-primary-950": "#172554"
+      },
+      "accent": {
+        "--color-accent-50": "#fdf4ff",
+        "--color-accent-100": "#fae8ff",
+        "--color-accent-200": "#f5d0fe",
+        "--color-accent-300": "#f0abfc",
+        "--color-accent-400": "#e879f9",
+        "--color-accent-500": "#d946ef",
+        "--color-accent-600": "#c026d3",
+        "--color-accent-700": "#a21caf",
+        "--color-accent-800": "#86198f",
+        "--color-accent-900": "#701a75",
+        "--color-accent-950": "#4a044e"
+      }
+    },
+    "shadows": {
+      "--shadow-subtle": "0 1px 2px 0 rgb(0 0 0 / 0.03)",
+      "--shadow-soft": "0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06)",
+      "--shadow-medium": "0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07)",
+      "--shadow-heavy": "0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08)",
+      "--shadow-glow": "0 0 15px rgb(59 130 246 / 0.35)"
+    },
+    "animations": {
+      "--animate-fade-in": "fade-in 0.2s ease-out",
+      "--animate-fade-out": "fade-out 0.15s ease-in",
+      "--animate-slide-in-from-top": "slide-in-from-top 0.2s ease-out",
+      "--animate-slide-in-from-bottom": "slide-in-from-bottom 0.2s ease-out",
+      "--animate-slide-in-from-left": "slide-in-from-left 0.2s ease-out",
+      "--animate-slide-in-from-right": "slide-in-from-right 0.3s ease-out",
+      "--animate-scale-in": "scale-in 0.2s ease-out",
+      "--animate-accordion-down": "accordion-down 0.2s ease-out",
+      "--animate-accordion-up": "accordion-up 0.2s ease-out",
+      "--animate-progress-indeterminate": "progress-indeterminate 1.4s ease-in-out infinite"
+    }
+  },
+  "recipes": [
+    {
+      "id": "app-shell",
+      "title": "SaaS Application Shell",
+      "description": "Responsive dashboard frame combining AppShell, Sidebar, WorkspaceSwitcher, and NotificationCenter.",
+      "modules": [
+        "AppShell",
+        "Sidebar",
+        "WorkspaceSwitcher",
+        "NotificationCenter",
+        "PageHeader"
+      ],
+      "importPath": "@wtasnorg/ui/layouts",
+      "code": "import { AppShell, Sidebar, WorkspaceSwitcher, NotificationCenter } from \"@wtasnorg/ui/layouts\";\nimport { PageHeader } from \"@wtasnorg/ui/primitives/PageHeader\";\n\nexport function DashboardLayout({ children }: { children: React.ReactNode }) {\n    return (\n        <AppShell\n            sidebar={\n                <Sidebar\n                    header={\n                        <WorkspaceSwitcher\n                            workspaces={workspaces}\n                            activeWorkspaceId={activeWorkspaceId}\n                            onSelectWorkspace={setActiveWorkspaceId}\n                        />\n                    }\n                    groups={navGroups}\n                />\n            }\n            header={\n                <NotificationCenter\n                    notifications={notifications}\n                    onMarkAllRead={handleReadAll}\n                />\n            }\n        >\n            <PageHeader title=\"Overview\" description=\"Workspace metrics and activity.\" />\n            {children}\n        </AppShell>\n    );\n}"
+    },
+    {
+      "id": "auth-flow",
+      "title": "Authentication & Verification Flow",
+      "description": "Sign-in form with OAuth triggers and 6-digit OTP verification using @wtasnorg/ui/auth and Card.",
+      "modules": [
+        "Card",
+        "AuthForms",
+        "OAuthButtons",
+        "OtpInput",
+        "auth.validation"
+      ],
+      "importPath": "@wtasnorg/ui/auth",
+      "code": "import { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@wtasnorg/ui/primitives/Card\";\nimport { SignInForm, OAuthButtons, OtpInput } from \"@wtasnorg/ui/auth\";\n\nexport function LoginView() {\n    return (\n        <Card>\n            <CardHeader>\n                <CardTitle>Sign in</CardTitle>\n                <CardDescription>Continue to your workspace.</CardDescription>\n            </CardHeader>\n            <CardContent className=\"space-y-4\">\n                <OAuthButtons providers={providers} onProviderSelect={handleOAuth} />\n                <SignInForm onSubmit={handleSignIn} />\n                <OtpInput length={6} value={code} onChange={setCode} />\n            </CardContent>\n        </Card>\n    );\n}"
+    },
+    {
+      "id": "billing-settings",
+      "title": "Billing & Plan Settings",
+      "description": "Subscription management view pairing PricingPlans, SubscriptionStatusCard, UsageMeter, and InvoiceList.",
+      "modules": [
+        "PricingPlans",
+        "SubscriptionStatusCard",
+        "UsageMeter",
+        "InvoiceList"
+      ],
+      "importPath": "@wtasnorg/ui/billing",
+      "code": "import { PricingPlans, SubscriptionStatusCard, UsageMeter, InvoiceList } from \"@wtasnorg/ui/billing\";\n\nexport function BillingSettings() {\n    return (\n        <div className=\"space-y-6\">\n            <SubscriptionStatusCard subscription={subscription} />\n            <UsageMeter label=\"API Requests\" used={42000} limit={100000} />\n            <PricingPlans plans={plans} onPlanSelect={handlePlanSelect} />\n            <InvoiceList invoices={invoices} />\n        </div>\n    );\n}"
+    },
+    {
+      "id": "data-grid-filters",
+      "title": "Filterable SaaS DataGrid",
+      "description": "Sortable, searchable, and filterable DataGrid supporting multi-select, inclusive date-range, and custom filters.",
+      "modules": [
+        "DataGrid",
+        "Badge"
+      ],
+      "importPath": "@wtasnorg/ui/primitives/DataGrid",
+      "code": "import { DataGrid } from \"@wtasnorg/ui/primitives/DataGrid\";\nimport { Badge } from \"@wtasnorg/ui/primitives/Badge\";\n\nexport function AccountsGrid({ rows }: { rows: AccountRow[] }) {\n    return (\n        <DataGrid\n            data={rows}\n            rowKey={(row) => row.id}\n            columns={[\n                { key: \"name\", header: \"Account\", sortable: true },\n                {\n                    key: \"status\",\n                    header: \"Status\",\n                    filter: { type: \"multi-select\", options: statusOptions },\n                    cell: (row) => <Badge>{row.status}</Badge>,\n                },\n                {\n                    key: \"createdAt\",\n                    header: \"Created\",\n                    filter: { type: \"date-range\" },\n                },\n            ]}\n        />\n    );\n}"
+    },
+    {
+      "id": "panel-workspace",
+      "title": "Resizable Panel Workspace",
+      "description": "IDE-style multi-pane workspace with persistent layout state using PanelWorkspace, SplitPane, and useWorkspaceLayout.",
+      "modules": [
+        "PanelWorkspace",
+        "SplitPane",
+        "useWorkspaceLayout"
+      ],
+      "importPath": "@wtasnorg/ui/components/PanelWorkspace",
+      "code": "import { PanelWorkspace } from \"@wtasnorg/ui/components/PanelWorkspace\";\nimport { useWorkspaceLayout } from \"@wtasnorg/ui/hooks/useWorkspaceLayout\";\n\nexport function StudioWorkspace() {\n    const workspace = useWorkspaceLayout({ defaultLayout, persistenceKey: \"studio-layout\" });\n    return <PanelWorkspace workspace={workspace} panels={panels} />;\n}"
     }
   ]
 }

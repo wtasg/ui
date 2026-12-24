@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { extractUsedTokens, loadThemeTokens } from "./tokens.js";
 import ts from "typescript";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -132,6 +133,86 @@ export function loadComponentMeta() {
     return meta;
 }
 
+function hasUseClientDirective(sourceFile) {
+    for (const statement of sourceFile.statements) {
+        if (ts.isExpressionStatement(statement) && ts.isStringLiteral(statement.expression)) {
+            if (statement.expression.text === "use client") {
+                return true;
+            }
+            continue;
+        }
+        break;
+    }
+    return false;
+}
+
+function collectUsedTokens(sourceText, themeTokens) {
+    return extractUsedTokens(sourceText, themeTokens);
+}
+
+function detectPeerUsage(sourceFile) {
+    let usesLucide = false;
+    let usesZod = false;
+
+    const markSpecifier = (specifier) => {
+        if (specifier === "lucide-react") {
+            usesLucide = true;
+        } else if (specifier === "zod") {
+            usesZod = true;
+        }
+    };
+
+    const visit = (node) => {
+        if (
+            (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+            node.moduleSpecifier &&
+            ts.isStringLiteral(node.moduleSpecifier)
+        ) {
+            markSpecifier(node.moduleSpecifier.text);
+        } else if (
+            ts.isCallExpression(node) &&
+            node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+            node.arguments.length > 0 &&
+            ts.isStringLiteral(node.arguments[0])
+        ) {
+            markSpecifier(node.arguments[0].text);
+        }
+        ts.forEachChild(node, visit);
+    };
+
+    visit(sourceFile);
+    return { usesLucide, usesZod };
+}
+
+function loadPackageInfo() {
+    const pkgPath = path.join(ROOT_DIR, "package.json");
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8"));
+    return {
+        name: pkg.name ?? "@wtasnorg/ui",
+        version: pkg.version ?? "0.0.0",
+        exports: pkg.exports ?? {},
+        peerDependencies: pkg.peerDependencies ?? {},
+        peerDependenciesMeta: pkg.peerDependenciesMeta ?? {},
+    };
+}
+
+export function getPackageInfo() {
+    return loadPackageInfo();
+}
+
+export function getModuleImportPaths(moduleRecord, packageExports = loadPackageInfo().exports) {
+    const categoryImportPath = `@wtasnorg/ui/${moduleRecord.category}`;
+    const exactSubpathKey = `./${moduleRecord.category}/${moduleRecord.key}`;
+    const wildcardSubpathKey = `./${moduleRecord.category}/*`;
+    const hasSubpathExport =
+        Object.prototype.hasOwnProperty.call(packageExports, exactSubpathKey) ||
+        Object.prototype.hasOwnProperty.call(packageExports, wildcardSubpathKey);
+    const importPath = hasSubpathExport
+        ? `@wtasnorg/ui/${moduleRecord.category}/${moduleRecord.key}`
+        : categoryImportPath;
+    return { importPath, categoryImportPath };
+}
+
 export function loadPublicModules() {
     const modules = new Map();
 
@@ -188,17 +269,24 @@ export function loadPublicModules() {
         }
     }
 
+    const themeTokens = loadThemeTokens();
     for (const record of modules.values()) {
+        const sourceText = fs.readFileSync(record.file, "utf-8");
         const sourceFile = ts.createSourceFile(
             record.file,
-            fs.readFileSync(record.file, "utf-8"),
+            sourceText,
             ts.ScriptTarget.Latest,
             true,
             record.file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
         );
+        const peerUsage = detectPeerUsage(sourceFile);
         record.descriptions = collectDeclarations(sourceFile);
         record.runtimeExports = record.exports.filter((entry) => !entry.typeOnly);
         record.typeExports = record.exports.filter((entry) => entry.typeOnly);
+        record.clientBoundary = hasUseClientDirective(sourceFile);
+        record.usedTokens = collectUsedTokens(sourceText, themeTokens);
+        record.usesLucide = peerUsage.usesLucide;
+        record.usesZod = peerUsage.usesZod;
     }
 
     return modules;
