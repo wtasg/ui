@@ -1,0 +1,136 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "ContactForm",
+  "docName": "ContactForm",
+  "category": "forms",
+  "status": "stable",
+  "description": "Complete contact form with validation, loading state, success and failure messages, and optional reset after submission.",
+  "example": "import { ContactForm, type ContactFormData } from \"@wtasnorg/ui\";\n\nasync function handleSubmit(data: ContactFormData) {\n  await fetch(\"/api/contact\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify(data),\n  });\n}\n\nfunction Example() {\n  return <ContactForm submitLabel=\"Send message\" onSubmit={handleSubmit} />;\n}",
+  "importPath": "@wtasnorg/ui/forms/ContactForm",
+  "categoryImportPath": "@wtasnorg/ui/forms",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "contact",
+    "form",
+    "forms"
+  ],
+  "docsUrl": "docs/ContactForm.md",
+  "apiUrl": "api/v1/modules/ContactForm.json",
+  "storybookUrl": "storybook/?path=/docs/forms-contact-form--docs",
+  "exports": [
+    {
+      "name": "ContactForm",
+      "kind": "component",
+      "description": "Complete contact form with validation, loading state, success and failure messages, and optional reset after submission."
+    }
+  ],
+  "types": [
+    {
+      "name": "ContactFormProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "ContactForm",
+      "props": [
+        {
+          "name": "onSubmit",
+          "type": "((data: ContactFormData) => void | Promise<void>)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onSubmitEvent",
+          "type": "((event: FormEvent<HTMLFormElement>) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultValues",
+          "type": "Partial<ContactFormData>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "resetOnSuccess",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "submittingLabel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "successMessage",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "failureMessage",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "idPrefix",
+          "type": "string",
+          "required": false,
+          "description": "Optional prefix for generated field IDs. Defaults to a unique per-form prefix."
+        },
+        {
+          "name": "validate",
+          "type": "((data: ContactFormData) => void | Partial<Record<keyof ContactFormData, string>> | Promise<void | Partial<Record<keyof ContactFormData, string>>>)",
+          "required": false,
+          "description": "Optional sync or async validation invoked after built-in validation passes."
+        },
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Forms/Contact form",
+  "storyId": "forms-contact-form--docs",
+  "storyFile": "forms/ContactForm.stories.tsx",
+  "markdown": "# ContactForm Component\n\n**Status:** Stable\n\nComplete contact form with validation, loading state, success and failure messages, and optional reset after submission.\n\n## Usage Example\n\n```tsx\nimport { ContactForm, type ContactFormData } from \"@wtasnorg/ui\";\n\nasync function handleSubmit(data: ContactFormData) {\n  await fetch(\"/api/contact\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify(data),\n  });\n}\n\nfunction Example() {\n  return <ContactForm submitLabel=\"Send message\" onSubmit={handleSubmit} />;\n}\n```\n\n## Props\n\n### `ContactForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `((data: ContactFormData) => void \\| Promise<void>)` | No | — |\n| `onSubmitEvent` | `((event: FormEvent<HTMLFormElement>) => void)` | No | — |\n| `defaultValues` | `Partial<ContactFormData>` | No | — |\n| `disabled` | `boolean` | No | — |\n| `resetOnSuccess` | `boolean` | No | — |\n| `submitLabel` | `string` | No | — |\n| `submittingLabel` | `string` | No | — |\n| `successMessage` | `ReactNode` | No | — |\n| `failureMessage` | `ReactNode` | No | — |\n| `idPrefix` | `string` | No | Optional prefix for generated field IDs. Defaults to a unique per-form prefix. |\n| `validate` | `((data: ContactFormData) => void \\| Partial<Record<keyof ContactFormData, string>> \\| Promise<void \\| Partial<Record<keyof ContactFormData, string>>>)` | No | Optional sync or async validation invoked after built-in validation passes. |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `ContactFormProps`\n"
+}

@@ -1,0 +1,82 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "AspectRatio",
+  "docName": "AspectRatio",
+  "category": "components",
+  "status": "stable",
+  "description": "Layout component that constrains children to a fixed width-to-height ratio.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/components/AspectRatio",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "aspect",
+    "components",
+    "ratio"
+  ],
+  "docsUrl": "docs/AspectRatio.md",
+  "apiUrl": "api/v1/modules/AspectRatio.json",
+  "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs",
+  "exports": [
+    {
+      "name": "AspectRatio",
+      "kind": "component",
+      "description": "Constrains children to a fixed width-to-height ratio."
+    }
+  ],
+  "types": [
+    {
+      "name": "AspectRatioProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "AspectRatio",
+      "props": [
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "ratio",
+          "type": "number",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/Overlays and disclosure",
+  "storyId": "components-overlays-and-disclosure--docs",
+  "storyFile": "components/Overlays.stories.tsx",
+  "markdown": "# AspectRatio Component\n\n**Status:** Stable\n\nLayout component that constrains children to a fixed width-to-height ratio.\n\n## Props\n\n### `AspectRatio`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n| `asChild` | `boolean` | No | — |\n| `ratio` | `number` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `AspectRatioProps`\n"
+}

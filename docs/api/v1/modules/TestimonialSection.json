@@ -1,0 +1,94 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "TestimonialSection",
+  "docName": "TestimonialSection",
+  "category": "layouts",
+  "status": "stable",
+  "description": "Testimonial grid with quotes, authors, roles, and optional avatars.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/layouts/TestimonialSection",
+  "categoryImportPath": "@wtasnorg/ui/layouts",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--shadow-soft"
+  ],
+  "a11y": null,
+  "keywords": [
+    "layouts",
+    "section",
+    "testimonial"
+  ],
+  "docsUrl": "docs/TestimonialSection.md",
+  "apiUrl": "api/v1/modules/TestimonialSection.json",
+  "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs",
+  "exports": [
+    {
+      "name": "TestimonialSection",
+      "kind": "component",
+      "description": "Testimonial grid with quotes, authors, roles, and optional avatars."
+    }
+  ],
+  "types": [
+    {
+      "name": "TestimonialSectionProps",
+      "description": null
+    },
+    {
+      "name": "Testimonial",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "TestimonialSection",
+      "props": [
+        {
+          "name": "heading",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Section heading"
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Section subtitle"
+        },
+        {
+          "name": "testimonials",
+          "type": "Testimonial[]",
+          "required": false,
+          "description": "Array of testimonials"
+        },
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Layouts/Marketing sections",
+  "storyId": "layouts-marketing-sections--docs",
+  "storyFile": "layouts/MarketingSections.stories.tsx",
+  "markdown": "# TestimonialSection Component\n\n**Status:** Stable\n\nTestimonial grid with quotes, authors, roles, and optional avatars.\n\n## Props\n\n### `TestimonialSection`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `heading` | `ReactNode` | No | Section heading |\n| `subtitle` | `ReactNode` | No | Section subtitle |\n| `testimonials` | `Testimonial[]` | No | Array of testimonials |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `TestimonialSectionProps`\n- `Testimonial`\n"
+}

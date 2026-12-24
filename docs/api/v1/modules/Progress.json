@@ -1,0 +1,96 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Progress",
+  "docName": "Progress",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Accessible determinate or indeterminate progress bar with customizable indicator styling.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/Progress",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--animate-progress-indeterminate",
+    "--color-primary-600"
+  ],
+  "a11y": null,
+  "keywords": [
+    "primitives",
+    "progress"
+  ],
+  "docsUrl": "docs/Progress.md",
+  "apiUrl": "api/v1/modules/Progress.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
+  "exports": [
+    {
+      "name": "Progress",
+      "kind": "component",
+      "description": "Accessible determinate progress bar. Omit or pass `null` for an indeterminate bar."
+    }
+  ],
+  "types": [
+    {
+      "name": "ProgressProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Progress",
+      "props": [
+        {
+          "name": "indicatorClassName",
+          "type": "string",
+          "required": false,
+          "description": "Optional class name for the filled progress indicator."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "number | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "getValueLabel",
+          "type": "((value: number, max: number) => string)",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Inputs and feedback",
+  "storyId": "primitives-inputs-and-feedback--docs",
+  "storyFile": "primitives/AdditionalPrimitives.stories.tsx",
+  "markdown": "# Progress Component\n\n**Status:** Stable\n\nAccessible determinate or indeterminate progress bar with customizable indicator styling.\n\n## Props\n\n### `Progress`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `indicatorClassName` | `string` | No | Optional class name for the filled progress indicator. |\n| `asChild` | `boolean` | No | — |\n| `value` | `number \\| null` | No | — |\n| `max` | `number` | No | — |\n| `getValueLabel` | `((value: number, max: number) => string)` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `ProgressProps`\n"
+}

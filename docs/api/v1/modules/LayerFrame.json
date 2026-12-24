@@ -1,0 +1,251 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "LayerFrame",
+  "docName": "LayerFrame",
+  "category": "components",
+  "status": "stable",
+  "description": "Component-scoped layered container with centered Previous, Drawer, and Next controls in its top bar. Compatible with PanelFrame via the `panel` prop. Layer children are absolutely positioned and overlap, so the frame or stack needs an explicit height (for example via `className=\"h-64\"`).",
+  "example": null,
+  "importPath": "@wtasnorg/ui/components/LayerFrame",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "LayerStack",
+    "LayerItem"
+  ],
+  "tokens": [
+    "--shadow-medium",
+    "--shadow-soft"
+  ],
+  "a11y": null,
+  "keywords": [
+    "components",
+    "frame",
+    "layer"
+  ],
+  "docsUrl": "docs/LayerFrame.md",
+  "apiUrl": "api/v1/modules/LayerFrame.json",
+  "storybookUrl": "storybook/?path=/docs/components-layerframe--docs",
+  "exports": [
+    {
+      "name": "LayerFrame",
+      "kind": "component",
+      "description": "Component-scoped layered container with centered Previous, Drawer, and Next controls in its top bar. Compatible with PanelFrame via the `panel` prop. Layer children are absolutely positioned and overlap, so the frame or stack needs an explicit height (for example via `className=\"h-64\"`)."
+    },
+    {
+      "name": "LayerStack",
+      "kind": "component",
+      "description": "Isolated stacking context container where LayerItem subcontainers overlap and are ordered via z-index. Also renders the LayerDrawer overlay when open. Requires an explicit height on this stack or its LayerFrame parent."
+    },
+    {
+      "name": "LayerItem",
+      "kind": "component",
+      "description": "A single layered subcontainer positioned inside a LayerStack."
+    },
+    {
+      "name": "useLayerContext",
+      "kind": "hook",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "LayerEntry",
+      "description": null
+    },
+    {
+      "name": "LayerFrameProps",
+      "description": null
+    },
+    {
+      "name": "LayerStackProps",
+      "description": null
+    },
+    {
+      "name": "LayerItemProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "LayerFrame",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional title shown on the left side of the component top bar."
+        },
+        {
+          "name": "showControls",
+          "type": "boolean",
+          "required": false,
+          "description": "Show or hide the component top bar (default: true)."
+        },
+        {
+          "name": "baseZIndex",
+          "type": "number",
+          "required": false,
+          "description": "Starting z-index inside the isolated layer stack (default: 1)."
+        },
+        {
+          "name": "inactivePointerEvents",
+          "type": "\"none\" | \"auto\"",
+          "required": false,
+          "description": "Pointer events behavior for inactive layers (default: \"none\"). \"auto\" leaves inactive layers interactive and accessible."
+        },
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Optional PanelFrame integration. When enabled, layer controls mount in PanelFrame's unified top bar."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra className on the outer frame element."
+        },
+        {
+          "name": "headerClassName",
+          "type": "string",
+          "required": false,
+          "description": "Extra className on the component top bar."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Aria label for the layer region."
+        },
+        {
+          "name": "activeId",
+          "type": "string",
+          "required": false,
+          "description": "Controlled active layer id."
+        },
+        {
+          "name": "defaultActiveId",
+          "type": "string",
+          "required": false,
+          "description": "Initial active layer id when uncontrolled."
+        },
+        {
+          "name": "onActiveIdChange",
+          "type": "((id: string) => void)",
+          "required": false,
+          "description": "Called whenever the active layer changes."
+        },
+        {
+          "name": "drawerOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled drawer open state."
+        },
+        {
+          "name": "defaultDrawerOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Initial drawer open state when uncontrolled (default: false)."
+        },
+        {
+          "name": "onDrawerOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": "Called whenever the drawer open state changes."
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false,
+          "description": "Wrap around when cycling past the first or last layer (default: true)."
+        },
+        {
+          "name": "persistenceKey",
+          "type": "string",
+          "required": false,
+          "description": "Optional localStorage key to persist active layer id."
+        },
+        {
+          "name": "callbacks",
+          "type": "LayerCallbacks",
+          "required": false,
+          "description": "Optional lifecycle callbacks."
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "LayerStack",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "LayerItem",
+      "props": [
+        {
+          "name": "layerId",
+          "type": "string",
+          "required": true,
+          "description": "Unique identifier for this layer."
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Label displayed in the LayerDrawer."
+        },
+        {
+          "name": "zIndex",
+          "type": "number",
+          "required": false,
+          "description": "Optional base z-index override when inactive."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/LayerFrame",
+  "storyId": "components-layerframe--docs",
+  "storyFile": "components/LayerFrame.stories.tsx",
+  "markdown": "# LayerFrame Component\n\n**Status:** Stable\n\nComponent-scoped layered container with centered Previous, Drawer, and Next controls in its top bar. Compatible with PanelFrame via the \\`panel\\` prop. Layer children are absolutely positioned and overlap, so the frame or stack needs an explicit height (for example via \\`className=\"h-64\"\\`).\n\n## Props\n\n### `LayerFrame`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | Yes | — |\n| `title` | `ReactNode` | No | Optional title shown on the left side of the component top bar. |\n| `showControls` | `boolean` | No | Show or hide the component top bar (default: true). |\n| `baseZIndex` | `number` | No | Starting z-index inside the isolated layer stack (default: 1). |\n| `inactivePointerEvents` | `\"none\" \\| \"auto\"` | No | Pointer events behavior for inactive layers (default: \"none\"). \"auto\" leaves inactive layers interactive and accessible. |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Optional PanelFrame integration. When enabled, layer controls mount in PanelFrame's unified top bar. |\n| `className` | `string` | No | Extra className on the outer frame element. |\n| `headerClassName` | `string` | No | Extra className on the component top bar. |\n| `ariaLabel` | `string` | No | Aria label for the layer region. |\n| `activeId` | `string` | No | Controlled active layer id. |\n| `defaultActiveId` | `string` | No | Initial active layer id when uncontrolled. |\n| `onActiveIdChange` | `((id: string) => void)` | No | Called whenever the active layer changes. |\n| `drawerOpen` | `boolean` | No | Controlled drawer open state. |\n| `defaultDrawerOpen` | `boolean` | No | Initial drawer open state when uncontrolled (default: false). |\n| `onDrawerOpenChange` | `((open: boolean) => void)` | No | Called whenever the drawer open state changes. |\n| `loop` | `boolean` | No | Wrap around when cycling past the first or last layer (default: true). |\n| `persistenceKey` | `string` | No | Optional localStorage key to persist active layer id. |\n| `callbacks` | `LayerCallbacks` | No | Optional lifecycle callbacks. |\n\n### `LayerStack`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | Yes | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `LayerItem`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `layerId` | `string` | Yes | Unique identifier for this layer. |\n| `label` | `ReactNode` | Yes | Label displayed in the LayerDrawer. |\n| `zIndex` | `number` | No | Optional base z-index override when inactive. |\n| `children` | `ReactNode` | Yes | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `LayerStack`\n\n_Component_\n\nIsolated stacking context container where LayerItem subcontainers overlap and are ordered via z-index. Also renders the LayerDrawer overlay when open. Requires an explicit height on this stack or its LayerFrame parent.\n\n\n### `LayerItem`\n\n_Component_\n\nA single layered subcontainer positioned inside a LayerStack.\n\n\n### `useLayerContext`\n\n_Hook_\n\nHook exported from `src/packages/ui/src/components/LayerFrame.tsx`.\n\n\n## Types\n\n- `LayerEntry`\n- `LayerFrameProps`\n- `LayerStackProps`\n- `LayerItemProps`\n"
+}

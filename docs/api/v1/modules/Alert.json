@@ -1,0 +1,107 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Alert",
+  "docName": "Alert",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Inline semantic alert with info, success, warning, and destructive variants plus title and description helpers.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/Alert",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "AlertDescription",
+    "AlertTitle"
+  ],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-surface"
+  ],
+  "a11y": null,
+  "keywords": [
+    "alert",
+    "primitives"
+  ],
+  "docsUrl": "docs/Alert.md",
+  "apiUrl": "api/v1/modules/Alert.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
+  "exports": [
+    {
+      "name": "Alert",
+      "kind": "component",
+      "description": "Inline status message with semantic alert styling."
+    },
+    {
+      "name": "AlertDescription",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "AlertTitle",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "alertVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "AlertProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Alert",
+      "props": [
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        },
+        {
+          "name": "variant",
+          "type": "\"success\" | \"warning\" | \"default\" | \"destructive\" | \"info\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "AlertDescription",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "AlertTitle",
+      "props": [],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Inputs and feedback",
+  "storyId": "primitives-inputs-and-feedback--docs",
+  "storyFile": "primitives/AdditionalPrimitives.stories.tsx",
+  "markdown": "# Alert Component\n\n**Status:** Stable\n\nInline semantic alert with info, success, warning, and destructive variants plus title and description helpers.\n\n## Props\n\n### `Alert`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n| `variant` | `\"success\" \\| \"warning\" \\| \"default\" \\| \"destructive\" \\| \"info\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `AlertDescription`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Alert.tsx`.\n\n\n### `AlertTitle`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Alert.tsx`.\n\n\n### `alertVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/primitives/Alert.tsx`.\n\n\n## Types\n\n- `AlertProps`\n"
+}

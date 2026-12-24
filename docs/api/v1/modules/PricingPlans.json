@@ -1,0 +1,239 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "PricingPlans",
+  "docName": "PricingPlans",
+  "category": "billing",
+  "status": "stable",
+  "description": "Subscription plan selector with a monthly/annual toggle, optional controlled selection, savings badge, feature lists, and responsive plan cards.",
+  "example": "import { PricingPlans } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PricingPlans\n      title=\"Choose a plan\"\n      plans={[\n        {\n          id: \"starter\",\n          name: \"Starter\",\n          monthlyPrice: 0,\n          features: [\"One workspace\", \"Community support\"],\n        },\n        {\n          id: \"team\",\n          name: \"Team\",\n          monthlyPrice: 24,\n          annualPrice: 240,\n          recommended: true,\n          features: [\"Unlimited workspaces\", \"Priority support\"],\n        },\n      ]}\n      onPlanSelect={(plan, interval) => console.log(plan.id, interval)}\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/billing/PricingPlans",
+  "categoryImportPath": "@wtasnorg/ui/billing",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "PricingPlanCard"
+  ],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-primary-600",
+    "--color-surface",
+    "--color-surface-muted",
+    "--shadow-medium"
+  ],
+  "a11y": null,
+  "keywords": [
+    "billing",
+    "plans",
+    "pricing"
+  ],
+  "docsUrl": "docs/PricingPlans.md",
+  "apiUrl": "api/v1/modules/PricingPlans.json",
+  "storybookUrl": "storybook/?path=/docs/billing-pricingplans--docs",
+  "exports": [
+    {
+      "name": "PricingPlans",
+      "kind": "component",
+      "description": "Subscription plan selector with a monthly/annual billing toggle, optional controlled selection, and responsive plan cards."
+    },
+    {
+      "name": "PricingPlanCard",
+      "kind": "component",
+      "description": "Individual subscription plan card with interval-aware pricing, feature list, recommended treatment, and selection state."
+    },
+    {
+      "name": "planCardVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "PricingInterval",
+      "description": "Billing cadence toggled by a pricing plan selector."
+    },
+    {
+      "name": "PricingPlan",
+      "description": "Subscription plan displayed by {@link PricingPlans}."
+    },
+    {
+      "name": "PricingPlanCardProps",
+      "description": null
+    },
+    {
+      "name": "PricingPlansProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "PricingPlans",
+      "props": [
+        {
+          "name": "plans",
+          "type": "PricingPlan[]",
+          "required": true,
+          "description": "Plans to display in a responsive grid."
+        },
+        {
+          "name": "interval",
+          "type": "PricingInterval",
+          "required": false,
+          "description": "Controlled billing interval."
+        },
+        {
+          "name": "defaultInterval",
+          "type": "PricingInterval",
+          "required": false,
+          "description": "Initial interval for uncontrolled usage. Defaults to `\"month\"`."
+        },
+        {
+          "name": "onIntervalChange",
+          "type": "((interval: PricingInterval) => void)",
+          "required": false,
+          "description": "Called when the billing interval changes."
+        },
+        {
+          "name": "selectedPlanId",
+          "type": "string | null",
+          "required": false,
+          "description": "Controlled selected plan id."
+        },
+        {
+          "name": "defaultSelectedPlanId",
+          "type": "string | null",
+          "required": false,
+          "description": "Initial selected plan id for uncontrolled usage."
+        },
+        {
+          "name": "onPlanSelect",
+          "type": "((plan: PricingPlan, interval: PricingInterval) => void)",
+          "required": false,
+          "description": "Called when a plan is selected."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false,
+          "description": "Default currency for plans without a currency. Defaults to `\"USD\"`."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "description": "Locale used for price formatting. Defaults to `\"en-US\"`."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional section heading."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional supporting copy under the heading."
+        },
+        {
+          "name": "showIntervalToggle",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows the monthly/annual toggle. Defaults to `true`."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the plan grid. Defaults to `\"Pricing plans\"`."
+        },
+        {
+          "name": "intervalAriaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the interval toggle. Defaults to `\"Billing interval\"`."
+        },
+        {
+          "name": "monthlyLabel",
+          "type": "string",
+          "required": false,
+          "description": "Monthly toggle label. Defaults to `\"Monthly\"`."
+        },
+        {
+          "name": "annualLabel",
+          "type": "string",
+          "required": false,
+          "description": "Annual toggle label. Defaults to `\"Annual\"`."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "PricingPlanCard",
+      "props": [
+        {
+          "name": "plan",
+          "type": "PricingPlan",
+          "required": true,
+          "description": "Plan to render."
+        },
+        {
+          "name": "interval",
+          "type": "PricingInterval",
+          "required": true,
+          "description": "Active billing interval used to resolve the price."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false,
+          "description": "Default currency code. Defaults to `\"USD\"`."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "description": "Locale used for currency formatting. Defaults to `\"en-US\"`."
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether this plan is currently selected."
+        },
+        {
+          "name": "onSelect",
+          "type": "((plan: PricingPlan, interval: PricingInterval) => void)",
+          "required": false,
+          "description": "Called when the plan is selected."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Billing/PricingPlans",
+  "storyId": "billing-pricingplans--docs",
+  "storyFile": "billing/PricingPlans.stories.tsx",
+  "markdown": "# PricingPlans Component\n\n**Status:** Stable\n\nSubscription plan selector with a monthly/annual toggle, optional controlled selection, savings badge, feature lists, and responsive plan cards.\n\n## Usage Example\n\n```tsx\nimport { PricingPlans } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PricingPlans\n      title=\"Choose a plan\"\n      plans={[\n        {\n          id: \"starter\",\n          name: \"Starter\",\n          monthlyPrice: 0,\n          features: [\"One workspace\", \"Community support\"],\n        },\n        {\n          id: \"team\",\n          name: \"Team\",\n          monthlyPrice: 24,\n          annualPrice: 240,\n          recommended: true,\n          features: [\"Unlimited workspaces\", \"Priority support\"],\n        },\n      ]}\n      onPlanSelect={(plan, interval) => console.log(plan.id, interval)}\n    />\n  );\n}\n```\n\n## Props\n\n### `PricingPlans`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `plans` | `PricingPlan[]` | Yes | Plans to display in a responsive grid. |\n| `interval` | `PricingInterval` | No | Controlled billing interval. |\n| `defaultInterval` | `PricingInterval` | No | Initial interval for uncontrolled usage. Defaults to \\`\"month\"\\`. |\n| `onIntervalChange` | `((interval: PricingInterval) => void)` | No | Called when the billing interval changes. |\n| `selectedPlanId` | `string \\| null` | No | Controlled selected plan id. |\n| `defaultSelectedPlanId` | `string \\| null` | No | Initial selected plan id for uncontrolled usage. |\n| `onPlanSelect` | `((plan: PricingPlan, interval: PricingInterval) => void)` | No | Called when a plan is selected. |\n| `currency` | `string` | No | Default currency for plans without a currency. Defaults to \\`\"USD\"\\`. |\n| `locale` | `string` | No | Locale used for price formatting. Defaults to \\`\"en-US\"\\`. |\n| `title` | `ReactNode` | No | Optional section heading. |\n| `description` | `ReactNode` | No | Optional supporting copy under the heading. |\n| `showIntervalToggle` | `boolean` | No | Shows the monthly/annual toggle. Defaults to \\`true\\`. |\n| `ariaLabel` | `string` | No | Accessible label for the plan grid. Defaults to \\`\"Pricing plans\"\\`. |\n| `intervalAriaLabel` | `string` | No | Accessible label for the interval toggle. Defaults to \\`\"Billing interval\"\\`. |\n| `monthlyLabel` | `string` | No | Monthly toggle label. Defaults to \\`\"Monthly\"\\`. |\n| `annualLabel` | `string` | No | Annual toggle label. Defaults to \\`\"Annual\"\\`. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `PricingPlanCard`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `plan` | `PricingPlan` | Yes | Plan to render. |\n| `interval` | `PricingInterval` | Yes | Active billing interval used to resolve the price. |\n| `currency` | `string` | No | Default currency code. Defaults to \\`\"USD\"\\`. |\n| `locale` | `string` | No | Locale used for currency formatting. Defaults to \\`\"en-US\"\\`. |\n| `selected` | `boolean` | No | Whether this plan is currently selected. |\n| `onSelect` | `((plan: PricingPlan, interval: PricingInterval) => void)` | No | Called when the plan is selected. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `PricingPlanCard`\n\n_Component_\n\nIndividual subscription plan card with interval-aware pricing, feature list, recommended treatment, and selection state.\n\n\n### `planCardVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/billing/PricingPlans.tsx`.\n\n\n## Types\n\n- `PricingInterval` — Billing cadence toggled by a pricing plan selector.\n- `PricingPlan` — Subscription plan displayed by {@link PricingPlans}.\n- `PricingPlanCardProps`\n- `PricingPlansProps`\n"
+}

@@ -1,0 +1,129 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "StatCard",
+  "docName": "StatCard",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Compact metric card with label, value, optional icon, description, trend direction and sentiment, loading placeholders, and footer content.",
+  "example": "import { StatCard } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <StatCard\n      label=\"Monthly recurring revenue\"\n      value=\"$48,290\"\n      trend={{ value: \"+12.5%\", direction: \"up\", label: \"vs last month\" }}\n      description=\"Active subscriptions across all plans.\"\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/primitives/StatCard",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-surface",
+    "--color-surface-muted",
+    "--shadow-subtle"
+  ],
+  "a11y": null,
+  "keywords": [
+    "card",
+    "primitives",
+    "stat"
+  ],
+  "docsUrl": "docs/StatCard.md",
+  "apiUrl": "api/v1/modules/StatCard.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-statcard--docs",
+  "exports": [
+    {
+      "name": "StatCard",
+      "kind": "component",
+      "description": "Compact metric card for dashboards, billing summaries, and analytics."
+    }
+  ],
+  "types": [
+    {
+      "name": "StatCardProps",
+      "description": null
+    },
+    {
+      "name": "StatCardTrend",
+      "description": "Optional trend summary displayed in a {@link StatCard}."
+    },
+    {
+      "name": "StatCardTrendDirection",
+      "description": "Direction indicator for a stat card trend."
+    },
+    {
+      "name": "StatCardTrendSentiment",
+      "description": "Semantic sentiment used to color a stat card trend."
+    }
+  ],
+  "props": [
+    {
+      "name": "StatCard",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Short metric label."
+        },
+        {
+          "name": "value",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Primary metric value."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional icon or visual accent."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Supporting metric description."
+        },
+        {
+          "name": "trend",
+          "type": "StatCardTrend",
+          "required": false,
+          "description": "Trend summary shown beside the value."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows loading skeleton placeholders."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional footer content."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/StatCard",
+  "storyId": "primitives-statcard--docs",
+  "storyFile": "primitives/StatCard.stories.tsx",
+  "markdown": "# StatCard Component\n\n**Status:** Stable\n\nCompact metric card with label, value, optional icon, description, trend direction and sentiment, loading placeholders, and footer content.\n\n## Usage Example\n\n```tsx\nimport { StatCard } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <StatCard\n      label=\"Monthly recurring revenue\"\n      value=\"$48,290\"\n      trend={{ value: \"+12.5%\", direction: \"up\", label: \"vs last month\" }}\n      description=\"Active subscriptions across all plans.\"\n    />\n  );\n}\n```\n\n## Props\n\n### `StatCard`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `label` | `ReactNode` | Yes | Short metric label. |\n| `value` | `ReactNode` | Yes | Primary metric value. |\n| `icon` | `ReactNode` | No | Optional icon or visual accent. |\n| `description` | `ReactNode` | No | Supporting metric description. |\n| `trend` | `StatCardTrend` | No | Trend summary shown beside the value. |\n| `loading` | `boolean` | No | Shows loading skeleton placeholders. |\n| `footer` | `ReactNode` | No | Optional footer content. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `StatCardProps`\n- `StatCardTrend` — Optional trend summary displayed in a {@link StatCard}.\n- `StatCardTrendDirection` — Direction indicator for a stat card trend.\n- `StatCardTrendSentiment` — Semantic sentiment used to color a stat card trend.\n"
+}

@@ -1,0 +1,195 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Accordion",
+  "docName": "Accordion",
+  "category": "components",
+  "status": "stable",
+  "description": "Collapsible content panels with single or multiple expansion modes and a rotating chevron indicator.",
+  "example": "import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Accordion type=\"single\" collapsible>\n      <AccordionItem value=\"item-1\">\n        <AccordionTrigger>Is it accessible?</AccordionTrigger>\n        <AccordionContent>Yes. It adheres to the WAI-ARIA design pattern.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}",
+  "importPath": "@wtasnorg/ui/components/Accordion",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "AccordionItem",
+    "AccordionTrigger",
+    "AccordionContent"
+  ],
+  "tokens": [
+    "--animate-accordion-down",
+    "--animate-accordion-up",
+    "--color-border"
+  ],
+  "a11y": null,
+  "keywords": [
+    "accordion",
+    "components"
+  ],
+  "docsUrl": "docs/Accordion.md",
+  "apiUrl": "api/v1/modules/Accordion.json",
+  "storybookUrl": "storybook/?path=/docs/components-accordion--docs",
+  "exports": [
+    {
+      "name": "Accordion",
+      "kind": "component",
+      "description": "Accordion component for displaying collapsible content panels. Built on top of Radix UI Accordion Root."
+    },
+    {
+      "name": "AccordionItem",
+      "kind": "component",
+      "description": "AccordionItem represents a single collapsible section item in the accordion."
+    },
+    {
+      "name": "AccordionTrigger",
+      "kind": "component",
+      "description": "AccordionTrigger is the header button that toggles the expansion of its associated content panel."
+    },
+    {
+      "name": "AccordionContent",
+      "kind": "component",
+      "description": "AccordionContent contains the expandable/collapsible body text or widgets."
+    }
+  ],
+  "types": [],
+  "props": [
+    {
+      "name": "Accordion",
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether or not an accordion is disabled from user interaction."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "type",
+          "type": "\"multiple\" | \"single\"",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string | string[]",
+          "required": false,
+          "description": "The controlled stateful value of the accordion item whose content is expanded. The controlled stateful value of the accordion items whose contents are expanded."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | string[]",
+          "required": false,
+          "description": "The value of the item whose content is expanded when the accordion is initially rendered. Use `defaultValue` if you do not need to control the state of an accordion. The value of the items whose contents are expanded when the accordion is initially rendered. Use `defaultValue` if you do not need to control the state of an accordion."
+        },
+        {
+          "name": "dir",
+          "type": "Direction",
+          "required": false,
+          "description": "The language read direction."
+        },
+        {
+          "name": "orientation",
+          "type": "Orientation",
+          "required": false,
+          "description": "The layout in which the Accordion operates."
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void) | ((value: string[]) => void)",
+          "required": false,
+          "description": "The callback that fires when the state of the accordion changes."
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether an accordion item can be collapsed after it has been opened."
+        },
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "AccordionItem",
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether or not an accordion item is disabled from user interaction."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "A string value for the accordion item. All items within an accordion should use a unique value."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "AccordionTrigger",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "AccordionContent",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/Accordion",
+  "storyId": "components-accordion--docs",
+  "storyFile": "components/Accordion.stories.tsx",
+  "markdown": "# Accordion Component\n\n**Status:** Stable\n\nCollapsible content panels with single or multiple expansion modes and a rotating chevron indicator.\n\n## Usage Example\n\n```tsx\nimport { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Accordion type=\"single\" collapsible>\n      <AccordionItem value=\"item-1\">\n        <AccordionTrigger>Is it accessible?</AccordionTrigger>\n        <AccordionContent>Yes. It adheres to the WAI-ARIA design pattern.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n```\n\n## Props\n\n### `Accordion`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `disabled` | `boolean` | No | Whether or not an accordion is disabled from user interaction. |\n| `asChild` | `boolean` | No | — |\n| `type` | `\"multiple\" \\| \"single\"` | Yes | — |\n| `value` | `string \\| string[]` | No | The controlled stateful value of the accordion item whose content is expanded. The controlled stateful value of the accordion items whose contents are expanded. |\n| `defaultValue` | `string \\| string[]` | No | The value of the item whose content is expanded when the accordion is initially rendered. Use \\`defaultValue\\` if you do not need to control the state of an accordion. The value of the items whose contents are expanded when the accordion is initially rendered. Use \\`defaultValue\\` if you do not need to control the state of an accordion. |\n| `dir` | `Direction` | No | The language read direction. |\n| `orientation` | `Orientation` | No | The layout in which the Accordion operates. |\n| `onValueChange` | `((value: string) => void) \\| ((value: string[]) => void)` | No | The callback that fires when the state of the accordion changes. |\n| `collapsible` | `boolean` | No | Whether an accordion item can be collapsed after it has been opened. |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `AccordionItem`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `disabled` | `boolean` | No | Whether or not an accordion item is disabled from user interaction. |\n| `asChild` | `boolean` | No | — |\n| `value` | `string` | Yes | A string value for the accordion item. All items within an accordion should use a unique value. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `AccordionTrigger`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `AccordionContent`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `AccordionItem`\n\n_Component_\n\nAccordionItem represents a single collapsible section item in the accordion.\n\n\n### `AccordionTrigger`\n\n_Component_\n\nAccordionTrigger is the header button that toggles the expansion of its associated content panel.\n\n\n### `AccordionContent`\n\n_Component_\n\nAccordionContent contains the expandable/collapsible body text or widgets.\n"
+}

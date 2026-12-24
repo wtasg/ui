@@ -1,0 +1,145 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Card",
+  "docName": "Card",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Card component for grouping related content with header, title, description, content, and footer sections.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/Card",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "CardHeader",
+    "CardFooter",
+    "CardTitle",
+    "CardDescription",
+    "CardContent"
+  ],
+  "tokens": [
+    "--shadow-medium",
+    "--shadow-soft"
+  ],
+  "a11y": null,
+  "keywords": [
+    "card",
+    "primitives"
+  ],
+  "docsUrl": "docs/Card.md",
+  "apiUrl": "api/v1/modules/Card.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-card--docs",
+  "exports": [
+    {
+      "name": "Card",
+      "kind": "component",
+      "description": "Card component for grouping related content with header, title, description, content, and footer sections."
+    },
+    {
+      "name": "CardHeader",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "CardFooter",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "CardTitle",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "CardDescription",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "CardContent",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "cardVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "CardProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Card",
+      "props": [
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        },
+        {
+          "name": "variant",
+          "type": "\"ghost\" | \"default\" | \"elevated\" | \"outlined\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "padding",
+          "type": "\"none\" | \"default\" | \"sm\" | \"lg\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "CardHeader",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "CardFooter",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "CardTitle",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "CardDescription",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "CardContent",
+      "props": [],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Card",
+  "storyId": "primitives-card--docs",
+  "storyFile": "primitives/Card.stories.tsx",
+  "markdown": "# Card Component\n\n**Status:** Stable\n\nCard component for grouping related content with header, title, description, content, and footer sections.\n\n## Props\n\n### `Card`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n| `variant` | `\"ghost\" \\| \"default\" \\| \"elevated\" \\| \"outlined\" \\| null` | No | — |\n| `padding` | `\"none\" \\| \"default\" \\| \"sm\" \\| \"lg\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `CardHeader`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Card.tsx`.\n\n\n### `CardFooter`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Card.tsx`.\n\n\n### `CardTitle`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Card.tsx`.\n\n\n### `CardDescription`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Card.tsx`.\n\n\n### `CardContent`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Card.tsx`.\n\n\n### `cardVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/primitives/Card.tsx`.\n\n\n## Types\n\n- `CardProps`\n"
+}

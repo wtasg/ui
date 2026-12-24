@@ -1,0 +1,114 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "FeatureSection",
+  "docName": "FeatureSection",
+  "category": "layouts",
+  "status": "stable",
+  "description": "Responsive feature grid with icon, title, and description items.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/layouts/FeatureSection",
+  "categoryImportPath": "@wtasnorg/ui/layouts",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-primary-100",
+    "--color-primary-400",
+    "--color-primary-600",
+    "--color-primary-900"
+  ],
+  "a11y": null,
+  "keywords": [
+    "feature",
+    "layouts",
+    "section"
+  ],
+  "docsUrl": "docs/FeatureSection.md",
+  "apiUrl": "api/v1/modules/FeatureSection.json",
+  "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs",
+  "exports": [
+    {
+      "name": "FeatureSection",
+      "kind": "component",
+      "description": "Responsive feature grid with icon, title, and description items."
+    },
+    {
+      "name": "featureSectionVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "FeatureSectionProps",
+      "description": null
+    },
+    {
+      "name": "FeatureItem",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "FeatureSection",
+      "props": [
+        {
+          "name": "heading",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Section heading"
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Section subtitle"
+        },
+        {
+          "name": "features",
+          "type": "FeatureItem[]",
+          "required": false,
+          "description": "Array of feature items"
+        },
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        },
+        {
+          "name": "spacing",
+          "type": "\"default\" | \"sm\" | \"lg\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "columns",
+          "type": "2 | 4 | 3 | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Layouts/Marketing sections",
+  "storyId": "layouts-marketing-sections--docs",
+  "storyFile": "layouts/MarketingSections.stories.tsx",
+  "markdown": "# FeatureSection Component\n\n**Status:** Stable\n\nResponsive feature grid with icon, title, and description items.\n\n## Props\n\n### `FeatureSection`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `heading` | `ReactNode` | No | Section heading |\n| `subtitle` | `ReactNode` | No | Section subtitle |\n| `features` | `FeatureItem[]` | No | Array of feature items |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n| `spacing` | `\"default\" \\| \"sm\" \\| \"lg\" \\| null` | No | — |\n| `columns` | `2 \\| 4 \\| 3 \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `featureSectionVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/layouts/FeatureSection.tsx`.\n\n\n## Types\n\n- `FeatureSectionProps`\n- `FeatureItem`\n"
+}

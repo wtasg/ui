@@ -1,0 +1,127 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "BeverageHeroFeature",
+  "docName": "BeverageHeroFeature",
+  "category": "features",
+  "status": "stable",
+  "description": "Beverage hero composition with eyebrow, heading, description, actions, and background variants.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/features/BeverageHeroFeature",
+  "categoryImportPath": "@wtasnorg/ui/features",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-primary-50",
+    "--color-primary-950"
+  ],
+  "a11y": null,
+  "keywords": [
+    "beverage",
+    "feature",
+    "features",
+    "hero"
+  ],
+  "docsUrl": "docs/BeverageHeroFeature.md",
+  "apiUrl": "api/v1/modules/BeverageHeroFeature.json",
+  "storybookUrl": "storybook/?path=/docs/features-compositions--docs",
+  "exports": [
+    {
+      "name": "BeverageHeroFeature",
+      "kind": "component",
+      "description": "Beverage hero composition with eyebrow, heading, description, actions, and background variants."
+    },
+    {
+      "name": "beverageHeroFeatureVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "BeverageHeroFeatureProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "BeverageHeroFeature",
+      "props": [
+        {
+          "name": "eyebrow",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "heading",
+          "type": "ReactNode",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "primaryActionLabel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "secondaryActionLabel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onPrimaryAction",
+          "type": "(() => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onSecondaryAction",
+          "type": "(() => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        },
+        {
+          "name": "background",
+          "type": "\"primary\" | \"default\" | \"muted\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Features/Compositions",
+  "storyId": "features-compositions--docs",
+  "storyFile": "features/Compositions.stories.tsx",
+  "markdown": "# BeverageHeroFeature Component\n\n**Status:** Stable\n\nBeverage hero composition with eyebrow, heading, description, actions, and background variants.\n\n## Props\n\n### `BeverageHeroFeature`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `eyebrow` | `ReactNode` | No | — |\n| `heading` | `ReactNode` | Yes | — |\n| `description` | `ReactNode` | No | — |\n| `primaryActionLabel` | `string` | No | — |\n| `secondaryActionLabel` | `string` | No | — |\n| `onPrimaryAction` | `(() => void)` | No | — |\n| `onSecondaryAction` | `(() => void)` | No | — |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n| `background` | `\"primary\" \\| \"default\" \\| \"muted\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `beverageHeroFeatureVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/features/BeverageHeroFeature.tsx`.\n\n\n## Types\n\n- `BeverageHeroFeatureProps`\n"
+}

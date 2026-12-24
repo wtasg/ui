@@ -1,0 +1,21 @@
+{
+  "apiVersion": "v1",
+  "id": "icons",
+  "label": "Icons",
+  "description": "Accessible icon wrapper built on the Lucide icon set.",
+  "moduleCount": 1,
+  "modules": [
+    {
+      "key": "Icon",
+      "docName": "Icon",
+      "category": "icons",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/icons/Icon",
+      "clientBoundary": true,
+      "description": "Accessible Lucide icon wrapper that is decorative by default and becomes a labelled image when a label is supplied.",
+      "apiUrl": "api/v1/modules/Icon.json",
+      "docsUrl": "docs/Icon.md",
+      "storybookUrl": "storybook/?path=/docs/icons-icon--docs"
+    }
+  ]
+}

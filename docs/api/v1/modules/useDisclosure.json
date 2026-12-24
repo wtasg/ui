@@ -1,0 +1,52 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "useDisclosure",
+  "docName": "useDisclosure",
+  "category": "hooks",
+  "status": "stable",
+  "description": "Hook for managing open, close, and toggle disclosure state.",
+  "example": "import { useDisclosure } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const { isOpen, open, close, toggle } = useDisclosure();\n  return (\n    <div>\n      <button onClick={toggle}>Toggle</button>\n      {isOpen ? <button onClick={close}>Close</button> : <button onClick={open}>Open</button>}\n    </div>\n  );\n}",
+  "importPath": "@wtasnorg/ui/hooks/useDisclosure",
+  "categoryImportPath": "@wtasnorg/ui/hooks",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "disclosure",
+    "hooks",
+    "use"
+  ],
+  "docsUrl": "docs/useDisclosure.md",
+  "apiUrl": "api/v1/modules/useDisclosure.json",
+  "storybookUrl": "storybook/?path=/docs/hooks-usedisclosure--docs",
+  "exports": [
+    {
+      "name": "useDisclosure",
+      "kind": "hook",
+      "description": "Hook to manage disclosure state (open/close). Useful for modals, drawers, dropdowns, etc."
+    }
+  ],
+  "types": [],
+  "props": [],
+  "storyTitle": "Hooks/useDisclosure",
+  "storyId": "hooks-usedisclosure--docs",
+  "storyFile": "hooks/useDisclosure.stories.tsx",
+  "markdown": "# useDisclosure Hook\n\n**Status:** Stable\n\nHook for managing open, close, and toggle disclosure state.\n\n## Usage Example\n\n```tsx\nimport { useDisclosure } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const { isOpen, open, close, toggle } = useDisclosure();\n  return (\n    <div>\n      <button onClick={toggle}>Toggle</button>\n      {isOpen ? <button onClick={close}>Close</button> : <button onClick={open}>Open</button>}\n    </div>\n  );\n}\n```\n"
+}

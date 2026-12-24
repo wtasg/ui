@@ -1,0 +1,319 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "NavigationMenu",
+  "docName": "NavigationMenu",
+  "category": "components",
+  "status": "stable",
+  "description": "Responsive navigation menu with flyout content, shared trigger styling, viewport, and indicator helpers.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/components/NavigationMenu",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "NavigationMenuList",
+    "NavigationMenuItem",
+    "NavigationMenuContent",
+    "NavigationMenuTrigger",
+    "NavigationMenuLink",
+    "NavigationMenuIndicator",
+    "NavigationMenuViewport"
+  ],
+  "tokens": [
+    "--animate-fade-in",
+    "--animate-fade-out",
+    "--animate-scale-in",
+    "--color-border",
+    "--color-foreground",
+    "--color-surface",
+    "--shadow-medium"
+  ],
+  "a11y": null,
+  "keywords": [
+    "components",
+    "menu",
+    "navigation"
+  ],
+  "docsUrl": "docs/NavigationMenu.md",
+  "apiUrl": "api/v1/modules/NavigationMenu.json",
+  "storybookUrl": "storybook/?path=/docs/components-navigation-menu--docs",
+  "exports": [
+    {
+      "name": "NavigationMenu",
+      "kind": "component",
+      "description": "Responsive navigation menu with flyout content, shared trigger styling, viewport, and indicator helpers."
+    },
+    {
+      "name": "NavigationMenuList",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "NavigationMenuItem",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "NavigationMenuContent",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "NavigationMenuTrigger",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "NavigationMenuLink",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "NavigationMenuIndicator",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "NavigationMenuViewport",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "navigationMenuTriggerStyle",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [],
+  "props": [
+    {
+      "name": "NavigationMenu",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "dir",
+          "type": "Direction",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "orientation",
+          "type": "Orientation",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "activationMode",
+          "type": "ActivationMode",
+          "required": false,
+          "description": "Whether an item is activated automatically or manually. - `\"automatic\"`: hovering or focusing a trigger opens its item, and moving away closes it after a short delay. - `\"manual\"`: clicking a trigger toggles the item; hover and focus are ignored"
+        },
+        {
+          "name": "delayDuration",
+          "type": "number",
+          "required": false,
+          "description": "The duration from when the pointer enters the trigger until the tooltip gets opened. When `activationMode` is `manual`, this prop is ignored."
+        },
+        {
+          "name": "skipDelayDuration",
+          "type": "number",
+          "required": false,
+          "description": "How much time a user has to enter another trigger without incurring a delay again. When `activationMode` is `manual`, this prop is ignored."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "NavigationMenuList",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "NavigationMenuItem",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "NavigationMenuContent",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "((event: KeyboardEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the escape key is down. Can be prevented."
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "((event: PointerDownOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
+        },
+        {
+          "name": "deferPointerDownOutside",
+          "type": "boolean",
+          "required": false,
+          "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
+        },
+        {
+          "name": "onFocusOutside",
+          "type": "((event: FocusOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented."
+        },
+        {
+          "name": "onInteractOutside",
+          "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "NavigationMenuTrigger",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "NavigationMenuLink",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "((event: Event) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "NavigationMenuIndicator",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "NavigationMenuViewport",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/Navigation menu",
+  "storyId": "components-navigation-menu--docs",
+  "storyFile": "components/NavigationMenu.stories.tsx",
+  "markdown": "# NavigationMenu Component\n\n**Status:** Stable\n\nResponsive navigation menu with flyout content, shared trigger styling, viewport, and indicator helpers.\n\n## Props\n\n### `NavigationMenu`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `value` | `string` | No | — |\n| `defaultValue` | `string` | No | — |\n| `dir` | `Direction` | No | — |\n| `orientation` | `Orientation` | No | — |\n| `onValueChange` | `((value: string) => void)` | No | — |\n| `activationMode` | `ActivationMode` | No | Whether an item is activated automatically or manually. - \\`\"automatic\"\\`: hovering or focusing a trigger opens its item, and moving away closes it after a short delay. - \\`\"manual\"\\`: clicking a trigger toggles the item; hover and focus are ignored |\n| `delayDuration` | `number` | No | The duration from when the pointer enters the trigger until the tooltip gets opened. When \\`activationMode\\` is \\`manual\\`, this prop is ignored. |\n| `skipDelayDuration` | `number` | No | How much time a user has to enter another trigger without incurring a delay again. When \\`activationMode\\` is \\`manual\\`, this prop is ignored. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `NavigationMenuList`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `NavigationMenuItem`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `value` | `string` | No | — |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `NavigationMenuContent`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n| `onEscapeKeyDown` | `((event: KeyboardEvent) => void)` | No | Event handler called when the escape key is down. Can be prevented. |\n| `onPointerDownOutside` | `((event: PointerDownOutsideEvent) => void)` | No | Event handler called when the a \\`pointerdown\\` event happens outside of the \\`DismissableLayer\\`. Can be prevented. |\n| `deferPointerDownOutside` | `boolean` | No | When \\`true\\`, a \\`'pointerdown'\\` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal. |\n| `onFocusOutside` | `((event: FocusOutsideEvent) => void)` | No | Event handler called when the focus moves outside of the \\`DismissableLayer\\`. Can be prevented. |\n| `onInteractOutside` | `((event: PointerDownOutsideEvent \\| FocusOutsideEvent) => void)` | No | Event handler called when an interaction happens outside the \\`DismissableLayer\\`. Specifically, when a \\`pointerdown\\` event happens outside or focus moves outside of it. Can be prevented. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `NavigationMenuTrigger`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `NavigationMenuLink`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `onSelect` | `((event: Event) => void)` | No | — |\n| `active` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `NavigationMenuIndicator`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `NavigationMenuViewport`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `NavigationMenuList`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/NavigationMenu.tsx`.\n\n\n### `NavigationMenuItem`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/NavigationMenu.tsx`.\n\n\n### `NavigationMenuContent`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/NavigationMenu.tsx`.\n\n\n### `NavigationMenuTrigger`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/NavigationMenu.tsx`.\n\n\n### `NavigationMenuLink`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/NavigationMenu.tsx`.\n\n\n### `NavigationMenuIndicator`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/NavigationMenu.tsx`.\n\n\n### `NavigationMenuViewport`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/NavigationMenu.tsx`.\n\n\n### `navigationMenuTriggerStyle`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/components/NavigationMenu.tsx`.\n"
+}

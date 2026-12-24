@@ -691,6 +691,36 @@ npm test
 
 Review the generated changes to `.storybook/`, `package.json`, and any story files before committing. This repository does not use GitHub Actions; run the checks locally.
 
+## Docs API & Agent Artifacts
+
+`@wtasnorg/ui` generates a versioned, static-first JSON Docs API (`docs/api/v1/`) and agent artifacts (`llms.txt`, `llms-full.txt`, `catalog.json`, `catalog.schema.json`) directly from TypeScript source via `npm run build:docs`.
+
+- **GitHub Pages endpoints (published via `npm run deploy`):**
+    - Index: `https://wtasg.github.io/ui/api/v1/index.json`
+    - Category: `https://wtasg.github.io/ui/api/v1/categories/{id}.json`
+    - Module: `https://wtasg.github.io/ui/api/v1/modules/{docName}.json`
+    - Tokens: `https://wtasg.github.io/ui/api/v1/tokens.json`
+    - Recipes: `https://wtasg.github.io/ui/api/v1/recipes.json`
+    - Search index: `https://wtasg.github.io/ui/api/v1/search-index.json`
+    - OpenAPI 3.1: `https://wtasg.github.io/ui/api/v1/openapi.json`
+    - Agent index: `https://wtasg.github.io/ui/llms.txt` (`llms-full.txt` for full single-file context)
+
+```bash
+# Fetch static metadata from GitHub Pages
+curl https://wtasg.github.io/ui/api/v1/modules/Button.json
+
+# Run the local CORS-enabled server with dynamic search (?q=&category=&status=&limit=)
+npm run api:serve
+curl "http://127.0.0.1:4174/api/v1/search?q=datagrid&category=primitives"
+```
+
+```ts
+const res = await fetch("https://wtasg.github.io/ui/api/v1/index.json");
+const api = await res.json();
+```
+
+If you need public dynamic `?q=` filtering, wrap `searchDocsIndex()` from `scripts/lib/docs-api.js` inside a Cloudflare Worker or Vercel Edge route backed by `search-index.json`.
+
 ## Contributing and releases
 
 All checks and releases run locally; no GitHub Actions workflows are used. See

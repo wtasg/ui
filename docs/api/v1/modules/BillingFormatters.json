@@ -1,0 +1,80 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "BillingFormatters",
+  "docName": "BillingFormatters",
+  "category": "billing",
+  "status": "stable",
+  "description": "Currency, Stripe minor-unit, billing interval, and billing date formatting helpers shared by billing components.",
+  "example": "import { formatBillingDate, formatBillingInterval, formatCurrency, formatStripeAmount } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ul>\n      <li>{formatCurrency(49, { currency: \"USD\" })}</li>\n      <li>{formatStripeAmount(4900, { currency: \"USD\" })}</li>\n      <li>{formatBillingInterval(\"month\", 3)}</li>\n      <li>{formatBillingDate(\"2026-12-22\")}</li>\n    </ul>\n  );\n}",
+  "importPath": "@wtasnorg/ui/billing/BillingFormatters",
+  "categoryImportPath": "@wtasnorg/ui/billing",
+  "clientBoundary": false,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "billing",
+    "formatters"
+  ],
+  "docsUrl": "docs/BillingFormatters.md",
+  "apiUrl": "api/v1/modules/BillingFormatters.json",
+  "storybookUrl": "storybook/?path=/docs/billing-billingformatters--docs",
+  "exports": [
+    {
+      "name": "formatCurrency",
+      "kind": "utility",
+      "description": "Format a major-unit amount as localized currency. Non-finite amounts render as zero so callers never surface `NaN` in billing summaries."
+    },
+    {
+      "name": "formatStripeAmount",
+      "kind": "utility",
+      "description": "Format an amount expressed in Stripe's smallest currency unit (for example, cents for USD) using the correct currency multiplier."
+    },
+    {
+      "name": "getStripeCurrencyMultiplier",
+      "kind": "utility",
+      "description": "Return how many minor units make up one major unit for a Stripe currency. Stripe uses 1 for zero-decimal currencies, 1000 for three-decimal currencies, and 100 for all other currencies."
+    },
+    {
+      "name": "formatBillingInterval",
+      "kind": "utility",
+      "description": "Format a billing interval with an optional repetition count, such as `\"month\"` or `\"3 months\"`."
+    },
+    {
+      "name": "formatBillingDate",
+      "kind": "utility",
+      "description": "Format a subscription or invoice date as a localized human-readable string. Numeric values are interpreted as Unix timestamps in seconds, matching Stripe. Invalid dates render as an em dash."
+    }
+  ],
+  "types": [
+    {
+      "name": "BillingInterval",
+      "description": "Billing cadence supported by subscription pricing and usage components."
+    },
+    {
+      "name": "FormatCurrencyOptions",
+      "description": "Options for formatting monetary values with `Intl.NumberFormat`."
+    }
+  ],
+  "props": [],
+  "storyTitle": "Billing/BillingFormatters",
+  "storyId": "billing-billingformatters--docs",
+  "storyFile": "billing/BillingFormatters.stories.tsx",
+  "markdown": "# BillingFormatters\n\n**Status:** Stable\n\nCurrency, Stripe minor-unit, billing interval, and billing date formatting helpers shared by billing components.\n\n## Usage Example\n\n```tsx\nimport { formatBillingDate, formatBillingInterval, formatCurrency, formatStripeAmount } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <ul>\n      <li>{formatCurrency(49, { currency: \"USD\" })}</li>\n      <li>{formatStripeAmount(4900, { currency: \"USD\" })}</li>\n      <li>{formatBillingInterval(\"month\", 3)}</li>\n      <li>{formatBillingDate(\"2026-12-22\")}</li>\n    </ul>\n  );\n}\n```\n\n## Subcomponents & Utilities\n\n### `formatCurrency`\n\n_Utility_\n\nFormat a major-unit amount as localized currency. Non-finite amounts render as zero so callers never surface \\`NaN\\` in billing summaries.\n\n\n### `formatStripeAmount`\n\n_Utility_\n\nFormat an amount expressed in Stripe's smallest currency unit (for example, cents for USD) using the correct currency multiplier.\n\n\n### `getStripeCurrencyMultiplier`\n\n_Utility_\n\nReturn how many minor units make up one major unit for a Stripe currency. Stripe uses 1 for zero-decimal currencies, 1000 for three-decimal currencies, and 100 for all other currencies.\n\n\n### `formatBillingInterval`\n\n_Utility_\n\nFormat a billing interval with an optional repetition count, such as \\`\"month\"\\` or \\`\"3 months\"\\`.\n\n\n### `formatBillingDate`\n\n_Utility_\n\nFormat a subscription or invoice date as a localized human-readable string. Numeric values are interpreted as Unix timestamps in seconds, matching Stripe. Invalid dates render as an em dash.\n\n\n## Types\n\n- `BillingInterval` — Billing cadence supported by subscription pricing and usage components.\n- `FormatCurrencyOptions` — Options for formatting monetary values with \\`Intl.NumberFormat\\`.\n"
+}

@@ -1,0 +1,110 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "PageHeader",
+  "docName": "PageHeader",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Page-level header composition with breadcrumbs, title, badge, description, metadata, and action slots.",
+  "example": "import { Button, PageHeader } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PageHeader\n      title=\"Team members\"\n      description=\"Invite teammates and manage their workspace roles.\"\n      actions={<Button>Invite member</Button>}\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/primitives/PageHeader",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground"
+  ],
+  "a11y": null,
+  "keywords": [
+    "header",
+    "page",
+    "primitives"
+  ],
+  "docsUrl": "docs/PageHeader.md",
+  "apiUrl": "api/v1/modules/PageHeader.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-pageheader--docs",
+  "exports": [
+    {
+      "name": "PageHeader",
+      "kind": "component",
+      "description": "Page-level header with optional breadcrumbs, badge, description, metadata, and action slots."
+    }
+  ],
+  "types": [
+    {
+      "name": "PageHeaderProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "PageHeader",
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Page title content."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Supporting description shown below the title."
+        },
+        {
+          "name": "breadcrumbs",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Breadcrumbs or other navigation rendered above the title."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Primary and secondary page actions."
+        },
+        {
+          "name": "badge",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional badge or status next to the title."
+        },
+        {
+          "name": "metadata",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional metadata row below the description."
+        },
+        {
+          "name": "titleAs",
+          "type": "\"h1\" | \"h2\"",
+          "required": false,
+          "description": "Heading level for the title. Defaults to `\"h1\"`."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/PageHeader",
+  "storyId": "primitives-pageheader--docs",
+  "storyFile": "primitives/PageHeader.stories.tsx",
+  "markdown": "# PageHeader Component\n\n**Status:** Stable\n\nPage-level header composition with breadcrumbs, title, badge, description, metadata, and action slots.\n\n## Usage Example\n\n```tsx\nimport { Button, PageHeader } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PageHeader\n      title=\"Team members\"\n      description=\"Invite teammates and manage their workspace roles.\"\n      actions={<Button>Invite member</Button>}\n    />\n  );\n}\n```\n\n## Props\n\n### `PageHeader`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `title` | `ReactNode` | Yes | Page title content. |\n| `description` | `ReactNode` | No | Supporting description shown below the title. |\n| `breadcrumbs` | `ReactNode` | No | Breadcrumbs or other navigation rendered above the title. |\n| `actions` | `ReactNode` | No | Primary and secondary page actions. |\n| `badge` | `ReactNode` | No | Optional badge or status next to the title. |\n| `metadata` | `ReactNode` | No | Optional metadata row below the description. |\n| `titleAs` | `\"h1\" \\| \"h2\"` | No | Heading level for the title. Defaults to \\`\"h1\"\\`. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `PageHeaderProps`\n"
+}

@@ -1,0 +1,146 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "CopyField",
+  "docName": "CopyField",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Read-only copyable field with clipboard feedback, optional masking and reveal controls, and accessibility labels for API keys, webhook URLs, and connection strings.",
+  "example": "import { CopyField } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CopyField\n      label=\"Webhook signing secret\"\n      value=\"whsec_1234567890\"\n      copyLabel=\"Copy secret\"\n      description=\"Keep this secret secure and rotate it if it is exposed.\"\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/primitives/CopyField",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-surface-muted"
+  ],
+  "a11y": null,
+  "keywords": [
+    "copy",
+    "field",
+    "primitives"
+  ],
+  "docsUrl": "docs/CopyField.md",
+  "apiUrl": "api/v1/modules/CopyField.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-copyfield--docs",
+  "exports": [
+    {
+      "name": "CopyField",
+      "kind": "component",
+      "description": "Read-only copyable field with clipboard feedback, optional masking, and reveal controls, suitable for API keys, webhook URLs, and connection strings."
+    }
+  ],
+  "types": [
+    {
+      "name": "CopyFieldProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "CopyField",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Value shown in the read-only field and copied to the clipboard."
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible field label. When omitted, an accessible label is still applied."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Supporting description below the field."
+        },
+        {
+          "name": "copyLabel",
+          "type": "string",
+          "required": false,
+          "description": "Text for the copy button before copying."
+        },
+        {
+          "name": "copiedLabel",
+          "type": "string",
+          "required": false,
+          "description": "Text for the copy button immediately after a successful copy."
+        },
+        {
+          "name": "copyFailedLabel",
+          "type": "string",
+          "required": false,
+          "description": "Text for the copy button after a copy failure."
+        },
+        {
+          "name": "onCopy",
+          "type": "((value: string) => void)",
+          "required": false,
+          "description": "Called after the value is successfully copied."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables copying and value reveal controls."
+        },
+        {
+          "name": "maskValue",
+          "type": "boolean",
+          "required": false,
+          "description": "Masks the displayed value while still copying the full value."
+        },
+        {
+          "name": "revealable",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows a control to reveal a masked value."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Input element id."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Optional form field name."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/CopyField",
+  "storyId": "primitives-copyfield--docs",
+  "storyFile": "primitives/CopyField.stories.tsx",
+  "markdown": "# CopyField Component\n\n**Status:** Stable\n\nRead-only copyable field with clipboard feedback, optional masking and reveal controls, and accessibility labels for API keys, webhook URLs, and connection strings.\n\n## Usage Example\n\n```tsx\nimport { CopyField } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <CopyField\n      label=\"Webhook signing secret\"\n      value=\"whsec_1234567890\"\n      copyLabel=\"Copy secret\"\n      description=\"Keep this secret secure and rotate it if it is exposed.\"\n    />\n  );\n}\n```\n\n## Props\n\n### `CopyField`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `value` | `string` | Yes | Value shown in the read-only field and copied to the clipboard. |\n| `label` | `ReactNode` | No | Visible field label. When omitted, an accessible label is still applied. |\n| `description` | `ReactNode` | No | Supporting description below the field. |\n| `copyLabel` | `string` | No | Text for the copy button before copying. |\n| `copiedLabel` | `string` | No | Text for the copy button immediately after a successful copy. |\n| `copyFailedLabel` | `string` | No | Text for the copy button after a copy failure. |\n| `onCopy` | `((value: string) => void)` | No | Called after the value is successfully copied. |\n| `disabled` | `boolean` | No | Disables copying and value reveal controls. |\n| `maskValue` | `boolean` | No | Masks the displayed value while still copying the full value. |\n| `revealable` | `boolean` | No | Shows a control to reveal a masked value. |\n| `id` | `string` | No | Input element id. |\n| `name` | `string` | No | Optional form field name. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `CopyFieldProps`\n"
+}

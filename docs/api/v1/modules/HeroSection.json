@@ -1,0 +1,111 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "HeroSection",
+  "docName": "HeroSection",
+  "category": "layouts",
+  "status": "stable",
+  "description": "Page hero section with heading, subtitle, actions, optional background, height, and alignment options.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/layouts/HeroSection",
+  "categoryImportPath": "@wtasnorg/ui/layouts",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "hero",
+    "layouts",
+    "section"
+  ],
+  "docsUrl": "docs/HeroSection.md",
+  "apiUrl": "api/v1/modules/HeroSection.json",
+  "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs",
+  "exports": [
+    {
+      "name": "HeroSection",
+      "kind": "component",
+      "description": "Page hero section with heading, subtitle, actions, optional background, height, and alignment options."
+    },
+    {
+      "name": "heroVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "HeroSectionProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "HeroSection",
+      "props": [
+        {
+          "name": "heading",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Main heading"
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Subtitle or description"
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Call-to-action buttons or elements"
+        },
+        {
+          "name": "backgroundElement",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Background element (image, gradient, etc.)"
+        },
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        },
+        {
+          "name": "align",
+          "type": "\"center\" | \"right\" | \"left\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "\"default\" | \"sm\" | \"lg\" | \"full\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Layouts/Marketing sections",
+  "storyId": "layouts-marketing-sections--docs",
+  "storyFile": "layouts/MarketingSections.stories.tsx",
+  "markdown": "# HeroSection Component\n\n**Status:** Stable\n\nPage hero section with heading, subtitle, actions, optional background, height, and alignment options.\n\n## Props\n\n### `HeroSection`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `heading` | `ReactNode` | No | Main heading |\n| `subtitle` | `ReactNode` | No | Subtitle or description |\n| `actions` | `ReactNode` | No | Call-to-action buttons or elements |\n| `backgroundElement` | `ReactNode` | No | Background element (image, gradient, etc.) |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n| `align` | `\"center\" \\| \"right\" \\| \"left\" \\| null` | No | — |\n| `height` | `\"default\" \\| \"sm\" \\| \"lg\" \\| \"full\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `heroVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/layouts/HeroSection.tsx`.\n\n\n## Types\n\n- `HeroSectionProps`\n"
+}

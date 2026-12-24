@@ -1,0 +1,63 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "FormDivider",
+  "docName": "FormDivider",
+  "category": "forms",
+  "status": "stable",
+  "description": "Form divider with optional centered label text.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/forms/FormDivider",
+  "categoryImportPath": "@wtasnorg/ui/forms",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "divider",
+    "form",
+    "forms"
+  ],
+  "docsUrl": "docs/FormDivider.md",
+  "apiUrl": "api/v1/modules/FormDivider.json",
+  "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
+  "exports": [
+    {
+      "name": "FormDivider",
+      "kind": "component",
+      "description": "Form divider with optional centered label text."
+    }
+  ],
+  "types": [
+    {
+      "name": "FormDividerProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "FormDivider",
+      "props": [],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Forms/Form controls",
+  "storyId": "forms-form-controls--docs",
+  "storyFile": "forms/FormControls.stories.tsx",
+  "markdown": "# FormDivider Component\n\n**Status:** Stable\n\nForm divider with optional centered label text.\n\n## Types\n\n- `FormDividerProps`\n"
+}

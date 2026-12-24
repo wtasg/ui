@@ -1,0 +1,136 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "SubscriptionStatusCard",
+  "docName": "SubscriptionStatusCard",
+  "category": "billing",
+  "status": "stable",
+  "description": "Current subscription summary card with Stripe lifecycle statuses, renewal or cancellation messaging, billing period details, seats, and manage/cancel/resume actions.",
+  "example": "import { SubscriptionStatusCard } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <SubscriptionStatusCard\n      subscription={{\n        status: \"active\",\n        planName: \"Team\",\n        price: 24,\n        interval: \"month\",\n        currentPeriodEnd: \"2027-01-22\",\n        cancelAtPeriodEnd: false,\n      }}\n      onManage={() => console.log(\"open Stripe portal\")}\n      onCancel={() => console.log(\"cancel subscription\")}\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/billing/SubscriptionStatusCard",
+  "categoryImportPath": "@wtasnorg/ui/billing",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-foreground",
+    "--color-muted-foreground"
+  ],
+  "a11y": null,
+  "keywords": [
+    "billing",
+    "card",
+    "status",
+    "subscription"
+  ],
+  "docsUrl": "docs/SubscriptionStatusCard.md",
+  "apiUrl": "api/v1/modules/SubscriptionStatusCard.json",
+  "storybookUrl": "storybook/?path=/docs/billing-subscriptionstatuscard--docs",
+  "exports": [
+    {
+      "name": "SubscriptionStatusCard",
+      "kind": "component",
+      "description": "Summary card for the current subscription with Stripe lifecycle status, renewal or cancellation messaging, billing period details, and actions."
+    }
+  ],
+  "types": [
+    {
+      "name": "SubscriptionStatus",
+      "description": "Stripe subscription lifecycle states supported by the billing UI."
+    },
+    {
+      "name": "SubscriptionStatusCardProps",
+      "description": null
+    },
+    {
+      "name": "SubscriptionSummary",
+      "description": "Subscription details rendered inside {@link SubscriptionStatusCard}."
+    }
+  ],
+  "props": [
+    {
+      "name": "SubscriptionStatusCard",
+      "props": [
+        {
+          "name": "subscription",
+          "type": "SubscriptionSummary",
+          "required": true,
+          "description": "Subscription to summarize."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Small heading above the plan name. Defaults to `\"Subscription\"`."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "description": "Locale used for dates and currency. Defaults to `\"en-US\"`."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional custom actions rendered before the built-in action buttons."
+        },
+        {
+          "name": "onManage",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Shows a manage-billing action when provided."
+        },
+        {
+          "name": "manageLabel",
+          "type": "string",
+          "required": false,
+          "description": "Manage-billing button label. Defaults to `\"Manage billing\"`."
+        },
+        {
+          "name": "onCancel",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Shows a cancel-subscription action when provided."
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "required": false,
+          "description": "Cancel button label. Defaults to `\"Cancel subscription\"`."
+        },
+        {
+          "name": "onResume",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Shows a resume-subscription action when cancellation is scheduled."
+        },
+        {
+          "name": "resumeLabel",
+          "type": "string",
+          "required": false,
+          "description": "Resume button label. Defaults to `\"Resume subscription\"`."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Billing/SubscriptionStatusCard",
+  "storyId": "billing-subscriptionstatuscard--docs",
+  "storyFile": "billing/SubscriptionStatusCard.stories.tsx",
+  "markdown": "# SubscriptionStatusCard Component\n\n**Status:** Stable\n\nCurrent subscription summary card with Stripe lifecycle statuses, renewal or cancellation messaging, billing period details, seats, and manage/cancel/resume actions.\n\n## Usage Example\n\n```tsx\nimport { SubscriptionStatusCard } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <SubscriptionStatusCard\n      subscription={{\n        status: \"active\",\n        planName: \"Team\",\n        price: 24,\n        interval: \"month\",\n        currentPeriodEnd: \"2027-01-22\",\n        cancelAtPeriodEnd: false,\n      }}\n      onManage={() => console.log(\"open Stripe portal\")}\n      onCancel={() => console.log(\"cancel subscription\")}\n    />\n  );\n}\n```\n\n## Props\n\n### `SubscriptionStatusCard`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `subscription` | `SubscriptionSummary` | Yes | Subscription to summarize. |\n| `title` | `ReactNode` | No | Small heading above the plan name. Defaults to \\`\"Subscription\"\\`. |\n| `locale` | `string` | No | Locale used for dates and currency. Defaults to \\`\"en-US\"\\`. |\n| `actions` | `ReactNode` | No | Optional custom actions rendered before the built-in action buttons. |\n| `onManage` | `(() => void)` | No | Shows a manage-billing action when provided. |\n| `manageLabel` | `string` | No | Manage-billing button label. Defaults to \\`\"Manage billing\"\\`. |\n| `onCancel` | `(() => void)` | No | Shows a cancel-subscription action when provided. |\n| `cancelLabel` | `string` | No | Cancel button label. Defaults to \\`\"Cancel subscription\"\\`. |\n| `onResume` | `(() => void)` | No | Shows a resume-subscription action when cancellation is scheduled. |\n| `resumeLabel` | `string` | No | Resume button label. Defaults to \\`\"Resume subscription\"\\`. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `SubscriptionStatus` — Stripe subscription lifecycle states supported by the billing UI.\n- `SubscriptionStatusCardProps`\n- `SubscriptionSummary` — Subscription details rendered inside {@link SubscriptionStatusCard}.\n"
+}

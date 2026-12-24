@@ -1,0 +1,70 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "FormTextarea",
+  "docName": "FormTextarea",
+  "category": "forms",
+  "status": "stable",
+  "description": "Styled form textarea with error state and accessibility attributes.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/forms/FormTextarea",
+  "categoryImportPath": "@wtasnorg/ui/forms",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "form",
+    "forms",
+    "textarea"
+  ],
+  "docsUrl": "docs/FormTextarea.md",
+  "apiUrl": "api/v1/modules/FormTextarea.json",
+  "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
+  "exports": [
+    {
+      "name": "FormTextarea",
+      "kind": "component",
+      "description": "Styled form textarea with error state and accessibility attributes."
+    }
+  ],
+  "types": [
+    {
+      "name": "FormTextareaProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "FormTextarea",
+      "props": [
+        {
+          "name": "hasError",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Forms/Form controls",
+  "storyId": "forms-form-controls--docs",
+  "storyFile": "forms/FormControls.stories.tsx",
+  "markdown": "# FormTextarea Component\n\n**Status:** Stable\n\nStyled form textarea with error state and accessibility attributes.\n\n## Props\n\n### `FormTextarea`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `hasError` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `FormTextareaProps`\n"
+}

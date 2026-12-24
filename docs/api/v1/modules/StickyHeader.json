@@ -1,0 +1,131 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "StickyHeader",
+  "docName": "StickyHeader",
+  "category": "layouts",
+  "status": "stable",
+  "description": "Sticky or inline header with expanded and compact collapsed layouts for brand, navigation, breadcrumbs, and actions.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/layouts/StickyHeader",
+  "categoryImportPath": "@wtasnorg/ui/layouts",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-surface",
+    "--shadow-soft",
+    "--shadow-subtle"
+  ],
+  "a11y": null,
+  "keywords": [
+    "header",
+    "layouts",
+    "sticky"
+  ],
+  "docsUrl": "docs/StickyHeader.md",
+  "apiUrl": "api/v1/modules/StickyHeader.json",
+  "storybookUrl": "storybook/?path=/docs/layouts-page-chrome--docs",
+  "exports": [
+    {
+      "name": "StickyHeader",
+      "kind": "component",
+      "description": "Sticky or inline header with expanded and compact collapsed layouts for brand, navigation, breadcrumbs, and actions."
+    }
+  ],
+  "types": [
+    {
+      "name": "StickyHeaderProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "StickyHeader",
+      "props": [
+        {
+          "name": "brand",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Brand/logo area"
+        },
+        {
+          "name": "navigation",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Primary navigation content"
+        },
+        {
+          "name": "breadcrumbs",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Breadcrumb content used in the expanded layout"
+        },
+        {
+          "name": "account",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Account/settings content used in the expanded layout"
+        },
+        {
+          "name": "collapsedAction",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional trailing action for the collapsed layout"
+        },
+        {
+          "name": "collapsed",
+          "type": "boolean",
+          "required": false,
+          "description": "Switches the component into its compact, scrolled state"
+        },
+        {
+          "name": "sticky",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the header sticks to the top of the viewport"
+        },
+        {
+          "name": "collapseOnScroll",
+          "type": "boolean",
+          "required": false,
+          "description": "Collapses automatically after scrolling past the threshold"
+        },
+        {
+          "name": "scrollThreshold",
+          "type": "number",
+          "required": false,
+          "description": "Scroll offset in pixels that triggers automatic collapse"
+        },
+        {
+          "name": "onCollapsedChange",
+          "type": "((collapsed: boolean) => void)",
+          "required": false,
+          "description": "Called when the collapsed state changes"
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Layouts/Page chrome",
+  "storyId": "layouts-page-chrome--docs",
+  "storyFile": "layouts/PageChrome.stories.tsx",
+  "markdown": "# StickyHeader Component\n\n**Status:** Stable\n\nSticky or inline header with expanded and compact collapsed layouts for brand, navigation, breadcrumbs, and actions.\n\n## Props\n\n### `StickyHeader`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `brand` | `ReactNode` | No | Brand/logo area |\n| `navigation` | `ReactNode` | No | Primary navigation content |\n| `breadcrumbs` | `ReactNode` | No | Breadcrumb content used in the expanded layout |\n| `account` | `ReactNode` | No | Account/settings content used in the expanded layout |\n| `collapsedAction` | `ReactNode` | No | Optional trailing action for the collapsed layout |\n| `collapsed` | `boolean` | No | Switches the component into its compact, scrolled state |\n| `sticky` | `boolean` | No | Whether the header sticks to the top of the viewport |\n| `collapseOnScroll` | `boolean` | No | Collapses automatically after scrolling past the threshold |\n| `scrollThreshold` | `number` | No | Scroll offset in pixels that triggers automatic collapse |\n| `onCollapsedChange` | `((collapsed: boolean) => void)` | No | Called when the collapsed state changes |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `StickyHeaderProps`\n"
+}

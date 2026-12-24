@@ -1,0 +1,63 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "FormLabel",
+  "docName": "FormLabel",
+  "category": "forms",
+  "status": "stable",
+  "description": "Accessible form label with required indicator support.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/forms/FormLabel",
+  "categoryImportPath": "@wtasnorg/ui/forms",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "form",
+    "forms",
+    "label"
+  ],
+  "docsUrl": "docs/FormLabel.md",
+  "apiUrl": "api/v1/modules/FormLabel.json",
+  "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
+  "exports": [
+    {
+      "name": "FormLabel",
+      "kind": "component",
+      "description": "Accessible form label with required indicator support."
+    }
+  ],
+  "types": [
+    {
+      "name": "FormLabelProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "FormLabel",
+      "props": [],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Forms/Form controls",
+  "storyId": "forms-form-controls--docs",
+  "storyFile": "forms/FormControls.stories.tsx",
+  "markdown": "# FormLabel Component\n\n**Status:** Stable\n\nAccessible form label with required indicator support.\n\n## Types\n\n- `FormLabelProps`\n"
+}

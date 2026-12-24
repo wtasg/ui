@@ -1,0 +1,86 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Heading",
+  "docName": "Heading",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Semantic heading component with sizes from extra small to extra large and asChild composition support.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/Heading",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "heading",
+    "primitives"
+  ],
+  "docsUrl": "docs/Heading.md",
+  "apiUrl": "api/v1/modules/Heading.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-heading--docs",
+  "exports": [
+    {
+      "name": "Heading",
+      "kind": "component",
+      "description": "Semantic heading component with sizes from extra small to extra large and asChild composition support."
+    },
+    {
+      "name": "headingVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "HeadingProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Heading",
+      "props": [
+        {
+          "name": "as",
+          "type": "HeadingElement",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"xl\" | \"2xl\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Heading",
+  "storyId": "primitives-heading--docs",
+  "storyFile": "primitives/Heading.stories.tsx",
+  "markdown": "# Heading Component\n\n**Status:** Stable\n\nSemantic heading component with sizes from extra small to extra large and asChild composition support.\n\n## Props\n\n### `Heading`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `as` | `HeadingElement` | No | — |\n| `asChild` | `boolean` | No | — |\n| `size` | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"lg\" \\| \"xl\" \\| \"2xl\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `headingVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/primitives/Heading.tsx`.\n\n\n## Types\n\n- `HeadingProps`\n"
+}

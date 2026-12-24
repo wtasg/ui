@@ -1,0 +1,156 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "AppShell",
+  "docName": "AppShell",
+  "category": "layouts",
+  "status": "stable",
+  "description": "Authenticated application shell providing skip-to-content navigation, semantic landmarks (`header`, `main`, `aside`), collapsible sidebar slot, optional inspector rail, and optional footer/dock slot.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/layouts/AppShell",
+  "categoryImportPath": "@wtasnorg/ui/layouts",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-primary-400",
+    "--color-primary-600",
+    "--color-surface",
+    "--color-surface-muted"
+  ],
+  "a11y": null,
+  "keywords": [
+    "app",
+    "layouts",
+    "shell"
+  ],
+  "docsUrl": "docs/AppShell.md",
+  "apiUrl": "api/v1/modules/AppShell.json",
+  "storybookUrl": "storybook/?path=/docs/layouts-appshell--docs",
+  "exports": [
+    {
+      "name": "AppShell",
+      "kind": "component",
+      "description": "Authenticated application shell providing skip-to-content navigation, semantic landmarks (`header`, `main`, `aside`), collapsible sidebar slot, optional inspector rail, and optional footer/dock slot."
+    },
+    {
+      "name": "createAppCommandItems",
+      "kind": "utility",
+      "description": "Helper that builds `CommandPaletteItem[]` from sidebar routes (supporting both `onSelect` and sanitized `href` links), workspaces, theme toggle, and custom actions for zero-boilerplate `Cmd/Ctrl+K` wiring."
+    }
+  ],
+  "types": [
+    {
+      "name": "AppShellProps",
+      "description": null
+    },
+    {
+      "name": "CreateAppCommandItemsOptions",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "AppShell",
+      "props": [
+        {
+          "name": "header",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional top header bar content."
+        },
+        {
+          "name": "sidebar",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional left sidebar element (e.g., <Sidebar />)."
+        },
+        {
+          "name": "inspector",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional right inspector/panel aside slot."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional footer or PanelDockTray slot."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Main application content."
+        },
+        {
+          "name": "onOpenMobileNav",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Optional callback for opening mobile sidebar navigation."
+        },
+        {
+          "name": "commandItems",
+          "type": "CommandPaletteItem[]",
+          "required": false,
+          "description": "Optional CommandPalette items; enables global Cmd/Ctrl+K shortcut automatically."
+        },
+        {
+          "name": "commandOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled CommandPalette open state."
+        },
+        {
+          "name": "onCommandOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": "Callback invoked when CommandPalette open state changes."
+        },
+        {
+          "name": "skipLinkLabel",
+          "type": "string",
+          "required": false,
+          "description": "Label for the skip-to-content link."
+        },
+        {
+          "name": "inspectorAriaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the inspector aside landmark."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Optional className on the outer shell container."
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Layouts/AppShell",
+  "storyId": "layouts-appshell--docs",
+  "storyFile": "layouts/AppShell.stories.tsx",
+  "markdown": "# AppShell Component\n\n**Status:** Stable\n\nAuthenticated application shell providing skip-to-content navigation, semantic landmarks (\\`header\\`, \\`main\\`, \\`aside\\`), collapsible sidebar slot, optional inspector rail, and optional footer/dock slot.\n\n## Props\n\n### `AppShell`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `header` | `ReactNode` | No | Optional top header bar content. |\n| `sidebar` | `ReactNode` | No | Optional left sidebar element (e.g., &lt;Sidebar /&gt;). |\n| `inspector` | `ReactNode` | No | Optional right inspector/panel aside slot. |\n| `footer` | `ReactNode` | No | Optional footer or PanelDockTray slot. |\n| `children` | `ReactNode` | Yes | Main application content. |\n| `onOpenMobileNav` | `(() => void)` | No | Optional callback for opening mobile sidebar navigation. |\n| `commandItems` | `CommandPaletteItem[]` | No | Optional CommandPalette items; enables global Cmd/Ctrl+K shortcut automatically. |\n| `commandOpen` | `boolean` | No | Controlled CommandPalette open state. |\n| `onCommandOpenChange` | `((open: boolean) => void)` | No | Callback invoked when CommandPalette open state changes. |\n| `skipLinkLabel` | `string` | No | Label for the skip-to-content link. |\n| `inspectorAriaLabel` | `string` | No | Accessible label for the inspector aside landmark. |\n| `className` | `string` | No | Optional className on the outer shell container. |\n\n## Subcomponents & Utilities\n\n### `createAppCommandItems`\n\n_Utility_\n\nHelper that builds \\`CommandPaletteItem\\[\\]\\` from sidebar routes (supporting both \\`onSelect\\` and sanitized \\`href\\` links), workspaces, theme toggle, and custom actions for zero-boilerplate \\`Cmd/Ctrl+K\\` wiring.\n\n\n## Types\n\n- `AppShellProps`\n- `CreateAppCommandItemsOptions`\n"
+}

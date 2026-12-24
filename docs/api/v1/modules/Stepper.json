@@ -1,0 +1,116 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Stepper",
+  "docName": "Stepper",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Multi-step progress indicator with automatic complete/current/upcoming states, error states, horizontal or vertical layouts, and optional step navigation.",
+  "example": "import { useState } from \"react\";\nimport { Stepper } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [step, setStep] = useState(1);\n  return (\n    <Stepper\n      currentStep={step}\n      onStepChange={setStep}\n      steps={[\n        { id: \"account\", label: \"Account\" },\n        { id: \"workspace\", label: \"Workspace\" },\n        { id: \"billing\", label: \"Billing\" },\n      ]}\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/primitives/Stepper",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-300",
+    "--color-primary-50",
+    "--color-primary-500",
+    "--color-primary-600",
+    "--color-primary-700",
+    "--color-primary-950",
+    "--color-surface"
+  ],
+  "a11y": null,
+  "keywords": [
+    "primitives",
+    "stepper"
+  ],
+  "docsUrl": "docs/Stepper.md",
+  "apiUrl": "api/v1/modules/Stepper.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-stepper--docs",
+  "exports": [
+    {
+      "name": "Stepper",
+      "kind": "component",
+      "description": "Multi-step progress indicator with automatic complete/current/upcoming states, error states, and optional interactive step navigation."
+    }
+  ],
+  "types": [
+    {
+      "name": "StepperProps",
+      "description": null
+    },
+    {
+      "name": "StepperStep",
+      "description": "A single step in a {@link Stepper}."
+    },
+    {
+      "name": "StepperStepStatus",
+      "description": "Visual and semantic state of an individual step."
+    }
+  ],
+  "props": [
+    {
+      "name": "Stepper",
+      "props": [
+        {
+          "name": "steps",
+          "type": "StepperStep[]",
+          "required": true,
+          "description": "Ordered steps to display."
+        },
+        {
+          "name": "currentStep",
+          "type": "number",
+          "required": true,
+          "description": "Zero-based index of the current step."
+        },
+        {
+          "name": "onStepChange",
+          "type": "((stepIndex: number) => void)",
+          "required": false,
+          "description": "Called when a step is activated. Omit to render a read-only stepper."
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false,
+          "description": "Layout direction. Defaults to `\"horizontal\"`."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the ordered list."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Stepper",
+  "storyId": "primitives-stepper--docs",
+  "storyFile": "primitives/Stepper.stories.tsx",
+  "markdown": "# Stepper Component\n\n**Status:** Stable\n\nMulti-step progress indicator with automatic complete/current/upcoming states, error states, horizontal or vertical layouts, and optional step navigation.\n\n## Usage Example\n\n```tsx\nimport { useState } from \"react\";\nimport { Stepper } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  const [step, setStep] = useState(1);\n  return (\n    <Stepper\n      currentStep={step}\n      onStepChange={setStep}\n      steps={[\n        { id: \"account\", label: \"Account\" },\n        { id: \"workspace\", label: \"Workspace\" },\n        { id: \"billing\", label: \"Billing\" },\n      ]}\n    />\n  );\n}\n```\n\n## Props\n\n### `Stepper`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `steps` | `StepperStep[]` | Yes | Ordered steps to display. |\n| `currentStep` | `number` | Yes | Zero-based index of the current step. |\n| `onStepChange` | `((stepIndex: number) => void)` | No | Called when a step is activated. Omit to render a read-only stepper. |\n| `orientation` | `\"horizontal\" \\| \"vertical\"` | No | Layout direction. Defaults to \\`\"horizontal\"\\`. |\n| `ariaLabel` | `string` | No | Accessible label for the ordered list. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `StepperProps`\n- `StepperStep` — A single step in a {@link Stepper}.\n- `StepperStepStatus` — Visual and semantic state of an individual step.\n"
+}

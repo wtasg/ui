@@ -1,0 +1,131 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "InvoiceList",
+  "docName": "InvoiceList",
+  "category": "billing",
+  "status": "stable",
+  "description": "Invoice history table with status badges, formatted currency, loading and empty states, safe hosted/PDF links, and download/view action callbacks.",
+  "example": "import { InvoiceList } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <InvoiceList\n      invoices={[\n        {\n          id: \"in_123\",\n          number: \"INV-0042\",\n          date: \"2026-12-01\",\n          amount: 240,\n          status: \"paid\",\n          pdfUrl: \"https://invoice.stripe.com/i/acct_example/pdf\",\n        },\n      ]}\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/billing/InvoiceList",
+  "categoryImportPath": "@wtasnorg/ui/billing",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-surface"
+  ],
+  "a11y": null,
+  "keywords": [
+    "billing",
+    "invoice",
+    "list"
+  ],
+  "docsUrl": "docs/InvoiceList.md",
+  "apiUrl": "api/v1/modules/InvoiceList.json",
+  "storybookUrl": "storybook/?path=/docs/billing-invoicelist--docs",
+  "exports": [
+    {
+      "name": "InvoiceList",
+      "kind": "component",
+      "description": "Invoice history table with status badges, formatted amounts, safe hosted/PDF links, loading and empty states, and consumer-provided action fallbacks."
+    }
+  ],
+  "types": [
+    {
+      "name": "InvoiceRecord",
+      "description": "Invoice row rendered inside {@link InvoiceList}."
+    },
+    {
+      "name": "InvoiceListProps",
+      "description": null
+    },
+    {
+      "name": "InvoiceStatus",
+      "description": "Stripe invoice lifecycle statuses displayed by {@link InvoiceList}."
+    }
+  ],
+  "props": [
+    {
+      "name": "InvoiceList",
+      "props": [
+        {
+          "name": "invoices",
+          "type": "InvoiceRecord[]",
+          "required": true,
+          "description": "Invoices to display, typically newest first."
+        },
+        {
+          "name": "caption",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Table caption. Defaults to `\"Invoices\"`."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false,
+          "description": "Default currency for invoices without one. Defaults to `\"USD\"`."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "description": "Locale used for dates and currency. Defaults to `\"en-US\"`."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows a loading row instead of invoice rows."
+        },
+        {
+          "name": "loadingLabel",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Loading row label. Defaults to `\"Loading invoices...\"`."
+        },
+        {
+          "name": "emptyMessage",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Message shown when there are no invoices. Defaults to `\"No invoices yet.\"`."
+        },
+        {
+          "name": "onDownload",
+          "type": "((invoice: InvoiceRecord) => void)",
+          "required": false,
+          "description": "Called when an invoice download is requested and no safe `pdfUrl` exists."
+        },
+        {
+          "name": "onView",
+          "type": "((invoice: InvoiceRecord) => void)",
+          "required": false,
+          "description": "Called when an invoice view is requested and no safe `hostedUrl` exists."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Billing/InvoiceList",
+  "storyId": "billing-invoicelist--docs",
+  "storyFile": "billing/InvoiceList.stories.tsx",
+  "markdown": "# InvoiceList Component\n\n**Status:** Stable\n\nInvoice history table with status badges, formatted currency, loading and empty states, safe hosted/PDF links, and download/view action callbacks.\n\n## Usage Example\n\n```tsx\nimport { InvoiceList } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <InvoiceList\n      invoices={[\n        {\n          id: \"in_123\",\n          number: \"INV-0042\",\n          date: \"2026-12-01\",\n          amount: 240,\n          status: \"paid\",\n          pdfUrl: \"https://invoice.stripe.com/i/acct_example/pdf\",\n        },\n      ]}\n    />\n  );\n}\n```\n\n## Props\n\n### `InvoiceList`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `invoices` | `InvoiceRecord[]` | Yes | Invoices to display, typically newest first. |\n| `caption` | `ReactNode` | No | Table caption. Defaults to \\`\"Invoices\"\\`. |\n| `currency` | `string` | No | Default currency for invoices without one. Defaults to \\`\"USD\"\\`. |\n| `locale` | `string` | No | Locale used for dates and currency. Defaults to \\`\"en-US\"\\`. |\n| `loading` | `boolean` | No | Shows a loading row instead of invoice rows. |\n| `loadingLabel` | `ReactNode` | No | Loading row label. Defaults to \\`\"Loading invoices...\"\\`. |\n| `emptyMessage` | `ReactNode` | No | Message shown when there are no invoices. Defaults to \\`\"No invoices yet.\"\\`. |\n| `onDownload` | `((invoice: InvoiceRecord) => void)` | No | Called when an invoice download is requested and no safe \\`pdfUrl\\` exists. |\n| `onView` | `((invoice: InvoiceRecord) => void)` | No | Called when an invoice view is requested and no safe \\`hostedUrl\\` exists. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `InvoiceRecord` — Invoice row rendered inside {@link InvoiceList}.\n- `InvoiceListProps`\n- `InvoiceStatus` — Stripe invoice lifecycle statuses displayed by {@link InvoiceList}.\n"
+}

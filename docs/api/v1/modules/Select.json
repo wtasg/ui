@@ -1,0 +1,400 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Select",
+  "docName": "Select",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Accessible custom select built on Radix Select with trigger, portal content, groups, labels, items, and separators.",
+  "example": "import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Select defaultValue=\"design\">\n      <SelectTrigger aria-label=\"Team\">\n        <SelectValue placeholder=\"Select a team\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"design\">Design</SelectItem>\n        <SelectItem value=\"engineering\">Engineering</SelectItem>\n      </SelectContent>\n    </Select>\n  );\n}",
+  "importPath": "@wtasnorg/ui/primitives/Select",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "SelectContent",
+    "SelectGroup",
+    "SelectItem",
+    "SelectLabel",
+    "SelectSeparator",
+    "SelectTrigger",
+    "SelectValue"
+  ],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-surface",
+    "--shadow-medium"
+  ],
+  "a11y": null,
+  "keywords": [
+    "primitives",
+    "select"
+  ],
+  "docsUrl": "docs/Select.md",
+  "apiUrl": "api/v1/modules/Select.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
+  "exports": [
+    {
+      "name": "Select",
+      "kind": "component",
+      "description": "Accessible custom select built on Radix Select with trigger, portal content, groups, labels, items, and separators."
+    },
+    {
+      "name": "SelectContent",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "SelectGroup",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "SelectItem",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "SelectLabel",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "SelectSeparator",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "SelectTrigger",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "SelectValue",
+      "kind": "component",
+      "description": null
+    }
+  ],
+  "types": [],
+  "props": [
+    {
+      "name": "Select",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "dir",
+          "type": "Direction",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "autoComplete",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "form",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "SelectContent",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "arrowPadding",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "collisionBoundary",
+          "type": "Boundary | Boundary[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "collisionStrategy",
+          "type": "CollisionStrategy",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "sticky",
+          "type": "Sticky",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "hideWhenDetached",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "updatePositionStrategy",
+          "type": "UpdatePositionStrategy",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        },
+        {
+          "name": "onCloseAutoFocus",
+          "type": "((event: Event) => void)",
+          "required": false,
+          "description": "Event handler called when auto-focusing on close. Can be prevented."
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "((event: KeyboardEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the escape key is down. Can be prevented."
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "((event: PointerDownOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
+        },
+        {
+          "name": "position",
+          "type": "Position",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "SelectGroup",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "SelectItem",
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "textValue",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "SelectLabel",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "SelectSeparator",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "SelectTrigger",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "SelectValue",
+      "props": [
+        {
+          "name": "placeholder",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Inputs and feedback",
+  "storyId": "primitives-inputs-and-feedback--docs",
+  "storyFile": "primitives/AdditionalPrimitives.stories.tsx",
+  "markdown": "# Select Component\n\n**Status:** Stable\n\nAccessible custom select built on Radix Select with trigger, portal content, groups, labels, items, and separators.\n\n## Usage Example\n\n```tsx\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Select defaultValue=\"design\">\n      <SelectTrigger aria-label=\"Team\">\n        <SelectValue placeholder=\"Select a team\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"design\">Design</SelectItem>\n        <SelectItem value=\"engineering\">Engineering</SelectItem>\n      </SelectContent>\n    </Select>\n  );\n}\n```\n\n## Props\n\n### `Select`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | No | — |\n| `open` | `boolean` | No | — |\n| `defaultOpen` | `boolean` | No | — |\n| `onOpenChange` | `((open: boolean) => void)` | No | — |\n| `dir` | `Direction` | No | — |\n| `name` | `string` | No | — |\n| `autoComplete` | `string` | No | — |\n| `disabled` | `boolean` | No | — |\n| `required` | `boolean` | No | — |\n| `form` | `string` | No | — |\n| `value` | `string` | No | — |\n| `defaultValue` | `string` | No | — |\n| `onValueChange` | `((value: string) => void)` | No | — |\n\n### `SelectContent`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `align` | `\"start\" \\| \"center\" \\| \"end\"` | No | — |\n| `side` | `\"top\" \\| \"right\" \\| \"bottom\" \\| \"left\"` | No | — |\n| `sideOffset` | `number` | No | — |\n| `alignOffset` | `number` | No | — |\n| `arrowPadding` | `number` | No | — |\n| `avoidCollisions` | `boolean` | No | — |\n| `collisionBoundary` | `Boundary \\| Boundary[]` | No | — |\n| `collisionPadding` | `number \\| Partial<Record<\"top\" \\| \"right\" \\| \"bottom\" \\| \"left\", number>>` | No | — |\n| `collisionStrategy` | `CollisionStrategy` | No | — |\n| `sticky` | `Sticky` | No | — |\n| `hideWhenDetached` | `boolean` | No | — |\n| `updatePositionStrategy` | `UpdatePositionStrategy` | No | — |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n| `onCloseAutoFocus` | `((event: Event) => void)` | No | Event handler called when auto-focusing on close. Can be prevented. |\n| `onEscapeKeyDown` | `((event: KeyboardEvent) => void)` | No | Event handler called when the escape key is down. Can be prevented. |\n| `onPointerDownOutside` | `((event: PointerDownOutsideEvent) => void)` | No | Event handler called when the a \\`pointerdown\\` event happens outside of the \\`DismissableLayer\\`. Can be prevented. |\n| `position` | `Position` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `SelectGroup`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `SelectItem`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `disabled` | `boolean` | No | — |\n| `asChild` | `boolean` | No | — |\n| `value` | `string` | Yes | — |\n| `textValue` | `string` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `SelectLabel`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `SelectSeparator`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `SelectTrigger`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `SelectValue`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `placeholder` | `ReactNode` | No | — |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `SelectContent`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Select.tsx`.\n\n\n### `SelectGroup`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Select.tsx`.\n\n\n### `SelectItem`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Select.tsx`.\n\n\n### `SelectLabel`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Select.tsx`.\n\n\n### `SelectSeparator`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Select.tsx`.\n\n\n### `SelectTrigger`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Select.tsx`.\n\n\n### `SelectValue`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/primitives/Select.tsx`.\n"
+}

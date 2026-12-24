@@ -1,0 +1,121 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "OnboardingChecklist",
+  "docName": "OnboardingChecklist",
+  "category": "auth",
+  "status": "stable",
+  "description": "Interactive onboarding checklist built on `Progress` with completable tasks, optional task actions, dismiss button, and completion feedback.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/auth/OnboardingChecklist",
+  "categoryImportPath": "@wtasnorg/ui/auth",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-surface",
+    "--shadow-subtle"
+  ],
+  "a11y": null,
+  "keywords": [
+    "auth",
+    "checklist",
+    "onboarding"
+  ],
+  "docsUrl": "docs/OnboardingChecklist.md",
+  "apiUrl": "api/v1/modules/OnboardingChecklist.json",
+  "storybookUrl": "storybook/?path=/docs/auth-overview--docs",
+  "exports": [
+    {
+      "name": "OnboardingChecklist",
+      "kind": "component",
+      "description": "Interactive onboarding checklist built on `Progress` with completable tasks, optional task actions, dismiss button, and completion feedback."
+    }
+  ],
+  "types": [
+    {
+      "name": "OnboardingChecklistProps",
+      "description": null
+    },
+    {
+      "name": "OnboardingTask",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "OnboardingChecklist",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "Heading shown at the top of the checklist."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Optional short subtitle."
+        },
+        {
+          "name": "tasks",
+          "type": "OnboardingTask[]",
+          "required": true,
+          "description": "Onboarding tasks."
+        },
+        {
+          "name": "onToggleTask",
+          "type": "((taskId: string, completed: boolean) => void)",
+          "required": false,
+          "description": "Called when a user toggles a task's completed state."
+        },
+        {
+          "name": "onDismiss",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Optional dismiss/skip callback."
+        },
+        {
+          "name": "completedMessage",
+          "type": "string",
+          "required": false,
+          "description": "Message displayed when all tasks are complete."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Auth/Overview",
+  "storyId": "auth-overview--docs",
+  "storyFile": "auth/Auth.stories.tsx",
+  "markdown": "# OnboardingChecklist Component\n\n**Status:** Stable\n\nInteractive onboarding checklist built on \\`Progress\\` with completable tasks, optional task actions, dismiss button, and completion feedback.\n\n## Props\n\n### `OnboardingChecklist`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `title` | `string` | No | Heading shown at the top of the checklist. |\n| `description` | `string` | No | Optional short subtitle. |\n| `tasks` | `OnboardingTask[]` | Yes | Onboarding tasks. |\n| `onToggleTask` | `((taskId: string, completed: boolean) => void)` | No | Called when a user toggles a task's completed state. |\n| `onDismiss` | `(() => void)` | No | Optional dismiss/skip callback. |\n| `completedMessage` | `string` | No | Message displayed when all tasks are complete. |\n| `className` | `string` | No | — |\n\n## Types\n\n- `OnboardingChecklistProps`\n- `OnboardingTask`\n"
+}

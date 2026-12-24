@@ -15,6 +15,7 @@ import { loadComponentProps } from "./lib/props.js";
 import { buildCatalog } from "./lib/catalog.js";
 import { buildCatalogSchema } from "./lib/catalog-schema.js";
 import { estimateTokens, renderLlmsFullTxt, renderLlmsTxt } from "./lib/llms.js";
+import { buildDocsApiFiles } from "./lib/docs-api.js";
 import { escapeMarkdownText, escapeTableCell, formatCodeSpan } from "./lib/markdown.js";
 
 export const DOCS_DIR = path.join(ROOT_DIR, "docs");
@@ -168,12 +169,14 @@ export function generateDocs({
     const schemaContents = `${JSON.stringify(buildCatalogSchema(), null, 2)}\n`;
     const llmsContents = renderLlmsTxt(catalog);
     const llmsFullContents = renderLlmsFullTxt(catalog, generated);
+    const apiFiles = buildDocsApiFiles(catalog, generated);
     const expectedFiles = new Map([
         ...generated.entries(),
         ["catalog.json", catalogContents],
         ["catalog.schema.json", schemaContents],
         ["llms.txt", llmsContents],
         ["llms-full.txt", llmsFullContents],
+        ...apiFiles.entries(),
     ]);
     const outputPathFor = (fileName) => {
         if (fileName === "catalog.json") {
@@ -220,7 +223,9 @@ export function generateDocs({
     fs.mkdirSync(path.dirname(schemaPath), { recursive: true });
 
     for (const [fileName, contents] of expectedFiles) {
-        fs.writeFileSync(outputPathFor(fileName), contents, "utf-8");
+        const outputPath = outputPathFor(fileName);
+        fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+        fs.writeFileSync(outputPath, contents, "utf-8");
     }
 
     let removed = 0;

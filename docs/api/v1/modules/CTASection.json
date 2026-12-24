@@ -1,0 +1,107 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "CTASection",
+  "docName": "CTASection",
+  "category": "layouts",
+  "status": "stable",
+  "description": "Call-to-action banner with default, outline, dark, and gradient variants.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/layouts/CTASection",
+  "categoryImportPath": "@wtasnorg/ui/layouts",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-accent-600",
+    "--color-primary-600"
+  ],
+  "a11y": null,
+  "keywords": [
+    "ctasection",
+    "layouts"
+  ],
+  "docsUrl": "docs/CTASection.md",
+  "apiUrl": "api/v1/modules/CTASection.json",
+  "storybookUrl": "storybook/?path=/docs/layouts-marketing-sections--docs",
+  "exports": [
+    {
+      "name": "CTASection",
+      "kind": "component",
+      "description": "Call-to-action banner with default, outline, dark, and gradient variants."
+    },
+    {
+      "name": "ctaSectionVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "CTASectionProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "CTASection",
+      "props": [
+        {
+          "name": "heading",
+          "type": "ReactNode",
+          "required": false,
+          "description": "CTA heading"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "CTA description"
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Action buttons"
+        },
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"outline\" | \"gradient\" | \"dark\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "spacing",
+          "type": "\"default\" | \"sm\" | \"lg\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Layouts/Marketing sections",
+  "storyId": "layouts-marketing-sections--docs",
+  "storyFile": "layouts/MarketingSections.stories.tsx",
+  "markdown": "# CTASection Component\n\n**Status:** Stable\n\nCall-to-action banner with default, outline, dark, and gradient variants.\n\n## Props\n\n### `CTASection`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `heading` | `ReactNode` | No | CTA heading |\n| `description` | `ReactNode` | No | CTA description |\n| `actions` | `ReactNode` | No | Action buttons |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n| `variant` | `\"default\" \\| \"outline\" \\| \"gradient\" \\| \"dark\" \\| null` | No | — |\n| `spacing` | `\"default\" \\| \"sm\" \\| \"lg\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `ctaSectionVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/layouts/CTASection.tsx`.\n\n\n## Types\n\n- `CTASectionProps`\n"
+}

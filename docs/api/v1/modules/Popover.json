@@ -1,0 +1,293 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Popover",
+  "docName": "Popover",
+  "category": "components",
+  "status": "stable",
+  "description": "Accessible anchored popover with portal content, trigger, anchor, and close helpers.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/components/Popover",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "PopoverAnchor",
+    "PopoverClose",
+    "PopoverContent",
+    "PopoverTrigger"
+  ],
+  "tokens": [
+    "--animate-fade-in",
+    "--color-border",
+    "--color-foreground",
+    "--color-surface",
+    "--shadow-medium"
+  ],
+  "a11y": null,
+  "keywords": [
+    "components",
+    "popover"
+  ],
+  "docsUrl": "docs/Popover.md",
+  "apiUrl": "api/v1/modules/Popover.json",
+  "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs",
+  "exports": [
+    {
+      "name": "Popover",
+      "kind": "component",
+      "description": "Accessible anchored popover with portal content, trigger, anchor, and close helpers."
+    },
+    {
+      "name": "PopoverAnchor",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "PopoverClose",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "PopoverContent",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "PopoverTrigger",
+      "kind": "component",
+      "description": null
+    }
+  ],
+  "types": [],
+  "props": [
+    {
+      "name": "Popover",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "PopoverAnchor",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "virtualRef",
+          "type": "RefObject<Measurable | null>",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "PopoverClose",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "PopoverContent",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "arrowPadding",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "collisionBoundary",
+          "type": "Boundary | Boundary[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "collisionStrategy",
+          "type": "CollisionStrategy",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "sticky",
+          "type": "Sticky",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "hideWhenDetached",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "updatePositionStrategy",
+          "type": "UpdatePositionStrategy",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        },
+        {
+          "name": "onCloseAutoFocus",
+          "type": "((event: Event) => void)",
+          "required": false,
+          "description": "Event handler called when auto-focusing on close. Can be prevented."
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "((event: KeyboardEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the escape key is down. Can be prevented."
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "((event: PointerDownOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
+        },
+        {
+          "name": "deferPointerDownOutside",
+          "type": "boolean",
+          "required": false,
+          "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
+        },
+        {
+          "name": "onFocusOutside",
+          "type": "((event: FocusOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented."
+        },
+        {
+          "name": "onInteractOutside",
+          "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
+        },
+        {
+          "name": "onOpenAutoFocus",
+          "type": "((event: Event) => void)",
+          "required": false,
+          "description": "Event handler called when auto-focusing on open. Can be prevented."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "PopoverTrigger",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/Overlays and disclosure",
+  "storyId": "components-overlays-and-disclosure--docs",
+  "storyFile": "components/Overlays.stories.tsx",
+  "markdown": "# Popover Component\n\n**Status:** Stable\n\nAccessible anchored popover with portal content, trigger, anchor, and close helpers.\n\n## Props\n\n### `Popover`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | No | — |\n| `open` | `boolean` | No | — |\n| `defaultOpen` | `boolean` | No | — |\n| `onOpenChange` | `((open: boolean) => void)` | No | — |\n| `modal` | `boolean` | No | — |\n\n### `PopoverAnchor`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `virtualRef` | `RefObject<Measurable \\| null>` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `PopoverClose`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `PopoverContent`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `align` | `\"start\" \\| \"center\" \\| \"end\"` | No | — |\n| `side` | `\"top\" \\| \"right\" \\| \"bottom\" \\| \"left\"` | No | — |\n| `sideOffset` | `number` | No | — |\n| `alignOffset` | `number` | No | — |\n| `arrowPadding` | `number` | No | — |\n| `avoidCollisions` | `boolean` | No | — |\n| `collisionBoundary` | `Boundary \\| Boundary[]` | No | — |\n| `collisionPadding` | `number \\| Partial<Record<\"top\" \\| \"right\" \\| \"bottom\" \\| \"left\", number>>` | No | — |\n| `collisionStrategy` | `CollisionStrategy` | No | — |\n| `sticky` | `Sticky` | No | — |\n| `hideWhenDetached` | `boolean` | No | — |\n| `updatePositionStrategy` | `UpdatePositionStrategy` | No | — |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n| `onCloseAutoFocus` | `((event: Event) => void)` | No | Event handler called when auto-focusing on close. Can be prevented. |\n| `onEscapeKeyDown` | `((event: KeyboardEvent) => void)` | No | Event handler called when the escape key is down. Can be prevented. |\n| `onPointerDownOutside` | `((event: PointerDownOutsideEvent) => void)` | No | Event handler called when the a \\`pointerdown\\` event happens outside of the \\`DismissableLayer\\`. Can be prevented. |\n| `deferPointerDownOutside` | `boolean` | No | When \\`true\\`, a \\`'pointerdown'\\` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal. |\n| `onFocusOutside` | `((event: FocusOutsideEvent) => void)` | No | Event handler called when the focus moves outside of the \\`DismissableLayer\\`. Can be prevented. |\n| `onInteractOutside` | `((event: PointerDownOutsideEvent \\| FocusOutsideEvent) => void)` | No | Event handler called when an interaction happens outside the \\`DismissableLayer\\`. Specifically, when a \\`pointerdown\\` event happens outside or focus moves outside of it. Can be prevented. |\n| `onOpenAutoFocus` | `((event: Event) => void)` | No | Event handler called when auto-focusing on open. Can be prevented. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `PopoverTrigger`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `PopoverAnchor`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Popover.tsx`.\n\n\n### `PopoverClose`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Popover.tsx`.\n\n\n### `PopoverContent`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Popover.tsx`.\n\n\n### `PopoverTrigger`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Popover.tsx`.\n"
+}

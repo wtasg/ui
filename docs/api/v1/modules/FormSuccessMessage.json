@@ -1,0 +1,64 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "FormSuccessMessage",
+  "docName": "FormSuccessMessage",
+  "category": "forms",
+  "status": "stable",
+  "description": "Success status message with form-friendly styling and live region semantics.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/forms/FormSuccessMessage",
+  "categoryImportPath": "@wtasnorg/ui/forms",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "form",
+    "forms",
+    "message",
+    "success"
+  ],
+  "docsUrl": "docs/FormSuccessMessage.md",
+  "apiUrl": "api/v1/modules/FormSuccessMessage.json",
+  "storybookUrl": "storybook/?path=/docs/forms-form-controls--docs",
+  "exports": [
+    {
+      "name": "FormSuccessMessage",
+      "kind": "component",
+      "description": "Success status message with form-friendly styling and live region semantics."
+    }
+  ],
+  "types": [
+    {
+      "name": "FormSuccessMessageProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "FormSuccessMessage",
+      "props": [],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Forms/Form controls",
+  "storyId": "forms-form-controls--docs",
+  "storyFile": "forms/FormControls.stories.tsx",
+  "markdown": "# FormSuccessMessage Component\n\n**Status:** Stable\n\nSuccess status message with form-friendly styling and live region semantics.\n\n## Types\n\n- `FormSuccessMessageProps`\n"
+}

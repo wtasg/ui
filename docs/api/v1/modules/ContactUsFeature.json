@@ -1,0 +1,101 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "ContactUsFeature",
+  "docName": "ContactUsFeature",
+  "category": "features",
+  "status": "stable",
+  "description": "Contact section composition combining a section heading, card, and ContactForm.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/features/ContactUsFeature",
+  "categoryImportPath": "@wtasnorg/ui/features",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "contact",
+    "feature",
+    "features",
+    "us"
+  ],
+  "docsUrl": "docs/ContactUsFeature.md",
+  "apiUrl": "api/v1/modules/ContactUsFeature.json",
+  "storybookUrl": "storybook/?path=/docs/features-compositions--docs",
+  "exports": [
+    {
+      "name": "ContactUsFeature",
+      "kind": "component",
+      "description": "Contact section composition combining a section heading, card, and ContactForm."
+    }
+  ],
+  "types": [
+    {
+      "name": "ContactUsFeatureProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "ContactUsFeature",
+      "props": [
+        {
+          "name": "heading",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onFormSubmit",
+          "type": "((event: FormEvent<HTMLFormElement>) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onSubmitData",
+          "type": "((data: ContactFormData) => void | Promise<void>)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Features/Compositions",
+  "storyId": "features-compositions--docs",
+  "storyFile": "features/Compositions.stories.tsx",
+  "markdown": "# ContactUsFeature Component\n\n**Status:** Stable\n\nContact section composition combining a section heading, card, and ContactForm.\n\n## Props\n\n### `ContactUsFeature`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `heading` | `ReactNode` | No | — |\n| `subtitle` | `ReactNode` | No | — |\n| `submitLabel` | `string` | No | — |\n| `onFormSubmit` | `((event: FormEvent<HTMLFormElement>) => void)` | No | — |\n| `onSubmitData` | `((data: ContactFormData) => void \\| Promise<void>)` | No | — |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `ContactUsFeatureProps`\n"
+}

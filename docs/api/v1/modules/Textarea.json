@@ -1,0 +1,76 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Textarea",
+  "docName": "Textarea",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Multi-line text input component with default and error variants.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/Textarea",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-primary-500"
+  ],
+  "a11y": null,
+  "keywords": [
+    "primitives",
+    "textarea"
+  ],
+  "docsUrl": "docs/Textarea.md",
+  "apiUrl": "api/v1/modules/Textarea.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-textarea--docs",
+  "exports": [
+    {
+      "name": "Textarea",
+      "kind": "component",
+      "description": "Multi-line text input component with default and error variants."
+    },
+    {
+      "name": "textareaVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "TextareaProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Textarea",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"error\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Textarea",
+  "storyId": "primitives-textarea--docs",
+  "storyFile": "primitives/Textarea.stories.tsx",
+  "markdown": "# Textarea Component\n\n**Status:** Stable\n\nMulti-line text input component with default and error variants.\n\n## Props\n\n### `Textarea`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `variant` | `\"default\" \\| \"error\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `textareaVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/primitives/Textarea.tsx`.\n\n\n## Types\n\n- `TextareaProps`\n"
+}

@@ -1,0 +1,133 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "ScrollArea",
+  "docName": "ScrollArea",
+  "category": "components",
+  "status": "stable",
+  "description": "Custom scroll container with styled vertical, horizontal, or bidirectional Radix scrollbars.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/components/ScrollArea",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "ScrollBar"
+  ],
+  "tokens": [
+    "--color-border"
+  ],
+  "a11y": null,
+  "keywords": [
+    "area",
+    "components",
+    "scroll"
+  ],
+  "docsUrl": "docs/ScrollArea.md",
+  "apiUrl": "api/v1/modules/ScrollArea.json",
+  "storybookUrl": "storybook/?path=/docs/components-overlays-and-disclosure--docs",
+  "exports": [
+    {
+      "name": "ScrollArea",
+      "kind": "component",
+      "description": "Custom scroll container with styled Radix scrollbars."
+    },
+    {
+      "name": "ScrollBar",
+      "kind": "component",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "ScrollAreaProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "ScrollArea",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"both\" | \"horizontal\" | \"vertical\"",
+          "required": false,
+          "description": "Controls which scrollbars are rendered."
+        },
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "type",
+          "type": "ScrollAreaType",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "dir",
+          "type": "Direction",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "scrollHideDelay",
+          "type": "number",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "ScrollBar",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "orientation",
+          "type": "Orientation",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/Overlays and disclosure",
+  "storyId": "components-overlays-and-disclosure--docs",
+  "storyFile": "components/Overlays.stories.tsx",
+  "markdown": "# ScrollArea Component\n\n**Status:** Stable\n\nCustom scroll container with styled vertical, horizontal, or bidirectional Radix scrollbars.\n\n## Props\n\n### `ScrollArea`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `orientation` | `\"both\" \\| \"horizontal\" \\| \"vertical\"` | No | Controls which scrollbars are rendered. |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n| `asChild` | `boolean` | No | — |\n| `type` | `ScrollAreaType` | No | — |\n| `dir` | `Direction` | No | — |\n| `scrollHideDelay` | `number` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `ScrollBar`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `orientation` | `Orientation` | No | — |\n| `forceMount` | `true` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `ScrollBar`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/ScrollArea.tsx`.\n\n\n## Types\n\n- `ScrollAreaProps`\n"
+}

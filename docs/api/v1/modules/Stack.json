@@ -1,0 +1,104 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Stack",
+  "docName": "Stack",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Flexbox layout primitive for arranging items vertically or horizontally with consistent spacing.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/Stack",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "primitives",
+    "stack"
+  ],
+  "docsUrl": "docs/Stack.md",
+  "apiUrl": "api/v1/modules/Stack.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-stack--docs",
+  "exports": [
+    {
+      "name": "Stack",
+      "kind": "component",
+      "description": "Flexbox layout primitive for arranging items vertically or horizontally with consistent spacing."
+    },
+    {
+      "name": "stackVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "StackProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Stack",
+      "props": [
+        {
+          "name": "panel",
+          "type": "boolean | PanelFrameConfig",
+          "required": false,
+          "description": "Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable)."
+        },
+        {
+          "name": "gap",
+          "type": "\"none\" | \"default\" | \"xs\" | \"sm\" | \"lg\" | \"xl\" | \"2xl\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "direction",
+          "type": "\"horizontal\" | \"vertical\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "justify",
+          "type": "\"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\" | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "wrap",
+          "type": "boolean | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Stack",
+  "storyId": "primitives-stack--docs",
+  "storyFile": "primitives/Stack.stories.tsx",
+  "markdown": "# Stack Component\n\n**Status:** Stable\n\nFlexbox layout primitive for arranging items vertically or horizontally with consistent spacing.\n\n## Props\n\n### `Stack`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `panel` | `boolean \\| PanelFrameConfig` | No | Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). |\n| `gap` | `\"none\" \\| \"default\" \\| \"xs\" \\| \"sm\" \\| \"lg\" \\| \"xl\" \\| \"2xl\" \\| null` | No | — |\n| `direction` | `\"horizontal\" \\| \"vertical\" \\| null` | No | — |\n| `align` | `\"start\" \\| \"center\" \\| \"end\" \\| \"stretch\" \\| \"baseline\" \\| null` | No | — |\n| `justify` | `\"start\" \\| \"center\" \\| \"end\" \\| \"between\" \\| \"around\" \\| \"evenly\" \\| null` | No | — |\n| `wrap` | `boolean \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `stackVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/primitives/Stack.tsx`.\n\n\n## Types\n\n- `StackProps`\n"
+}

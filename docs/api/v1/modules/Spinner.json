@@ -1,0 +1,84 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Spinner",
+  "docName": "Spinner",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Accessible loading spinner with size variants and a screen-reader status label.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/Spinner",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "primitives",
+    "spinner"
+  ],
+  "docsUrl": "docs/Spinner.md",
+  "apiUrl": "api/v1/modules/Spinner.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-inputs-and-feedback--docs",
+  "exports": [
+    {
+      "name": "Spinner",
+      "kind": "component",
+      "description": "Loading spinner with a screen-reader status label."
+    },
+    {
+      "name": "spinnerVariants",
+      "kind": "utility",
+      "description": null
+    }
+  ],
+  "types": [
+    {
+      "name": "SpinnerProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Spinner",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible status text announced to assistive technology."
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | \"lg\" | \"xl\" | null",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Inputs and feedback",
+  "storyId": "primitives-inputs-and-feedback--docs",
+  "storyFile": "primitives/AdditionalPrimitives.stories.tsx",
+  "markdown": "# Spinner Component\n\n**Status:** Stable\n\nAccessible loading spinner with size variants and a screen-reader status label.\n\n## Props\n\n### `Spinner`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `label` | `string` | No | Accessible status text announced to assistive technology. |\n| `size` | `\"default\" \\| \"sm\" \\| \"lg\" \\| \"xl\" \\| null` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `spinnerVariants`\n\n_Utility_\n\nUtility exported from `src/packages/ui/src/primitives/Spinner.tsx`.\n\n\n## Types\n\n- `SpinnerProps`\n"
+}

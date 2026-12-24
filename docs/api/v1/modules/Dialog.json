@@ -1,0 +1,313 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Dialog",
+  "docName": "Dialog",
+  "category": "components",
+  "status": "stable",
+  "description": "Accessible modal dialog with overlay, portal, header/footer helpers, title, description, and close controls.",
+  "example": "import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Dialog>\n      <DialogTrigger asChild>\n        <Button>Open dialog</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Example dialog</DialogTitle>\n          <DialogDescription>This is a modal dialog example.</DialogDescription>\n        </DialogHeader>\n        <DialogFooter>\n          <DialogClose asChild>\n            <Button priority=\"tertiary\">Cancel</Button>\n          </DialogClose>\n          <Button>Confirm</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n}",
+  "importPath": "@wtasnorg/ui/components/Dialog",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "DialogPortal",
+    "DialogOverlay",
+    "DialogClose",
+    "DialogTrigger",
+    "DialogContent",
+    "DialogHeader",
+    "DialogFooter",
+    "DialogTitle",
+    "DialogDescription"
+  ],
+  "tokens": [
+    "--animate-fade-in",
+    "--animate-fade-out",
+    "--animate-scale-in",
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-500",
+    "--color-surface",
+    "--shadow-heavy"
+  ],
+  "a11y": null,
+  "keywords": [
+    "components",
+    "dialog"
+  ],
+  "docsUrl": "docs/Dialog.md",
+  "apiUrl": "api/v1/modules/Dialog.json",
+  "storybookUrl": "storybook/?path=/docs/components-dialog--docs",
+  "exports": [
+    {
+      "name": "Dialog",
+      "kind": "component",
+      "description": "Dialog root component that controls the overlay visibility state."
+    },
+    {
+      "name": "DialogPortal",
+      "kind": "component",
+      "description": "DialogPortal renders the dialog content into a React portal."
+    },
+    {
+      "name": "DialogOverlay",
+      "kind": "component",
+      "description": "DialogOverlay provides a semi-transparent backdrop behind the active dialog content."
+    },
+    {
+      "name": "DialogClose",
+      "kind": "component",
+      "description": "DialogClose is the button that closes the dialog."
+    },
+    {
+      "name": "DialogTrigger",
+      "kind": "component",
+      "description": "DialogTrigger is the button that opens the dialog."
+    },
+    {
+      "name": "DialogContent",
+      "kind": "component",
+      "description": "DialogContent represents the main modal container holding title, body, and action buttons."
+    },
+    {
+      "name": "DialogHeader",
+      "kind": "component",
+      "description": "DialogHeader represents the top header section of the modal container."
+    },
+    {
+      "name": "DialogFooter",
+      "kind": "component",
+      "description": "DialogFooter represents the bottom footer section containing action buttons."
+    },
+    {
+      "name": "DialogTitle",
+      "kind": "component",
+      "description": "DialogTitle provides an accessible label and title for the modal screen."
+    },
+    {
+      "name": "DialogDescription",
+      "kind": "component",
+      "description": "DialogDescription provides an accessible helper description for the modal screen content."
+    }
+  ],
+  "types": [],
+  "props": [
+    {
+      "name": "Dialog",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "DialogPortal",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "container",
+          "type": "Element | DocumentFragment | null",
+          "required": false,
+          "description": "Specify a container element to portal the content into."
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "DialogOverlay",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "DialogClose",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "DialogTrigger",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "DialogContent",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        },
+        {
+          "name": "onCloseAutoFocus",
+          "type": "((event: Event) => void)",
+          "required": false,
+          "description": "Event handler called when auto-focusing on close. Can be prevented."
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "((event: KeyboardEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the escape key is down. Can be prevented."
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "((event: PointerDownOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
+        },
+        {
+          "name": "deferPointerDownOutside",
+          "type": "boolean",
+          "required": false,
+          "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
+        },
+        {
+          "name": "onFocusOutside",
+          "type": "((event: FocusOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented."
+        },
+        {
+          "name": "onInteractOutside",
+          "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
+        },
+        {
+          "name": "onOpenAutoFocus",
+          "type": "((event: Event) => void)",
+          "required": false,
+          "description": "Event handler called when auto-focusing on open. Can be prevented."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "DialogHeader",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "DialogFooter",
+      "props": [],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "DialogTitle",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "DialogDescription",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/Dialog",
+  "storyId": "components-dialog--docs",
+  "storyFile": "components/Dialog.stories.tsx",
+  "markdown": "# Dialog Component\n\n**Status:** Stable\n\nAccessible modal dialog with overlay, portal, header/footer helpers, title, description, and close controls.\n\n## Usage Example\n\n```tsx\nimport { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Dialog>\n      <DialogTrigger asChild>\n        <Button>Open dialog</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Example dialog</DialogTitle>\n          <DialogDescription>This is a modal dialog example.</DialogDescription>\n        </DialogHeader>\n        <DialogFooter>\n          <DialogClose asChild>\n            <Button priority=\"tertiary\">Cancel</Button>\n          </DialogClose>\n          <Button>Confirm</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n}\n```\n\n## Props\n\n### `Dialog`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | No | — |\n| `open` | `boolean` | No | — |\n| `defaultOpen` | `boolean` | No | — |\n| `onOpenChange` | `((open: boolean) => void)` | No | — |\n| `modal` | `boolean` | No | — |\n\n### `DialogPortal`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | No | — |\n| `container` | `Element \\| DocumentFragment \\| null` | No | Specify a container element to portal the content into. |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n\n### `DialogOverlay`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `DialogClose`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `DialogTrigger`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `DialogContent`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n| `onCloseAutoFocus` | `((event: Event) => void)` | No | Event handler called when auto-focusing on close. Can be prevented. |\n| `onEscapeKeyDown` | `((event: KeyboardEvent) => void)` | No | Event handler called when the escape key is down. Can be prevented. |\n| `onPointerDownOutside` | `((event: PointerDownOutsideEvent) => void)` | No | Event handler called when the a \\`pointerdown\\` event happens outside of the \\`DismissableLayer\\`. Can be prevented. |\n| `deferPointerDownOutside` | `boolean` | No | When \\`true\\`, a \\`'pointerdown'\\` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal. |\n| `onFocusOutside` | `((event: FocusOutsideEvent) => void)` | No | Event handler called when the focus moves outside of the \\`DismissableLayer\\`. Can be prevented. |\n| `onInteractOutside` | `((event: PointerDownOutsideEvent \\| FocusOutsideEvent) => void)` | No | Event handler called when an interaction happens outside the \\`DismissableLayer\\`. Specifically, when a \\`pointerdown\\` event happens outside or focus moves outside of it. Can be prevented. |\n| `onOpenAutoFocus` | `((event: Event) => void)` | No | Event handler called when auto-focusing on open. Can be prevented. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `DialogTitle`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `DialogDescription`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `DialogPortal`\n\n_Component_\n\nDialogPortal renders the dialog content into a React portal.\n\n\n### `DialogOverlay`\n\n_Component_\n\nDialogOverlay provides a semi-transparent backdrop behind the active dialog content.\n\n\n### `DialogClose`\n\n_Component_\n\nDialogClose is the button that closes the dialog.\n\n\n### `DialogTrigger`\n\n_Component_\n\nDialogTrigger is the button that opens the dialog.\n\n\n### `DialogContent`\n\n_Component_\n\nDialogContent represents the main modal container holding title, body, and action buttons.\n\n\n### `DialogHeader`\n\n_Component_\n\nDialogHeader represents the top header section of the modal container.\n\n\n### `DialogFooter`\n\n_Component_\n\nDialogFooter represents the bottom footer section containing action buttons.\n\n\n### `DialogTitle`\n\n_Component_\n\nDialogTitle provides an accessible label and title for the modal screen.\n\n\n### `DialogDescription`\n\n_Component_\n\nDialogDescription provides an accessible helper description for the modal screen content.\n"
+}

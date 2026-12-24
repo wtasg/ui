@@ -1,0 +1,269 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Tooltip",
+  "docName": "Tooltip",
+  "category": "components",
+  "status": "stable",
+  "description": "Accessible hover and focus tooltip with configurable placement and animation.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/components/Tooltip",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "TooltipTrigger",
+    "TooltipContent",
+    "TooltipProvider"
+  ],
+  "tokens": [
+    "--animate-fade-in",
+    "--color-border",
+    "--color-foreground",
+    "--color-surface",
+    "--shadow-medium"
+  ],
+  "a11y": null,
+  "keywords": [
+    "components",
+    "tooltip"
+  ],
+  "docsUrl": "docs/Tooltip.md",
+  "apiUrl": "api/v1/modules/Tooltip.json",
+  "storybookUrl": "storybook/?path=/docs/components-tooltip--docs",
+  "exports": [
+    {
+      "name": "Tooltip",
+      "kind": "component",
+      "description": "Accessible hover and focus tooltip with configurable placement and animation."
+    },
+    {
+      "name": "TooltipTrigger",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "TooltipContent",
+      "kind": "component",
+      "description": null
+    },
+    {
+      "name": "TooltipProvider",
+      "kind": "component",
+      "description": null
+    }
+  ],
+  "types": [],
+  "props": [
+    {
+      "name": "Tooltip",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "delayDuration",
+          "type": "number",
+          "required": false,
+          "description": "The duration from when the pointer enters the trigger until the tooltip gets opened. This will override the prop with the same name passed to Provider."
+        },
+        {
+          "name": "disableHoverableContent",
+          "type": "boolean",
+          "required": false,
+          "description": "When `true`, trying to hover the content will result in the tooltip closing as the pointer leaves the trigger."
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "TooltipTrigger",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "TooltipContent",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "A more descriptive label for accessibility purpose"
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "arrowPadding",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "collisionBoundary",
+          "type": "Boundary | Boundary[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "collisionStrategy",
+          "type": "CollisionStrategy",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "sticky",
+          "type": "Sticky",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "hideWhenDetached",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "updatePositionStrategy",
+          "type": "UpdatePositionStrategy",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "((event: KeyboardEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the escape key is down. Can be prevented."
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "((event: PointerDownOutsideEvent) => void)",
+          "required": false,
+          "description": "Event handler called when the a `pointerdown` event happens outside of the `Tooltip`. Can be prevented."
+        }
+      ],
+      "inheritsDomAttributes": true
+    },
+    {
+      "name": "TooltipProvider",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "delayDuration",
+          "type": "number",
+          "required": false,
+          "description": "The duration from when the pointer enters the trigger until the tooltip gets opened."
+        },
+        {
+          "name": "skipDelayDuration",
+          "type": "number",
+          "required": false,
+          "description": "How much time a user has to enter another trigger without incurring a delay again."
+        },
+        {
+          "name": "disableHoverableContent",
+          "type": "boolean",
+          "required": false,
+          "description": "When `true`, trying to hover the content will result in the tooltip closing as the pointer leaves the trigger."
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Components/Tooltip",
+  "storyId": "components-tooltip--docs",
+  "storyFile": "components/Tooltip.stories.tsx",
+  "markdown": "# Tooltip Component\n\n**Status:** Stable\n\nAccessible hover and focus tooltip with configurable placement and animation.\n\n## Props\n\n### `Tooltip`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | No | — |\n| `open` | `boolean` | No | — |\n| `defaultOpen` | `boolean` | No | — |\n| `onOpenChange` | `((open: boolean) => void)` | No | — |\n| `delayDuration` | `number` | No | The duration from when the pointer enters the trigger until the tooltip gets opened. This will override the prop with the same name passed to Provider. |\n| `disableHoverableContent` | `boolean` | No | When \\`true\\`, trying to hover the content will result in the tooltip closing as the pointer leaves the trigger. |\n\n### `TooltipTrigger`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `TooltipContent`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `asChild` | `boolean` | No | — |\n| `aria-label` | `string` | No | A more descriptive label for accessibility purpose |\n| `align` | `\"start\" \\| \"center\" \\| \"end\"` | No | — |\n| `side` | `\"top\" \\| \"right\" \\| \"bottom\" \\| \"left\"` | No | — |\n| `sideOffset` | `number` | No | — |\n| `alignOffset` | `number` | No | — |\n| `arrowPadding` | `number` | No | — |\n| `avoidCollisions` | `boolean` | No | — |\n| `collisionBoundary` | `Boundary \\| Boundary[]` | No | — |\n| `collisionPadding` | `number \\| Partial<Record<\"top\" \\| \"right\" \\| \"bottom\" \\| \"left\", number>>` | No | — |\n| `collisionStrategy` | `CollisionStrategy` | No | — |\n| `sticky` | `Sticky` | No | — |\n| `hideWhenDetached` | `boolean` | No | — |\n| `updatePositionStrategy` | `UpdatePositionStrategy` | No | — |\n| `forceMount` | `true` | No | Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. |\n| `onEscapeKeyDown` | `((event: KeyboardEvent) => void)` | No | Event handler called when the escape key is down. Can be prevented. |\n| `onPointerDownOutside` | `((event: PointerDownOutsideEvent) => void)` | No | Event handler called when the a \\`pointerdown\\` event happens outside of the \\`Tooltip\\`. Can be prevented. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n### `TooltipProvider`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | Yes | — |\n| `delayDuration` | `number` | No | The duration from when the pointer enters the trigger until the tooltip gets opened. |\n| `skipDelayDuration` | `number` | No | How much time a user has to enter another trigger without incurring a delay again. |\n| `disableHoverableContent` | `boolean` | No | When \\`true\\`, trying to hover the content will result in the tooltip closing as the pointer leaves the trigger. |\n\n## Subcomponents & Utilities\n\n### `TooltipTrigger`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Tooltip.tsx`.\n\n\n### `TooltipContent`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Tooltip.tsx`.\n\n\n### `TooltipProvider`\n\n_Component_\n\nComponent exported from `src/packages/ui/src/components/Tooltip.tsx`.\n"
+}

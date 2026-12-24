@@ -1,0 +1,71 @@
+{
+  "apiVersion": "v1",
+  "packageVersion": "0.8.1",
+  "count": 5,
+  "recipes": [
+    {
+      "id": "app-shell",
+      "title": "SaaS Application Shell",
+      "description": "Responsive dashboard frame combining AppShell, Sidebar, WorkspaceSwitcher, and NotificationCenter.",
+      "modules": [
+        "AppShell",
+        "Sidebar",
+        "WorkspaceSwitcher",
+        "NotificationCenter",
+        "PageHeader"
+      ],
+      "importPath": "@wtasnorg/ui/layouts",
+      "code": "import { AppShell, Sidebar, WorkspaceSwitcher, NotificationCenter } from \"@wtasnorg/ui/layouts\";\nimport { PageHeader } from \"@wtasnorg/ui/primitives/PageHeader\";\n\nexport function DashboardLayout({ children }: { children: React.ReactNode }) {\n    return (\n        <AppShell\n            sidebar={\n                <Sidebar\n                    header={\n                        <WorkspaceSwitcher\n                            workspaces={workspaces}\n                            activeWorkspaceId={activeWorkspaceId}\n                            onSelectWorkspace={setActiveWorkspaceId}\n                        />\n                    }\n                    groups={navGroups}\n                />\n            }\n            header={\n                <NotificationCenter\n                    notifications={notifications}\n                    onMarkAllRead={handleReadAll}\n                />\n            }\n        >\n            <PageHeader title=\"Overview\" description=\"Workspace metrics and activity.\" />\n            {children}\n        </AppShell>\n    );\n}"
+    },
+    {
+      "id": "auth-flow",
+      "title": "Authentication & Verification Flow",
+      "description": "Sign-in form with OAuth triggers and 6-digit OTP verification using @wtasnorg/ui/auth and Card.",
+      "modules": [
+        "Card",
+        "AuthForms",
+        "OAuthButtons",
+        "OtpInput",
+        "auth.validation"
+      ],
+      "importPath": "@wtasnorg/ui/auth",
+      "code": "import { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@wtasnorg/ui/primitives/Card\";\nimport { SignInForm, OAuthButtons, OtpInput } from \"@wtasnorg/ui/auth\";\n\nexport function LoginView() {\n    return (\n        <Card>\n            <CardHeader>\n                <CardTitle>Sign in</CardTitle>\n                <CardDescription>Continue to your workspace.</CardDescription>\n            </CardHeader>\n            <CardContent className=\"space-y-4\">\n                <OAuthButtons providers={providers} onProviderSelect={handleOAuth} />\n                <SignInForm onSubmit={handleSignIn} />\n                <OtpInput length={6} value={code} onChange={setCode} />\n            </CardContent>\n        </Card>\n    );\n}"
+    },
+    {
+      "id": "billing-settings",
+      "title": "Billing & Plan Settings",
+      "description": "Subscription management view pairing PricingPlans, SubscriptionStatusCard, UsageMeter, and InvoiceList.",
+      "modules": [
+        "PricingPlans",
+        "SubscriptionStatusCard",
+        "UsageMeter",
+        "InvoiceList"
+      ],
+      "importPath": "@wtasnorg/ui/billing",
+      "code": "import { PricingPlans, SubscriptionStatusCard, UsageMeter, InvoiceList } from \"@wtasnorg/ui/billing\";\n\nexport function BillingSettings() {\n    return (\n        <div className=\"space-y-6\">\n            <SubscriptionStatusCard subscription={subscription} />\n            <UsageMeter label=\"API Requests\" used={42000} limit={100000} />\n            <PricingPlans plans={plans} onPlanSelect={handlePlanSelect} />\n            <InvoiceList invoices={invoices} />\n        </div>\n    );\n}"
+    },
+    {
+      "id": "data-grid-filters",
+      "title": "Filterable SaaS DataGrid",
+      "description": "Sortable, searchable, and filterable DataGrid supporting multi-select, inclusive date-range, and custom filters.",
+      "modules": [
+        "DataGrid",
+        "Badge"
+      ],
+      "importPath": "@wtasnorg/ui/primitives/DataGrid",
+      "code": "import { DataGrid } from \"@wtasnorg/ui/primitives/DataGrid\";\nimport { Badge } from \"@wtasnorg/ui/primitives/Badge\";\n\nexport function AccountsGrid({ rows }: { rows: AccountRow[] }) {\n    return (\n        <DataGrid\n            data={rows}\n            rowKey={(row) => row.id}\n            columns={[\n                { key: \"name\", header: \"Account\", sortable: true },\n                {\n                    key: \"status\",\n                    header: \"Status\",\n                    filter: { type: \"multi-select\", options: statusOptions },\n                    cell: (row) => <Badge>{row.status}</Badge>,\n                },\n                {\n                    key: \"createdAt\",\n                    header: \"Created\",\n                    filter: { type: \"date-range\" },\n                },\n            ]}\n        />\n    );\n}"
+    },
+    {
+      "id": "panel-workspace",
+      "title": "Resizable Panel Workspace",
+      "description": "IDE-style multi-pane workspace with persistent layout state using PanelWorkspace, SplitPane, and useWorkspaceLayout.",
+      "modules": [
+        "PanelWorkspace",
+        "SplitPane",
+        "useWorkspaceLayout"
+      ],
+      "importPath": "@wtasnorg/ui/components/PanelWorkspace",
+      "code": "import { PanelWorkspace } from \"@wtasnorg/ui/components/PanelWorkspace\";\nimport { useWorkspaceLayout } from \"@wtasnorg/ui/hooks/useWorkspaceLayout\";\n\nexport function StudioWorkspace() {\n    const workspace = useWorkspaceLayout({ defaultLayout, persistenceKey: \"studio-layout\" });\n    return <PanelWorkspace workspace={workspace} panels={panels} />;\n}"
+    }
+  ]
+}

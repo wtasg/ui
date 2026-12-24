@@ -91,11 +91,23 @@ describe("documentation generator", () => {
         const hookDoc = fs.readFileSync(path.join(docsDirectory, "useMediaQuery.md"), "utf8");
         expect(hookDoc).toContain("# useMediaQuery Hook");
 
-        const snapshot = new Map(
-            fs
-                .readdirSync(docsDirectory)
-                .map((file) => [file, fs.readFileSync(path.join(docsDirectory, file), "utf8")]),
-        );
+        const readTree = (root: string): Map<string, string> => {
+            const entries = new Map<string, string>();
+            const walk = (dir: string) => {
+                for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                    const full = path.join(dir, entry.name);
+                    if (entry.isDirectory()) {
+                        walk(full);
+                    } else if (entry.isFile()) {
+                        entries.set(path.relative(root, full), fs.readFileSync(full, "utf8"));
+                    }
+                }
+            };
+            walk(root);
+            return entries;
+        };
+
+        const snapshot = readTree(docsDirectory);
         const second = generateDocs({ docsDir: docsDirectory });
 
         expect(second.generated).toBe(first.generated);

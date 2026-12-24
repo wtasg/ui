@@ -1,0 +1,284 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "DataGrid",
+  "docName": "DataGrid",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Full-featured, accessible SaaS data grid composing `Table`, `Checkbox`, `Input`, `DropdownMenu`, `Pagination`, and `EmptyState` with filtering, pinned columns, column visibility, row selection + bulk actions, density modes, optional virtualization, and a unified server-side state contract.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/primitives/DataGrid",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-primary-100",
+    "--color-primary-200",
+    "--color-primary-300",
+    "--color-primary-50",
+    "--color-primary-500",
+    "--color-primary-700",
+    "--color-primary-800",
+    "--color-primary-900",
+    "--color-primary-950",
+    "--color-surface"
+  ],
+  "a11y": null,
+  "keywords": [
+    "data",
+    "grid",
+    "primitives"
+  ],
+  "docsUrl": "docs/DataGrid.md",
+  "apiUrl": "api/v1/modules/DataGrid.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-datagrid--docs",
+  "exports": [
+    {
+      "name": "DataGrid",
+      "kind": "component",
+      "description": "Full-featured, accessible SaaS data grid composing `Table`, `Checkbox`, `Input`, `DropdownMenu`, `Pagination`, and `EmptyState` with filtering, pinned columns, column visibility, row selection + bulk actions, density modes, optional virtualization, and a unified server-side state contract."
+    }
+  ],
+  "types": [
+    {
+      "name": "DataGridBulkAction",
+      "description": "Bulk action rendered in the contextual selection bar when rows are selected."
+    },
+    {
+      "name": "DataGridColumn",
+      "description": "Column definition for {@link DataGrid}."
+    },
+    {
+      "name": "DataGridColumnFilter",
+      "description": "Per-column filter definition for {@link DataGrid}."
+    },
+    {
+      "name": "DataGridDensity",
+      "description": "Display density options for {@link DataGrid}."
+    },
+    {
+      "name": "DataGridFilterOption",
+      "description": "Filter option used by select-based column filters in {@link DataGrid}."
+    },
+    {
+      "name": "DataGridPaginationState",
+      "description": "Pagination state for {@link DataGrid}."
+    },
+    {
+      "name": "DataGridProps",
+      "description": null
+    },
+    {
+      "name": "DataGridState",
+      "description": "Single serializable state contract for {@link DataGrid}, designed for easy persistence as saved views or wiring to TanStack Query, tRPC, or REST APIs."
+    }
+  ],
+  "props": [
+    {
+      "name": "DataGrid",
+      "props": [
+        {
+          "name": "columns",
+          "type": "DataGridColumn<Row>[]",
+          "required": true,
+          "description": "Column definitions in display order."
+        },
+        {
+          "name": "data",
+          "type": "Row[]",
+          "required": true,
+          "description": "Rows to display (or current page rows when `manual` is true)."
+        },
+        {
+          "name": "rowKey",
+          "type": "keyof Row | ((row: Row, rowIndex: number) => string | number)",
+          "required": true,
+          "description": "Stable row key accessor or property name. In `manual` (server-side) mode, prefer deriving IDs from stable row fields rather than the array index so keys stay unique across pages."
+        },
+        {
+          "name": "getRowId",
+          "type": "((row: Row, rowIndex: number) => string | number)",
+          "required": false,
+          "description": "Optional alias for function-based `rowKey` (takes precedence when provided)."
+        },
+        {
+          "name": "caption",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional table caption."
+        },
+        {
+          "name": "state",
+          "type": "Partial<DataGridState>",
+          "required": false,
+          "description": "Controlled unified grid state (for server-side or saved-view wiring)."
+        },
+        {
+          "name": "defaultState",
+          "type": "Partial<DataGridState>",
+          "required": false,
+          "description": "Initial state when uncontrolled."
+        },
+        {
+          "name": "onStateChange",
+          "type": "((state: DataGridState) => void)",
+          "required": false,
+          "description": "Called whenever sorting, search, filters, visibility, density, or pagination change."
+        },
+        {
+          "name": "manual",
+          "type": "boolean",
+          "required": false,
+          "description": "When true, skips client-side filtering, sorting, and pagination so the consumer can fulfill `state` from a server endpoint."
+        },
+        {
+          "name": "totalRows",
+          "type": "number",
+          "required": false,
+          "description": "Total row count (used for pagination when `manual` is true)."
+        },
+        {
+          "name": "searchable",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable debounced global search input in the toolbar. Defaults to true."
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "required": false,
+          "description": "Search input placeholder."
+        },
+        {
+          "name": "searchDebounceMs",
+          "type": "number",
+          "required": false,
+          "description": "Debounce delay in ms for search input. Defaults to 150."
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable row selection checkboxes (supports Shift+click range selection)."
+        },
+        {
+          "name": "selectedRowIds",
+          "type": "string[]",
+          "required": false,
+          "description": "Controlled selected row IDs."
+        },
+        {
+          "name": "defaultSelectedRowIds",
+          "type": "string[]",
+          "required": false,
+          "description": "Default selected row IDs when uncontrolled."
+        },
+        {
+          "name": "onSelectedRowIdsChange",
+          "type": "((ids: string[], selectedRows: Row[]) => void)",
+          "required": false,
+          "description": "Called whenever row selection changes."
+        },
+        {
+          "name": "bulkActions",
+          "type": "DataGridBulkAction<Row>[]",
+          "required": false,
+          "description": "Contextual actions shown when one or more rows are selected."
+        },
+        {
+          "name": "showColumnToggle",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable column visibility toggle menu. Defaults to true."
+        },
+        {
+          "name": "showDensityToggle",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable density selector (`compact` / `default` / `comfortable`). Defaults to true."
+        },
+        {
+          "name": "showPagination",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable pagination footer. Defaults to true."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": "Loading state."
+        },
+        {
+          "name": "loadingLabel",
+          "type": "string",
+          "required": false,
+          "description": "Loading label."
+        },
+        {
+          "name": "emptyState",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Custom empty state when zero rows match."
+        },
+        {
+          "name": "virtualized",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable optional client-side row windowing for large datasets."
+        },
+        {
+          "name": "estimateRowHeight",
+          "type": "number",
+          "required": false,
+          "description": "Estimated row height in px when `virtualized` is enabled. Defaults to 44."
+        },
+        {
+          "name": "viewportHeight",
+          "type": "number",
+          "required": false,
+          "description": "Scroll container height in px when `virtualized` is enabled. Defaults to 420."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Optional className on the outer container."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the grid region."
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Primitives/DataGrid",
+  "storyId": "primitives-datagrid--docs",
+  "storyFile": "primitives/DataGrid.stories.tsx",
+  "markdown": "# DataGrid Component\n\n**Status:** Stable\n\nFull-featured, accessible SaaS data grid composing \\`Table\\`, \\`Checkbox\\`, \\`Input\\`, \\`DropdownMenu\\`, \\`Pagination\\`, and \\`EmptyState\\` with filtering, pinned columns, column visibility, row selection + bulk actions, density modes, optional virtualization, and a unified server-side state contract.\n\n## Props\n\n### `DataGrid`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `columns` | `DataGridColumn<Row>[]` | Yes | Column definitions in display order. |\n| `data` | `Row[]` | Yes | Rows to display (or current page rows when \\`manual\\` is true). |\n| `rowKey` | `keyof Row \\| ((row: Row, rowIndex: number) => string \\| number)` | Yes | Stable row key accessor or property name. In \\`manual\\` (server-side) mode, prefer deriving IDs from stable row fields rather than the array index so keys stay unique across pages. |\n| `getRowId` | `((row: Row, rowIndex: number) => string \\| number)` | No | Optional alias for function-based \\`rowKey\\` (takes precedence when provided). |\n| `caption` | `ReactNode` | No | Optional table caption. |\n| `state` | `Partial<DataGridState>` | No | Controlled unified grid state (for server-side or saved-view wiring). |\n| `defaultState` | `Partial<DataGridState>` | No | Initial state when uncontrolled. |\n| `onStateChange` | `((state: DataGridState) => void)` | No | Called whenever sorting, search, filters, visibility, density, or pagination change. |\n| `manual` | `boolean` | No | When true, skips client-side filtering, sorting, and pagination so the consumer can fulfill \\`state\\` from a server endpoint. |\n| `totalRows` | `number` | No | Total row count (used for pagination when \\`manual\\` is true). |\n| `searchable` | `boolean` | No | Enable debounced global search input in the toolbar. Defaults to true. |\n| `searchPlaceholder` | `string` | No | Search input placeholder. |\n| `searchDebounceMs` | `number` | No | Debounce delay in ms for search input. Defaults to 150. |\n| `selectable` | `boolean` | No | Enable row selection checkboxes (supports Shift+click range selection). |\n| `selectedRowIds` | `string[]` | No | Controlled selected row IDs. |\n| `defaultSelectedRowIds` | `string[]` | No | Default selected row IDs when uncontrolled. |\n| `onSelectedRowIdsChange` | `((ids: string[], selectedRows: Row[]) => void)` | No | Called whenever row selection changes. |\n| `bulkActions` | `DataGridBulkAction<Row>[]` | No | Contextual actions shown when one or more rows are selected. |\n| `showColumnToggle` | `boolean` | No | Enable column visibility toggle menu. Defaults to true. |\n| `showDensityToggle` | `boolean` | No | Enable density selector (\\`compact\\` / \\`default\\` / \\`comfortable\\`). Defaults to true. |\n| `showPagination` | `boolean` | No | Enable pagination footer. Defaults to true. |\n| `loading` | `boolean` | No | Loading state. |\n| `loadingLabel` | `string` | No | Loading label. |\n| `emptyState` | `ReactNode` | No | Custom empty state when zero rows match. |\n| `virtualized` | `boolean` | No | Enable optional client-side row windowing for large datasets. |\n| `estimateRowHeight` | `number` | No | Estimated row height in px when \\`virtualized\\` is enabled. Defaults to 44. |\n| `viewportHeight` | `number` | No | Scroll container height in px when \\`virtualized\\` is enabled. Defaults to 420. |\n| `className` | `string` | No | Optional className on the outer container. |\n| `ariaLabel` | `string` | No | Accessible label for the grid region. |\n\n## Types\n\n- `DataGridBulkAction` — Bulk action rendered in the contextual selection bar when rows are selected.\n- `DataGridColumn` — Column definition for {@link DataGrid}.\n- `DataGridColumnFilter` — Per-column filter definition for {@link DataGrid}.\n- `DataGridDensity` — Display density options for {@link DataGrid}.\n- `DataGridFilterOption` — Filter option used by select-based column filters in {@link DataGrid}.\n- `DataGridPaginationState` — Pagination state for {@link DataGrid}.\n- `DataGridProps`\n- `DataGridState` — Single serializable state contract for {@link DataGrid}, designed for easy persistence as saved views or wiring to TanStack Query, tRPC, or REST APIs.\n"
+}

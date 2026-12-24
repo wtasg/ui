@@ -1,0 +1,92 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "Timeline",
+  "docName": "Timeline",
+  "category": "primitives",
+  "status": "stable",
+  "description": "Vertical activity timeline with semantic list markup, status markers, custom icons, timestamps, descriptions, and trailing actions.",
+  "example": "import { Timeline } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Timeline\n      items={[\n        { title: \"Deployment started\", timestamp: \"10:00\", status: \"info\" },\n        { title: \"Build completed\", timestamp: \"10:02\", status: \"success\" },\n        { title: \"Health check failed\", timestamp: \"10:03\", status: \"error\" },\n      ]}\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/primitives/Timeline",
+  "categoryImportPath": "@wtasnorg/ui/primitives",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-surface"
+  ],
+  "a11y": null,
+  "keywords": [
+    "primitives",
+    "timeline"
+  ],
+  "docsUrl": "docs/Timeline.md",
+  "apiUrl": "api/v1/modules/Timeline.json",
+  "storybookUrl": "storybook/?path=/docs/primitives-timeline--docs",
+  "exports": [
+    {
+      "name": "Timeline",
+      "kind": "component",
+      "description": "Vertical activity timeline for audit logs, deployment history, and notification feeds."
+    }
+  ],
+  "types": [
+    {
+      "name": "TimelineItemData",
+      "description": "A single event in a {@link Timeline}."
+    },
+    {
+      "name": "TimelineItemStatus",
+      "description": "Semantic tone of a timeline event marker."
+    },
+    {
+      "name": "TimelineProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "Timeline",
+      "props": [
+        {
+          "name": "items",
+          "type": "TimelineItemData[]",
+          "required": true,
+          "description": "Ordered timeline events."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the timeline list."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Primitives/Timeline",
+  "storyId": "primitives-timeline--docs",
+  "storyFile": "primitives/Timeline.stories.tsx",
+  "markdown": "# Timeline Component\n\n**Status:** Stable\n\nVertical activity timeline with semantic list markup, status markers, custom icons, timestamps, descriptions, and trailing actions.\n\n## Usage Example\n\n```tsx\nimport { Timeline } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <Timeline\n      items={[\n        { title: \"Deployment started\", timestamp: \"10:00\", status: \"info\" },\n        { title: \"Build completed\", timestamp: \"10:02\", status: \"success\" },\n        { title: \"Health check failed\", timestamp: \"10:03\", status: \"error\" },\n      ]}\n    />\n  );\n}\n```\n\n## Props\n\n### `Timeline`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `items` | `TimelineItemData[]` | Yes | Ordered timeline events. |\n| `ariaLabel` | `string` | No | Accessible label for the timeline list. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `TimelineItemData` — A single event in a {@link Timeline}.\n- `TimelineItemStatus` — Semantic tone of a timeline event marker.\n- `TimelineProps`\n"
+}

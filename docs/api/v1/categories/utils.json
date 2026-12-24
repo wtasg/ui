@@ -1,0 +1,21 @@
+{
+  "apiVersion": "v1",
+  "id": "utils",
+  "label": "Utilities",
+  "description": "Framework-agnostic helpers such as Tailwind-aware class name merging and form validation.",
+  "moduleCount": 1,
+  "modules": [
+    {
+      "key": "cn",
+      "docName": "cn",
+      "category": "utils",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/utils/cn",
+      "clientBoundary": false,
+      "description": "Utility for merging conditional class names with clsx and deduplicating Tailwind utilities with tailwind-merge.",
+      "apiUrl": "api/v1/modules/cn.json",
+      "docsUrl": "docs/cn.md",
+      "storybookUrl": "storybook/?path=/docs/utilities-cn--docs"
+    }
+  ]
+}

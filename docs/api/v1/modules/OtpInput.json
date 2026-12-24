@@ -1,0 +1,129 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "OtpInput",
+  "docName": "OtpInput",
+  "category": "auth",
+  "status": "stable",
+  "description": "Accessible, paste-friendly, keyboard-navigable one-time passcode (OTP) input with `autoComplete=\"one-time-code\"` and Arrow/Backspace navigation.",
+  "example": null,
+  "importPath": "@wtasnorg/ui/auth/OtpInput",
+  "categoryImportPath": "@wtasnorg/ui/auth",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-primary-500",
+    "--color-surface"
+  ],
+  "a11y": null,
+  "keywords": [
+    "auth",
+    "input",
+    "otp"
+  ],
+  "docsUrl": "docs/OtpInput.md",
+  "apiUrl": "api/v1/modules/OtpInput.json",
+  "storybookUrl": "storybook/?path=/docs/auth-overview--docs",
+  "exports": [
+    {
+      "name": "OtpInput",
+      "kind": "component",
+      "description": "Accessible, paste-friendly, keyboard-navigable one-time passcode (OTP) input with `autoComplete=\"one-time-code\"` and Arrow/Backspace navigation."
+    }
+  ],
+  "types": [
+    {
+      "name": "OtpInputProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "OtpInput",
+      "props": [
+        {
+          "name": "length",
+          "type": "number",
+          "required": false,
+          "description": "Number of verification code digits/characters. Defaults to 6."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Controlled value string."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "Initial value when uncontrolled."
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string) => void)",
+          "required": false,
+          "description": "Called whenever the OTP value changes."
+        },
+        {
+          "name": "onComplete",
+          "type": "((value: string) => void)",
+          "required": false,
+          "description": "Called when all `length` slots are filled."
+        },
+        {
+          "name": "type",
+          "type": "\"numeric\" | \"alphanumeric\"",
+          "required": false,
+          "description": "Input mode: `\"numeric\"` restricts to 0-9; `\"alphanumeric\"` allows A-Z/0-9."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables all inputs."
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the group invalid for styling and aria-invalid."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for the OTP input group."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Optional className on the outer group wrapper."
+        }
+      ],
+      "inheritsDomAttributes": false
+    }
+  ],
+  "storyTitle": "Auth/Overview",
+  "storyId": "auth-overview--docs",
+  "storyFile": "auth/Auth.stories.tsx",
+  "markdown": "# OtpInput Component\n\n**Status:** Stable\n\nAccessible, paste-friendly, keyboard-navigable one-time passcode (OTP) input with \\`autoComplete=\"one-time-code\"\\` and Arrow/Backspace navigation.\n\n## Props\n\n### `OtpInput`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `length` | `number` | No | Number of verification code digits/characters. Defaults to 6. |\n| `value` | `string` | No | Controlled value string. |\n| `defaultValue` | `string` | No | Initial value when uncontrolled. |\n| `onChange` | `((value: string) => void)` | No | Called whenever the OTP value changes. |\n| `onComplete` | `((value: string) => void)` | No | Called when all \\`length\\` slots are filled. |\n| `type` | `\"numeric\" \\| \"alphanumeric\"` | No | Input mode: \\`\"numeric\"\\` restricts to 0-9; \\`\"alphanumeric\"\\` allows A-Z/0-9. |\n| `disabled` | `boolean` | No | Disables all inputs. |\n| `invalid` | `boolean` | No | Marks the group invalid for styling and aria-invalid. |\n| `ariaLabel` | `string` | No | Accessible label for the OTP input group. |\n| `className` | `string` | No | Optional className on the outer group wrapper. |\n\n## Types\n\n- `OtpInputProps`\n"
+}

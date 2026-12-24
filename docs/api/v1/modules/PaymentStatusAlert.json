@@ -1,0 +1,115 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "PaymentStatusAlert",
+  "docName": "PaymentStatusAlert",
+  "category": "billing",
+  "status": "stable",
+  "description": "Stripe checkout and payment status alert with semantic tones, icons, optional payment reference, custom actions, and retry handling.",
+  "example": "import { PaymentStatusAlert } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PaymentStatusAlert\n      status=\"succeeded\"\n      paymentId=\"pi_123\"\n      onRetry={() => console.log(\"retry payment\")}\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/billing/PaymentStatusAlert",
+  "categoryImportPath": "@wtasnorg/ui/billing",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [],
+  "a11y": null,
+  "keywords": [
+    "alert",
+    "billing",
+    "payment",
+    "status"
+  ],
+  "docsUrl": "docs/PaymentStatusAlert.md",
+  "apiUrl": "api/v1/modules/PaymentStatusAlert.json",
+  "storybookUrl": "storybook/?path=/docs/billing-paymentstatusalert--docs",
+  "exports": [
+    {
+      "name": "PaymentStatusAlert",
+      "kind": "component",
+      "description": "Status banner for Stripe checkout return pages and payment feedback, with semantic alert tones, icons, optional payment reference, and retry action."
+    }
+  ],
+  "types": [
+    {
+      "name": "PaymentStatus",
+      "description": "Checkout or payment statuses rendered by {@link PaymentStatusAlert}."
+    },
+    {
+      "name": "PaymentStatusAlertProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "PaymentStatusAlert",
+      "props": [
+        {
+          "name": "status",
+          "type": "PaymentStatus",
+          "required": true,
+          "description": "Current Stripe payment or checkout status."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional title override. Pass `null` to hide the title."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional description override. Pass `null` to hide the description."
+        },
+        {
+          "name": "paymentId",
+          "type": "string",
+          "required": false,
+          "description": "Optional Stripe payment intent or checkout session reference."
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional custom action rendered beside the built-in retry button."
+        },
+        {
+          "name": "onRetry",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Shows a retry action when provided."
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "required": false,
+          "description": "Retry button label. Defaults to `\"Try again\"`."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Billing/PaymentStatusAlert",
+  "storyId": "billing-paymentstatusalert--docs",
+  "storyFile": "billing/PaymentStatusAlert.stories.tsx",
+  "markdown": "# PaymentStatusAlert Component\n\n**Status:** Stable\n\nStripe checkout and payment status alert with semantic tones, icons, optional payment reference, custom actions, and retry handling.\n\n## Usage Example\n\n```tsx\nimport { PaymentStatusAlert } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PaymentStatusAlert\n      status=\"succeeded\"\n      paymentId=\"pi_123\"\n      onRetry={() => console.log(\"retry payment\")}\n    />\n  );\n}\n```\n\n## Props\n\n### `PaymentStatusAlert`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `status` | `PaymentStatus` | Yes | Current Stripe payment or checkout status. |\n| `title` | `ReactNode` | No | Optional title override. Pass \\`null\\` to hide the title. |\n| `description` | `ReactNode` | No | Optional description override. Pass \\`null\\` to hide the description. |\n| `paymentId` | `string` | No | Optional Stripe payment intent or checkout session reference. |\n| `action` | `ReactNode` | No | Optional custom action rendered beside the built-in retry button. |\n| `onRetry` | `(() => void)` | No | Shows a retry action when provided. |\n| `retryLabel` | `string` | No | Retry button label. Defaults to \\`\"Try again\"\\`. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `PaymentStatus` — Checkout or payment statuses rendered by {@link PaymentStatusAlert}.\n- `PaymentStatusAlertProps`\n"
+}

@@ -1,0 +1,130 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "PanelDock",
+  "docName": "PanelDock",
+  "category": "components",
+  "status": "stable",
+  "description": "Shared dock provider and floating footer tray that collects restore triggers for minimized or closed panels and groups status buckets of 2+ items into expandable drawers.",
+  "example": "import { Card, CardHeader, CardTitle, PanelDockProvider } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PanelDockProvider>\n      <Card panel={{ title: \"Metrics\", minimizable: true, defaultMinimized: true }}>\n        <CardHeader>\n          <CardTitle>Weekly summary</CardTitle>\n        </CardHeader>\n      </Card>\n      <Card panel={{ title: \"Activity\", minimizable: true, defaultMinimized: true }}>\n        <CardHeader>\n          <CardTitle>Recent activity</CardTitle>\n        </CardHeader>\n      </Card>\n    </PanelDockProvider>\n  );\n}",
+  "importPath": "@wtasnorg/ui/components/PanelDock",
+  "categoryImportPath": "@wtasnorg/ui/components",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [
+    "PanelDockTray"
+  ],
+  "tokens": [
+    "--shadow-medium"
+  ],
+  "a11y": null,
+  "keywords": [
+    "components",
+    "dock",
+    "panel"
+  ],
+  "docsUrl": "docs/PanelDock.md",
+  "apiUrl": "api/v1/modules/PanelDock.json",
+  "storybookUrl": "storybook/?path=/docs/components-paneldock--docs",
+  "exports": [
+    {
+      "name": "PanelDockProvider",
+      "kind": "component",
+      "description": "Provides a shared dock registry for PanelFrame instances so minimized and closed panels appear as restore triggers in a floating footer menu."
+    },
+    {
+      "name": "PanelDockTray",
+      "kind": "component",
+      "description": "Floating footer menu that displays restore triggers for any minimized or closed panels registered with the enclosing PanelDockProvider. When a status group reaches `groupThreshold` items (default: 2), its triggers collapse into a drawer inside the dock. Renders nothing when no panels are minimized or closed."
+    },
+    {
+      "name": "usePanelDock",
+      "kind": "hook",
+      "description": "Returns the nearest PanelDock context, or null when used standalone."
+    }
+  ],
+  "types": [
+    {
+      "name": "DockedPanelEntry",
+      "description": null
+    },
+    {
+      "name": "PanelDockContextValue",
+      "description": null
+    },
+    {
+      "name": "PanelDockProviderProps",
+      "description": null
+    },
+    {
+      "name": "PanelDockTrayProps",
+      "description": null
+    }
+  ],
+  "props": [
+    {
+      "name": "PanelDockProvider",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "showTray",
+          "type": "boolean",
+          "required": false,
+          "description": "Automatically render the floating footer tray (default: true)."
+        },
+        {
+          "name": "trayProps",
+          "type": "PanelDockTrayProps",
+          "required": false,
+          "description": "Props forwarded to the automatically rendered PanelDockTray."
+        }
+      ],
+      "inheritsDomAttributes": false
+    },
+    {
+      "name": "PanelDockTray",
+      "props": [
+        {
+          "name": "zIndex",
+          "type": "number",
+          "required": false,
+          "description": "z-index layer for the floating footer dock (default: 60)."
+        },
+        {
+          "name": "groupThreshold",
+          "type": "number",
+          "required": false,
+          "description": "Minimum items per status group before collapsing into a drawer (default: 2)."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Components/PanelDock",
+  "storyId": "components-paneldock--docs",
+  "storyFile": "components/PanelDock.stories.tsx",
+  "markdown": "# PanelDock Component\n\n**Status:** Stable\n\nShared dock provider and floating footer tray that collects restore triggers for minimized or closed panels and groups status buckets of 2+ items into expandable drawers.\n\n## Usage Example\n\n```tsx\nimport { Card, CardHeader, CardTitle, PanelDockProvider } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PanelDockProvider>\n      <Card panel={{ title: \"Metrics\", minimizable: true, defaultMinimized: true }}>\n        <CardHeader>\n          <CardTitle>Weekly summary</CardTitle>\n        </CardHeader>\n      </Card>\n      <Card panel={{ title: \"Activity\", minimizable: true, defaultMinimized: true }}>\n        <CardHeader>\n          <CardTitle>Recent activity</CardTitle>\n        </CardHeader>\n      </Card>\n    </PanelDockProvider>\n  );\n}\n```\n\n## Props\n\n### `PanelDockProvider`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `children` | `ReactNode` | Yes | — |\n| `showTray` | `boolean` | No | Automatically render the floating footer tray (default: true). |\n| `trayProps` | `PanelDockTrayProps` | No | Props forwarded to the automatically rendered PanelDockTray. |\n\n### `PanelDockTray`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `zIndex` | `number` | No | z-index layer for the floating footer dock (default: 60). |\n| `groupThreshold` | `number` | No | Minimum items per status group before collapsing into a drawer (default: 2). |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Subcomponents & Utilities\n\n### `PanelDockTray`\n\n_Component_\n\nFloating footer menu that displays restore triggers for any minimized or closed panels registered with the enclosing PanelDockProvider. When a status group reaches \\`groupThreshold\\` items (default: 2), its triggers collapse into a drawer inside the dock. Renders nothing when no panels are minimized or closed.\n\n\n### `usePanelDock`\n\n_Hook_\n\nReturns the nearest PanelDock context, or null when used standalone.\n\n\n## Types\n\n- `DockedPanelEntry`\n- `PanelDockContextValue`\n- `PanelDockProviderProps`\n- `PanelDockTrayProps`\n"
+}

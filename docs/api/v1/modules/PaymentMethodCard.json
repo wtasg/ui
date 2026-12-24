@@ -1,0 +1,112 @@
+{
+  "apiVersion": "v1",
+  "packageName": "@wtasnorg/ui",
+  "packageVersion": "0.8.1",
+  "key": "PaymentMethodCard",
+  "docName": "PaymentMethodCard",
+  "category": "billing",
+  "status": "stable",
+  "description": "Stripe payment method card with brand recognition, default state, expiry and billing metadata, and set-default, edit, and remove actions.",
+  "example": "import { PaymentMethodCard } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PaymentMethodCard\n      paymentMethod={{\n        id: \"pm_123\",\n        brand: \"visa\",\n        last4: \"4242\",\n        expMonth: 12,\n        expYear: 2028,\n        cardholderName: \"Ada Lovelace\",\n        isDefault: true,\n      }}\n      onRemove={() => console.log(\"remove card\")}\n    />\n  );\n}",
+  "importPath": "@wtasnorg/ui/billing/PaymentMethodCard",
+  "categoryImportPath": "@wtasnorg/ui/billing",
+  "clientBoundary": true,
+  "peerDependencies": [
+    {
+      "name": "react",
+      "optional": false
+    },
+    {
+      "name": "react-dom",
+      "optional": false
+    },
+    {
+      "name": "tailwindcss",
+      "optional": false
+    },
+    {
+      "name": "lucide-react",
+      "optional": false
+    }
+  ],
+  "subcomponents": [],
+  "tokens": [
+    "--color-border",
+    "--color-foreground",
+    "--color-muted-foreground",
+    "--color-surface-muted"
+  ],
+  "a11y": null,
+  "keywords": [
+    "billing",
+    "card",
+    "method",
+    "payment"
+  ],
+  "docsUrl": "docs/PaymentMethodCard.md",
+  "apiUrl": "api/v1/modules/PaymentMethodCard.json",
+  "storybookUrl": "storybook/?path=/docs/billing-paymentmethodcard--docs",
+  "exports": [
+    {
+      "name": "PaymentMethodCard",
+      "kind": "component",
+      "description": "Payment method card for Stripe cards with brand recognition, default state, expiry metadata, and set-default, edit, and remove actions."
+    }
+  ],
+  "types": [
+    {
+      "name": "PaymentMethodBrand",
+      "description": "Card brands supported by Stripe payment method UI."
+    },
+    {
+      "name": "PaymentMethodCardProps",
+      "description": null
+    },
+    {
+      "name": "PaymentMethodSummary",
+      "description": "Payment method details rendered inside {@link PaymentMethodCard}."
+    }
+  ],
+  "props": [
+    {
+      "name": "PaymentMethodCard",
+      "props": [
+        {
+          "name": "paymentMethod",
+          "type": "PaymentMethodSummary",
+          "required": true,
+          "description": "Payment method to display."
+        },
+        {
+          "name": "onSetDefault",
+          "type": "((paymentMethod: PaymentMethodSummary) => void)",
+          "required": false,
+          "description": "Shows a set-as-default action when the method is not already default."
+        },
+        {
+          "name": "onEdit",
+          "type": "((paymentMethod: PaymentMethodSummary) => void)",
+          "required": false,
+          "description": "Shows an edit action when provided."
+        },
+        {
+          "name": "onRemove",
+          "type": "((paymentMethod: PaymentMethodSummary) => void)",
+          "required": false,
+          "description": "Shows a remove action when provided."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional custom actions rendered after the built-in actions."
+        }
+      ],
+      "inheritsDomAttributes": true
+    }
+  ],
+  "storyTitle": "Billing/PaymentMethodCard",
+  "storyId": "billing-paymentmethodcard--docs",
+  "storyFile": "billing/PaymentMethodCard.stories.tsx",
+  "markdown": "# PaymentMethodCard Component\n\n**Status:** Stable\n\nStripe payment method card with brand recognition, default state, expiry and billing metadata, and set-default, edit, and remove actions.\n\n## Usage Example\n\n```tsx\nimport { PaymentMethodCard } from \"@wtasnorg/ui\";\n\nfunction Example() {\n  return (\n    <PaymentMethodCard\n      paymentMethod={{\n        id: \"pm_123\",\n        brand: \"visa\",\n        last4: \"4242\",\n        expMonth: 12,\n        expYear: 2028,\n        cardholderName: \"Ada Lovelace\",\n        isDefault: true,\n      }}\n      onRemove={() => console.log(\"remove card\")}\n    />\n  );\n}\n```\n\n## Props\n\n### `PaymentMethodCard`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `paymentMethod` | `PaymentMethodSummary` | Yes | Payment method to display. |\n| `onSetDefault` | `((paymentMethod: PaymentMethodSummary) => void)` | No | Shows a set-as-default action when the method is not already default. |\n| `onEdit` | `((paymentMethod: PaymentMethodSummary) => void)` | No | Shows an edit action when provided. |\n| `onRemove` | `((paymentMethod: PaymentMethodSummary) => void)` | No | Shows a remove action when provided. |\n| `actions` | `ReactNode` | No | Optional custom actions rendered after the built-in actions. |\n\n_Also accepts standard HTML/React DOM attributes for the underlying element._\n\n## Types\n\n- `PaymentMethodBrand` — Card brands supported by Stripe payment method UI.\n- `PaymentMethodCardProps`\n- `PaymentMethodSummary` — Payment method details rendered inside {@link PaymentMethodCard}.\n"
+}
