@@ -9,23 +9,31 @@ const DEFAULT_GLOBALS_CSS_PATH = path.resolve(
 );
 
 function extractBlock(css, selector) {
-    const start = css.indexOf(`${selector} {`);
-    if (start === -1) {
-        return "";
+    let searchFrom = 0;
+    while (searchFrom < css.length) {
+        const start = css.indexOf(selector, searchFrom);
+        if (start === -1) {
+            return "";
+        }
+        let cursor = start + selector.length;
+        while (cursor < css.length && /\s/.test(css[cursor])) {
+            cursor += 1;
+        }
+        if (css[cursor] === "{") {
+            const bodyStart = cursor + 1;
+            const bodyEnd = css.indexOf("}", bodyStart);
+            return bodyEnd === -1 ? "" : css.slice(bodyStart, bodyEnd);
+        }
+        searchFrom = start + selector.length;
     }
-    const bodyStart = start + selector.length + 2;
-    const bodyEnd = css.indexOf("}", bodyStart);
-    if (bodyEnd === -1) {
-        return "";
-    }
-    return css.slice(bodyStart, bodyEnd);
+    return "";
 }
 
 function parseCustomProperties(block) {
     const entries = [];
     for (const line of block.split(/\r?\n/)) {
         const trimmed = line.trim();
-        const match = /^(--[a-z0-9-]+)\s*:\s*([^;]+);/.exec(trimmed);
+        const match = /^(--[a-z0-9-]+)\s*:\s*([^;]+);?$/.exec(trimmed);
         if (match) {
             entries.push([match[1], match[2].trim()]);
         }

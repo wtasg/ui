@@ -150,13 +150,38 @@ function collectUsedTokens(sourceText, themeTokens) {
     return extractUsedTokens(sourceText, themeTokens);
 }
 
-function detectPeerUsage(sourceText) {
-    return {
-        usesLucide: /from\s+["']lucide-react["']/.test(sourceText),
-        usesZod:
-            /from\s+["']zod["']/.test(sourceText) ||
-            /import\s*\(\s*["']zod["']\s*\)/.test(sourceText),
+function detectPeerUsage(sourceFile) {
+    let usesLucide = false;
+    let usesZod = false;
+
+    const markSpecifier = (specifier) => {
+        if (specifier === "lucide-react") {
+            usesLucide = true;
+        } else if (specifier === "zod") {
+            usesZod = true;
+        }
     };
+
+    const visit = (node) => {
+        if (
+            (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+            node.moduleSpecifier &&
+            ts.isStringLiteral(node.moduleSpecifier)
+        ) {
+            markSpecifier(node.moduleSpecifier.text);
+        } else if (
+            ts.isCallExpression(node) &&
+            node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+            node.arguments.length > 0 &&
+            ts.isStringLiteral(node.arguments[0])
+        ) {
+            markSpecifier(node.arguments[0].text);
+        }
+        ts.forEachChild(node, visit);
+    };
+
+    visit(sourceFile);
+    return { usesLucide, usesZod };
 }
 
 function loadPackageInfo() {
@@ -254,7 +279,7 @@ export function loadPublicModules() {
             true,
             record.file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
         );
-        const peerUsage = detectPeerUsage(sourceText);
+        const peerUsage = detectPeerUsage(sourceFile);
         record.descriptions = collectDeclarations(sourceFile);
         record.runtimeExports = record.exports.filter((entry) => !entry.typeOnly);
         record.typeExports = record.exports.filter((entry) => entry.typeOnly);

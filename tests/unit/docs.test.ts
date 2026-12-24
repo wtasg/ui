@@ -184,6 +184,14 @@ describe("enriched catalog metadata and schema", () => {
             "highContrast",
             "darkHighContrast",
         ]);
+        for (const mode of Object.values(catalog.tokens.modes) as Record<string, string>[]) {
+            expect(Object.keys(mode).length).toBeGreaterThan(0);
+        }
+        expect(Object.keys(catalog.tokens.semanticColors).length).toBeGreaterThan(0);
+        expect(Object.keys(catalog.tokens.palette.primary).length).toBeGreaterThan(0);
+        expect(Object.keys(catalog.tokens.palette.accent).length).toBeGreaterThan(0);
+        expect(Object.keys(catalog.tokens.shadows).length).toBeGreaterThan(0);
+        expect(Object.keys(catalog.tokens.animations).length).toBeGreaterThan(0);
 
         const button = catalog.modules.find((mod: { docName: string }) => mod.docName === "Button");
         expect(button).toMatchObject({
@@ -230,6 +238,14 @@ describe("enriched catalog metadata and schema", () => {
             importPath: "@wtasnorg/ui/primitives",
             code: 'import { NonExistentWidget } from "@wtasnorg/ui/primitives";',
         });
+        mutated.recipes.push({
+            id: "wrong-path-import",
+            title: "Wrong path",
+            description: "Valid symbol imported from wrong category barrel",
+            modules: ["Button"],
+            importPath: "@wtasnorg/ui/billing",
+            code: 'import { Button } from "@wtasnorg/ui/billing";',
+        });
 
         const errors = validateCatalog(mutated);
         expect(errors.some((msg: string) => msg.includes("unsafe docsUrl"))).toBe(true);
@@ -237,5 +253,10 @@ describe("enriched catalog metadata and schema", () => {
         expect(errors.some((msg: string) => msg.includes("DoesNotExist"))).toBe(true);
         expect(errors.some((msg: string) => msg.includes("empty code"))).toBe(true);
         expect(errors.some((msg: string) => msg.includes("NonExistentWidget"))).toBe(true);
+        expect(
+            errors.some(
+                (msg: string) => msg.includes("Button") && msg.includes("@wtasnorg/ui/billing"),
+            ),
+        ).toBe(true);
     });
 });

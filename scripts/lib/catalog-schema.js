@@ -293,10 +293,22 @@ export function validateCatalog(catalog) {
         }
     }
 
-    const runtimeExports = new Set();
+    const exportsByPath = new Map();
+    const addExport = (importPath, name) => {
+        if (!exportsByPath.has(importPath)) {
+            exportsByPath.set(importPath, new Set());
+        }
+        exportsByPath.get(importPath).add(name);
+    };
     for (const mod of catalog.modules ?? []) {
         for (const entry of mod.exports ?? []) {
-            runtimeExports.add(entry.name);
+            addExport("@wtasnorg/ui", entry.name);
+            if (mod.categoryImportPath) {
+                addExport(mod.categoryImportPath, entry.name);
+            }
+            if (mod.importPath) {
+                addExport(mod.importPath, entry.name);
+            }
         }
     }
 
@@ -308,17 +320,23 @@ export function validateCatalog(catalog) {
             errors.push(`recipe "${recipe.id}" has empty code`);
         } else {
             const importMatches = recipe.code.matchAll(
-                /import\s*\{([^}]+)\}\s*from\s*["']@wtasnorg\/ui[^"']*["']/g,
+                /import\s*\{([^}]+)\}\s*from\s*["'](@wtasnorg\/ui[^"']*)["']/g,
             );
             for (const match of importMatches) {
+                const specifier = match[2];
+                const allowedExports = exportsByPath.get(specifier);
+                if (!allowedExports) {
+                    errors.push(`recipe "${recipe.id}" imports from unknown path "${specifier}"`);
+                    continue;
+                }
                 for (const rawName of match[1].split(",")) {
                     const symbol = rawName
                         .replace(/\btype\s+/, "")
                         .split(/\s+as\s+/)[0]
                         .trim();
-                    if (symbol && !runtimeExports.has(symbol)) {
+                    if (symbol && !allowedExports.has(symbol)) {
                         errors.push(
-                            `recipe "${recipe.id}" imports unknown symbol "${symbol}" from @wtasnorg/ui`,
+                            `recipe "${recipe.id}" imports unknown symbol "${symbol}" from "${specifier}"`,
                         );
                     }
                 }
