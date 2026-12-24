@@ -8,6 +8,46 @@ the versioning policy and release checklist.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-24
+
+### Added
+
+- **Enriched `catalog.json` metadata & JSON Schema** (#85, #92): added `schemaVersion: "1.1.0"`,
+  `docs/catalog.schema.json` (JSON Schema Draft 2020-12), dependency-free `validateCatalog()`,
+  per-module `importPath`, `clientBoundary`, optional `zod` peer flags, Tailwind v4 `tokens`
+  extracted from `globals.css`, 5 curated SaaS `recipes`, and verified `a11y` metadata for 21 core
+  components.
+- **Agent-friendly artifacts** (#84, #96): deterministic `docs/llms.txt` (~6.8k tokens),
+  `docs/llms-full.txt` (~55.7k tokens), root `AGENTS.md`, consumer rules template under
+  `examples/agent-rules/`, and GitHub Pages publishing via `scripts/copy-agent-docs.js`.
+- **Versioned static Docs API & OpenAPI 3.1** (#87, #97): generated 138 static JSON files under
+  `docs/api/v1/` (`index.json`, `categories/{id}.json`, `modules/{docName}.json`, `tokens.json`,
+  `recipes.json`, `search-index.json` with `propNames`, typed `openapi.json`), plus the zero-dep
+  CORS-enabled local server (`npm run api:serve`).
+- **Repo-local `stdio` MCP server** (#86, #98): zero-dependency JSON-RPC 2.0 MCP server at
+  `src/packages/mcp/server.js` (`npm run mcp`, **3.3 ms** import startup) with 7 read-only tools,
+  4 resource types, strict `-32602` validation, and single-source Theme Studio presets
+  (`src/packages/ui/src/theming/presets.json`).
+- **Repo-local DX CLI** (#90, #99): `scripts/dx-cli.js` (`npm run dx`) with `doctor`, `list`,
+  `search`, `snippet` (including subcomponents and recipes), `codemod button-props --dry-run`
+  (with recursive directory expansion), and global `--json` mode.
+
+### Changed
+
+- **Showcase bundle size** (#94, #95): externalized `docs/catalog.json` to `io/catalog.json` via
+  Vite plugin and lazy-loaded it only on catalog routes — entry chunk dropped from **563.62 kB**
+  (`124.03 kB` gzip) to **252.02 kB** (`76.16 kB` gzip) with zero chunk warnings.
+
+### Fixed
+
+- **WCAG AA contrast on `Badge`** (#93, #95): updated `success` to `bg-green-700 text-white`
+  (4.95:1) and `warning` to `bg-amber-700 text-white` (5.05:1), resolving `DataGrid` and
+  `InvoiceList` axe violations.
+- **WCAG 2.5.3 accessible names on `WorkspaceSwitcher` & `NotificationCenter`** (#93, #95): moved
+  trigger labels into `<span className="sr-only">` with `aria-hidden="true"` on decorative
+  avatar/badge elements and updated `app-shell.spec.ts` / `auth.spec.ts` so all **83/83**
+  Playwright E2E tests pass.
+
 ## [0.8.1] - 2026-12-24
 
 ### Added
