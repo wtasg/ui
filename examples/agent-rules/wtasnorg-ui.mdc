@@ -1,0 +1,23 @@
+---
+description: Accurate import, styling, client-boundary, and accessibility rules when using @wtasnorg/ui.
+globs: ["**/*.ts", "**/*.tsx", "**/*.css"]
+alwaysApply: false
+---
+
+# Using `@wtasnorg/ui`
+
+- Install peer dependencies: `react`, `react-dom`, `tailwindcss` (v4), `lucide-react`. `zod` is **optional**.
+- Import styles once in your app entry CSS/TS: `import "@wtasnorg/ui/styles.css";`.
+- Prefer subpath imports over the root barrel for smaller bundles:
+  - `@wtasnorg/ui/primitives/Button`
+  - `@wtasnorg/ui/primitives/DataGrid`
+  - `@wtasnorg/ui/layouts` (`AppShell`, `Sidebar`, `WorkspaceSwitcher`, `NotificationCenter`)
+  - `@wtasnorg/ui/auth` (`SignInForm`, `OAuthButtons`, `OtpInput`, `ApiKeysPanel`, `TeamMembersTable`)
+  - `@wtasnorg/ui/billing` (`PricingPlans`, `SubscriptionStatusCard`, `UsageMeter`, `InvoiceList`)
+- In Next.js App Router, interactive `@wtasnorg/ui` modules include `"use client"`; keep pages/layouts as Server Components where possible.
+- Do not invent props or exports. Consult:
+  - Compact index: `https://wtasg.github.io/ui/llms.txt`
+  - Full single-file reference: `https://wtasg.github.io/ui/llms-full.txt`
+  - Structured catalog: `https://wtasg.github.io/ui/catalog.json`
+  - Component docs: `https://wtasg.github.io/ui/docs/{ComponentName}.md`
+- For schema validation, use the async helpers (`forms/form.integrations`, `auth/auth.validation`) which load `zod` dynamically when installed.

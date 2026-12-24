@@ -14,6 +14,7 @@ import {
 import { loadComponentProps } from "./lib/props.js";
 import { buildCatalog } from "./lib/catalog.js";
 import { buildCatalogSchema } from "./lib/catalog-schema.js";
+import { estimateTokens, renderLlmsFullTxt, renderLlmsTxt } from "./lib/llms.js";
 import { escapeMarkdownText, escapeTableCell, formatCodeSpan } from "./lib/markdown.js";
 
 export const DOCS_DIR = path.join(ROOT_DIR, "docs");
@@ -165,10 +166,14 @@ export function generateDocs({
     }
     const catalogContents = `${JSON.stringify(catalog, null, 2)}\n`;
     const schemaContents = `${JSON.stringify(buildCatalogSchema(), null, 2)}\n`;
+    const llmsContents = renderLlmsTxt(catalog);
+    const llmsFullContents = renderLlmsFullTxt(catalog, generated);
     const expectedFiles = new Map([
         ...generated.entries(),
         ["catalog.json", catalogContents],
         ["catalog.schema.json", schemaContents],
+        ["llms.txt", llmsContents],
+        ["llms-full.txt", llmsFullContents],
     ]);
     const outputPathFor = (fileName) => {
         if (fileName === "catalog.json") {
@@ -233,6 +238,8 @@ export function generateDocs({
         generated: generated.size,
         removed,
         differences: [],
+        llmsTokens: estimateTokens(llmsContents),
+        llmsFullTokens: estimateTokens(llmsFullContents),
     };
 }
 
@@ -261,7 +268,7 @@ function main() {
             ? ` Removed ${result.removed} stale doc${result.removed === 1 ? "" : "s"}.`
             : "";
     console.log(
-        `Generated ${result.generated} component docs and docs/catalog.json from TypeScript source.${removedSuffix}`,
+        `Generated ${result.generated} component docs, docs/catalog.json, docs/llms.txt (~${result.llmsTokens} tokens), and docs/llms-full.txt (~${result.llmsFullTokens} tokens) from TypeScript source.${removedSuffix}`,
     );
 }
 
