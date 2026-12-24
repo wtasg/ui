@@ -18,55 +18,65 @@ const SaasPrimitivesDemoPage = React.lazy(() => import("./SaasPrimitivesDemoPage
 const ThemeStudioPage = React.lazy(() => import("./ThemeStudioPage"));
 const WorkspaceDemoPage = React.lazy(() => import("./WorkspaceDemoPage"));
 
-const DEMO_DX_META: Record<string, { importStatement: string; docName: string; storyId?: string }> =
-    {
-        saas: {
-            importStatement:
-                'import { DataTable, Pagination, EmptyState, Stepper, MultiSelect, FileUpload } from "@wtasnorg/ui";',
-            docName: "Table",
-            storyId: "primitives-table--docs",
-        },
-        billing: {
-            importStatement:
-                'import { PricingPlans, SubscriptionStatusCard, UsageMeter, InvoiceList } from "@wtasnorg/ui/billing";',
-            docName: "PricingPlans",
-            storyId: "billing-pricingplans--docs",
-        },
-        workspace: {
-            importStatement: 'import { PanelWorkspace, SplitPane } from "@wtasnorg/ui/layouts";',
-            docName: "PanelWorkspace",
-            storyId: "layouts-panelworkspace--docs",
-        },
-        "app-shell": {
-            importStatement:
-                'import { AppShell, Sidebar, StickyHeader, WorkspaceSwitcher, NotificationCenter } from "@wtasnorg/ui/layouts";',
-            docName: "AppShell",
-            storyId: "layouts-appshell--docs",
-        },
-        auth: {
-            importStatement:
-                'import { SignInForm, OtpInput, OAuthButtons, ApiKeysPanel, TeamMembersTable } from "@wtasnorg/ui/auth";',
-            docName: "AuthForms",
-            storyId: "auth-overview--docs",
-        },
-        "theme-studio": {
-            importStatement: 'import { ThemeProvider, useTheme } from "@wtasnorg/ui/theming";',
-            docName: "ThemeProvider",
-            storyId: "theming-themeprovider--docs",
-        },
-        features: {
-            importStatement:
-                'import { OfferingComparison, PanelFrame, PanelDock } from "@wtasnorg/ui";',
-            docName: "OfferingComparison",
-            storyId: "features-offering-comparison--docs",
-        },
-        panels: {
-            importStatement:
-                'import { PanelFrame, PanelDockProvider, PanelDockTray } from "@wtasnorg/ui";',
-            docName: "PanelFrame",
-            storyId: "components-panelframe--docs",
-        },
-    };
+export const DEMO_DX_META: Record<
+    string,
+    { importStatement: string; exampleCode: string; docName: string; storyId?: string }
+> = {
+    saas: {
+        importStatement:
+            'import { DataTable, Pagination, EmptyState, Stepper, MultiSelect, FileUpload } from "@wtasnorg/ui";',
+        exampleCode: `<DataTable columns={columns} data={rows} />`,
+        docName: "Table",
+        storyId: "primitives-table--docs",
+    },
+    billing: {
+        importStatement:
+            'import { PricingPlans, SubscriptionStatusCard, UsageMeter, InvoiceList } from "@wtasnorg/ui/billing";',
+        exampleCode: `<PricingPlans plans={plans} onPlanSelect={(plan) => console.log(plan.id)} />`,
+        docName: "PricingPlans",
+        storyId: "billing-pricingplans--docs",
+    },
+    workspace: {
+        importStatement: 'import { PanelWorkspace, SplitPane } from "@wtasnorg/ui/components";',
+        exampleCode: `<PanelWorkspace storageKey="demo-workspace" left={left} main={main} />`,
+        docName: "PanelWorkspace",
+        storyId: "components-panelworkspace--docs",
+    },
+    "app-shell": {
+        importStatement:
+            'import { AppShell, Sidebar, StickyHeader, WorkspaceSwitcher, NotificationCenter } from "@wtasnorg/ui/layouts";',
+        exampleCode: `<AppShell sidebar={<Sidebar items={navItems} />} header={<StickyHeader />}>{children}</AppShell>`,
+        docName: "AppShell",
+        storyId: "layouts-appshell--docs",
+    },
+    auth: {
+        importStatement:
+            'import { SignInForm, OtpInput, OAuthButtons, ApiKeysPanel, TeamMembersTable } from "@wtasnorg/ui/auth";',
+        exampleCode: `<SignInForm onSubmit={(values) => signIn(values)} />`,
+        docName: "AuthForms",
+        storyId: "auth-overview--docs",
+    },
+    "theme-studio": {
+        importStatement: 'import { ThemeProvider, useTheme } from "@wtasnorg/ui/theming";',
+        exampleCode: `<ThemeProvider defaultTheme="system">{children}</ThemeProvider>`,
+        docName: "ThemeProvider",
+        storyId: "theming-themeprovider--docs",
+    },
+    features: {
+        importStatement:
+            'import { OfferingComparison, PanelFrame, PanelDockProvider, PanelDockTray } from "@wtasnorg/ui";',
+        exampleCode: `<OfferingComparison height="normal">{cards}</OfferingComparison>`,
+        docName: "OfferingComparison",
+        storyId: "features-offering-comparison--docs",
+    },
+    panels: {
+        importStatement:
+            'import { PanelFrame, PanelDockProvider, PanelDockTray } from "@wtasnorg/ui";',
+        exampleCode: `<PanelDockProvider><PanelFrame title="Inspector">{content}</PanelFrame><PanelDockTray /></PanelDockProvider>`,
+        docName: "PanelFrame",
+        storyId: "components-panelframe--docs",
+    },
+};
 
 export default function App() {
     const [route, navigate] = useHashRoute();
@@ -173,7 +183,6 @@ export default function App() {
                         <button
                             type="button"
                             onClick={() => setPaletteOpen(true)}
-                            aria-label="Open command palette search"
                             className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-neutral-300 bg-neutral-50 px-3 py-1.5 text-xs font-medium text-neutral-700 transition hover:border-primary-300 hover:bg-white hover:text-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300"
                         >
                             <span>Quick jump</span>
@@ -208,6 +217,7 @@ export default function App() {
                 {demoDx ? (
                     <DemoDxToolbar
                         importStatement={demoDx.importStatement}
+                        exampleCode={demoDx.exampleCode}
                         docName={demoDx.docName}
                         storyId={demoDx.storyId}
                     />

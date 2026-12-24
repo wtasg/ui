@@ -8,10 +8,12 @@ import tailwindcss from "@tailwindcss/vite";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const catalogSourcePath = path.resolve(__dirname, "../../../docs/catalog.json");
 const searchIndexSourcePath = path.resolve(__dirname, "../../../docs/api/v1/search-index.json");
+const apiModulesDir = path.resolve(__dirname, "../../../docs/api/v1/modules");
 
 /**
  * Serve and emit `docs/catalog.json` and `docs/api/v1/search-index.json` as static assets
  * instead of inlining large JSON payloads into the showcase JS entry bundle (#94, #88).
+ * In dev mode, also serve `docs/api/v1/modules/*.json` so toolbar `.json` links work locally.
  */
 function catalogAssetPlugin(): Plugin {
     return {
@@ -31,6 +33,22 @@ function catalogAssetPlugin(): Plugin {
                     res.setHeader("Content-Type", "application/json; charset=utf-8");
                     fs.createReadStream(searchIndexSourcePath).pipe(res);
                     return;
+                }
+                const modulePrefix = urlPath.startsWith("/ui/api/v1/modules/")
+                    ? "/ui/api/v1/modules/"
+                    : urlPath.startsWith("/api/v1/modules/")
+                      ? "/api/v1/modules/"
+                      : null;
+                if (modulePrefix) {
+                    const fileName = path.basename(urlPath.slice(modulePrefix.length));
+                    if (/^[A-Za-z0-9._-]+\.json$/.test(fileName)) {
+                        const modulePath = path.join(apiModulesDir, fileName);
+                        if (fs.existsSync(modulePath)) {
+                            res.setHeader("Content-Type", "application/json; charset=utf-8");
+                            fs.createReadStream(modulePath).pipe(res);
+                            return;
+                        }
+                    }
                 }
                 next();
             });

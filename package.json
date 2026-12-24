@@ -297,7 +297,7 @@
         "format:check": "prettier --check .",
         "validate:package": "npm run build:lib && npm run validate:package:built",
         "validate:package:built": "publint && attw --pack . --exclude-entrypoints styles.css --profile node16 && node scripts/validate-package.js",
-        "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run test:coverage && npm run check:stories && npm run build && npm run build-storybook && npm run validate:package",
+        "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run test:coverage && npm run check:stories && npm run check:docs && npm run check:jsdoc && npm run build && npm run check:bundle-size && npm run build-storybook && npm run validate:package",
         "test": "vitest run",
         "test:unit": "vitest run --config vitest.config.ts",
         "test:unit:watch": "vitest --config vitest.config.ts",

@@ -36,7 +36,12 @@ export function useCatalog(enabled: boolean): { catalog: Catalog | null; error: 
     const [error, setError] = React.useState<string | null>(null);
 
     React.useEffect(() => {
-        if (!enabled || cachedCatalog) {
+        if (!enabled) {
+            return;
+        }
+        if (cachedCatalog) {
+            setCatalog(cachedCatalog);
+            setError(null);
             return;
         }
         let cancelled = false;
@@ -92,7 +97,12 @@ export function useSearchIndex(enabled: boolean): {
     const [error, setError] = React.useState<string | null>(null);
 
     React.useEffect(() => {
-        if (!enabled || cachedSearchIndex) {
+        if (!enabled) {
+            return;
+        }
+        if (cachedSearchIndex) {
+            setIndex(cachedSearchIndex);
+            setError(null);
             return;
         }
         let cancelled = false;

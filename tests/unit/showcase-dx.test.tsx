@@ -1,10 +1,17 @@
 import * as React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
-import { DemoDxToolbar } from "../../src/apps/showcase/src/components/ShowcaseUI";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import catalogData from "../../docs/catalog.json";
+import { DEMO_DX_META } from "../../src/apps/showcase/src/App";
+import { CodeBlock, DemoDxToolbar } from "../../src/apps/showcase/src/components/ShowcaseUI";
 import { GlobalCommandPalette } from "../../src/apps/showcase/src/components/GlobalCommandPalette";
 
-describe("showcase DemoDxToolbar", () => {
+afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+});
+
+describe("showcase DemoDxToolbar & CodeBlock", () => {
     it("renders copy-import, copy-TSX, and quick-links to Storybook, .md, and .json", async () => {
         const writeText = vi.fn().mockResolvedValue(undefined);
         Object.assign(navigator, {
@@ -44,10 +51,81 @@ describe("showcase DemoDxToolbar", () => {
             "Button.json",
         );
     });
+
+    it("preserves contextual accessible name on CodeBlock copy button", async () => {
+        const writeText = vi.fn().mockResolvedValue(undefined);
+        Object.assign(navigator, {
+            clipboard: { writeText },
+        });
+
+        render(<CodeBlock code="npm install @wtasnorg/ui" label="Install" />);
+
+        const copyButton = screen.getByRole("button", { name: "Copy Install" });
+        expect(copyButton.textContent).toBe("Copy");
+
+        fireEvent.click(copyButton);
+        await waitFor(() => expect(writeText).toHaveBeenCalledWith("npm install @wtasnorg/ui"));
+        expect(screen.getByRole("button", { name: "Install copied" }).textContent).toBe("Copied");
+    });
 });
 
-describe("showcase GlobalCommandPalette", () => {
-    it("loads search-index entries and navigates when an item is selected", async () => {
+describe("DEMO_DX_META integrity", () => {
+    it("references real catalog modules, story IDs, and exported symbols", () => {
+        const byDocName = new Map(catalogData.modules.map((mod) => [mod.docName, mod]));
+        const exportCategoryByName = new Map<string, Set<string>>();
+        for (const mod of catalogData.modules) {
+            for (const entry of mod.exports) {
+                const cats = exportCategoryByName.get(entry.name) ?? new Set<string>();
+                cats.add(mod.category);
+                exportCategoryByName.set(entry.name, cats);
+            }
+        }
+
+        for (const [routeKey, meta] of Object.entries(DEMO_DX_META)) {
+            const mod = byDocName.get(meta.docName);
+            expect(mod, `${routeKey}: missing docName ${meta.docName}`).toBeTruthy();
+            if (meta.storyId) {
+                expect(mod?.storyId, `${routeKey}: storyId mismatch`).toBe(meta.storyId);
+            }
+            expect(
+                meta.exampleCode.trim().length,
+                `${routeKey}: empty exampleCode`,
+            ).toBeGreaterThan(0);
+
+            const openBrace = meta.importStatement.indexOf("{");
+            const closeBrace = meta.importStatement.indexOf("}");
+            const fromQuote = meta.importStatement.indexOf('"@wtasnorg/ui');
+            expect(openBrace, `${routeKey}: missing '{'`).toBeGreaterThan(-1);
+            expect(closeBrace, `${routeKey}: missing '}'`).toBeGreaterThan(openBrace);
+            expect(fromQuote, `${routeKey}: missing @wtasnorg/ui specifier`).toBeGreaterThan(
+                closeBrace,
+            );
+            const names = meta.importStatement
+                .slice(openBrace + 1, closeBrace)
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean);
+            const endQuote = meta.importStatement.indexOf('"', fromQuote + 1);
+            const specifier = meta.importStatement.slice(fromQuote + 1, endQuote);
+            const subpath =
+                specifier === "@wtasnorg/ui" ? null : specifier.slice("@wtasnorg/ui/".length);
+
+            for (const symbol of names) {
+                const cats = exportCategoryByName.get(symbol);
+                expect(cats, `${routeKey}: unknown export ${symbol}`).toBeTruthy();
+                if (subpath) {
+                    expect(
+                        cats!.has(subpath),
+                        `${routeKey}: ${symbol} is not exported from @wtasnorg/ui/${subpath}`,
+                    ).toBe(true);
+                }
+            }
+        }
+    });
+});
+
+describe("showcase GlobalCommandPalette & cache hook", () => {
+    it("loads search-index entries, lists Theme Studio presets, and navigates", async () => {
         const onNavigate = vi.fn();
         const onOpenChange = vi.fn();
         const mockFetch = vi.fn().mockResolvedValue({
@@ -85,12 +163,54 @@ describe("showcase GlobalCommandPalette", () => {
 
         const buttonItem = await screen.findByText("Button");
         expect(buttonItem).toBeTruthy();
-        expect(screen.getByText("Theme Studio — Light & Dark preview")).toBeTruthy();
+        expect(screen.getByText("Theme Studio — Ocean preset")).toBeTruthy();
+        expect(screen.getByText("Theme Studio — Emerald preset")).toBeTruthy();
         expect(screen.getByText("Open Storybook workbench")).toBeTruthy();
 
         fireEvent.click(buttonItem);
         expect(onNavigate).toHaveBeenCalledWith("#/component/Button");
+    });
 
-        vi.unstubAllGlobals();
+    it("syncs cached search index when re-enabled after closing mid-flight", async () => {
+        vi.resetModules();
+        const { useSearchIndex: freshUseSearchIndex } =
+            await import("../../src/apps/showcase/src/catalog");
+        let resolveFetch!: (value: unknown) => void;
+        vi.stubGlobal(
+            "fetch",
+            vi.fn(
+                () =>
+                    new Promise((resolve) => {
+                        resolveFetch = resolve;
+                    }),
+            ),
+        );
+
+        function Harness({ enabled }: { enabled: boolean }) {
+            const { index } = freshUseSearchIndex(enabled);
+            return <div data-testid="state">{index ? `loaded:${index.count}` : "loading"}</div>;
+        }
+
+        const { rerender } = render(<Harness enabled={true} />);
+        expect(screen.getByTestId("state").textContent).toBe("loading");
+
+        // Close before fetch resolves
+        rerender(<Harness enabled={false} />);
+
+        resolveFetch({
+            ok: true,
+            json: async () => ({
+                apiVersion: "1",
+                packageVersion: "0.9.0",
+                count: 42,
+                entries: [],
+            }),
+        });
+        await Promise.resolve();
+        await Promise.resolve();
+
+        // Reopen: must sync from cache instead of staying stuck on "loading"
+        rerender(<Harness enabled={true} />);
+        await waitFor(() => expect(screen.getByTestId("state").textContent).toBe("loaded:42"));
     });
 });

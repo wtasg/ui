@@ -1,5 +1,6 @@
 import * as React from "react";
 import { CommandPalette, type CommandPaletteItem } from "@wtasnorg/ui";
+import themePresets from "../../../../packages/ui/src/theming/presets.json";
 import { getStorybookUrl, useSearchIndex } from "../catalog";
 
 const DEMO_ITEMS: Array<{
@@ -74,13 +75,13 @@ const THEME_STUDIO_ITEMS: Array<{
         href: "#/theme-studio",
         keywords: ["theme", "studio", "tokens", "contrast", "dark", "preset"],
     },
-    {
-        id: "theme-preset-light",
-        label: "Theme Studio — Light & Dark preview",
-        description: "Inspect light/dark/high-contrast semantic token pairs",
+    ...themePresets.map((preset) => ({
+        id: `theme-preset-${preset.name.toLowerCase()}`,
+        label: `Theme Studio — ${preset.name} preset`,
+        description: `Preview the ${preset.name} palette (${preset.primary} / ${preset.accent})`,
         href: "#/theme-studio",
-        keywords: ["light", "dark", "high-contrast", "palette", "preset"],
-    },
+        keywords: ["theme", "preset", preset.name.toLowerCase(), "palette", "studio"],
+    })),
 ];
 
 export function GlobalCommandPalette({
@@ -92,7 +93,7 @@ export function GlobalCommandPalette({
     onOpenChange: (open: boolean) => void;
     onNavigate: (hash: string) => void;
 }) {
-    const { index } = useSearchIndex(open);
+    const { index, error } = useSearchIndex(open);
 
     const items = React.useMemo<CommandPaletteItem[]>(() => {
         const result: CommandPaletteItem[] = [];
@@ -175,7 +176,11 @@ export function GlobalCommandPalette({
             placeholder="Search components, props, demos, or categories..."
             items={items}
             emptyMessage={
-                index ? "No matching components or demos found." : "Loading search index..."
+                error
+                    ? `Unable to load search index: ${error}`
+                    : index
+                      ? "No matching components or demos found."
+                      : "Loading search index..."
             }
         />
     );

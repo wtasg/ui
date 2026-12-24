@@ -30,10 +30,14 @@ export function KindBadge({ kind }: { kind: string }) {
 export function CopyButton({
     text,
     label,
+    ariaLabel,
+    copiedAriaLabel,
     variant = "dark",
 }: {
     text: string;
     label: string;
+    ariaLabel?: string;
+    copiedAriaLabel?: string;
     variant?: "dark" | "light";
 }) {
     const [copied, setCopied] = React.useState(false);
@@ -53,14 +57,17 @@ export function CopyButton({
             ? "rounded-md border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-800 transition hover:border-primary-300 hover:text-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
             : "rounded-md border border-neutral-700 bg-neutral-800 px-3 py-1.5 text-xs font-medium text-neutral-100 transition hover:bg-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400";
 
-    const ariaLabel = copied
-        ? `${label} copied`
-        : label.startsWith("Copy ")
-          ? label
-          : `Copy ${label}`;
+    const computedAriaLabel = copied
+        ? (copiedAriaLabel ?? `${label} copied`)
+        : (ariaLabel ?? (label.startsWith("Copy ") ? label : `Copy ${label}`));
 
     return (
-        <button type="button" onClick={handleCopy} className={styles} aria-label={ariaLabel}>
+        <button
+            type="button"
+            onClick={handleCopy}
+            className={styles}
+            aria-label={computedAriaLabel}
+        >
             {copied ? "Copied" : label}
         </button>
     );
@@ -73,7 +80,12 @@ export function CodeBlock({ code, label }: { code: string; label: string }) {
                 <span className="text-xs font-medium uppercase tracking-wider text-neutral-400">
                     {label}
                 </span>
-                <CopyButton text={code} label="Copy" />
+                <CopyButton
+                    text={code}
+                    label="Copy"
+                    ariaLabel={`Copy ${label}`}
+                    copiedAriaLabel={`${label} copied`}
+                />
             </div>
             <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-neutral-100">
                 <code>{code}</code>
