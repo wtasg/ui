@@ -325,6 +325,18 @@ export function validateCatalog(catalog) {
         }
     }
 
+    const ALLOWED_PRESET_KEYS = new Set([
+        "name",
+        "primary",
+        "primaryHover",
+        "accent",
+        "background",
+        "foreground",
+        "surface",
+        "border",
+        "radiusPx",
+        "fontScale",
+    ]);
     const presetNames = new Set();
     for (const preset of catalog.tokens?.presets ?? []) {
         if (
@@ -336,10 +348,16 @@ export function validateCatalog(catalog) {
             errors.push("tokens.presets entry must have a non-empty string name");
             continue;
         }
-        if (presetNames.has(preset.name)) {
+        for (const key of Object.keys(preset)) {
+            if (!ALLOWED_PRESET_KEYS.has(key)) {
+                errors.push(`preset "${preset.name}": unexpected property "${key}"`);
+            }
+        }
+        const normalizedName = preset.name.toLowerCase();
+        if (presetNames.has(normalizedName)) {
             errors.push(`duplicate theme preset name: ${preset.name}`);
         }
-        presetNames.add(preset.name);
+        presetNames.add(normalizedName);
         for (const colorKey of [
             "primary",
             "primaryHover",

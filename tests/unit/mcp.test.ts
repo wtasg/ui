@@ -59,6 +59,19 @@ describe("MCP server protocol handler", () => {
         expect(handleMessage({ jsonrpc: "2.0", id: 7, method: "ping" }).result).toEqual({});
         expect(handleMessage({ jsonrpc: "2.0", method: "notifications/initialized" })).toBeNull();
 
+        expect(
+            handleMessage({ jsonrpc: "2.0", id: 10, method: "tools/list", params: "bad" }).error
+                .code,
+        ).toBe(-32602);
+        expect(
+            handleMessage({
+                jsonrpc: "2.0",
+                id: 11,
+                method: "resources/list",
+                params: { cursor: 9 },
+            }).error.code,
+        ).toBe(-32602);
+
         const list = handleMessage({ jsonrpc: "2.0", id: 8, method: "tools/list" });
         const names = list.result.tools.map((tool: { name: string }) => tool.name);
         expect(names).toEqual([
@@ -261,6 +274,11 @@ describe("MCP server protocol handler", () => {
                         '// import { CommentFake } from "@wtasnorg/ui/billing";',
                         'import/*c*/{ Ghost } from "@wtasnorg/ui/billing";',
                         'import "@wtasnorg/ui/styles.css";',
+                        'import "@wtasnorg/ui/package.json";',
+                        'const re = /"http:\\/\\/x"/;',
+                        "const msg = `hello ${name}`;",
+                        'import * as B from "@wtasnorg/ui/billing";',
+                        'export const billingBtn = <B.Button variant="primary" />;',
                         'import "@wtasnorg/ui/does-not-exist";',
                         'import * as X from "@wtasnorg/ui/nope";',
                         'import * as UI from "@wtasnorg/ui/primitives/Button";',
@@ -288,6 +306,8 @@ describe("MCP server protocol handler", () => {
         expect(messages).toContain("NotARealType");
         expect(messages).toContain("zod");
         expect(messages).not.toContain('"@wtasnorg/ui/styles.css"');
+        expect(messages).not.toContain('"@wtasnorg/ui/package.json"');
+        expect(messages).not.toContain("<B.Button>");
         expect(messages).toContain('Deprecated prop "variant" on <B>');
         expect(messages).toContain('Deprecated prop "radius" on <ButtonLink>');
         expect(messages).toContain('Deprecated prop "variant" on <UI.Button>');

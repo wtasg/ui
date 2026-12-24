@@ -234,37 +234,140 @@ function validateToolArgs(schema, rawArgs) {
     return { ok: true, args: rawArgs };
 }
 
-/**
- * Single-pass linear tokenizer that replaces comments (keeping whitespace for
- * block comments so `import/*c*\/{` remains `import {`), and masks string and
- * template-literal bodies so regexes/scanners never confuse strings with code.
- */
-function scanImportsAndJsx(source, exportsByPath) {
-    const issues = [];
+const REGEX_PRECEDING_PUNCT = new Set([
+    "(",
+    "[",
+    "{",
+    ",",
+    ";",
+    ":",
+    "=",
+    "!",
+    "?",
+    "&",
+    "|",
+    "^",
+    "~",
+    "+",
+    "-",
+    "*",
+    "%",
+]);
+const REGEX_PRECEDING_KEYWORDS = new Set([
+    "return",
+    "throw",
+    "case",
+    "typeof",
+    "void",
+    "delete",
+    "in",
+    "of",
+    "yield",
+    "await",
+]);
+
+function isRegexStart(prevToken) {
+    if (!prevToken) {
+        return true;
+    }
+    if (prevToken.type === "punct") {
+        return REGEX_PRECEDING_PUNCT.has(prevToken.value);
+    }
+    if (prevToken.type === "ident") {
+        return REGEX_PRECEDING_KEYWORDS.has(prevToken.value);
+    }
+    return false;
+}
+
+function tokenizeCode(source) {
     const tokens = [];
     const n = source.length;
     let i = 0;
+
+    const scanTemplateLiteral = () => {
+        // Assumes opening backtick at `i`; consume it.
+        i += 1;
+        let value = "";
+        while (i < n) {
+            const c = source[i];
+            if (c === "\\") {
+                value += source[i + 1] ?? "";
+                i += 2;
+                continue;
+            }
+            if (c === "`") {
+                i += 1;
+                tokens.push({ type: "template", value });
+                return;
+            }
+            if (c === "$" && source[i + 1] === "{") {
+                i += 2;
+                let depth = 1;
+                while (i < n && depth > 0) {
+                    const inner = source[i];
+                    if (inner === "'" || inner === '"') {
+                        const q = inner;
+                        i += 1;
+                        while (i < n && source[i] !== q) {
+                            i += source[i] === "\\" ? 2 : 1;
+                        }
+                        i += 1;
+                        continue;
+                    }
+                    if (inner === "`") {
+                        scanTemplateLiteral();
+                        continue;
+                    }
+                    if (inner === "{") depth += 1;
+                    else if (inner === "}") depth -= 1;
+                    i += 1;
+                }
+                continue;
+            }
+            value += c;
+            i += 1;
+        }
+        tokens.push({ type: "template", value });
+    };
 
     while (i < n) {
         const ch = source[i];
         const next = source[i + 1];
 
         if (ch === "/" && next === "/") {
-            while (i < n && source[i] !== "\n") {
-                i += 1;
-            }
+            while (i < n && source[i] !== "\n") i += 1;
             continue;
         }
         if (ch === "/" && next === "*") {
             i += 2;
-            while (i < n && !(source[i] === "*" && source[i + 1] === "/")) {
-                i += 1;
-            }
+            while (i < n && !(source[i] === "*" && source[i + 1] === "/")) i += 1;
             i += 2;
-            tokens.push({ type: "ws", value: " " });
             continue;
         }
-        if (ch === "'" || ch === '"' || ch === "`") {
+        if (ch === "/" && isRegexStart(tokens[tokens.length - 1])) {
+            i += 1;
+            let inCharClass = false;
+            while (i < n) {
+                const rc = source[i];
+                if (rc === "\\") {
+                    i += 2;
+                    continue;
+                }
+                if (rc === "[") inCharClass = true;
+                else if (rc === "]") inCharClass = false;
+                else if (rc === "/" && !inCharClass) {
+                    i += 1;
+                    while (i < n && /[a-z]/i.test(source[i])) i += 1;
+                    break;
+                } else if (rc === "\n") {
+                    break;
+                }
+                i += 1;
+            }
+            tokens.push({ type: "regex", value: "" });
+            continue;
+        }
+        if (ch === "'" || ch === '"') {
             const quote = ch;
             let value = "";
             i += 1;
@@ -278,7 +381,11 @@ function scanImportsAndJsx(source, exportsByPath) {
                 i += 1;
             }
             i += 1;
-            tokens.push({ type: quote === "`" ? "template" : "string", value });
+            tokens.push({ type: "string", value });
+            continue;
+        }
+        if (ch === "`") {
+            scanTemplateLiteral();
             continue;
         }
         if (/[A-Za-z_$]/.test(ch)) {
@@ -299,9 +406,20 @@ function scanImportsAndJsx(source, exportsByPath) {
         i += 1;
     }
 
-    const codeTokens = tokens.filter((t) => t.type !== "ws");
+    return tokens;
+}
+
+/**
+ * Single-pass linear tokenizer that replaces comments (keeping whitespace for
+ * block comments so `import/*c*\/{` remains `import {`), and masks string and
+ * template-literal bodies so regexes/scanners never confuse strings with code.
+ */
+function scanImportsAndJsx(source, exportsByPath) {
+    const issues = [];
+    const codeTokens = tokenizeCode(source);
+    const n = source.length;
     const buttonAliases = new Set(BUTTON_FAMILY_COMPONENTS);
-    const namespaceAliases = new Set();
+    const namespaceAliases = new Map();
 
     const checkSpecifier = (
         specifier,
@@ -329,7 +447,7 @@ function scanImportsAndJsx(source, exportsByPath) {
             return;
         }
         if (namespaceAlias) {
-            namespaceAliases.add(namespaceAlias);
+            namespaceAliases.set(namespaceAlias, allowed);
         }
         if (isDefault) {
             issues.push({
@@ -502,7 +620,10 @@ function scanImportsAndJsx(source, exportsByPath) {
                     if (dot === -1) return false;
                     const ns = tagName.slice(0, dot);
                     const member = tagName.slice(dot + 1);
-                    return namespaceAliases.has(ns) && BUTTON_FAMILY_COMPONENTS.has(member);
+                    return (
+                        Boolean(namespaceAliases.get(ns)?.has(member)) &&
+                        BUTTON_FAMILY_COMPONENTS.has(member)
+                    );
                 })();
             if (!isTrackedButton) {
                 continue;
@@ -627,8 +748,20 @@ function isValidRequestId(id) {
 
 function buildExportsByPath(catalog) {
     const map = new Map();
-    // Side-effect stylesheet export declared in package.json.
-    map.set("@wtasnorg/ui/styles.css", new Set());
+    // Derive non-module exports directly from package.json (e.g. styles.css, package.json).
+    const pkgPath = path.join(ROOT_DIR, "package.json");
+    if (fs.existsSync(pkgPath)) {
+        const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8"));
+        for (const exportKey of Object.keys(pkg.exports ?? {})) {
+            if (exportKey === "." || exportKey.includes("*")) {
+                continue;
+            }
+            const specifier = `${catalog.packageName}${exportKey.slice(1)}`;
+            if (!map.has(specifier)) {
+                map.set(specifier, new Set());
+            }
+        }
+    }
     const add = (specifier, exportName) => {
         if (!map.has(specifier)) {
             map.set(specifier, new Set());
@@ -982,6 +1115,17 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR, changelogPath = n
             }
 
             if (method === "tools/list") {
+                if (
+                    params !== undefined &&
+                    (!isPlainObject(params) ||
+                        (params.cursor !== undefined && typeof params.cursor !== "string"))
+                ) {
+                    return jsonRpcError(
+                        id,
+                        -32602,
+                        "Invalid params: expected optional { cursor?: string }.",
+                    );
+                }
                 return { jsonrpc: "2.0", id, result: { tools: TOOL_DEFINITIONS } };
             }
 
@@ -990,6 +1134,17 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR, changelogPath = n
             }
 
             if (method === "resources/list") {
+                if (
+                    params !== undefined &&
+                    (!isPlainObject(params) ||
+                        (params.cursor !== undefined && typeof params.cursor !== "string"))
+                ) {
+                    return jsonRpcError(
+                        id,
+                        -32602,
+                        "Invalid params: expected optional { cursor?: string }.",
+                    );
+                }
                 const state = loadState();
                 const resources = [
                     {

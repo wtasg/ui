@@ -277,6 +277,7 @@ function buildOpenApiSpec(catalog) {
                         palette: { type: "object" },
                         shadows: { type: "object" },
                         animations: { type: "object" },
+                        presets: { type: "array", items: { type: "object" } },
                     },
                 },
                 RecipesResponse: {

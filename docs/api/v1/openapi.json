@@ -480,6 +480,12 @@
           },
           "animations": {
             "type": "object"
+          },
+          "presets": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
           }
         }
       },
