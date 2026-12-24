@@ -747,7 +747,9 @@ npm run dx -- codemod button-props ./src --dry-run [--json]
 
 ## Contributing and releases
 
-All checks and releases run locally; no GitHub Actions workflows are used. See
+> **No GitHub Actions:** Never add or run GitHub Actions / workflows in this repository. All checks, docs drift verification, bundle-size checks, and releases run locally (`npm run check`, `npm run check:docs`, `npm run check:jsdoc`, `npm run check:bundle-size`).
+
+See
 [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the development workflow and quality gates,
 [`RELEASING.md`](./RELEASING.md) for the versioning policy and publishing checklist,
 [`CHANGELOG.md`](./CHANGELOG.md) for release history, and [`SECURITY.md`](./SECURITY.md) for the
