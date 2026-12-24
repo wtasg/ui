@@ -107,7 +107,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Additional CSS classes applied to the panel root container."
         }
       ],
       "inheritsDomAttributes": false
@@ -116,5 +116,5 @@
   "storyTitle": "Auth/Overview",
   "storyId": "auth-overview--docs",
   "storyFile": "auth/Auth.stories.tsx",
-  "markdown": "# ApiKeysPanel Component\n\n**Status:** Stable\n\nComposable API keys management panel combining \\`CopyField\\`, \\`DataTable\\`, \\`ConfirmDialog\\`, and \\`CodeBlock\\`.\n\n## Props\n\n### `ApiKeysPanel`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `keys` | `ApiKeyItem[]` | Yes | Existing API keys to display. |\n| `newlyCreatedSecret` | `string \\| null` | No | Newly created full secret value shown once with a masked CopyField. |\n| `exampleCode` | `string` | No | Optional usage snippet rendered below the table. |\n| `onCreateKey` | `(() => void \\| Promise<void>)` | No | Callback invoked when the user requests creating a new key. |\n| `onRotateKey` | `((keyId: string) => void \\| Promise<void>)` | No | Callback invoked when the user rotates a key. |\n| `onRevokeKey` | `((keyId: string) => void \\| Promise<void>)` | No | Callback invoked when the user confirms revoking a key. |\n| `className` | `string` | No | — |\n\n## Types\n\n- `ApiKeyItem`\n- `ApiKeysPanelProps`\n"
+  "markdown": "# ApiKeysPanel Component\n\n**Status:** Stable\n\nComposable API keys management panel combining \\`CopyField\\`, \\`DataTable\\`, \\`ConfirmDialog\\`, and \\`CodeBlock\\`.\n\n## Props\n\n### `ApiKeysPanel`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `keys` | `ApiKeyItem[]` | Yes | Existing API keys to display. |\n| `newlyCreatedSecret` | `string \\| null` | No | Newly created full secret value shown once with a masked CopyField. |\n| `exampleCode` | `string` | No | Optional usage snippet rendered below the table. |\n| `onCreateKey` | `(() => void \\| Promise<void>)` | No | Callback invoked when the user requests creating a new key. |\n| `onRotateKey` | `((keyId: string) => void \\| Promise<void>)` | No | Callback invoked when the user rotates a key. |\n| `onRevokeKey` | `((keyId: string) => void \\| Promise<void>)` | No | Callback invoked when the user confirms revoking a key. |\n| `className` | `string` | No | Additional CSS classes applied to the panel root container. |\n\n## Types\n\n- `ApiKeyItem`\n- `ApiKeysPanelProps`\n"
 }

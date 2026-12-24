@@ -7,10 +7,11 @@ import tailwindcss from "@tailwindcss/vite";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const catalogSourcePath = path.resolve(__dirname, "../../../docs/catalog.json");
+const searchIndexSourcePath = path.resolve(__dirname, "../../../docs/api/v1/search-index.json");
 
 /**
- * Serve and emit `docs/catalog.json` as a static asset instead of inlining
- * the ~540 KB JSON payload into the showcase JS entry bundle (#94).
+ * Serve and emit `docs/catalog.json` and `docs/api/v1/search-index.json` as static assets
+ * instead of inlining large JSON payloads into the showcase JS entry bundle (#94, #88).
  */
 function catalogAssetPlugin(): Plugin {
     return {
@@ -23,6 +24,14 @@ function catalogAssetPlugin(): Plugin {
                     fs.createReadStream(catalogSourcePath).pipe(res);
                     return;
                 }
+                if (
+                    urlPath === "/ui/api/v1/search-index.json" ||
+                    urlPath === "/api/v1/search-index.json"
+                ) {
+                    res.setHeader("Content-Type", "application/json; charset=utf-8");
+                    fs.createReadStream(searchIndexSourcePath).pipe(res);
+                    return;
+                }
                 next();
             });
         },
@@ -31,6 +40,11 @@ function catalogAssetPlugin(): Plugin {
                 type: "asset",
                 fileName: "catalog.json",
                 source: fs.readFileSync(catalogSourcePath, "utf-8"),
+            });
+            this.emitFile({
+                type: "asset",
+                fileName: "api/v1/search-index.json",
+                source: fs.readFileSync(searchIndexSourcePath, "utf-8"),
             });
         },
     };

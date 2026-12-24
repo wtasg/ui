@@ -542,24 +542,24 @@ function Example() {
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
-| `children` | `ReactNode` | No | — |
-| `shape` | `"link" \| "rectangle" \| "square" \| "round" \| "circle" \| "squircle"` | No | — |
-| `priority` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning"` | No | — |
-| `size` | `"default" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "icon"` | No | — |
-| `disabled` | `boolean` | No | — |
-| `loading` | `boolean` | No | — |
-| `fullWidth` | `boolean` | No | — |
-| `href` | `string` | No | — |
-| `target` | `HTMLAttributeAnchorTarget` | No | — |
-| `rel` | `string` | No | — |
-| `onClick` | `MouseEventHandler<ButtonElement>` | No | — |
-| `className` | `string` | No | — |
-| `leftIcon` | `ReactNode` | No | — |
-| `rightIcon` | `ReactNode` | No | — |
-| `ariaLabel` | `string` | No | — |
-| `variant` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning" \| "default" \| "destructive" \| "outline" \| "minimal" \| "gradient" \| "elevated" \| "glass"` | No | — |
-| `radius` | `"default" \| "px4" \| "percent4" \| "full"` | No | — |
-| `asChild` | `boolean` | No | — |
+| `children` | `ReactNode` | No | Visible label or content rendered inside the button. |
+| `shape` | `"link" \| "rectangle" \| "square" \| "round" \| "circle" \| "squircle"` | No | Geometric shape of the button (\`rectangle\`, \`square\`, \`round\`, \`circle\`, \`squircle\`, \`link\`). |
+| `priority` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning"` | No | Semantic emphasis level (\`primary\`, \`secondary\`, \`tertiary\`, \`ghost\`, \`danger\`, \`success\`, \`warning\`, \`link\`). |
+| `size` | `"default" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "icon"` | No | Visual size scale (\`xs\`, \`sm\`, \`md\`, \`lg\`, \`xl\`, plus legacy \`default\` and \`icon\`). |
+| `disabled` | `boolean` | No | Disables interaction and sets \`disabled\` (or \`aria-disabled\` on links). |
+| `loading` | `boolean` | No | Shows a loading spinner, marks \`aria-busy\`, and disables interaction. |
+| `fullWidth` | `boolean` | No | Expands the button to fill the full width of its container. |
+| `href` | `string` | No | Renders the button as an anchor (\`&lt;a&gt;\`) element with sanitized URL validation. |
+| `target` | `HTMLAttributeAnchorTarget` | No | Target browsing context when rendered as a link (\`href\` set). |
+| `rel` | `string` | No | Link relationship tokens; hardened automatically with \`noopener noreferrer\` for \`\_blank\`. |
+| `onClick` | `MouseEventHandler<ButtonElement>` | No | Click handler invoked when the button or link is enabled. |
+| `className` | `string` | No | Additional Tailwind or custom CSS classes merged into the button. |
+| `leftIcon` | `ReactNode` | No | Optional icon or element rendered before the label. |
+| `rightIcon` | `ReactNode` | No | Optional icon or element rendered after the label. |
+| `ariaLabel` | `string` | No | Accessible label override, useful for icon-only buttons. |
+| `variant` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning" \| "default" \| "destructive" \| "outline" \| "minimal" \| "gradient" \| "elevated" \| "glass"` | No | Legacy visual style alias mapped to \`priority\`. |
+| `radius` | `"default" \| "px4" \| "percent4" \| "full"` | No | Legacy border radius alias mapped to \`shape\`. |
+| `asChild` | `boolean` | No | Merges button styles and behavior directly onto its single React element child via Radix Slot. |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 
@@ -567,7 +567,7 @@ _Also accepts standard HTML/React DOM attributes for the underlying element._
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
-| `children` | `ReactNode` | Yes | — |
+| `children` | `ReactNode` | Yes | Grouped \`Button\` elements rendered side-by-side with attached borders. |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 
@@ -575,24 +575,24 @@ _Also accepts standard HTML/React DOM attributes for the underlying element._
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
-| `href` | `string` | Yes | — |
-| `children` | `ReactNode` | No | — |
-| `shape` | `"link" \| "rectangle" \| "square" \| "round" \| "circle" \| "squircle"` | No | — |
-| `priority` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning"` | No | — |
-| `size` | `"default" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "icon"` | No | — |
-| `disabled` | `boolean` | No | — |
-| `loading` | `boolean` | No | — |
-| `fullWidth` | `boolean` | No | — |
-| `target` | `HTMLAttributeAnchorTarget` | No | — |
-| `rel` | `string` | No | — |
-| `onClick` | `MouseEventHandler<ButtonElement>` | No | — |
-| `className` | `string` | No | — |
-| `leftIcon` | `ReactNode` | No | — |
-| `rightIcon` | `ReactNode` | No | — |
-| `ariaLabel` | `string` | No | — |
-| `variant` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning" \| "default" \| "destructive" \| "outline" \| "minimal" \| "gradient" \| "elevated" \| "glass"` | No | — |
-| `radius` | `"default" \| "px4" \| "percent4" \| "full"` | No | — |
-| `asChild` | `boolean` | No | — |
+| `href` | `string` | Yes | Destination URL for the styled link button (validated before rendering). |
+| `children` | `ReactNode` | No | Visible label or content rendered inside the button. |
+| `shape` | `"link" \| "rectangle" \| "square" \| "round" \| "circle" \| "squircle"` | No | Geometric shape of the button (\`rectangle\`, \`square\`, \`round\`, \`circle\`, \`squircle\`, \`link\`). |
+| `priority` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning"` | No | Semantic emphasis level (\`primary\`, \`secondary\`, \`tertiary\`, \`ghost\`, \`danger\`, \`success\`, \`warning\`, \`link\`). |
+| `size` | `"default" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "icon"` | No | Visual size scale (\`xs\`, \`sm\`, \`md\`, \`lg\`, \`xl\`, plus legacy \`default\` and \`icon\`). |
+| `disabled` | `boolean` | No | Disables interaction and sets \`disabled\` (or \`aria-disabled\` on links). |
+| `loading` | `boolean` | No | Shows a loading spinner, marks \`aria-busy\`, and disables interaction. |
+| `fullWidth` | `boolean` | No | Expands the button to fill the full width of its container. |
+| `target` | `HTMLAttributeAnchorTarget` | No | Target browsing context when rendered as a link (\`href\` set). |
+| `rel` | `string` | No | Link relationship tokens; hardened automatically with \`noopener noreferrer\` for \`\_blank\`. |
+| `onClick` | `MouseEventHandler<ButtonElement>` | No | Click handler invoked when the button or link is enabled. |
+| `className` | `string` | No | Additional Tailwind or custom CSS classes merged into the button. |
+| `leftIcon` | `ReactNode` | No | Optional icon or element rendered before the label. |
+| `rightIcon` | `ReactNode` | No | Optional icon or element rendered after the label. |
+| `ariaLabel` | `string` | No | Accessible label override, useful for icon-only buttons. |
+| `variant` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning" \| "default" \| "destructive" \| "outline" \| "minimal" \| "gradient" \| "elevated" \| "glass"` | No | Legacy visual style alias mapped to \`priority\`. |
+| `radius` | `"default" \| "px4" \| "percent4" \| "full"` | No | Legacy border radius alias mapped to \`shape\`. |
+| `asChild` | `boolean` | No | Merges button styles and behavior directly onto its single React element child via Radix Slot. |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 
@@ -600,25 +600,25 @@ _Also accepts standard HTML/React DOM attributes for the underlying element._
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
-| `icon` | `ReactNode` | No | — |
-| `children` | `ReactNode` | No | — |
-| `shape` | `"link" \| "rectangle" \| "square" \| "round" \| "circle" \| "squircle"` | No | — |
-| `priority` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning"` | No | — |
-| `size` | `"default" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "icon"` | No | — |
-| `disabled` | `boolean` | No | — |
-| `loading` | `boolean` | No | — |
-| `fullWidth` | `boolean` | No | — |
-| `href` | `string` | No | — |
-| `target` | `HTMLAttributeAnchorTarget` | No | — |
-| `rel` | `string` | No | — |
-| `onClick` | `MouseEventHandler<ButtonElement>` | No | — |
-| `className` | `string` | No | — |
-| `leftIcon` | `ReactNode` | No | — |
-| `rightIcon` | `ReactNode` | No | — |
-| `ariaLabel` | `string` | No | — |
-| `variant` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning" \| "default" \| "destructive" \| "outline" \| "minimal" \| "gradient" \| "elevated" \| "glass"` | No | — |
-| `radius` | `"default" \| "px4" \| "percent4" \| "full"` | No | — |
-| `asChild` | `boolean` | No | — |
+| `icon` | `ReactNode` | No | Icon element rendered inside the square/circle icon button. |
+| `children` | `ReactNode` | No | Alternative accessible content when not passing \`icon\`. |
+| `shape` | `"link" \| "rectangle" \| "square" \| "round" \| "circle" \| "squircle"` | No | Geometric shape of the button (\`rectangle\`, \`square\`, \`round\`, \`circle\`, \`squircle\`, \`link\`). |
+| `priority` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning"` | No | Semantic emphasis level (\`primary\`, \`secondary\`, \`tertiary\`, \`ghost\`, \`danger\`, \`success\`, \`warning\`, \`link\`). |
+| `size` | `"default" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "icon"` | No | Visual size scale (\`xs\`, \`sm\`, \`md\`, \`lg\`, \`xl\`, plus legacy \`default\` and \`icon\`). |
+| `disabled` | `boolean` | No | Disables interaction and sets \`disabled\` (or \`aria-disabled\` on links). |
+| `loading` | `boolean` | No | Shows a loading spinner, marks \`aria-busy\`, and disables interaction. |
+| `fullWidth` | `boolean` | No | Expands the button to fill the full width of its container. |
+| `href` | `string` | No | Renders the button as an anchor (\`&lt;a&gt;\`) element with sanitized URL validation. |
+| `target` | `HTMLAttributeAnchorTarget` | No | Target browsing context when rendered as a link (\`href\` set). |
+| `rel` | `string` | No | Link relationship tokens; hardened automatically with \`noopener noreferrer\` for \`\_blank\`. |
+| `onClick` | `MouseEventHandler<ButtonElement>` | No | Click handler invoked when the button or link is enabled. |
+| `className` | `string` | No | Additional Tailwind or custom CSS classes merged into the button. |
+| `leftIcon` | `ReactNode` | No | Optional icon or element rendered before the label. |
+| `rightIcon` | `ReactNode` | No | Optional icon or element rendered after the label. |
+| `ariaLabel` | `string` | No | Accessible label override, useful for icon-only buttons. |
+| `variant` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning" \| "default" \| "destructive" \| "outline" \| "minimal" \| "gradient" \| "elevated" \| "glass"` | No | Legacy visual style alias mapped to \`priority\`. |
+| `radius` | `"default" \| "px4" \| "percent4" \| "full"` | No | Legacy border radius alias mapped to \`shape\`. |
+| `asChild` | `boolean` | No | Merges button styles and behavior directly onto its single React element child via Radix Slot. |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 
@@ -5689,7 +5689,7 @@ Composable API keys management panel combining \`CopyField\`, \`DataTable\`, \`C
 | `onCreateKey` | `(() => void \| Promise<void>)` | No | Callback invoked when the user requests creating a new key. |
 | `onRotateKey` | `((keyId: string) => void \| Promise<void>)` | No | Callback invoked when the user rotates a key. |
 | `onRevokeKey` | `((keyId: string) => void \| Promise<void>)` | No | Callback invoked when the user confirms revoking a key. |
-| `className` | `string` | No | — |
+| `className` | `string` | No | Additional CSS classes applied to the panel root container. |
 
 ## Types
 
@@ -5740,50 +5740,50 @@ Accessible sign-in form with \`autocomplete="email"\` and \`"current-password"\`
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
-| `onSubmit` | `(values: SignInFormValues) => void \| Promise<void>` | Yes | — |
+| `onSubmit` | `(values: SignInFormValues) => void \| Promise<void>` | Yes | Async or sync handler invoked with validated email and password values. |
 | `providersSlot` | `ReactNode` | No | Optional slot for OAuthButtons / PasskeyButton above or below the form. |
 | `footer` | `ReactNode` | No | Optional footer slot (e.g., "Forgot password?" or "Create account" links). |
-| `submitLabel` | `string` | No | — |
-| `className` | `string` | No | — |
+| `submitLabel` | `string` | No | Label text displayed on the submit button. |
+| `className` | `string` | No | Additional CSS classes applied to the form element. |
 
 ### `SignUpForm`
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
-| `onSubmit` | `(values: SignUpFormValues) => void \| Promise<void>` | Yes | — |
-| `minPasswordLength` | `number` | No | — |
-| `providersSlot` | `ReactNode` | No | — |
-| `footer` | `ReactNode` | No | — |
-| `submitLabel` | `string` | No | — |
-| `className` | `string` | No | — |
+| `onSubmit` | `(values: SignUpFormValues) => void \| Promise<void>` | Yes | Async or sync handler invoked with validated name, email, and password values. |
+| `minPasswordLength` | `number` | No | Minimum required password length enforced during client-side validation. |
+| `providersSlot` | `ReactNode` | No | Optional slot for OAuthButtons / PasskeyButton above or below the form. |
+| `footer` | `ReactNode` | No | Optional footer slot (e.g., "Already have an account?" link). |
+| `submitLabel` | `string` | No | Label text displayed on the submit button. |
+| `className` | `string` | No | Additional CSS classes applied to the form element. |
 
 ### `ForgotPasswordForm`
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
-| `onSubmit` | `(email: string) => void \| Promise<void>` | Yes | — |
-| `submitLabel` | `string` | No | — |
-| `successMessage` | `string` | No | — |
-| `fallbackErrorMessage` | `string` | No | — |
-| `className` | `string` | No | — |
+| `onSubmit` | `(email: string) => void \| Promise<void>` | Yes | Async or sync handler invoked with the validated email address. |
+| `submitLabel` | `string` | No | Label text displayed on the submit button. |
+| `successMessage` | `string` | No | Confirmation message shown after the reset request succeeds. |
+| `fallbackErrorMessage` | `string` | No | Fallback error text when the rejected error has no message. |
+| `className` | `string` | No | Additional CSS classes applied to the form element. |
 
 ### `ResetPasswordForm`
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
-| `onSubmit` | `(password: string) => void \| Promise<void>` | Yes | — |
-| `minPasswordLength` | `number` | No | — |
-| `submitLabel` | `string` | No | — |
-| `className` | `string` | No | — |
+| `onSubmit` | `(password: string) => void \| Promise<void>` | Yes | Async or sync handler invoked with the confirmed new password. |
+| `minPasswordLength` | `number` | No | Minimum required password length enforced during client-side validation. |
+| `submitLabel` | `string` | No | Label text displayed on the submit button. |
+| `className` | `string` | No | Additional CSS classes applied to the form element. |
 
 ### `MagicLinkForm`
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
-| `onSubmit` | `(email: string) => void \| Promise<void>` | Yes | — |
-| `submitLabel` | `string` | No | — |
-| `successMessage` | `string` | No | — |
-| `className` | `string` | No | — |
+| `onSubmit` | `(email: string) => void \| Promise<void>` | Yes | Async or sync handler invoked with the validated email address. |
+| `submitLabel` | `string` | No | Label text displayed on the submit button. |
+| `successMessage` | `string` | No | Confirmation message shown after the magic link request succeeds. |
+| `className` | `string` | No | Additional CSS classes applied to the form element. |
 
 ## Subcomponents & Utilities
 
@@ -6336,25 +6336,25 @@ Submit button with loading and loading-label support built on Button.
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
-| `loading` | `boolean` | No | — |
+| `loading` | `boolean` | No | Shows a loading spinner, marks \`aria-busy\`, and disables interaction. |
 | `loadingLabel` | `string` | No | — |
-| `children` | `ReactNode` | No | — |
-| `shape` | `"link" \| "rectangle" \| "square" \| "round" \| "circle" \| "squircle"` | No | — |
-| `priority` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning"` | No | — |
-| `size` | `"default" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "icon"` | No | — |
-| `disabled` | `boolean` | No | — |
-| `fullWidth` | `boolean` | No | — |
-| `href` | `string` | No | — |
-| `target` | `HTMLAttributeAnchorTarget` | No | — |
-| `rel` | `string` | No | — |
-| `onClick` | `MouseEventHandler<ButtonElement>` | No | — |
-| `className` | `string` | No | — |
-| `leftIcon` | `ReactNode` | No | — |
-| `rightIcon` | `ReactNode` | No | — |
-| `ariaLabel` | `string` | No | — |
-| `variant` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning" \| "default" \| "destructive" \| "outline" \| "minimal" \| "gradient" \| "elevated" \| "glass"` | No | — |
-| `radius` | `"default" \| "px4" \| "percent4" \| "full"` | No | — |
-| `asChild` | `boolean` | No | — |
+| `children` | `ReactNode` | No | Visible label or content rendered inside the button. |
+| `shape` | `"link" \| "rectangle" \| "square" \| "round" \| "circle" \| "squircle"` | No | Geometric shape of the button (\`rectangle\`, \`square\`, \`round\`, \`circle\`, \`squircle\`, \`link\`). |
+| `priority` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning"` | No | Semantic emphasis level (\`primary\`, \`secondary\`, \`tertiary\`, \`ghost\`, \`danger\`, \`success\`, \`warning\`, \`link\`). |
+| `size` | `"default" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "icon"` | No | Visual size scale (\`xs\`, \`sm\`, \`md\`, \`lg\`, \`xl\`, plus legacy \`default\` and \`icon\`). |
+| `disabled` | `boolean` | No | Disables interaction and sets \`disabled\` (or \`aria-disabled\` on links). |
+| `fullWidth` | `boolean` | No | Expands the button to fill the full width of its container. |
+| `href` | `string` | No | Renders the button as an anchor (\`&lt;a&gt;\`) element with sanitized URL validation. |
+| `target` | `HTMLAttributeAnchorTarget` | No | Target browsing context when rendered as a link (\`href\` set). |
+| `rel` | `string` | No | Link relationship tokens; hardened automatically with \`noopener noreferrer\` for \`\_blank\`. |
+| `onClick` | `MouseEventHandler<ButtonElement>` | No | Click handler invoked when the button or link is enabled. |
+| `className` | `string` | No | Additional Tailwind or custom CSS classes merged into the button. |
+| `leftIcon` | `ReactNode` | No | Optional icon or element rendered before the label. |
+| `rightIcon` | `ReactNode` | No | Optional icon or element rendered after the label. |
+| `ariaLabel` | `string` | No | Accessible label override, useful for icon-only buttons. |
+| `variant` | `"link" \| "primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "success" \| "warning" \| "default" \| "destructive" \| "outline" \| "minimal" \| "gradient" \| "elevated" \| "glass"` | No | Legacy visual style alias mapped to \`priority\`. |
+| `radius` | `"default" \| "px4" \| "percent4" \| "full"` | No | Legacy border radius alias mapped to \`shape\`. |
+| `asChild` | `boolean` | No | Merges button styles and behavior directly onto its single React element child via Radix Slot. |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 

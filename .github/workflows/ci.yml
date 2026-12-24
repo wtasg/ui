@@ -1,0 +1,63 @@
+name: CI
+
+on:
+    pull_request:
+        branches: [main]
+    push:
+        branches: [main]
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    verify:
+        name: Verify (lint, typecheck, test, build, package, drift)
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: "22.22.2"
+                  cache: "npm"
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Check formatting
+              run: npm run format:check
+
+            - name: Run ESLint
+              run: npm run lint
+
+            - name: Typecheck library and Storybook
+              run: npm run typecheck
+
+            - name: Run unit tests
+              run: npm run test:unit
+
+            - name: Check story coverage
+              run: npm run check:stories
+
+            - name: Build library, docs, and showcase
+              run: npm run build
+
+            - name: Verify generated docs, catalog, API, and llms.txt are up to date
+              run: npm run check:docs
+
+            - name: Validate packed npm artifact
+              run: npm run validate:package:built
+
+            - name: Check entrypoint bundle sizes
+              run: npm run check:bundle-size
+
+            - name: Report prop JSDoc coverage
+              run: npm run check:jsdoc

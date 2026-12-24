@@ -16,7 +16,7 @@ Composable API keys management panel combining \`CopyField\`, \`DataTable\`, \`C
 | `onCreateKey` | `(() => void \| Promise<void>)` | No | Callback invoked when the user requests creating a new key. |
 | `onRotateKey` | `((keyId: string) => void \| Promise<void>)` | No | Callback invoked when the user rotates a key. |
 | `onRevokeKey` | `((keyId: string) => void \| Promise<void>)` | No | Callback invoked when the user confirms revoking a key. |
-| `className` | `string` | No | — |
+| `className` | `string` | No | Additional CSS classes applied to the panel root container. |
 
 ## Types
 

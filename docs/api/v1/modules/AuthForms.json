@@ -105,7 +105,7 @@
           "name": "onSubmit",
           "type": "(values: SignInFormValues) => void | Promise<void>",
           "required": true,
-          "description": ""
+          "description": "Async or sync handler invoked with validated email and password values."
         },
         {
           "name": "providersSlot",
@@ -123,13 +123,13 @@
           "name": "submitLabel",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Label text displayed on the submit button."
         },
         {
           "name": "className",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Additional CSS classes applied to the form element."
         }
       ],
       "inheritsDomAttributes": false
@@ -141,37 +141,37 @@
           "name": "onSubmit",
           "type": "(values: SignUpFormValues) => void | Promise<void>",
           "required": true,
-          "description": ""
+          "description": "Async or sync handler invoked with validated name, email, and password values."
         },
         {
           "name": "minPasswordLength",
           "type": "number",
           "required": false,
-          "description": ""
+          "description": "Minimum required password length enforced during client-side validation."
         },
         {
           "name": "providersSlot",
           "type": "ReactNode",
           "required": false,
-          "description": ""
+          "description": "Optional slot for OAuthButtons / PasskeyButton above or below the form."
         },
         {
           "name": "footer",
           "type": "ReactNode",
           "required": false,
-          "description": ""
+          "description": "Optional footer slot (e.g., \"Already have an account?\" link)."
         },
         {
           "name": "submitLabel",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Label text displayed on the submit button."
         },
         {
           "name": "className",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Additional CSS classes applied to the form element."
         }
       ],
       "inheritsDomAttributes": false
@@ -183,31 +183,31 @@
           "name": "onSubmit",
           "type": "(email: string) => void | Promise<void>",
           "required": true,
-          "description": ""
+          "description": "Async or sync handler invoked with the validated email address."
         },
         {
           "name": "submitLabel",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Label text displayed on the submit button."
         },
         {
           "name": "successMessage",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Confirmation message shown after the reset request succeeds."
         },
         {
           "name": "fallbackErrorMessage",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Fallback error text when the rejected error has no message."
         },
         {
           "name": "className",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Additional CSS classes applied to the form element."
         }
       ],
       "inheritsDomAttributes": false
@@ -219,25 +219,25 @@
           "name": "onSubmit",
           "type": "(password: string) => void | Promise<void>",
           "required": true,
-          "description": ""
+          "description": "Async or sync handler invoked with the confirmed new password."
         },
         {
           "name": "minPasswordLength",
           "type": "number",
           "required": false,
-          "description": ""
+          "description": "Minimum required password length enforced during client-side validation."
         },
         {
           "name": "submitLabel",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Label text displayed on the submit button."
         },
         {
           "name": "className",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Additional CSS classes applied to the form element."
         }
       ],
       "inheritsDomAttributes": false
@@ -249,25 +249,25 @@
           "name": "onSubmit",
           "type": "(email: string) => void | Promise<void>",
           "required": true,
-          "description": ""
+          "description": "Async or sync handler invoked with the validated email address."
         },
         {
           "name": "submitLabel",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Label text displayed on the submit button."
         },
         {
           "name": "successMessage",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Confirmation message shown after the magic link request succeeds."
         },
         {
           "name": "className",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Additional CSS classes applied to the form element."
         }
       ],
       "inheritsDomAttributes": false
@@ -276,5 +276,5 @@
   "storyTitle": "Auth/Overview",
   "storyId": "auth-overview--docs",
   "storyFile": "auth/Auth.stories.tsx",
-  "markdown": "# AuthForms Component\n\n**Status:** Stable\n\nAccessible sign-in form with \\`autocomplete=\"email\"\\` and \\`\"current-password\"\\`, built-in client validation, loading state, and \\`role=\"alert\"\\` error feedback.\n\n## Props\n\n### `SignInForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `(values: SignInFormValues) => void \\| Promise<void>` | Yes | — |\n| `providersSlot` | `ReactNode` | No | Optional slot for OAuthButtons / PasskeyButton above or below the form. |\n| `footer` | `ReactNode` | No | Optional footer slot (e.g., \"Forgot password?\" or \"Create account\" links). |\n| `submitLabel` | `string` | No | — |\n| `className` | `string` | No | — |\n\n### `SignUpForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `(values: SignUpFormValues) => void \\| Promise<void>` | Yes | — |\n| `minPasswordLength` | `number` | No | — |\n| `providersSlot` | `ReactNode` | No | — |\n| `footer` | `ReactNode` | No | — |\n| `submitLabel` | `string` | No | — |\n| `className` | `string` | No | — |\n\n### `ForgotPasswordForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `(email: string) => void \\| Promise<void>` | Yes | — |\n| `submitLabel` | `string` | No | — |\n| `successMessage` | `string` | No | — |\n| `fallbackErrorMessage` | `string` | No | — |\n| `className` | `string` | No | — |\n\n### `ResetPasswordForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `(password: string) => void \\| Promise<void>` | Yes | — |\n| `minPasswordLength` | `number` | No | — |\n| `submitLabel` | `string` | No | — |\n| `className` | `string` | No | — |\n\n### `MagicLinkForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `(email: string) => void \\| Promise<void>` | Yes | — |\n| `submitLabel` | `string` | No | — |\n| `successMessage` | `string` | No | — |\n| `className` | `string` | No | — |\n\n## Subcomponents & Utilities\n\n### `SignUpForm`\n\n_Component_\n\nAccessible sign-up form with \\`autocomplete=\"name\"\\`, \\`\"email\"\\`, and \\`\"new-password\"\\`.\n\n\n### `ForgotPasswordForm`\n\n_Component_\n\nAccessible password-reset request form.\n\n\n### `ResetPasswordForm`\n\n_Component_\n\nAccessible password reset form with confirmation matching.\n\n\n### `MagicLinkForm`\n\n_Component_\n\nAccessible passwordless magic-link sign-in form.\n\n\n## Types\n\n- `ForgotPasswordFormProps`\n- `MagicLinkFormProps`\n- `ResetPasswordFormProps`\n- `SignInFormProps`\n- `SignInFormValues`\n- `SignUpFormProps`\n- `SignUpFormValues`\n"
+  "markdown": "# AuthForms Component\n\n**Status:** Stable\n\nAccessible sign-in form with \\`autocomplete=\"email\"\\` and \\`\"current-password\"\\`, built-in client validation, loading state, and \\`role=\"alert\"\\` error feedback.\n\n## Props\n\n### `SignInForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `(values: SignInFormValues) => void \\| Promise<void>` | Yes | Async or sync handler invoked with validated email and password values. |\n| `providersSlot` | `ReactNode` | No | Optional slot for OAuthButtons / PasskeyButton above or below the form. |\n| `footer` | `ReactNode` | No | Optional footer slot (e.g., \"Forgot password?\" or \"Create account\" links). |\n| `submitLabel` | `string` | No | Label text displayed on the submit button. |\n| `className` | `string` | No | Additional CSS classes applied to the form element. |\n\n### `SignUpForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `(values: SignUpFormValues) => void \\| Promise<void>` | Yes | Async or sync handler invoked with validated name, email, and password values. |\n| `minPasswordLength` | `number` | No | Minimum required password length enforced during client-side validation. |\n| `providersSlot` | `ReactNode` | No | Optional slot for OAuthButtons / PasskeyButton above or below the form. |\n| `footer` | `ReactNode` | No | Optional footer slot (e.g., \"Already have an account?\" link). |\n| `submitLabel` | `string` | No | Label text displayed on the submit button. |\n| `className` | `string` | No | Additional CSS classes applied to the form element. |\n\n### `ForgotPasswordForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `(email: string) => void \\| Promise<void>` | Yes | Async or sync handler invoked with the validated email address. |\n| `submitLabel` | `string` | No | Label text displayed on the submit button. |\n| `successMessage` | `string` | No | Confirmation message shown after the reset request succeeds. |\n| `fallbackErrorMessage` | `string` | No | Fallback error text when the rejected error has no message. |\n| `className` | `string` | No | Additional CSS classes applied to the form element. |\n\n### `ResetPasswordForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `(password: string) => void \\| Promise<void>` | Yes | Async or sync handler invoked with the confirmed new password. |\n| `minPasswordLength` | `number` | No | Minimum required password length enforced during client-side validation. |\n| `submitLabel` | `string` | No | Label text displayed on the submit button. |\n| `className` | `string` | No | Additional CSS classes applied to the form element. |\n\n### `MagicLinkForm`\n\n| Prop | Type | Required | Description |\n| --- | --- | --- | --- |\n| `onSubmit` | `(email: string) => void \\| Promise<void>` | Yes | Async or sync handler invoked with the validated email address. |\n| `submitLabel` | `string` | No | Label text displayed on the submit button. |\n| `successMessage` | `string` | No | Confirmation message shown after the magic link request succeeds. |\n| `className` | `string` | No | Additional CSS classes applied to the form element. |\n\n## Subcomponents & Utilities\n\n### `SignUpForm`\n\n_Component_\n\nAccessible sign-up form with \\`autocomplete=\"name\"\\`, \\`\"email\"\\`, and \\`\"new-password\"\\`.\n\n\n### `ForgotPasswordForm`\n\n_Component_\n\nAccessible password-reset request form.\n\n\n### `ResetPasswordForm`\n\n_Component_\n\nAccessible password reset form with confirmation matching.\n\n\n### `MagicLinkForm`\n\n_Component_\n\nAccessible passwordless magic-link sign-in form.\n\n\n## Types\n\n- `ForgotPasswordFormProps`\n- `MagicLinkFormProps`\n- `ResetPasswordFormProps`\n- `SignInFormProps`\n- `SignInFormValues`\n- `SignUpFormProps`\n- `SignUpFormValues`\n"
 }

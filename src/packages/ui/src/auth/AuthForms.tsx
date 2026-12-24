@@ -17,12 +17,15 @@ export interface SignInFormValues {
 }
 
 export interface SignInFormProps {
+    /** Async or sync handler invoked with validated email and password values. */
     onSubmit: (values: SignInFormValues) => void | Promise<void>;
     /** Optional slot for OAuthButtons / PasskeyButton above or below the form. */
     providersSlot?: React.ReactNode;
     /** Optional footer slot (e.g., "Forgot password?" or "Create account" links). */
     footer?: React.ReactNode;
+    /** Label text displayed on the submit button. */
     submitLabel?: string;
+    /** Additional CSS classes applied to the form element. */
     className?: string;
 }
 
@@ -116,11 +119,17 @@ export interface SignUpFormValues {
 }
 
 export interface SignUpFormProps {
+    /** Async or sync handler invoked with validated name, email, and password values. */
     onSubmit: (values: SignUpFormValues) => void | Promise<void>;
+    /** Minimum required password length enforced during client-side validation. */
     minPasswordLength?: number;
+    /** Optional slot for OAuthButtons / PasskeyButton above or below the form. */
     providersSlot?: React.ReactNode;
+    /** Optional footer slot (e.g., "Already have an account?" link). */
     footer?: React.ReactNode;
+    /** Label text displayed on the submit button. */
     submitLabel?: string;
+    /** Additional CSS classes applied to the form element. */
     className?: string;
 }
 
@@ -227,10 +236,15 @@ function SignUpForm({
 SignUpForm.displayName = "SignUpForm";
 
 export interface ForgotPasswordFormProps {
+    /** Async or sync handler invoked with the validated email address. */
     onSubmit: (email: string) => void | Promise<void>;
+    /** Label text displayed on the submit button. */
     submitLabel?: string;
+    /** Confirmation message shown after the reset request succeeds. */
     successMessage?: string;
+    /** Fallback error text when the rejected error has no message. */
     fallbackErrorMessage?: string;
+    /** Additional CSS classes applied to the form element. */
     className?: string;
 }
 
@@ -307,9 +321,13 @@ function ForgotPasswordForm({
 ForgotPasswordForm.displayName = "ForgotPasswordForm";
 
 export interface ResetPasswordFormProps {
+    /** Async or sync handler invoked with the confirmed new password. */
     onSubmit: (password: string) => void | Promise<void>;
+    /** Minimum required password length enforced during client-side validation. */
     minPasswordLength?: number;
+    /** Label text displayed on the submit button. */
     submitLabel?: string;
+    /** Additional CSS classes applied to the form element. */
     className?: string;
 }
 
@@ -391,9 +409,13 @@ function ResetPasswordForm({
 ResetPasswordForm.displayName = "ResetPasswordForm";
 
 export interface MagicLinkFormProps {
+    /** Async or sync handler invoked with the validated email address. */
     onSubmit: (email: string) => void | Promise<void>;
+    /** Label text displayed on the submit button. */
     submitLabel?: string;
+    /** Confirmation message shown after the magic link request succeeds. */
     successMessage?: string;
+    /** Additional CSS classes applied to the form element. */
     className?: string;
 }
 
