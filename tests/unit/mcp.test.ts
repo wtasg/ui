@@ -259,6 +259,8 @@ describe("MCP server protocol handler", () => {
         const migrationPayload = JSON.parse(migration.result.content[0].text);
         expect(migrationPayload.changelogExcerpt).toContain("0.8.1");
         expect(migrationPayload.changelogExcerpt).not.toContain("## [0.6.0]");
+        expect(migrationPayload.codemods[0].name).toBe("button-props");
+        expect(migrationPayload.codemods[0].description).toContain("priority/shape");
     });
 
     it("validates imports, re-exports, strings/templates, JSX edge cases, and runs in O(n)", () => {

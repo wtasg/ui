@@ -16,7 +16,7 @@ const SEMVER_PATTERN = "^v?\\d+\\.\\d+\\.\\d+$";
 const BUTTON_FAMILY_COMPONENTS = new Set(["Button", "ButtonLink", "IconButton"]);
 const DEPRECATED_BUTTON_PROPS = new Map([
     ["variant", "priority (run `npm run codemod:button -- <path>` to migrate)"],
-    ["radius", "rounded"],
+    ["radius", "shape"],
 ]);
 
 const TOOL_DEFINITIONS = [
@@ -998,10 +998,10 @@ export function createMcpHandler({ docsDir = DEFAULT_DOCS_DIR, changelogPath = n
                         to: effectiveTo,
                         codemods: [
                             {
-                                name: "codemod-button-props",
-                                command: "npm run codemod:button -- <path>",
+                                name: "button-props",
+                                command: "npm run dx -- codemod button-props <path> --dry-run",
                                 description:
-                                    "Migrates legacy Button props to current priority/size API.",
+                                    "Migrates legacy Button props to current priority/shape API (also available via `npm run codemod:button -- <path>`).",
                             },
                         ],
                         changelogExcerpt,
