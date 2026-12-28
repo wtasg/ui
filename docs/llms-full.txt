@@ -1,6 +1,6 @@
 # @wtasnorg/ui
 
-> React component library (0.9.0) built with Tailwind CSS v4 and Radix UI. 122 documented public modules across 11 categories.
+> React component library (0.10.0) built with Tailwind CSS v4 and Radix UI. 122 documented public modules across 11 categories.
 
 ## Quick Start
 
@@ -3639,6 +3639,7 @@ _Also accepts standard HTML/React DOM attributes for the underlying element._
 | `onFocusOutside` | `((event: FocusOutsideEvent) => void)` | No | Event handler called when the focus moves outside of the \`DismissableLayer\`. Can be prevented. |
 | `onInteractOutside` | `((event: PointerDownOutsideEvent \| FocusOutsideEvent) => void)` | No | Event handler called when an interaction happens outside the \`DismissableLayer\`. Specifically, when a \`pointerdown\` event happens outside or focus moves outside of it. Can be prevented. |
 | `onOpenAutoFocus` | `((event: Event) => void)` | No | Event handler called when auto-focusing on open. Can be prevented. |
+| `loopFocus` | `boolean` | No | When \`true\`, tabbing from the last item will focus the first tabbable and shift+tab from the first item will focus the last tabbable. When \`false\`, tabbing out of the content follows the trigger's place in the tab order: tab from the last item focuses the next tabbable after the trigger, and shift+tab from the first item focuses the trigger. Only applies to non-modal popovers, modal popovers always loop focus. |
 
 _Also accepts standard HTML/React DOM attributes for the underlying element._
 

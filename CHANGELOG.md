@@ -8,6 +8,34 @@ the versioning policy and release checklist.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-28
+
+### Added
+
+- **JSDoc prop documentation & coverage gate** (#83, #91, #101): Added JSDoc prop descriptions for
+  `Button`, `AuthForms`, and `ApiKeysPanel` (100% coverage across priority modules, 57.4% overall),
+  added `scripts/check-jsdoc-coverage.js` (`npm run check:jsdoc`), added the Framework Integration
+  Matrix and `catalog.json` packaging note to `README.md`, and regenerated `docs/`.
+- **Showcase DX overhaul** (#88, #101): Split `src/apps/showcase/src/App.tsx` into lazy-loaded
+  route modules and shared helpers (`HomePage`, `CatalogPage`, `ComponentDetailPage`, `catalog.ts`,
+  `types.ts`, `ShowcaseUI.tsx`); added the `Cmd+K` `GlobalCommandPalette` backed by
+  `api/v1/search-index.json`; added `DemoDxToolbar` with copy-import/TSX and Storybook/`.md`/`.json`
+  links; added Theme Studio preset deep links; emitted `search-index.json` during Vite dev/build;
+  and added `tests/unit/showcase-dx.test.tsx`.
+- **Bundle-size & docs verification scripts** (#89, #101): Added `scripts/check-bundle-size.js`
+  (`npm run check:bundle-size`) and wired `check:docs`, `check:jsdoc`, and `check:bundle-size`
+  into `npm run check`.
+
+### Changed
+
+- **Dependencies updated:** Upgraded `@radix-ui/react-*` packages (19 packages including
+  `accordion`, `aspect-ratio`, `checkbox`, `dialog`, `dropdown-menu`, `hover-card`, `label`,
+  `navigation-menu`, `popover`, `progress`, `radio-group`, `scroll-area`, `select`, `slider`,
+  `switch`, `tabs`, `toast`, `toggle-group`, and `tooltip`), plus devDependencies `storybook` and
+  `@storybook/*` (`^11.1.1`), `lucide-react` (`^1.96.0`), and `vite` (`^8.4.6`).
+- **Local-only verification policy:** Removed the GitHub Actions workflow and documented in
+  `README.md` that GitHub Actions workflows are not used.
+
 ## [0.9.0] - 2026-12-24
 
 ### Added

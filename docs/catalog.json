@@ -2,7 +2,7 @@
   "version": 1,
   "schemaVersion": "1.1.0",
   "packageName": "@wtasnorg/ui",
-  "packageVersion": "0.9.0",
+  "packageVersion": "0.10.0",
   "peerDependencies": [
     {
       "name": "lucide-react",
@@ -11,12 +11,12 @@
     },
     {
       "name": "react",
-      "version": "^18.2.0 || ^19.0.0",
+      "version": "^19.3.1",
       "optional": false
     },
     {
       "name": "react-dom",
-      "version": "^18.2.0 || ^19.0.0",
+      "version": "^19.3.1",
       "optional": false
     },
     {
@@ -8857,6 +8857,12 @@
               "type": "((event: Event) => void)",
               "required": false,
               "description": "Event handler called when auto-focusing on open. Can be prevented."
+            },
+            {
+              "name": "loopFocus",
+              "type": "boolean",
+              "required": false,
+              "description": "When `true`, tabbing from the last item will focus the first tabbable and shift+tab from the first item will focus the last tabbable. When `false`, tabbing out of the content follows the trigger's place in the tab order: tab from the last item focuses the next tabbable after the trigger, and shift+tab from the first item focuses the trigger. Only applies to non-modal popovers, modal popovers always loop focus."
             }
           ],
           "inheritsDomAttributes": true
