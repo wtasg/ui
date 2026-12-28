@@ -8,6 +8,14 @@ the versioning policy and release checklist.
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-28
+
+### Fixed
+
+- **Documentation sync:** Regenerated `docs/catalog.json` and versioned docs artifacts after
+  restoring the `react` / `react-dom` peer dependency range (`^18.2.0 || ^19.0.0`), fixing the
+  `docs.test.ts` sync check during `prepublishOnly`.
+
 ## [0.10.0] - 2026-12-28
 
 ### Added

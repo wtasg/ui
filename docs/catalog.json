@@ -2,7 +2,7 @@
   "version": 1,
   "schemaVersion": "1.1.0",
   "packageName": "@wtasnorg/ui",
-  "packageVersion": "0.10.0",
+  "packageVersion": "0.10.1",
   "peerDependencies": [
     {
       "name": "lucide-react",
@@ -11,12 +11,12 @@
     },
     {
       "name": "react",
-      "version": "^19.3.1",
+      "version": "^18.2.0 || ^19.0.0",
       "optional": false
     },
     {
       "name": "react-dom",
-      "version": "^19.3.1",
+      "version": "^18.2.0 || ^19.0.0",
       "optional": false
     },
     {

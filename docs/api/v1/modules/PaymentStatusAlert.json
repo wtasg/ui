@@ -1,7 +1,7 @@
 {
   "apiVersion": "v1",
   "packageName": "@wtasnorg/ui",
-  "packageVersion": "0.10.0",
+  "packageVersion": "0.10.1",
   "key": "PaymentStatusAlert",
   "docName": "PaymentStatusAlert",
   "category": "billing",
