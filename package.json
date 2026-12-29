@@ -282,6 +282,7 @@
         "mcp": "node src/packages/mcp/server.js",
         "dx": "node scripts/dx-cli.js",
         "codemod:button": "node scripts/codemod-button-props.js",
+        "generate:colors": "node scripts/generate-color-palette.mjs",
         "check:stories": "node scripts/check-story-coverage.js",
         "build:showcase": "vite build src/apps/showcase --config src/apps/showcase/vite.config.ts",
         "dev": "vite serve src/apps/showcase --config src/apps/showcase/vite.config.ts",
