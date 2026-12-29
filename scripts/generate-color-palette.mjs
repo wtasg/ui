@@ -48,7 +48,7 @@ const DEFAULT_PALETTE = resolve(STYLES_DIR, "palette.json");
 const DEFAULT_LOCAL = resolve(STYLES_DIR, "palette.local.json");
 const DEFAULT_OUT = resolve(STYLES_DIR, "colors.generated.css");
 
-const STEPS = [100, 300, 500, 700, 900];
+export const SUPPORTED_STEPS = [100, 300, 500, 700, 900];
 const GAMUT_TOL = 0.001; // linear-RGB tolerance for gamut checks
 const EMIT_CHROMA_MARGIN = 0.99; // emitted chroma = min(target, maxChroma * margin)
 
@@ -116,10 +116,11 @@ export function contrastVsBlack(L, C, H) {
 
 /**
  * Binary-search the OKLCH lightness that yields a target relative luminance
- * (luminance is monotone in L for fixed C, H). `chromaOf(L)` optionally
- * derives chroma from L (e.g. gamut-clamped).
+ * (luminance is monotone in L for fixed C, H). `chromaOf(L)` derives chroma
+ * from L (e.g. gamut-clamped); defaults to 0 (achromatic). Never default to
+ * using L as C — that is wildly out of sRGB gamut.
  */
-export function lightnessForLuminance(targetY, H, chromaOf = (l) => l) {
+export function lightnessForLuminance(targetY, H, chromaOf = () => 0) {
     let lo = 0.005;
     let hi = 0.995;
     for (let i = 0; i < 60; i += 1) {
@@ -135,12 +136,16 @@ export function lightnessForLuminance(targetY, H, chromaOf = (l) => l) {
 // Palette loading & neutral tint resolution
 // ---------------------------------------------------------------------------
 
-export function loadPalette(palettePath, localPath) {
+export function loadPalette(palettePath, localPath, { requireLocal = false } = {}) {
     const base = JSON.parse(readFileSync(palettePath, "utf8"));
     let merged = base;
     if (localPath && existsSync(localPath)) {
         const local = JSON.parse(readFileSync(localPath, "utf8"));
         merged = mergePalette(base, local);
+    } else if (requireLocal && localPath) {
+        // An explicit --local path must exist; only the implicit default may
+        // be silently absent.
+        throw new Error(`palette: explicit local override file not found: ${localPath}`);
     }
     return normalizePalette(merged);
 }
@@ -159,6 +164,20 @@ export function mergePalette(base, local) {
 /** Resolve each color entry to a concrete { name, L, C, H, neutral } base. */
 export function normalizePalette(palette) {
     const tint = palette.tint ?? { hue: 255, chroma: 0.008 };
+    // palette.json's "steps" field is the declared scale; only the default
+    // scale is supported (derivation targets are tuned for it), so anything
+    // else fails fast instead of being silently ignored.
+    const steps = palette.steps ?? SUPPORTED_STEPS;
+    if (steps.length !== SUPPORTED_STEPS.length || steps.some((s, i) => s !== SUPPORTED_STEPS[i])) {
+        throw new Error(
+            `palette: unsupported step scale ${JSON.stringify(steps)}; only ${JSON.stringify(SUPPORTED_STEPS)} is supported`,
+        );
+    }
+    const names = new Set();
+    for (const entry of palette.colors ?? []) {
+        if (names.has(entry.name)) throw new Error(`palette: duplicate color name "${entry.name}"`);
+        names.add(entry.name);
+    }
     const colors = (palette.colors ?? []).map((entry) => {
         const [l, c, h] = entry.oklch ?? [];
         if (typeof l !== "number") {
@@ -182,7 +201,7 @@ export function normalizePalette(palette) {
         }
         return { name: entry.name, neutral: false, L: l, C: c, H: h };
     });
-    return { ...palette, tint, colors };
+    return { ...palette, tint, steps, colors };
 }
 
 // ---------------------------------------------------------------------------
@@ -236,17 +255,22 @@ export function softRole(L0, C0, H) {
  * border/outline roles: hairline / focus-ring color with >= 3:1 contrast
  * against white. Starts from the step-700 candidate and only darkens when
  * it fails, so dark families keep their character. `targetRatio` adds head-
- * room (border 3.2, outline 3.5).
+ * room (border 3.2, outline 3.5). Chroma caps at C0 * 0.92 in both branches
+ * (lines are slightly desaturated).
+ *
+ * NOTE: with the current palette every color's step-700 candidate already
+ * clears 3.5:1, so border and outline emit identical values — they are
+ * semantic aliases today; #104 differentiates outline (e.g. visibility on
+ * dark surfaces).
  */
 export function lineRole(L0, C0, H, targetRatio) {
     const targetY = 1.05 / targetRatio - 0.05;
+    const cap = (l) => Math.min(C0 * 0.92, maxChroma(l, H) * EMIT_CHROMA_MARGIN);
     let L = L0 * 0.62;
-    let C = Math.min(C0 * 0.92, maxChroma(L, H) * EMIT_CHROMA_MARGIN);
+    let C = cap(L);
     if (relativeLuminance(L, C, H) <= targetY) return { L, C, H };
-    L = lightnessForLuminance(targetY, H, (l) =>
-        Math.min(C0, maxChroma(l, H) * EMIT_CHROMA_MARGIN),
-    );
-    return { L, C: Math.min(C0, maxChroma(L, H) * EMIT_CHROMA_MARGIN), H };
+    L = lightnessForLuminance(targetY, H, cap);
+    return { L, C: cap(L), H };
 }
 
 /**
@@ -274,11 +298,12 @@ const oklch = (L, C, H) => `oklch(${fmt(L)} ${fmt(C)} ${fmt(H)})`;
 
 /**
  * Build the full light-mode token set. Returns:
- *   { tint, colors: [{ name, neutral, base, steps: {100..900: css}, roles: {...} }] }
+ *   { tint, steps, colors: [{ name, neutral, base, steps: {...}, roles: {...} }] }
  * Throws on out-of-gamut base anchors (fix palette.json — 500 must equal the
  * anchor exactly, so anchors must be valid sRGB colors).
  */
 export function buildPalette(palette) {
+    const steps = palette.steps ?? SUPPORTED_STEPS;
     const colors = palette.colors.map((color) => {
         const { name, neutral, L: L0, C: C0, H: H0 } = color;
         if (!inGamut(oklchToLinearRgb(L0, C0, H0))) {
@@ -289,17 +314,17 @@ export function buildPalette(palette) {
             );
         }
         const cMax500 = maxChroma(L0, H0);
-        const steps = {};
-        for (const step of STEPS) {
+        const stepValues = {};
+        for (const step of steps) {
             const L = stepLightness(L0, step);
             const C = step === 500 ? Math.min(C0, cMax500) : stepChroma(C0, maxChroma(L, H0), step);
-            steps[step] = { L, C: C * (step === 500 ? 1 : EMIT_CHROMA_MARGIN), H: H0 };
+            stepValues[step] = { L, C: C * (step === 500 ? 1 : EMIT_CHROMA_MARGIN), H: H0 };
         }
         return {
             name,
             neutral,
             base: { L: L0, C: C0, H: H0 },
-            steps,
+            steps: stepValues,
             roles: {
                 soft: softRole(L0, C0, H0),
                 border: lineRole(L0, C0, H0, 3.2),
@@ -308,7 +333,7 @@ export function buildPalette(palette) {
             },
         };
     });
-    return { tint: palette.tint, colors };
+    return { tint: palette.tint, steps, colors };
 }
 
 /** Render the generated CSS document (deterministic — no timestamps). */
@@ -331,7 +356,7 @@ export function renderCss(built) {
     built.colors.forEach((color, i) => {
         if (i > 0) lines.push("");
         lines.push(`    /* ${color.name}${color.neutral ? " (neutral, tinted)" : ""} */`);
-        for (const step of STEPS) {
+        for (const step of built.steps) {
             const { L, C, H } = color.steps[step];
             lines.push(`    --color-${color.name}-${step}: ${oklch(L, C, H)};`);
         }
@@ -351,9 +376,12 @@ export function renderCss(built) {
 
 export function validate(built) {
     const problems = [];
+    // Validate the ROUNDED values actually emitted to CSS (fmt()), not the
+    // internal floats, so checked == shipped.
+    const rounded = ({ L, C, H }) => ({ L: fmt(L), C: fmt(C), H: fmt(H) });
     for (const color of built.colors) {
         let prevL = Infinity;
-        for (const step of STEPS) {
+        for (const step of built.steps) {
             const { L, C, H } = color.steps[step];
             if (!inGamut(oklchToLinearRgb(L, C, H)))
                 problems.push(`${color.name}-${step}: out of sRGB gamut`);
@@ -361,7 +389,14 @@ export function validate(built) {
                 problems.push(`${color.name}-${step}: lightness not decreasing (${L} >= ${prevL})`);
             prevL = L;
         }
-        const { border, outline, text } = color.roles;
+        for (const role of ["soft", "border", "outline", "text"]) {
+            const r = rounded(color.roles[role]);
+            if (!inGamut(oklchToLinearRgb(r.L, r.C, r.H)))
+                problems.push(`${color.name}-${role}: rounded value out of sRGB gamut`);
+        }
+        const border = rounded(color.roles.border);
+        const outline = rounded(color.roles.outline);
+        const text = rounded(color.roles.text);
         if (contrastVsWhite(border.L, border.C, border.H) < 3)
             problems.push(`${color.name}-border: < 3:1 vs white`);
         if (contrastVsWhite(outline.L, outline.C, outline.H) < 3)
@@ -378,6 +413,15 @@ export function validate(built) {
 // CLI
 // ---------------------------------------------------------------------------
 
+/** Read a flag's value, failing fast on a missing value or a following flag. */
+function takeFlagValue(argv, i, flag) {
+    const value = argv[i];
+    if (value === undefined) throw new Error(`${flag} requires a value`);
+    if (value.startsWith("--"))
+        throw new Error(`${flag} requires a value (got another flag: ${value})`);
+    return value;
+}
+
 function parseArgs(argv) {
     const opts = {
         execute: false,
@@ -385,15 +429,23 @@ function parseArgs(argv) {
         palette: DEFAULT_PALETTE,
         local: DEFAULT_LOCAL,
         out: DEFAULT_OUT,
+        localExplicit: false,
     };
     for (let i = 0; i < argv.length; i += 1) {
         const arg = argv[i];
         if (arg === "--execute") opts.execute = true;
         else if (arg === "--dry-run") opts.dryRun = true;
-        else if (arg === "--palette") opts.palette = resolve(argv[++i] ?? "");
-        else if (arg === "--local") opts.local = resolve(argv[++i] ?? "");
-        else if (arg === "--out") opts.out = resolve(argv[++i] ?? "");
-        else if (arg === "--help" || arg === "-h") {
+        else if (arg === "--palette") {
+            i += 1;
+            opts.palette = resolve(takeFlagValue(argv, i, arg));
+        } else if (arg === "--local") {
+            i += 1;
+            opts.local = resolve(takeFlagValue(argv, i, arg));
+            opts.localExplicit = true;
+        } else if (arg === "--out") {
+            i += 1;
+            opts.out = resolve(takeFlagValue(argv, i, arg));
+        } else if (arg === "--help" || arg === "-h") {
             process.stdout.write(
                 "Usage: node scripts/generate-color-palette.mjs [--dry-run | --execute] [--palette <file>] [--local <file>] [--out <file>]\n" +
                     "  (default) --dry-run  print generated CSS to stdout, change nothing\n" +
@@ -409,7 +461,9 @@ function parseArgs(argv) {
 
 function main() {
     const opts = parseArgs(process.argv.slice(2));
-    const palette = loadPalette(opts.palette, opts.local);
+    const palette = loadPalette(opts.palette, opts.local, {
+        requireLocal: opts.localExplicit === true,
+    });
     const built = buildPalette(palette);
     const css = renderCss(built);
 
@@ -421,11 +475,11 @@ function main() {
         process.exit(1);
     }
 
-    const tokenCount = built.colors.length * (STEPS.length + 4);
+    const tokenCount = built.colors.length * (built.steps.length + 4);
     if (opts.execute) {
         writeFileSync(opts.out, css, "utf8");
         process.stdout.write(
-            `generate-color-palette: wrote ${tokenCount} tokens (${built.colors.length} colors x ${STEPS.length + 4}) to ${opts.out}\n`,
+            `generate-color-palette: wrote ${tokenCount} tokens (${built.colors.length} colors x ${built.steps.length + 4}) to ${opts.out}\n`,
         );
     } else {
         process.stdout.write(css);
