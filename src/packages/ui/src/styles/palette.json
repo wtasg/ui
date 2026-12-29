@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "description": "Source of truth for the @wtasnorg/ui design-token color palette. 16 base colors defined as OKLCH anchors; scripts/generate-color-palette.mjs derives 5 lightness steps and 5 semantic roles per color across theme modes. Edit this file (or add a palette.local.json override) and re-run the generator with --execute.",
+  "tint": {
+    "hue": 255,
+    "chroma": 0.008,
+    "description": "Global neutral tint: cool blue-grey hue and whisper chroma applied to colors marked \"neutral\": true. Neutrals may omit chroma/hue in oklch to inherit these values (scaled by optional tintScale). Change here + re-run generator to re-tint all neutrals."
+  },
+  "steps": [100, 300, 500, 700, 900],
+  "colors": [
+    {
+      "name": "black",
+      "neutral": true,
+      "oklch": [0.17],
+      "tintScale": 0.6,
+      "description": "Near-black base (not pure #000); cool-tinted."
+    },
+    {
+      "name": "white",
+      "neutral": true,
+      "oklch": [0.985],
+      "tintScale": 0.4,
+      "description": "Off-white base (not pure #fff); barely cool."
+    },
+    {
+      "name": "grey",
+      "neutral": true,
+      "oklch": [0.55],
+      "tintScale": 1,
+      "description": "Mid neutral grey."
+    },
+    {
+      "name": "silver",
+      "neutral": true,
+      "oklch": [0.78],
+      "tintScale": 1.5,
+      "description": "Light cool grey (metallic silver)."
+    },
+    {
+      "name": "slate",
+      "neutral": true,
+      "oklch": [0.45],
+      "tintScale": 3.5,
+      "description": "Blue-grey; strongest neutral tint."
+    },
+    {
+      "name": "gold",
+      "oklch": [0.75, 0.125, 82],
+      "description": "Warm golden yellow."
+    },
+    {
+      "name": "yellow",
+      "oklch": [0.85, 0.16, 98],
+      "description": "Bright amber yellow."
+    },
+    {
+      "name": "orange",
+      "oklch": [0.7, 0.17, 55],
+      "description": "Vivid orange."
+    },
+    {
+      "name": "red",
+      "oklch": [0.58, 0.21, 27],
+      "description": "Primary red (destructive/error)."
+    },
+    {
+      "name": "pink",
+      "oklch": [0.7, 0.16, 352],
+      "description": "Rose pink."
+    },
+    {
+      "name": "purple",
+      "oklch": [0.55, 0.19, 310],
+      "description": "Rich purple."
+    },
+    {
+      "name": "indigo",
+      "oklch": [0.5, 0.19, 282],
+      "description": "Deep indigo."
+    },
+    {
+      "name": "blue",
+      "oklch": [0.55, 0.22, 262],
+      "description": "Vivid blue (aligns with current primary family)."
+    },
+    {
+      "name": "teal",
+      "oklch": [0.65, 0.1, 195],
+      "description": "Muted teal."
+    },
+    {
+      "name": "green",
+      "oklch": [0.6, 0.17, 152],
+      "description": "Success green."
+    },
+    {
+      "name": "brown",
+      "oklch": [0.45, 0.085, 52],
+      "description": "Earthy brown (dark, low-chroma orange family)."
+    }
+  ]
+}
