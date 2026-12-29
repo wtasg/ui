@@ -27,10 +27,27 @@
  * Repo script convention: --dry-run is the default; mutations happen only
  * under an explicit --execute. --dry-run and --execute are mutually exclusive.
  *
- * An optional palette.local.json (default: next to palette.json) is deep-
- * merged over palette.json so consumers can override individual colors or
- * the global neutral tint without editing library files. Full override
- * workflow is tracked in #104; basic name-based merge lives here.
+ * Theme modes (4 blocks, identical token names — components adapt
+ * automatically when ThemeProvider flips data-theme / data-contrast):
+ *   :root                                 light (default)
+ *   [data-theme="dark"]                   dark — full ramp re-anchored
+ *   [data-contrast="high"]                high contrast (light)
+ *   [data-theme="dark"][data-contrast="high"]  dark + high contrast
+ * Dark mode mirrors the ramp around the anchor (100 = deep surface tint,
+ * 900 = bright text step; 500 stays the brand anchor). Dark roles clamp
+ * against #171717 (the stricter of the two dark surfaces in globals.css);
+ * light roles clamp against white/black. HC mode strengthens role clamps
+ * (border 4.5:1, outline 5.5:1, full chroma, soft → near-surface wash).
+ *
+ * Consumer override workflow:
+ *   1. Create src/packages/ui/src/styles/palette.local.json (gitignored).
+ *   2. Override colors by name (deep merge per color; `tint` replaces
+ *      wholesale), e.g.:
+ *      { "tint": { "hue": 255, "chroma": 0.01 },
+ *        "colors": [ { "name": "red", "oklch": [0.58, 0.19, 25] } ] }
+ *   3. Re-run: npm run generate:colors -- --execute
+ *   4. Drift check: npm run generate:colors (dry-run) piped/diffed against
+ *      the committed colors.generated.css must be byte-identical.
  *
  * This module also exports its color math (oklchToLinearRgb, maxChroma,
  * relativeLuminance, contrast, buildPalette, ...) for the WCAG test suite
@@ -113,6 +130,40 @@ export function contrastVsWhite(L, C, H) {
 export function contrastVsBlack(L, C, H) {
     return (relativeLuminance(L, C, H) + 0.05) / 0.05;
 }
+
+/** WCAG contrast ratio between two relative luminances. */
+export function contrastVsLuminance(y1, y2) {
+    const hi = Math.max(y1, y2);
+    const lo = Math.min(y1, y2);
+    return (hi + 0.05) / (lo + 0.05);
+}
+
+// Dark-mode reference surfaces — mirrors --ui-background / --ui-surface in
+// src/packages/ui/src/styles/globals.css. Keep in sync (drift check could
+// live in #105/#106). #171717 has the HIGHER luminance, so it is the
+// STRICTER reference for light-on-dark contrast.
+export const DARK_BG_HEX = "#0a0a0a";
+export const DARK_SURFACE_HEX = "#171717";
+
+function srgbChannelToLinear(channel255) {
+    const s = channel255 / 255;
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+}
+
+/** WCAG relative luminance of a #rrggbb hex color. */
+export function hexToLuminance(hex) {
+    const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(hex);
+    if (!m) throw new Error(`invalid hex color: ${hex}`);
+    const [r, g, b] = [m[1], m[2], m[3]].map((h) => srgbChannelToLinear(parseInt(h, 16)));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+export const DARK_SURFACE_Y = hexToLuminance(DARK_SURFACE_HEX);
+export const DARK_BG_Y = hexToLuminance(DARK_BG_HEX);
+// Dark-mode text target: aim for 4.7:1 against the stricter dark surface
+// (#171717) so every dark-mode text token keeps margin over the 4.5:1 floor.
+// (Passing vs #171717 implies passing vs #0a0a0a and pure black.)
+export const DARK_TEXT_TARGET_Y = 4.7 * (DARK_SURFACE_Y + 0.05) - 0.05;
 
 /**
  * Binary-search the OKLCH lightness that yields a target relative luminance
@@ -205,7 +256,7 @@ export function normalizePalette(palette) {
 }
 
 // ---------------------------------------------------------------------------
-// Light-mode derivation (steps + roles). Dark/HC modes land in #104.
+// Step derivation (light + dark modes) and semantic roles
 // ---------------------------------------------------------------------------
 
 /** Perceptual lightness targets for the 5 steps; 500 is the base anchor. */
@@ -244,49 +295,128 @@ export function stepChroma(C0, cMax, step) {
     }
 }
 
-/** soft role: pale tinted background (~10% color over white). */
-export function softRole(L0, C0, H) {
-    const L = L0 + (1 - L0) * 0.9;
-    const cMax = maxChroma(L, H);
-    return { L, C: Math.min(C0 * 0.15, cMax * 0.3 * EMIT_CHROMA_MARGIN), H };
+/**
+ * Dark-mode lightness targets: the ramp is MIRRORED around the anchor —
+ * low steps become deep surface tints, high steps become bright text steps
+ * (Radix-style: same token names, re-anchored values). 500 stays the anchor.
+ */
+export function darkStepLightness(L0, step) {
+    switch (step) {
+        case 100:
+            return L0 * 0.15;
+        case 300:
+            return L0 * 0.45;
+        case 500:
+            return L0;
+        case 700:
+            return L0 + (1 - L0) * 0.45;
+        case 900:
+            return L0 + (1 - L0) * 0.85;
+        default:
+            throw new Error(`unknown step ${step}`);
+    }
+}
+
+/** Dark-mode chroma: mirror of stepChroma (dark steps rich, bright steps pale). */
+export function darkStepChroma(C0, cMax, step) {
+    switch (step) {
+        case 100:
+            return Math.min(C0 * 0.75, cMax * 0.85);
+        case 300:
+            return Math.min(C0 * 0.92, cMax * 0.92);
+        case 500:
+            return Math.min(C0, cMax);
+        case 700:
+            return Math.min(C0 * 0.55, cMax * 0.75);
+        case 900:
+            return Math.min(C0 * 0.22, cMax * 0.45);
+        default:
+            throw new Error(`unknown step ${step}`);
+    }
 }
 
 /**
- * border/outline roles: hairline / focus-ring color with >= 3:1 contrast
- * against white. Starts from the step-700 candidate and only darkens when
- * it fails, so dark families keep their character. `targetRatio` adds head-
- * room (border 3.2, outline 3.5). Chroma caps at C0 * 0.92 in both branches
- * (lines are slightly desaturated).
- *
- * NOTE: with the current palette every color's step-700 candidate already
- * clears 3.5:1, so border and outline emit identical values — they are
- * semantic aliases today; #104 differentiates outline (e.g. visibility on
- * dark surfaces).
+ * soft role variants (tinted backgrounds):
+ *   light:  ~10% color over white
+ *   hc:     near-surface wash (strong border carries the color identity)
+ *   dark:   deep tinted surface
+ *   darkHc: near-dark-surface wash
  */
-export function lineRole(L0, C0, H, targetRatio) {
-    const targetY = 1.05 / targetRatio - 0.05;
-    const cap = (l) => Math.min(C0 * 0.92, maxChroma(l, H) * EMIT_CHROMA_MARGIN);
-    let L = L0 * 0.62;
+export function softRole(L0, C0, H, variant = "light") {
+    let L;
+    let cFraction;
+    let cMaxFraction;
+    switch (variant) {
+        case "light":
+            L = L0 + (1 - L0) * 0.9;
+            cFraction = 0.15;
+            cMaxFraction = 0.3;
+            break;
+        case "hc":
+            L = 0.985;
+            cFraction = 0.08;
+            cMaxFraction = 0.15;
+            break;
+        case "dark":
+            L = L0 * 0.25;
+            cFraction = 0.25;
+            cMaxFraction = 0.5;
+            break;
+        case "darkHc":
+            L = 0.2;
+            cFraction = 0.08;
+            cMaxFraction = 0.15;
+            break;
+        default:
+            throw new Error(`unknown soft variant ${variant}`);
+    }
+    const cMax = maxChroma(L, H);
+    return { L, C: Math.min(C0 * cFraction, cMax * cMaxFraction * EMIT_CHROMA_MARGIN), H };
+}
+
+/**
+ * border/outline roles: hairline / focus-ring color clamped to `targetRatio`
+ * contrast against a reference surface (`refY` luminance). Starts from
+ * `candidateL` and only adjusts when it fails, so color families keep their
+ * character. `need: "max"` = color must be DARKER than the reference (light
+ * mode, ref = white); `need: "min"` = color must be BRIGHTER (dark mode,
+ * ref = #171717). `chromaCap` scales C0 (0.92 slightly desaturates lines;
+ * HC modes pass 1.0 for strengthened chroma).
+ */
+// Luminance headroom so emitted values reliably CLEAR targetRatio: the
+// bisection otherwise lands exactly ON the boundary and float comparison
+// coin-flips (4.4999999... < 4.5).
+const LINE_ROLE_HEADROOM = 0.0005;
+
+export function lineRole(L0, C0, H, opts) {
+    const { targetRatio, refY, need, candidateL, chromaCap = 0.92 } = opts;
+    const targetY =
+        need === "min"
+            ? targetRatio * (refY + 0.05) - 0.05 + LINE_ROLE_HEADROOM
+            : (refY + 0.05) / targetRatio - 0.05 - LINE_ROLE_HEADROOM;
+    const cap = (l) => Math.min(C0 * chromaCap, maxChroma(l, H) * EMIT_CHROMA_MARGIN);
+    let L = candidateL;
     let C = cap(L);
-    if (relativeLuminance(L, C, H) <= targetY) return { L, C, H };
+    const y = relativeLuminance(L, C, H);
+    const ok = need === "min" ? y >= targetY : y <= targetY;
+    if (ok) return { L, C, H };
     L = lightnessForLuminance(targetY, H, cap);
     return { L, C: cap(L), H };
 }
 
 /**
- * text role: contrast-clamped foreground variant readable as text on ANY
- * surface — >= 4.5:1 against white AND black. That pins relative luminance
- * to the narrow band [0.175, 0.1833]; we target its midpoint (~0.179) and
- * keep hue with gamut-clamped chroma. Consequence (by design): the text
- * role of light families (white/silver/yellow) lands on a mid-tone of the
- * same hue rather than staying pale.
+ * text role: contrast-clamped foreground variant. Light modes pin relative
+ * luminance to the narrow band [0.175, 0.1833] so the color reads >= 4.5:1
+ * against white AND black (target midpoint ~0.179; consequence: light
+ * families' text roles land on same-hue mid-tones). Dark modes target
+ * DARK_TEXT_TARGET_Y (>= ~4.7:1 vs #171717, the stricter dark surface).
+ * HC modes use the same floors as their base mode — the 7:1 aspiration is
+ * not enforceable against both surfaces simultaneously (#105 reports it).
  */
-export function textRole(C0, H) {
-    const targetY = 0.179;
-    const L = lightnessForLuminance(targetY, H, (l) =>
-        Math.min(C0, maxChroma(l, H) * EMIT_CHROMA_MARGIN),
-    );
-    return { L, C: Math.min(C0, maxChroma(L, H) * EMIT_CHROMA_MARGIN), H };
+export function textRole(C0, H, targetY = 0.179) {
+    const cap = (l) => Math.min(C0, maxChroma(l, H) * EMIT_CHROMA_MARGIN);
+    const L = lightnessForLuminance(targetY, H, cap);
+    return { L, C: cap(L), H };
 }
 
 // ---------------------------------------------------------------------------
@@ -297,15 +427,81 @@ const fmt = (v) => Number(v.toFixed(4));
 const oklch = (L, C, H) => `oklch(${fmt(L)} ${fmt(C)} ${fmt(H)})`;
 
 /**
- * Build the full light-mode token set. Returns:
- *   { tint, steps, colors: [{ name, neutral, base, steps: {...}, roles: {...} }] }
+ * Theme modes: identical token names in every block so components adapt
+ * automatically when ThemeProvider flips data-theme / data-contrast.
+ * Selector order mirrors globals.css (combined selector last — highest
+ * specificity wins when both attributes are set).
+ */
+export const MODES = [
+    {
+        id: "light",
+        selector: ":root",
+        description:
+            "Light mode (default) — ramp 100→900 for light surfaces; roles clamped for WCAG AA on white/black.",
+    },
+    {
+        id: "dark",
+        selector: '[data-theme="dark"]',
+        description:
+            "Dark mode — full ramp re-anchored for dark surfaces (100 = deep surface tint, 900 = bright text step; 500 stays the anchor); roles clamped against the stricter dark surface #171717.",
+    },
+    {
+        id: "hc",
+        selector: '[data-contrast="high"]',
+        description:
+            "High contrast (light) — ramp unchanged; border/outline strengthened (4.5:1 / 5.5:1 vs white, full chroma), soft becomes a near-surface wash.",
+    },
+    {
+        id: "darkHc",
+        selector: '[data-theme="dark"][data-contrast="high"]',
+        description:
+            "Dark + high contrast — dark ramp with strengthened role clamps against #171717.",
+    },
+];
+
+const isDarkMode = (id) => id === "dark" || id === "darkHc";
+
+/** Build one color's tokens for one mode. */
+export function buildMode(color, modeId, steps) {
+    const { name, neutral, L: L0, C: C0, H: H0 } = color;
+    const dark = isDarkMode(modeId);
+    const hc = modeId === "hc" || modeId === "darkHc";
+    const stepValues = {};
+    for (const step of steps) {
+        const L = dark ? darkStepLightness(L0, step) : stepLightness(L0, step);
+        const cMax = maxChroma(L, H0);
+        const C =
+            step === 500
+                ? Math.min(C0, cMax)
+                : (dark ? darkStepChroma : stepChroma)(C0, cMax, step);
+        stepValues[step] = { L, C: C * (step === 500 ? 1 : EMIT_CHROMA_MARGIN), H: H0 };
+    }
+    const lineOpts = (targetRatio) => ({
+        targetRatio,
+        refY: dark ? DARK_SURFACE_Y : 1,
+        need: dark ? "min" : "max",
+        candidateL: dark ? L0 * 0.45 : L0 * 0.62,
+        chromaCap: hc ? 1.0 : 0.92,
+    });
+    const roles = {
+        soft: softRole(L0, C0, H0, modeId),
+        border: lineRole(L0, C0, H0, lineOpts(hc ? 4.5 : 3.2)),
+        outline: lineRole(L0, C0, H0, lineOpts(hc ? 5.5 : 3.5)),
+        text: textRole(C0, H0, dark ? DARK_TEXT_TARGET_Y : 0.179),
+    };
+    return { name, neutral, base: { L: L0, C: C0, H: H0 }, steps: stepValues, roles };
+}
+
+/**
+ * Build the full token set for all 4 theme modes. Returns:
+ *   { tint, steps, modes: [{ id, selector, description, colors: [...] }] }
  * Throws on out-of-gamut base anchors (fix palette.json — 500 must equal the
- * anchor exactly, so anchors must be valid sRGB colors).
+ * anchor exactly in every mode, so anchors must be valid sRGB colors).
  */
 export function buildPalette(palette) {
     const steps = palette.steps ?? SUPPORTED_STEPS;
-    const colors = palette.colors.map((color) => {
-        const { name, neutral, L: L0, C: C0, H: H0 } = color;
+    for (const color of palette.colors) {
+        const { name, L: L0, C: C0, H: H0 } = color;
         if (!inGamut(oklchToLinearRgb(L0, C0, H0))) {
             const cMax = maxChroma(L0, H0);
             throw new Error(
@@ -313,27 +509,14 @@ export function buildPalette(palette) {
                     `lower its chroma to <= ${fmt(cMax)}`,
             );
         }
-        const cMax500 = maxChroma(L0, H0);
-        const stepValues = {};
-        for (const step of steps) {
-            const L = stepLightness(L0, step);
-            const C = step === 500 ? Math.min(C0, cMax500) : stepChroma(C0, maxChroma(L, H0), step);
-            stepValues[step] = { L, C: C * (step === 500 ? 1 : EMIT_CHROMA_MARGIN), H: H0 };
-        }
-        return {
-            name,
-            neutral,
-            base: { L: L0, C: C0, H: H0 },
-            steps: stepValues,
-            roles: {
-                soft: softRole(L0, C0, H0),
-                border: lineRole(L0, C0, H0, 3.2),
-                outline: lineRole(L0, C0, H0, 3.5),
-                text: textRole(C0, H0),
-            },
-        };
-    });
-    return { tint: palette.tint, steps, colors };
+    }
+    const modes = MODES.map((mode) => ({
+        id: mode.id,
+        selector: mode.selector,
+        description: mode.description,
+        colors: palette.colors.map((color) => buildMode(color, mode.id, steps)),
+    }));
+    return { tint: palette.tint, steps, modes };
 }
 
 /** Render the generated CSS document (deterministic — no timestamps). */
@@ -343,29 +526,36 @@ export function renderCss(built) {
         " * Source: src/packages/ui/src/styles/palette.json (+ optional palette.local.json)",
         " * Regenerate: npm run generate:colors -- --execute",
         " * (dry-run by default; see scripts/generate-color-palette.mjs --help)",
+        " *",
+        " * Four theme mode blocks with identical token names — components adapt",
+        " * automatically when ThemeProvider sets data-theme / data-contrast.",
         " */",
-        "",
-        ":root {",
-        "    /* Neutral tint config — consumed by scripts/generate-color-palette.mjs.",
-        "     Change values in palette.json (or palette.local.json) and re-run the",
-        "     generator; these vars document the active configuration. */",
-        `    --palette-tint-hue: ${fmt(built.tint.hue)};`,
-        `    --palette-tint-chroma: ${fmt(built.tint.chroma)};`,
-        "",
     ];
-    built.colors.forEach((color, i) => {
-        if (i > 0) lines.push("");
-        lines.push(`    /* ${color.name}${color.neutral ? " (neutral, tinted)" : ""} */`);
-        for (const step of built.steps) {
-            const { L, C, H } = color.steps[step];
-            lines.push(`    --color-${color.name}-${step}: ${oklch(L, C, H)};`);
-        }
-        for (const role of ["soft", "border", "outline", "text"]) {
-            const { L, C, H } = color.roles[role];
-            lines.push(`    --color-${color.name}-${role}: ${oklch(L, C, H)};`);
-        }
+    built.modes.forEach((mode, mi) => {
+        if (mi > 0) lines.push("");
+        lines.push(`/* ${mode.description} */`);
+        lines.push(`${mode.selector} {`);
+        lines.push(
+            "    /* Neutral tint config — change in palette.json (or palette.local.json) and",
+            "     re-run the generator; repeated per block so each is self-contained. */",
+            `    --palette-tint-hue: ${fmt(built.tint.hue)};`,
+            `    --palette-tint-chroma: ${fmt(built.tint.chroma)};`,
+            "",
+        );
+        mode.colors.forEach((color, i) => {
+            if (i > 0) lines.push("");
+            lines.push(`    /* ${color.name}${color.neutral ? " (neutral, tinted)" : ""} */`);
+            for (const step of built.steps) {
+                const { L, C, H } = color.steps[step];
+                lines.push(`    --color-${color.name}-${step}: ${oklch(L, C, H)};`);
+            }
+            for (const role of ["soft", "border", "outline", "text"]) {
+                const { L, C, H } = color.roles[role];
+                lines.push(`    --color-${color.name}-${role}: ${oklch(L, C, H)};`);
+            }
+        });
+        lines.push("}");
     });
-    lines.push("}");
     lines.push("");
     return lines.join("\n");
 }
@@ -379,32 +569,49 @@ export function validate(built) {
     // Validate the ROUNDED values actually emitted to CSS (fmt()), not the
     // internal floats, so checked == shipped.
     const rounded = ({ L, C, H }) => ({ L: fmt(L), C: fmt(C), H: fmt(H) });
-    for (const color of built.colors) {
-        let prevL = Infinity;
-        for (const step of built.steps) {
-            const { L, C, H } = color.steps[step];
-            if (!inGamut(oklchToLinearRgb(L, C, H)))
-                problems.push(`${color.name}-${step}: out of sRGB gamut`);
-            if (L >= prevL)
-                problems.push(`${color.name}-${step}: lightness not decreasing (${L} >= ${prevL})`);
-            prevL = L;
+    const yOf = ({ L, C, H }) => relativeLuminance(L, C, H);
+    for (const mode of built.modes) {
+        const dark = isDarkMode(mode.id);
+        const refY = dark ? DARK_SURFACE_Y : 1;
+        const refName = dark ? DARK_SURFACE_HEX : "white";
+        for (const color of mode.colors) {
+            let prevL = dark ? -Infinity : Infinity;
+            for (const step of built.steps) {
+                const { L, C, H } = color.steps[step];
+                if (!inGamut(oklchToLinearRgb(L, C, H)))
+                    problems.push(`${mode.id}/${color.name}-${step}: out of sRGB gamut`);
+                if (dark ? L <= prevL : L >= prevL)
+                    problems.push(
+                        `${mode.id}/${color.name}-${step}: lightness not ${dark ? "increasing" : "decreasing"} (${L} vs ${prevL})`,
+                    );
+                prevL = L;
+            }
+            for (const role of ["soft", "border", "outline", "text"]) {
+                const r = rounded(color.roles[role]);
+                if (!inGamut(oklchToLinearRgb(r.L, r.C, r.H)))
+                    problems.push(
+                        `${mode.id}/${color.name}-${role}: rounded value out of sRGB gamut`,
+                    );
+            }
+            const border = rounded(color.roles.border);
+            const outline = rounded(color.roles.outline);
+            const text = rounded(color.roles.text);
+            if (contrastVsLuminance(yOf(border), refY) < 3)
+                problems.push(`${mode.id}/${color.name}-border: < 3:1 vs ${refName}`);
+            if (contrastVsLuminance(yOf(outline), refY) < 3)
+                problems.push(`${mode.id}/${color.name}-outline: < 3:1 vs ${refName}`);
+            if (dark) {
+                // Passing vs #171717 (higher luminance) implies passing vs
+                // #0a0a0a and pure black.
+                if (contrastVsLuminance(yOf(text), DARK_SURFACE_Y) < 4.5)
+                    problems.push(`${mode.id}/${color.name}-text: < 4.5:1 vs ${DARK_SURFACE_HEX}`);
+            } else {
+                if (contrastVsLuminance(yOf(text), 1) < 4.5)
+                    problems.push(`${mode.id}/${color.name}-text: < 4.5:1 vs white`);
+                if (contrastVsLuminance(yOf(text), 0) < 4.5)
+                    problems.push(`${mode.id}/${color.name}-text: < 4.5:1 vs black`);
+            }
         }
-        for (const role of ["soft", "border", "outline", "text"]) {
-            const r = rounded(color.roles[role]);
-            if (!inGamut(oklchToLinearRgb(r.L, r.C, r.H)))
-                problems.push(`${color.name}-${role}: rounded value out of sRGB gamut`);
-        }
-        const border = rounded(color.roles.border);
-        const outline = rounded(color.roles.outline);
-        const text = rounded(color.roles.text);
-        if (contrastVsWhite(border.L, border.C, border.H) < 3)
-            problems.push(`${color.name}-border: < 3:1 vs white`);
-        if (contrastVsWhite(outline.L, outline.C, outline.H) < 3)
-            problems.push(`${color.name}-outline: < 3:1 vs white`);
-        if (contrastVsWhite(text.L, text.C, text.H) < 4.5)
-            problems.push(`${color.name}-text: < 4.5:1 vs white`);
-        if (contrastVsBlack(text.L, text.C, text.H) < 4.5)
-            problems.push(`${color.name}-text: < 4.5:1 vs black`);
     }
     return problems;
 }
@@ -449,7 +656,14 @@ function parseArgs(argv) {
             process.stdout.write(
                 "Usage: node scripts/generate-color-palette.mjs [--dry-run | --execute] [--palette <file>] [--local <file>] [--out <file>]\n" +
                     "  (default) --dry-run  print generated CSS to stdout, change nothing\n" +
-                    "  --execute            write the CSS file (mutates the repo)\n",
+                    "  --execute            write the CSS file (mutates the repo)\n" +
+                    "  --palette <file>     base palette (default: src/packages/ui/src/styles/palette.json)\n" +
+                    "  --local <file>       consumer overrides deep-merged over the base palette\n" +
+                    "                       (default: palette.local.json next to palette.json;\n" +
+                    "                        explicit paths must exist)\n" +
+                    "  --out <file>         output CSS (default: src/packages/ui/src/styles/colors.generated.css)\n" +
+                    'Emits 4 theme mode blocks: :root, [data-theme="dark"], [data-contrast="high"],\n' +
+                    "and their combination — identical token names in each block.\n",
             );
             process.exit(0);
         } else throw new Error(`unknown argument: ${arg}`);
@@ -475,11 +689,13 @@ function main() {
         process.exit(1);
     }
 
-    const tokenCount = built.colors.length * (built.steps.length + 4);
+    const colorsPerMode = built.modes[0].colors.length;
+    const tokenCount = colorsPerMode * (built.steps.length + 4) * built.modes.length;
+    const breakdown = `${colorsPerMode} colors x ${built.steps.length + 4} tokens x ${built.modes.length} modes`;
     if (opts.execute) {
         writeFileSync(opts.out, css, "utf8");
         process.stdout.write(
-            `generate-color-palette: wrote ${tokenCount} tokens (${built.colors.length} colors x ${built.steps.length + 4}) to ${opts.out}\n`,
+            `generate-color-palette: wrote ${tokenCount} tokens (${breakdown}) to ${opts.out}\n`,
         );
     } else {
         process.stdout.write(css);
