@@ -111,14 +111,25 @@ export function inGamut(rgb) {
  * Maximum in-gamut chroma for a given (L, H) via binary search along the
  * chroma ray (gamut membership is monotone in C for fixed L, H).
  */
+// Memoized: the same (L, H) pairs are queried repeatedly across steps,
+// roles, and modes (and by the #105 test suite); the binary search is the
+// hot path. Key space is bounded by the derivation targets.
+const maxChromaCache = new Map();
+
 export function maxChroma(L, H) {
+    const key = `${L}|${H}`;
+    const cached = maxChromaCache.get(key);
+    if (cached !== undefined) return cached;
     let lo = 0;
     let hi = 0.4;
-    for (let i = 0; i < 40; i += 1) {
+    // 28 iterations resolve chroma to ~1.5e-9 — far past the 4-decimal
+    // emission precision, and keeps the #105 suite fast.
+    for (let i = 0; i < 28; i += 1) {
         const mid = (lo + hi) / 2;
         if (inGamut(oklchToLinearRgb(L, mid, H))) lo = mid;
         else hi = mid;
     }
+    maxChromaCache.set(key, lo);
     return lo;
 }
 
@@ -181,7 +192,8 @@ export const DARK_TEXT_TARGET_Y = 4.7 * (DARK_SURFACE_Y + 0.05) - 0.05;
 export function lightnessForLuminance(targetY, H, chromaOf = () => 0) {
     let lo = 0.005;
     let hi = 0.995;
-    for (let i = 0; i < 60; i += 1) {
+    // 48 iterations resolve L to ~3.5e-15 — well past emission precision.
+    for (let i = 0; i < 48; i += 1) {
         const mid = (lo + hi) / 2;
         const c = typeof chromaOf === "function" ? chromaOf(mid) : chromaOf;
         if (relativeLuminance(mid, c, H) < targetY) lo = mid;
