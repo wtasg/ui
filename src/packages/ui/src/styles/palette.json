@@ -90,8 +90,8 @@
     },
     {
       "name": "green",
-      "oklch": [0.6, 0.17, 152],
-      "description": "Success green."
+      "oklch": [0.6, 0.155, 152],
+      "description": "Success green (chroma clamped to sRGB gamut max ~0.158 at L 0.6)."
     },
     {
       "name": "brown",
