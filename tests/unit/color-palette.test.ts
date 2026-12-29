@@ -1,9 +1,9 @@
 // @vitest-environment node
-import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 // @ts-expect-error - palette generator is plain ESM JavaScript
 import {
     oklchToLinearRgb,
@@ -126,7 +126,7 @@ function matrixProblems(
             }
             const anchor = palette.colors.find((c) => c.name === colorName);
             if (tokenName.endsWith("-500")) {
-                if (tok.L !== anchor.L || tok.C !== anchor.C) {
+                if (tok.L !== anchor.L || tok.C !== anchor.C || tok.H !== anchor.H) {
                     problems.push(`${label}: does not equal the palette anchor`);
                 }
             } else if (dark && /(700|900)$/.test(tokenName)) {
@@ -167,6 +167,17 @@ function matrixProblems(
 const palette = loadPalette(PALETTE_PATH, null);
 const committedCss = readFileSync(CSS_PATH, "utf8");
 const committedBlocks = parseCss(committedCss);
+
+// Temp dirs are tracked and removed afterAll so failed runs don't leak.
+const tempDirs: string[] = [];
+const makeTempDir = () => {
+    const dir = mkdtempSync(join(tmpdir(), "palette-"));
+    tempDirs.push(dir);
+    return dir;
+};
+afterAll(() => {
+    for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true });
+});
 
 describe("color math primitives", () => {
     it("maps L=0 to black and L=1 (C=0) to white", () => {
@@ -267,19 +278,27 @@ describe("matrix self-tests: corrupted tokens are caught", () => {
         expect(problems.some((p) => p.includes("blue-900") && p.includes("gamut"))).toBe(true);
     });
 
+    // NOTE: corruption values below are deliberately IN-GAMUT (matrixProblems
+    // skips contrast checks for out-of-gamut tokens), and assertions target
+    // the specific contrast message — so these tests fail if the contrast
+    // checks are ever deleted, not just the gamut check.
     it("catches a too-light border (contrast floor violation)", () => {
         const blocks = cloneBlocks();
-        blocks[0].tokens.set("red-border", { L: 0.9, C: 0.15, H: 27 });
+        // In-gamut (maxC ~0.052 at L 0.9/H 27) but ~1.35:1 vs white < 3.2:1.
+        blocks[0].tokens.set("red-border", { L: 0.9, C: 0.01, H: 27 });
         const problems = matrixProblems(blocks, palette);
-        expect(problems.some((p) => p.includes("red-border"))).toBe(true);
+        expect(problems.some((p) => p.includes("red-border") && p.includes("3.2:1"))).toBe(true);
     });
 
     it("catches a dark text token below 4.5:1 vs the dark surface", () => {
         const blocks = cloneBlocks();
         // dark mode is block index 1
-        blocks[1].tokens.set("red-text", { L: 0.3, C: 0.21, H: 27 });
+        // In-gamut (maxC ~0.122 at L 0.3/H 27) but ~1.29:1 vs #171717 < 4.5:1.
+        blocks[1].tokens.set("red-text", { L: 0.3, C: 0.05, H: 27 });
         const problems = matrixProblems(blocks, palette);
-        expect(problems.some((p) => p.startsWith("dark/red-text"))).toBe(true);
+        expect(problems.some((p) => p.startsWith("dark/red-text") && p.includes("4.5:1"))).toBe(
+            true,
+        );
     });
 
     it("catches an anchor drift at step 500", () => {
@@ -302,13 +321,17 @@ describe("matrix self-tests: corrupted tokens are caught", () => {
         const pristine = buildPalette(loadPalette(PALETTE_PATH, null));
         expect(validate(structuredClone(pristine))).toEqual([]);
 
+        // In-gamut corruption (maxC ~0.052 at L 0.9/H 27): only the contrast
+        // floor can fire, proving the validate() contrast path independently.
         const built = structuredClone(pristine);
         built.modes[0].colors.find((c) => c.name === "red").roles.border = {
-            L: 0.95,
-            C: 0.2,
+            L: 0.9,
+            C: 0.01,
             H: 27,
-        }; // too light for 3.2:1
-        expect(validate(built).some((p) => p.includes("red-border"))).toBe(true);
+        };
+        expect(validate(built).some((p) => p.includes("red-border") && p.includes("3.2:1"))).toBe(
+            true,
+        );
 
         const built2 = structuredClone(pristine);
         built2.modes[0].colors.find((c) => c.name === "blue").steps[900] = {
@@ -316,15 +339,20 @@ describe("matrix self-tests: corrupted tokens are caught", () => {
             C: 0.3,
             H: 262,
         }; // out of gamut
-        expect(validate(built2).some((p) => p.includes("blue-900"))).toBe(true);
+        expect(validate(built2).some((p) => p.includes("blue-900") && p.includes("gamut"))).toBe(
+            true,
+        );
 
+        // In-gamut anchor drift (maxC ~0.157 at L 0.76/H 82).
         const built3 = structuredClone(pristine);
         built3.modes[1].colors.find((c) => c.name === "gold").steps[500] = {
             L: 0.76,
-            C: 0.125,
+            C: 0.12,
             H: 82,
-        }; // anchor drift
-        expect(validate(built3).some((p) => p.includes("gold-500"))).toBe(true);
+        };
+        expect(validate(built3).some((p) => p.includes("gold-500") && p.includes("anchor"))).toBe(
+            true,
+        );
     });
 });
 
@@ -352,7 +380,7 @@ describe("palette validation & override merge", () => {
     });
 
     it("explicit --local paths must exist (requireLocal)", () => {
-        const dir = mkdtempSync(join(tmpdir(), "palette-"));
+        const dir = makeTempDir();
         expect(() =>
             loadPalette(PALETTE_PATH, join(dir, "missing.json"), { requireLocal: true }),
         ).toThrow(/not found/);
@@ -382,7 +410,7 @@ describe("palette validation & override merge", () => {
     });
 
     it("override changes only the targeted color across all modes", () => {
-        const dir = mkdtempSync(join(tmpdir(), "palette-"));
+        const dir = makeTempDir();
         const localPath = join(dir, "palette.local.json");
         writeFileSync(
             localPath,
@@ -455,6 +483,57 @@ describe("role derivation guarantees", () => {
         for (const l of clamped) {
             const h = hc.colors.find((x) => x.name === l.name);
             expect(yOf(h), l.name).toBeLessThan(yOf(l));
+        }
+    });
+});
+
+// ---------------------------------------------------------------------------
+// A11y role-usage contract (WCAG 1.4.1 "Use of Color") — #105 scope item.
+//
+// Semantic state (error / success / warning / info) must NEVER be conveyed
+// by color alone: pair the palette's role colors with text, an icon, or a
+// shape (Alert / PaymentStatusAlert-style usage). Role contract:
+//   - text    : contrast-clamped foreground (>= 4.5:1 dual-surface light;
+//               >= ~4.7:1 vs #171717 dark)
+//   - border  : 1px hairline, non-text floor 3:1 (LINE_TARGETS per mode)
+//   - outline : 2px focus ring, non-text floor 3:1+ (strengthened in HC)
+//   - soft    : background tint ONLY — never a state indicator by itself
+// The HC 7:1 aspiration is reported, not enforced: no single color can
+// reach 7:1 against BOTH white and black (the required luminance bands are
+// disjoint), so the enforced dual-surface floor is 4.5:1 — ceiling ~4.58:1,
+// asserted below.
+// ---------------------------------------------------------------------------
+
+describe("a11y usage notes: color-alone state + 7:1 dual-surface impossibility", () => {
+    it("dual-surface contrast ceiling is ~4.58:1 (7:1 vs white AND black is impossible)", () => {
+        // Optimal dual-surface contrast: maximize min(1.05/(Y+0.05), (Y+0.05)/0.05).
+        // The two ratios cross at (Y+0.05)^2 = 0.0525 -> Y ~ 0.1791, ratio ~4.583.
+        const yOpt = Math.sqrt(0.0525) - 0.05;
+        const ratioOpt = (yOpt + 0.05) / 0.05;
+        expect(ratioOpt).toBeCloseTo(4.583, 2);
+        // Numeric confirmation by scan.
+        let best = 0;
+        for (let y = 0; y <= 1; y += 0.0005) {
+            best = Math.max(best, Math.min(1.05 / (y + 0.05), (y + 0.05) / 0.05));
+        }
+        expect(best).toBeCloseTo(ratioOpt, 1);
+        // 7:1 against both surfaces requires disjoint bands (Y <= 0.10 AND
+        // Y >= 0.30) — hence the aspiration is reported, never enforced.
+        const yFor7VsWhite = 1.05 / 7 - 0.05;
+        const yFor7VsBlack = 7 * 0.05 - 0.05;
+        expect(yFor7VsBlack).toBeGreaterThan(yFor7VsWhite);
+    });
+
+    it("every text role sits at the achievable dual-surface ceiling band", () => {
+        // Light-mode text tokens target Y ~ 0.179 (band midpoint): their
+        // dual-surface minimum contrast should be ~4.58:1, i.e. at the
+        // theoretical ceiling — consumers get the best possible single color.
+        const built = buildPalette(palette);
+        for (const c of built.modes[0].colors) {
+            const y = relativeLuminance(c.roles.text.L, c.roles.text.C, c.roles.text.H);
+            const dual = Math.min(contrastVsLuminance(y, 1), contrastVsLuminance(y, 0));
+            expect(dual).toBeGreaterThanOrEqual(4.5);
+            expect(dual).toBeLessThanOrEqual(4.7);
         }
     });
 });
