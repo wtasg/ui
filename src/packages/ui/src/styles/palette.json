@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "description": "Source of truth for the @wtasnorg/ui design-token color palette. 16 base colors defined as OKLCH anchors; scripts/generate-color-palette.mjs derives 5 lightness steps and 5 semantic roles per color across theme modes. Edit this file (or add a palette.local.json override) and re-run the generator with --execute.",
+    "description": "Source of truth for the @wtasnorg/ui design-token color palette. 16 base colors defined as OKLCH anchors; scripts/generate-color-palette.mjs derives 5 lightness steps per color plus 4 explicit role tokens (soft, border, outline, text) — the step ramp itself serves as the solid fill — across 4 theme modes. Edit this file (or add a palette.local.json override) and re-run the generator with --execute.",
     "tint": {
         "hue": 255,
         "chroma": 0.008,

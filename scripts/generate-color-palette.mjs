@@ -41,11 +41,15 @@
  *
  * Consumer override workflow:
  *   1. Create src/packages/ui/src/styles/palette.local.json (gitignored).
- *   2. Override colors by name (deep merge per color; `tint` replaces
- *      wholesale), e.g.:
+ *   2. Override colors by name (deep merge per color; the `tint` block
+ *      merges key-by-key, so you can override just `chroma`), e.g.:
  *      { "tint": { "hue": 255, "chroma": 0.01 },
  *        "colors": [ { "name": "red", "oklch": [0.58, 0.19, 25] } ] }
- *   3. Re-run: npm run generate:colors -- --execute
+ *   3. Re-run: npm run generate:colors -- --execute. NOTE: the committed
+ *      default writes the library's colors.generated.css; when running from
+ *      a vendored/consumer copy, pass --out <your stylesheet> so you never
+ *      touch library files (shipping the generator with the package is
+ *      tracked in #107).
  *   4. Drift check: npm run generate:colors (dry-run) piped/diffed against
  *      the committed colors.generated.css must be byte-identical.
  *
@@ -66,7 +70,10 @@ const DEFAULT_LOCAL = resolve(STYLES_DIR, "palette.local.json");
 const DEFAULT_OUT = resolve(STYLES_DIR, "colors.generated.css");
 
 export const SUPPORTED_STEPS = [100, 300, 500, 700, 900];
-const GAMUT_TOL = 0.001; // linear-RGB tolerance for gamut checks
+// Effectively strict gamut tolerance (float noise only). Emitted values go
+// through EMIT_CHROMA_MARGIN (0.99 of maxChroma) and validate() re-checks
+// the ROUNDED values, so shipped tokens are strictly inside sRGB.
+const GAMUT_TOL = 1e-9;
 const EMIT_CHROMA_MARGIN = 0.99; // emitted chroma = min(target, maxChroma * margin)
 
 // ---------------------------------------------------------------------------
@@ -461,6 +468,16 @@ export const MODES = [
 
 const isDarkMode = (id) => id === "dark" || id === "darkHc";
 
+// Per-mode border/outline contrast targets. WCAG non-text floor is 3:1;
+// light/dark add headroom (3.2/3.5), HC strengthens to 4.5/5.5. Single
+// source of truth for buildMode AND validate().
+export const LINE_TARGETS = {
+    light: { border: 3.2, outline: 3.5 },
+    dark: { border: 3.2, outline: 3.5 },
+    hc: { border: 4.5, outline: 5.5 },
+    darkHc: { border: 4.5, outline: 5.5 },
+};
+
 /** Build one color's tokens for one mode. */
 export function buildMode(color, modeId, steps) {
     const { name, neutral, L: L0, C: C0, H: H0 } = color;
@@ -483,10 +500,11 @@ export function buildMode(color, modeId, steps) {
         candidateL: dark ? L0 * 0.45 : L0 * 0.62,
         chromaCap: hc ? 1.0 : 0.92,
     });
+    const targets = LINE_TARGETS[modeId];
     const roles = {
         soft: softRole(L0, C0, H0, modeId),
-        border: lineRole(L0, C0, H0, lineOpts(hc ? 4.5 : 3.2)),
-        outline: lineRole(L0, C0, H0, lineOpts(hc ? 5.5 : 3.5)),
+        border: lineRole(L0, C0, H0, lineOpts(targets.border)),
+        outline: lineRole(L0, C0, H0, lineOpts(targets.outline)),
         text: textRole(C0, H0, dark ? DARK_TEXT_TARGET_Y : 0.179),
     };
     return { name, neutral, base: { L: L0, C: C0, H: H0 }, steps: stepValues, roles };
@@ -574,18 +592,35 @@ export function validate(built) {
         const dark = isDarkMode(mode.id);
         const refY = dark ? DARK_SURFACE_Y : 1;
         const refName = dark ? DARK_SURFACE_HEX : "white";
+        const targets = LINE_TARGETS[mode.id];
         for (const color of mode.colors) {
             let prevL = dark ? -Infinity : Infinity;
             for (const step of built.steps) {
-                const { L, C, H } = color.steps[step];
-                if (!inGamut(oklchToLinearRgb(L, C, H)))
-                    problems.push(`${mode.id}/${color.name}-${step}: out of sRGB gamut`);
+                const { L } = color.steps[step];
+                // Check the ROUNDED value actually emitted, strictly in gamut.
+                const r = rounded(color.steps[step]);
+                if (!inGamut(oklchToLinearRgb(r.L, r.C, r.H)))
+                    problems.push(
+                        `${mode.id}/${color.name}-${step}: rounded value out of sRGB gamut`,
+                    );
                 if (dark ? L <= prevL : L >= prevL)
                     problems.push(
                         `${mode.id}/${color.name}-${step}: lightness not ${dark ? "increasing" : "decreasing"} (${L} vs ${prevL})`,
                     );
+                // Dark mode: bright steps are the text-capable range. 900 +
+                // the text role carry 4.5:1 body text; 700 is guaranteed
+                // >= 3:1 (large text / UI components) vs the dark surface.
+                if (dark && step >= 700 && contrastVsLuminance(yOf(r), refY) < 3)
+                    problems.push(`${mode.id}/${color.name}-${step}: < 3:1 vs ${refName}`);
                 prevL = L;
             }
+            // 500 must equal the palette.json anchor in every mode.
+            const s500 = rounded(color.steps[500]);
+            if (
+                Math.abs(s500.L - fmt(color.base.L)) > 1e-9 ||
+                Math.abs(s500.C - fmt(color.base.C)) > 1e-9
+            )
+                problems.push(`${mode.id}/${color.name}-500: does not equal the base anchor`);
             for (const role of ["soft", "border", "outline", "text"]) {
                 const r = rounded(color.roles[role]);
                 if (!inGamut(oklchToLinearRgb(r.L, r.C, r.H)))
@@ -596,10 +631,14 @@ export function validate(built) {
             const border = rounded(color.roles.border);
             const outline = rounded(color.roles.outline);
             const text = rounded(color.roles.text);
-            if (contrastVsLuminance(yOf(border), refY) < 3)
-                problems.push(`${mode.id}/${color.name}-border: < 3:1 vs ${refName}`);
-            if (contrastVsLuminance(yOf(outline), refY) < 3)
-                problems.push(`${mode.id}/${color.name}-outline: < 3:1 vs ${refName}`);
+            if (contrastVsLuminance(yOf(border), refY) < targets.border)
+                problems.push(
+                    `${mode.id}/${color.name}-border: < ${targets.border}:1 vs ${refName}`,
+                );
+            if (contrastVsLuminance(yOf(outline), refY) < targets.outline)
+                problems.push(
+                    `${mode.id}/${color.name}-outline: < ${targets.outline}:1 vs ${refName}`,
+                );
             if (dark) {
                 // Passing vs #171717 (higher luminance) implies passing vs
                 // #0a0a0a and pure black.
