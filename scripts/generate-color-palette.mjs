@@ -65,9 +65,15 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..");
 const STYLES_DIR = resolve(ROOT, "src/packages/ui/src/styles");
-const DEFAULT_PALETTE = resolve(STYLES_DIR, "palette.json");
-const DEFAULT_LOCAL = resolve(STYLES_DIR, "palette.local.json");
-const DEFAULT_OUT = resolve(STYLES_DIR, "colors.generated.css");
+const PACKAGED_PALETTE = resolve(HERE, "palette.json");
+const IS_REPO = existsSync(resolve(STYLES_DIR, "palette.json"));
+const DEFAULT_PALETTE = IS_REPO ? resolve(STYLES_DIR, "palette.json") : PACKAGED_PALETTE;
+const DEFAULT_LOCAL = IS_REPO
+    ? resolve(STYLES_DIR, "palette.local.json")
+    : resolve(process.cwd(), "palette.local.json");
+const DEFAULT_OUT = IS_REPO
+    ? resolve(STYLES_DIR, "colors.generated.css")
+    : resolve(process.cwd(), "colors.generated.css");
 
 export const SUPPORTED_STEPS = [100, 300, 500, 700, 900];
 // Effectively strict gamut tolerance (float noise only). Emitted values go

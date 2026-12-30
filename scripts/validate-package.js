@@ -18,6 +18,8 @@ const REQUIRED_PACKED_FILES = [
     "dist/index.d.cts",
     "dist/index.css",
     "dist/colors.css",
+    "dist/tools/generate-color-palette.mjs",
+    "dist/tools/palette.json",
     "dist/forms/form.integrations.js",
     "dist/forms/form.integrations.cjs",
     "dist/primitives/Button.js",

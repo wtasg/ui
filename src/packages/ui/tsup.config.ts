@@ -242,9 +242,23 @@ async function copyRawColorsCss() {
     fs.copyFileSync(src, dest);
 }
 
+async function copyColorPaletteTools() {
+    const toolsDir = path.join(outDir, "tools");
+    fs.mkdirSync(toolsDir, { recursive: true });
+    fs.copyFileSync(
+        path.join(repoRoot, "scripts", "generate-color-palette.mjs"),
+        path.join(toolsDir, "generate-color-palette.mjs"),
+    );
+    fs.copyFileSync(
+        path.join(srcRoot, "styles", "palette.json"),
+        path.join(toolsDir, "palette.json"),
+    );
+}
+
 async function onBuildSuccess() {
     await restoreUseClientDirective();
     await copyRawColorsCss();
+    await copyColorPaletteTools();
 }
 
 export default defineConfig({

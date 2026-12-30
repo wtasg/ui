@@ -8,6 +8,31 @@ the versioning policy and release checklist.
 
 ## [Unreleased]
 
+### Added
+
+- **OKLCH color palette & `--ui-color-*` token namespace** (#102, #103, #104, #105, #106, #107,
+  #110, #111, #112):
+    - Added `src/packages/ui/src/styles/palette.json` and stdlib-only generator
+      `scripts/generate-color-palette.mjs` (`npm run generate:colors`, dry-run default) emitting
+      576 strict-sRGB tokens (16 OKLCH base colors × 5 steps × 4 explicit roles × 4 theme modes)
+      under `--ui-color-*` with configurable neutral tint (`--ui-palette-tint-hue` /
+      `--ui-palette-tint-chroma`) and `palette.local.json` override support.
+    - Exported the palette opt-in as `@wtasnorg/ui/colors.css` (`dist/colors.css`) and shipped the
+      generator + `palette.json` under `dist/tools/` so consumer override workflows work from the
+      installed npm package without leaving `dist/index.css` bloated or overriding Tailwind defaults.
+    - Added semantic `--ui-color-{primary,primary-hover,accent,ring,danger,success,warning,info}`
+      tokens (including `-fill`, `-soft`, `-border`, `-text` variants) in `globals.css` and migrated
+      all component status color classes in `primitives`, `components`, `forms`, `auth`, and
+      `billing` to use them.
+    - Added WCAG contrast matrix tests (`tests/unit/color-palette.test.ts`), the lazy-loaded
+      showcase **Colors** page (`#/colors`), and `src/packages/ui/src/guides/colors.mdx`.
+
+### Fixed
+
+- **PaymentStatusAlert contrast:** Deepened light-mode `--ui-color-{danger,success,warning,info}-text`
+  tokens to 800-level shades and removed `opacity-80` from the `paymentId` reference line so axe
+  color-contrast passes ≥ 4.5:1 across payment status banners.
+
 ## [0.10.1] - 2026-12-28
 
 ### Fixed
