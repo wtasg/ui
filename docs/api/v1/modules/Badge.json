@@ -30,6 +30,11 @@
     "--color-primary-500",
     "--color-primary-600",
     "--ui-color-danger-fill",
+    "--ui-color-neutral-100",
+    "--ui-color-neutral-200",
+    "--ui-color-neutral-300",
+    "--ui-color-neutral-700",
+    "--ui-color-neutral-900",
     "--ui-color-success-fill",
     "--ui-color-warning-fill"
   ],

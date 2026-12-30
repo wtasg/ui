@@ -69,7 +69,9 @@ describe("primitives", () => {
 
         expect(screen.getByTestId("container").className).toContain("max-w-screen-lg");
         expect(screen.getByTestId("section").tagName).toBe("ARTICLE");
-        expect(screen.getByTestId("section").className).toContain("bg-neutral-50");
+        expect(screen.getByTestId("section").className).toContain(
+            "bg-[var(--ui-color-neutral-50)]",
+        );
         expect(screen.getByTestId("section").className).toContain("py-16");
         expect(screen.getByTestId("grid").className).toContain("sm:grid-cols-2");
         expect(screen.getByTestId("grid").className).toContain("gap-8");
@@ -99,7 +101,7 @@ describe("primitives", () => {
         expect(text.tagName).toBe("SPAN");
         expect(text.className).toContain("text-sm");
         expect(text.className).toContain("font-semibold");
-        expect(text.className).toContain("text-neutral-500");
+        expect(text.className).toContain("text-[var(--ui-color-neutral-500)]");
         expect(text.className).toContain("leading-relaxed");
     });
 

@@ -366,7 +366,7 @@ describe("Button system", () => {
 
         expect(remove.className).toContain("bg-[var(--ui-color-danger-fill)]");
         expect(remove.className).toContain("rounded-full");
-        expect(outline.className).toContain("border-neutral-300");
+        expect(outline.className).toContain("border-[var(--ui-color-neutral-300)]");
         expect(outline.className).toContain("rounded-[20%]");
     });
 

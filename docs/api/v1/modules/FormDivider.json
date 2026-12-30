@@ -26,7 +26,12 @@
     }
   ],
   "subcomponents": [],
-  "tokens": [],
+  "tokens": [
+    "--ui-color-neutral-200",
+    "--ui-color-neutral-400",
+    "--ui-color-neutral-500",
+    "--ui-color-neutral-800"
+  ],
   "a11y": null,
   "keywords": [
     "divider",

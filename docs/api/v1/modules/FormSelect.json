@@ -27,7 +27,9 @@
   ],
   "subcomponents": [],
   "tokens": [
-    "--ui-color-danger"
+    "--ui-color-danger",
+    "--ui-color-neutral-300",
+    "--ui-color-neutral-700"
   ],
   "a11y": null,
   "keywords": [

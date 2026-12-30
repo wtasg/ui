@@ -19,7 +19,7 @@ const FormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(
                     baseInputClasses,
                     hasError
                         ? "border-[var(--ui-color-danger)] focus:ring-[var(--ui-color-danger)]"
-                        : "border-neutral-300 dark:border-neutral-700",
+                        : "border-[var(--ui-color-neutral-300)] dark:border-[var(--ui-color-neutral-700)]",
                     className,
                 )}
                 aria-label={!label ? props["aria-label"] || "Select option" : undefined}
@@ -32,7 +32,7 @@ const FormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(
                 <div className="space-y-1.5">
                     <label
                         htmlFor={id}
-                        className="text-sm font-medium text-neutral-700 dark:text-neutral-300"
+                        className="text-sm font-medium text-[var(--ui-color-neutral-700)] dark:text-[var(--ui-color-neutral-300)]"
                     >
                         {label}
                     </label>

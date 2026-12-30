@@ -30,7 +30,9 @@
     "--color-border",
     "--color-foreground",
     "--color-muted-foreground",
-    "--color-surface"
+    "--color-surface",
+    "--ui-color-neutral-100",
+    "--ui-color-neutral-800"
   ],
   "a11y": null,
   "keywords": [

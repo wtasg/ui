@@ -35,7 +35,18 @@
     "--color-primary-400",
     "--color-primary-500",
     "--color-primary-700",
-    "--shadow-subtle"
+    "--shadow-subtle",
+    "--ui-color-neutral-100",
+    "--ui-color-neutral-200",
+    "--ui-color-neutral-300",
+    "--ui-color-neutral-400",
+    "--ui-color-neutral-50",
+    "--ui-color-neutral-500",
+    "--ui-color-neutral-600",
+    "--ui-color-neutral-700",
+    "--ui-color-neutral-800",
+    "--ui-color-neutral-900",
+    "--ui-color-neutral-950"
   ],
   "a11y": "Toolbar controls, keyboard-accessible command palette, and labeled regions.",
   "keywords": [

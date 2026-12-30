@@ -10,7 +10,10 @@ const FormHint = React.forwardRef<HTMLParagraphElement, FormHintProps>(
         return (
             <p
                 ref={ref}
-                className={cn("mt-1 text-sm text-neutral-500 dark:text-neutral-400", className)}
+                className={cn(
+                    "mt-1 text-sm text-[var(--ui-color-neutral-500)] dark:text-[var(--ui-color-neutral-400)]",
+                    className,
+                )}
                 {...props}
             />
         );

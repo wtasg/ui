@@ -62,7 +62,7 @@ const Slider = React.forwardRef<React.ComponentRef<typeof SliderPrimitive.Root>,
                 )}
                 {...props}
             >
-                <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-700">
+                <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-[var(--ui-color-neutral-200)] dark:bg-[var(--ui-color-neutral-700)]">
                     <SliderPrimitive.Range className="absolute h-full bg-primary-600" />
                 </SliderPrimitive.Track>
                 {values.map((_, index) => (

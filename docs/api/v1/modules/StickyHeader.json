@@ -32,7 +32,9 @@
     "--color-muted-foreground",
     "--color-surface",
     "--shadow-soft",
-    "--shadow-subtle"
+    "--shadow-subtle",
+    "--ui-color-neutral-300",
+    "--ui-color-neutral-700"
   ],
   "a11y": null,
   "keywords": [

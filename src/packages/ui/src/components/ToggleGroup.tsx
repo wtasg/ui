@@ -28,9 +28,10 @@ const toggleGroupItemVariants = cva(
     {
         variants: {
             variant: {
-                default: "bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-800",
+                default:
+                    "bg-transparent hover:bg-[var(--ui-color-neutral-100)] dark:hover:bg-[var(--ui-color-neutral-800)]",
                 outline:
-                    "border border-border bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-800",
+                    "border border-border bg-transparent hover:bg-[var(--ui-color-neutral-100)] dark:hover:bg-[var(--ui-color-neutral-800)]",
             },
             size: {
                 sm: "h-8 px-2.5 text-xs",

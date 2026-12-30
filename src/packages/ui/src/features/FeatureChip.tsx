@@ -10,7 +10,7 @@ const featureChipVariants = cva(
         variants: {
             variant: {
                 default:
-                    "border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800",
+                    "border-[var(--ui-color-neutral-300)] dark:border-[var(--ui-color-neutral-700)] bg-white dark:bg-[var(--ui-color-neutral-900)] text-[var(--ui-color-neutral-700)] dark:text-[var(--ui-color-neutral-300)] hover:bg-[var(--ui-color-neutral-100)] dark:hover:bg-[var(--ui-color-neutral-800)]",
                 active: "border-primary-600 bg-primary-600 text-white",
             },
         },

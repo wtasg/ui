@@ -289,11 +289,11 @@ function PanelWorkspace({
                 }}
                 onDrop={(event) => handleDrop(event, slotId)}
                 className={cn(
-                    "flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900",
+                    "flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-[var(--ui-color-neutral-200)] bg-white dark:border-[var(--ui-color-neutral-800)] dark:bg-[var(--ui-color-neutral-900)]",
                     isDropTarget && "ring-2 ring-primary-500 ring-inset",
                 )}
             >
-                <div className="flex min-h-9 shrink-0 items-center justify-between gap-2 border-b border-neutral-200 bg-neutral-50 px-2 dark:border-neutral-800 dark:bg-neutral-950">
+                <div className="flex min-h-9 shrink-0 items-center justify-between gap-2 border-b border-[var(--ui-color-neutral-200)] bg-[var(--ui-color-neutral-50)] px-2 dark:border-[var(--ui-color-neutral-800)] dark:bg-[var(--ui-color-neutral-950)]">
                     <div
                         role="tablist"
                         aria-label={`${SLOT_LABELS[slotId]} tabs`}
@@ -353,8 +353,8 @@ function PanelWorkspace({
                                     className={cn(
                                         "inline-flex shrink-0 cursor-grab items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
                                         isSelected
-                                            ? "bg-white text-neutral-900 shadow-subtle dark:bg-neutral-800 dark:text-neutral-100"
-                                            : "text-neutral-600 hover:bg-neutral-200/60 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800/60 dark:hover:text-neutral-100",
+                                            ? "bg-white text-[var(--ui-color-neutral-900)] shadow-subtle dark:bg-[var(--ui-color-neutral-800)] dark:text-[var(--ui-color-neutral-100)]"
+                                            : "text-[var(--ui-color-neutral-600)] hover:bg-[var(--ui-color-neutral-200)]/60 hover:text-[var(--ui-color-neutral-900)] dark:text-[var(--ui-color-neutral-400)] dark:hover:bg-[var(--ui-color-neutral-800)]/60 dark:hover:text-[var(--ui-color-neutral-100)]",
                                     )}
                                 >
                                     {panel.icon ? (
@@ -429,7 +429,7 @@ function PanelWorkspace({
                         {activePanel.content}
                     </div>
                 ) : (
-                    <div className="flex min-h-0 flex-1 items-center justify-center p-4 text-xs text-neutral-500">
+                    <div className="flex min-h-0 flex-1 items-center justify-center p-4 text-xs text-[var(--ui-color-neutral-500)]">
                         Drag a panel here
                     </div>
                 )}
@@ -497,7 +497,7 @@ function PanelWorkspace({
             className={cn("relative flex h-full min-h-[24rem] w-full flex-col gap-2", className)}
         >
             {showToolbar && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-1.5 dark:border-neutral-800 dark:bg-neutral-950">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--ui-color-neutral-200)] bg-[var(--ui-color-neutral-50)] px-3 py-1.5 dark:border-[var(--ui-color-neutral-800)] dark:bg-[var(--ui-color-neutral-950)]">
                     <div className="flex flex-wrap items-center gap-1.5">
                         {workspace.presets.map((preset) => (
                             <Button
@@ -527,7 +527,7 @@ function PanelWorkspace({
                                     onChange={(event) => setPresetName(event.target.value)}
                                     placeholder="Preset name"
                                     aria-label="New preset name"
-                                    className="h-7 rounded-md border border-neutral-300 bg-white px-2 text-xs text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
+                                    className="h-7 rounded-md border border-[var(--ui-color-neutral-300)] bg-white px-2 text-xs text-[var(--ui-color-neutral-900)] focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-[var(--ui-color-neutral-700)] dark:bg-[var(--ui-color-neutral-900)] dark:text-[var(--ui-color-neutral-100)]"
                                 />
                                 <Button type="submit" size="xs" priority="primary">
                                     Save
@@ -595,10 +595,10 @@ function PanelWorkspace({
                     <section
                         aria-label={maximizedPanel.title}
                         data-workspace-maximized={maximizedPanel.id}
-                        className="flex h-full min-h-0 flex-col overflow-hidden rounded-lg border border-primary-300 bg-white dark:border-primary-700 dark:bg-neutral-900"
+                        className="flex h-full min-h-0 flex-col overflow-hidden rounded-lg border border-primary-300 bg-white dark:border-primary-700 dark:bg-[var(--ui-color-neutral-900)]"
                     >
-                        <div className="flex min-h-9 items-center justify-between border-b border-neutral-200 bg-neutral-50 px-3 dark:border-neutral-800 dark:bg-neutral-950">
-                            <span className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">
+                        <div className="flex min-h-9 items-center justify-between border-b border-[var(--ui-color-neutral-200)] bg-[var(--ui-color-neutral-50)] px-3 dark:border-[var(--ui-color-neutral-800)] dark:bg-[var(--ui-color-neutral-950)]">
+                            <span className="text-xs font-semibold text-[var(--ui-color-neutral-900)] dark:text-[var(--ui-color-neutral-100)]">
                                 {maximizedPanel.title}
                             </span>
                             <IconButton
@@ -772,9 +772,9 @@ function PanelWorkspace({
                     role="region"
                     aria-label="Workspace dock tray"
                     data-workspace-dock=""
-                    className="flex flex-wrap items-center gap-1.5 rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 py-1.5 dark:border-neutral-800 dark:bg-neutral-950"
+                    className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[var(--ui-color-neutral-200)] bg-[var(--ui-color-neutral-50)] px-2.5 py-1.5 dark:border-[var(--ui-color-neutral-800)] dark:bg-[var(--ui-color-neutral-950)]"
                 >
-                    <span className="me-1 text-[11px] font-semibold uppercase tracking-wide text-neutral-500">
+                    <span className="me-1 text-[11px] font-semibold uppercase tracking-wide text-[var(--ui-color-neutral-500)]">
                         Dock
                     </span>
                     {dockItems.map((panelId) => {

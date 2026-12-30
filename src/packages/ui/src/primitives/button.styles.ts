@@ -23,15 +23,15 @@ const shapeClasses: Record<ButtonShape, string> = {
 const priorityClasses: Record<ButtonPriority, string> = {
     primary: "bg-primary-600 text-white visited:bg-primary-700 visited:text-white hover:shadow-md",
     secondary:
-        "bg-neutral-200 text-neutral-900 visited:bg-neutral-300 hover:shadow-md dark:bg-neutral-700 dark:text-neutral-100 dark:visited:bg-neutral-600",
+        "bg-[var(--ui-color-neutral-200)] text-[var(--ui-color-neutral-900)] visited:bg-[var(--ui-color-neutral-300)] hover:shadow-md dark:bg-[var(--ui-color-neutral-700)] dark:text-[var(--ui-color-neutral-100)] dark:visited:bg-[var(--ui-color-neutral-600)]",
     tertiary:
-        "border border-neutral-300 bg-transparent text-neutral-900 visited:text-neutral-900 hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-100 dark:visited:text-neutral-100 dark:hover:bg-neutral-800",
-    ghost: "bg-transparent text-neutral-900 visited:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-100 dark:visited:text-neutral-100 dark:hover:bg-neutral-800",
+        "border border-[var(--ui-color-neutral-300)] bg-transparent text-[var(--ui-color-neutral-900)] visited:text-[var(--ui-color-neutral-900)] hover:bg-[var(--ui-color-neutral-100)] dark:border-[var(--ui-color-neutral-700)] dark:text-[var(--ui-color-neutral-100)] dark:visited:text-[var(--ui-color-neutral-100)] dark:hover:bg-[var(--ui-color-neutral-800)]",
+    ghost: "bg-transparent text-[var(--ui-color-neutral-900)] visited:text-[var(--ui-color-neutral-900)] hover:bg-[var(--ui-color-neutral-100)] dark:text-[var(--ui-color-neutral-100)] dark:visited:text-[var(--ui-color-neutral-100)] dark:hover:bg-[var(--ui-color-neutral-800)]",
     danger: "bg-[var(--ui-color-danger-fill)] text-white visited:bg-[var(--ui-color-danger-fill)] visited:text-white hover:shadow-md",
     success:
         "bg-[var(--ui-color-success-fill)] text-white visited:bg-[var(--ui-color-success-fill)] visited:text-white hover:shadow-md",
     warning:
-        "bg-[var(--ui-color-warning)] text-neutral-900 visited:bg-[var(--ui-color-warning)] visited:text-neutral-900 hover:shadow-md",
+        "bg-[var(--ui-color-warning)] text-[var(--ui-color-neutral-900)] visited:bg-[var(--ui-color-warning)] visited:text-[var(--ui-color-neutral-900)] hover:shadow-md",
     link: "bg-transparent text-primary-600 visited:text-primary-700 hover:underline dark:text-primary-400 dark:visited:text-primary-300",
 };
 

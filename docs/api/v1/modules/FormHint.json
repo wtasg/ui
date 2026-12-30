@@ -26,7 +26,10 @@
     }
   ],
   "subcomponents": [],
-  "tokens": [],
+  "tokens": [
+    "--ui-color-neutral-400",
+    "--ui-color-neutral-500"
+  ],
   "a11y": null,
   "keywords": [
     "form",

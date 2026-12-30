@@ -36,7 +36,9 @@
     "--color-foreground",
     "--color-muted-foreground",
     "--color-surface",
-    "--shadow-heavy"
+    "--shadow-heavy",
+    "--ui-color-neutral-100",
+    "--ui-color-neutral-800"
   ],
   "a11y": "Modal command dialog with focus management, keyboard filtering, and Escape dismissal.",
   "keywords": [

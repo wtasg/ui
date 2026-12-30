@@ -129,6 +129,6 @@ describe("form primitives", () => {
         const fallback = screen.getByRole("combobox", { name: "Select option" });
 
         expect(custom.className).toContain("border-[var(--ui-color-danger)]");
-        expect(fallback.className).toContain("border-neutral-300");
+        expect(fallback.className).toContain("border-[var(--ui-color-neutral-300)]");
     });
 });

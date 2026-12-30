@@ -28,7 +28,9 @@
   "subcomponents": [],
   "tokens": [
     "--animate-progress-indeterminate",
-    "--color-primary-600"
+    "--color-primary-600",
+    "--ui-color-neutral-200",
+    "--ui-color-neutral-700"
   ],
   "a11y": null,
   "keywords": [

@@ -46,7 +46,9 @@
     "--color-border",
     "--color-foreground",
     "--color-surface",
-    "--shadow-medium"
+    "--shadow-medium",
+    "--ui-color-neutral-100",
+    "--ui-color-neutral-800"
   ],
   "a11y": "Radix roving tabindex, arrow-key navigation, Escape to close, and typeahead selection.",
   "keywords": [
