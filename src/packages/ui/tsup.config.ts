@@ -236,6 +236,17 @@ async function restoreUseClientDirective() {
     }
 }
 
+async function copyRawColorsCss() {
+    const src = path.join(srcRoot, "styles", "colors.generated.css");
+    const dest = path.join(outDir, "colors.css");
+    fs.copyFileSync(src, dest);
+}
+
+async function onBuildSuccess() {
+    await restoreUseClientDirective();
+    await copyRawColorsCss();
+}
+
 export default defineConfig({
     entry: collectEntries(),
     format: ["esm", "cjs"],
@@ -257,5 +268,5 @@ export default defineConfig({
         options.jsx = "automatic";
     },
     plugins: [stripUseClientDirective()],
-    onSuccess: restoreUseClientDirective,
+    onSuccess: onBuildSuccess,
 });

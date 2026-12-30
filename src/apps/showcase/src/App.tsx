@@ -12,6 +12,7 @@ const ComponentDetailPage = React.lazy(() => import("./pages/ComponentDetailPage
 const AppShellDemoPage = React.lazy(() => import("./AppShellDemoPage"));
 const AuthDemoPage = React.lazy(() => import("./AuthDemoPage"));
 const BillingDemoPage = React.lazy(() => import("./BillingDemoPage"));
+const ColorsPage = React.lazy(() => import("./ColorsPage"));
 const OfferingComparisonDemoPage = React.lazy(() => import("./OfferingComparisonDemoPage"));
 const PanelsDemoPage = React.lazy(() => import("./PanelsDemoPage"));
 const SaasPrimitivesDemoPage = React.lazy(() => import("./SaasPrimitivesDemoPage"));
@@ -168,6 +169,9 @@ export default function App() {
                         <a href="#/theme-studio" className="transition hover:text-primary-700">
                             Theme studio
                         </a>
+                        <a href="#/colors" className="transition hover:text-primary-700">
+                            Colors
+                        </a>
                         <a
                             href={getStorybookUrl()}
                             target="_blank"
@@ -294,6 +298,11 @@ export default function App() {
                 {route.page === "auth" && (
                     <React.Suspense fallback={renderRouteFallback("auth demo")}>
                         <AuthDemoPage />
+                    </React.Suspense>
+                )}
+                {route.page === "colors" && (
+                    <React.Suspense fallback={renderRouteFallback("colors")}>
+                        <ColorsPage />
                     </React.Suspense>
                 )}
                 {route.page === "theme-studio" && (

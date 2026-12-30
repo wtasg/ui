@@ -59,6 +59,13 @@ const DEMO_ITEMS: Array<{
         href: "#/auth",
         keywords: ["demo", "auth", "login", "apikeys", "team"],
     },
+    {
+        id: "demo-colors",
+        label: "Color palette",
+        description: "16 OKLCH base colors × 5 steps × 4 semantic roles across 4 theme modes",
+        href: "#/colors",
+        keywords: ["colors", "palette", "oklch", "tokens", "swatches", "contrast"],
+    },
 ];
 
 const THEME_STUDIO_ITEMS: Array<{

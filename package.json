@@ -263,6 +263,7 @@
             }
         },
         "./styles.css": "./dist/index.css",
+        "./colors.css": "./dist/colors.css",
         "./package.json": "./package.json"
     },
     "files": [
