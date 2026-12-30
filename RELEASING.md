@@ -53,9 +53,11 @@ The registry `dist.integrity` is a `sha512-...` value and must match the manifes
 tooling that prefers SHA-256; npm's registry does not expose a SHA-256 field, and its legacy
 `dist.shasum` is SHA-1, so neither is comparable to the manifest's SHA-256.)
 
-Attach `release/provenance.json` to the matching GitHub release so consumers can verify the tarball
-and source commit. If CI publishing is adopted later, publish with `npm publish --access public
---provenance` from the tagged commit and verify the attestation with `npm audit signatures`.
+Keep `release/provenance.json` as a local verification artifact (it is gitignored); do not create a
+GitHub Release for an npm release. Record the tarball integrity comparison in the release issue so
+maintainers can verify the tarball and source commit. If CI publishing is adopted later, publish with
+`npm publish --access public --provenance` from the tagged commit and verify the attestation with
+`npm audit signatures`.
 
 ## Release checklist
 
@@ -87,7 +89,8 @@ and source commit. If CI publishing is adopted later, publish with `npm publish 
     ```
 
     Confirm the tarball contains `package.json`, `README.md`, `SECURITY.md`, `LICENSE`, and the
-    expected `dist/` outputs, and does not include source, tests, scripts, or stories.
+    expected `dist/` outputs (including `dist/colors.css`, `dist/tools/generate-color-palette.mjs`,
+    and `dist/tools/palette.json`), and does not include source, tests, scripts, or stories.
 
 6. Commit the release metadata and tag it, then verify the tagged tree is clean:
 
@@ -113,10 +116,11 @@ and source commit. If CI publishing is adopted later, publish with `npm publish 
     from `npm view @wtasnorg/ui@X.Y.Z dist.integrity` with `package.integrity` in
     `release/provenance.json`.
 
-8. Verify the published version in a temporary consumer project by installing it, importing the
-   ESM and CommonJS entrypoints, and importing `@wtasnorg/ui/styles.css`.
-9. Create the matching GitHub release from the tag, link the changelog section, and attach
-   `release/provenance.json`.
+8. Verify the published version in a temporary consumer project by installing it and importing the
+   ESM and CommonJS entrypoints, `@wtasnorg/ui/styles.css`, opt-in `@wtasnorg/ui/colors.css`, and
+   the packaged `dist/tools/generate-color-palette.mjs` generator.
+9. **Do not create a GitHub Release.** `@wtasnorg/ui` is published to npm only from a local checkout
+   per `AGENTS.md`. Keep `release/provenance.json` locally as the verification artifact.
 
 ## Hotfix releases
 
