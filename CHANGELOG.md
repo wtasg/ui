@@ -8,6 +8,8 @@ the versioning policy and release checklist.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-30
+
 ### Added
 
 - **OKLCH color palette & `--ui-color-*` token namespace** (#102, #103, #104, #105, #106, #107,
@@ -27,11 +29,32 @@ the versioning policy and release checklist.
     - Added WCAG contrast matrix tests (`tests/unit/color-palette.test.ts`), the lazy-loaded
       showcase **Colors** page (`#/colors`), and `src/packages/ui/src/guides/colors.mdx`.
 
+### Changed
+
+- **Performance & lazy-loading improvements** (#108): Lazy-loaded `GlobalCommandPalette` in the
+  showcase (`io/assets/index-*.js` −29.0% raw / −29.7% gzip), extracted `wrapWithPanelFrame` into
+  `panelFrame.wrap.tsx` with SSR-safe client dynamic loading, isolated showcase `@source` scanning
+  out of `globals.css`, added chunk tracking in `check-bundle-size.js`, and refreshed
+  `performance/baseline.json`.
+- **Follow-up bundle optimizations** (#115): Replaced `tailwind-merge` in `Button` with a local
+  class merger that preserves preset deduplication and custom overrides (**39.6 → 14.7 kB raw /
+  12.6 → 5.6 kB gzip** consumer bundle), enforced the restriction through forbidden-import checks,
+  registered `@theme inline` `--color-ui-*` aliases and migrated arbitrary token utilities to
+  `*-ui-*` classes, unified `package-chunks-esm` / `package-chunks-cjs` raw/gzip/brotli budgets
+  between `check-bundle-size.js` and `performance/budgets.json`, and added isolated cold-path,
+  retry, and SSR-swap tests in `tests/unit/panelFrame.wrap.test.tsx`.
+- **Documentation split:** Replaced the monolithic `README.md` with a concise overview and focused
+  guides (`USAGE.md`, `COMPONENTS.md`, `STORYBOOK.md`, `DOCS_API.md`), expanded `CONTRIBUTING.md`
+  with project structure, development scripts, performance, and browser-test documentation, and
+  aligned `RELEASING.md` with the npm-only local release policy.
+
 ### Fixed
 
 - **PaymentStatusAlert contrast:** Deepened light-mode `--ui-color-{danger,success,warning,info}-text`
   tokens to 800-level shades and removed `opacity-80` from the `paymentId` reference line so axe
   color-contrast passes ≥ 4.5:1 across payment status banners.
+- **PanelFrame loader handling:** Cleared rejected loader promises and surfaced load failures with
+  retry support in `wrapWithPanelFrame`.
 
 ## [0.10.1] - 2026-12-28
 
