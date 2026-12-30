@@ -3,7 +3,8 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
-import { wrapWithPanelFrame, type PanelFrameConfig } from "../components/PanelFrame";
+import { wrapWithPanelFrame } from "../components/panelFrame.wrap";
+import type { PanelFrameConfig } from "../components/PanelFrame";
 
 const cardVariants = cva(
     "rounded-lg border bg-white text-[var(--ui-color-neutral-900)] dark:bg-[var(--ui-color-neutral-900)] dark:text-[var(--ui-color-neutral-100)]",

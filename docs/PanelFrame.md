@@ -101,7 +101,7 @@ Utility exported from `src/packages/ui/src/components/PanelFrame.tsx`.
 
 _Utility_
 
-Helper to wrap an element in PanelFrame only when panel flags are enabled.
+Utility exported from `src/packages/ui/src/components/PanelFrame.tsx`.
 
 
 ## Types

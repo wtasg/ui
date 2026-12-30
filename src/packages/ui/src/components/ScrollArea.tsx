@@ -3,7 +3,8 @@
 import * as React from "react";
 import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
 import { cn } from "../utils/cn";
-import { wrapWithPanelFrame, type PanelFrameConfig } from "./PanelFrame";
+import { wrapWithPanelFrame } from "./panelFrame.wrap";
+import type { PanelFrameConfig } from "./PanelFrame";
 
 export interface ScrollAreaProps extends React.ComponentPropsWithoutRef<
     typeof ScrollAreaPrimitive.Root

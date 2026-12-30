@@ -1317,18 +1317,6 @@ function PanelFrame({
 }
 PanelFrame.displayName = "PanelFrame";
 
-/**
- * Helper to wrap an element in PanelFrame only when panel flags are enabled.
- */
-function wrapWithPanelFrame(
-    panel: PanelFrameConfig | boolean | undefined,
-    element: React.ReactElement,
-): React.ReactElement {
-    const config = resolvePanelConfig(panel);
-    if (!config || !hasAnyPanelFlag(config)) {
-        return element;
-    }
-    return <PanelFrame {...config}>{element}</PanelFrame>;
-}
+import { wrapWithPanelFrame } from "./panelFrame.wrap";
 
 export { PanelFrame, panelFrameVariants, wrapWithPanelFrame };

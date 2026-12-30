@@ -3,7 +3,8 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
-import { wrapWithPanelFrame, type PanelFrameConfig } from "../components/PanelFrame";
+import { wrapWithPanelFrame } from "../components/panelFrame.wrap";
+import type { PanelFrameConfig } from "../components/PanelFrame";
 
 const containerVariants = cva("mx-auto w-full px-4 sm:px-6 lg:px-8", {
     variants: {

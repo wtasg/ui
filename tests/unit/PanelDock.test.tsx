@@ -64,7 +64,7 @@ describe("PanelDockProvider & PanelDockTray", () => {
         expect(screen.getByText("Chart body").closest("[hidden]")).toBeNull();
     });
 
-    it("adds a closed panel to the footer tray and brings it back on click", () => {
+    it("adds a closed panel to the footer tray and brings it back on click", async () => {
         render(
             <PanelDockProvider>
                 <Card panel={{ title: "Summary Card", closeable: true }}>
@@ -75,7 +75,7 @@ describe("PanelDockProvider & PanelDockTray", () => {
 
         expect(screen.getByText("Summary body")).toBeTruthy();
 
-        fireEvent.click(screen.getByRole("button", { name: "Close panel" }));
+        fireEvent.click(await screen.findByRole("button", { name: "Close panel" }));
         expect(screen.queryByText("Summary body")).toBeNull();
 
         const tray = screen.getByRole("region", { name: "Minimized and closed panels" });

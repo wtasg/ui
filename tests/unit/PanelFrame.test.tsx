@@ -208,7 +208,7 @@ describe("PanelFrame", () => {
         expect(container.innerHTML).toBe("");
     });
 
-    it("supports panel={true} shorthand and panel={false} fast path on primitives", () => {
+    it("supports panel={true} shorthand and panel={false} fast path on primitives", async () => {
         const { container, rerender } = render(
             <Card data-testid="plain-card" panel={false}>
                 Plain
@@ -222,7 +222,7 @@ describe("PanelFrame", () => {
                 Enabled
             </Card>,
         );
-        expect(screen.getByRole("button", { name: "Float panel" })).toBeTruthy();
+        expect(await screen.findByRole("button", { name: "Float panel" })).toBeTruthy();
         expect(screen.getByRole("button", { name: "Maximize panel" })).toBeTruthy();
         expect(screen.getByRole("button", { name: "Minimize panel" })).toBeTruthy();
         expect(screen.getByRole("button", { name: "Close panel" })).toBeTruthy();

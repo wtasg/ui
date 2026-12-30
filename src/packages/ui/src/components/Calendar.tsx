@@ -3,7 +3,8 @@
 import * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "../utils/cn";
-import { wrapWithPanelFrame, type PanelFrameConfig } from "./PanelFrame";
+import { wrapWithPanelFrame } from "./panelFrame.wrap";
+import type { PanelFrameConfig } from "./PanelFrame";
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 

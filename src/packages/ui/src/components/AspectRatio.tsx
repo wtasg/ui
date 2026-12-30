@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import * as AspectRatioPrimitive from "@radix-ui/react-aspect-ratio";
-import { wrapWithPanelFrame, type PanelFrameConfig } from "./PanelFrame";
+import { wrapWithPanelFrame } from "./panelFrame.wrap";
+import type { PanelFrameConfig } from "./PanelFrame";
 
 export interface AspectRatioProps extends React.ComponentPropsWithoutRef<
     typeof AspectRatioPrimitive.Root

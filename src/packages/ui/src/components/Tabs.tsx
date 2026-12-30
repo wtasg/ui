@@ -3,7 +3,8 @@
 import * as React from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import { cn } from "../utils/cn";
-import { wrapWithPanelFrame, type PanelFrameConfig } from "./PanelFrame";
+import { wrapWithPanelFrame } from "./panelFrame.wrap";
+import type { PanelFrameConfig } from "./PanelFrame";
 
 export type TabsProps = React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root> & {
     /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */
