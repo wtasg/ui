@@ -139,15 +139,13 @@ function getButtonBaseClasses(options: {
     const sizeClass = isIconOnly
         ? iconSizeClasses[options.size ?? resolvedSize]
         : sizeClasses[resolvedSize];
-    const classes = [
+    const classes = cn(
         baseButtonClasses,
         shapeClasses[options.shape],
         priorityClasses[options.priority],
         sizeClass,
-        options.fullWidth ? "w-full" : "",
-    ]
-        .filter(Boolean)
-        .join(" ");
+        options.fullWidth && "w-full",
+    );
 
     buttonBaseClassCache.set(cacheKey, classes);
     return classes;

@@ -8325,7 +8325,7 @@
         {
           "name": "wrapWithPanelFrame",
           "kind": "utility",
-          "description": null
+          "description": "Helper to wrap an element in PanelFrame only when panel flags are enabled."
         }
       ],
       "types": [

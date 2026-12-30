@@ -1,45 +1,89 @@
 "use client";
 
 import * as React from "react";
-import type { PanelFrameConfig } from "./PanelFrame";
+import { hasAnyPanelFlag } from "../hooks/usePanelState";
+import type { PanelFrameConfig, PanelFrameProps } from "./PanelFrame";
 
-const LazyPanelFrame = React.lazy(() =>
-    import("./PanelFrame").then((mod) => ({ default: mod.PanelFrame })),
-);
+type PanelFrameComponent = React.ComponentType<PanelFrameProps>;
 
-function hasAnyFlag(config: PanelFrameConfig): boolean {
-    return Boolean(
-        config.floatable ||
-        config.leftFixed ||
-        config.rightFixed ||
-        config.maximizable ||
-        config.minimizable ||
-        config.closeable,
+let cachedPanelFrame: PanelFrameComponent | null = null;
+let loadingPanelFrame: Promise<PanelFrameComponent> | null = null;
+
+function loadPanelFrame(): Promise<PanelFrameComponent> {
+    if (!loadingPanelFrame) {
+        loadingPanelFrame = import("./PanelFrame").then((mod) => {
+            cachedPanelFrame = mod.PanelFrame;
+            return mod.PanelFrame;
+        });
+    }
+    return loadingPanelFrame;
+}
+
+export function resolvePanelConfig(
+    panel?: PanelFrameConfig | boolean,
+): PanelFrameConfig | undefined {
+    if (!panel) return undefined;
+    if (panel === true) {
+        return {
+            floatable: true,
+            maximizable: true,
+            minimizable: true,
+            closeable: true,
+        };
+    }
+    return panel;
+}
+
+function PanelFrameBoundary({
+    config,
+    children,
+}: {
+    config: PanelFrameConfig;
+    children: React.ReactElement;
+}): React.ReactElement {
+    const [PanelFrameImpl, setPanelFrameImpl] = React.useState<PanelFrameComponent | null>(
+        () => cachedPanelFrame,
     );
+
+    React.useEffect(() => {
+        if (PanelFrameImpl) {
+            return;
+        }
+        let active = true;
+        void loadPanelFrame().then((component) => {
+            if (active) {
+                setPanelFrameImpl(() => component);
+            }
+        });
+        return () => {
+            active = false;
+        };
+    }, [PanelFrameImpl]);
+
+    if (!PanelFrameImpl) {
+        return children;
+    }
+
+    return <PanelFrameImpl {...config}>{children}</PanelFrameImpl>;
 }
 
 /**
  * Helper to wrap an element in PanelFrame only when panel flags are enabled.
- * Lazily loads PanelFrame so primitives accepting the optional `panel` prop
- * do not pull PanelFrame, Popover, Toast, or Floating UI into consumer bundles.
+ * Dynamically loads PanelFrame on the client without Suspense so SSR via
+ * `renderToString` succeeds and primitives accepting the optional `panel` prop
+ * do not statically pull PanelFrame, Popover, Toast, or Floating UI.
  */
 export function wrapWithPanelFrame(
     panel: PanelFrameConfig | boolean | undefined,
     element: React.ReactElement,
 ): React.ReactElement {
-    if (!panel) {
+    const config = resolvePanelConfig(panel);
+    if (!config || !hasAnyPanelFlag(config)) {
         return element;
     }
-    const config: PanelFrameConfig =
-        panel === true
-            ? { floatable: true, maximizable: true, minimizable: true, closeable: true }
-            : panel;
-    if (!hasAnyFlag(config)) {
-        return element;
+    if (cachedPanelFrame) {
+        const PanelFrameImpl = cachedPanelFrame;
+        return <PanelFrameImpl {...config}>{element}</PanelFrameImpl>;
     }
-    return (
-        <React.Suspense fallback={element}>
-            <LazyPanelFrame {...config}>{element}</LazyPanelFrame>
-        </React.Suspense>
-    );
+    return <PanelFrameBoundary config={config}>{element}</PanelFrameBoundary>;
 }
