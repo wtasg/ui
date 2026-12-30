@@ -40,8 +40,8 @@ export interface StatCardProps extends Omit<React.HTMLAttributes<HTMLDivElement>
 }
 
 const sentimentClasses: Record<StatCardTrendSentiment, string> = {
-    positive: "text-green-600 dark:text-green-400",
-    negative: "text-red-600 dark:text-red-400",
+    positive: "text-[var(--ui-color-success-text)]",
+    negative: "text-[var(--ui-color-danger-text)]",
     neutral: "text-muted-foreground",
 };
 

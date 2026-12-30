@@ -32,7 +32,19 @@
   "tokens": [
     "--color-border",
     "--color-foreground",
-    "--color-surface"
+    "--color-surface",
+    "--ui-color-danger-border",
+    "--ui-color-danger-soft",
+    "--ui-color-danger-text",
+    "--ui-color-info-border",
+    "--ui-color-info-soft",
+    "--ui-color-info-text",
+    "--ui-color-success-border",
+    "--ui-color-success-soft",
+    "--ui-color-success-text",
+    "--ui-color-warning-border",
+    "--ui-color-warning-soft",
+    "--ui-color-warning-text"
   ],
   "a11y": null,
   "keywords": [

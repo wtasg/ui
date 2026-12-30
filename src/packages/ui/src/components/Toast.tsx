@@ -29,11 +29,11 @@ const toastVariants = cva(
             variant: {
                 default: "border-border bg-surface text-foreground",
                 success:
-                    "border-green-200 bg-green-50 text-green-900 dark:border-green-900 dark:bg-green-950 dark:text-green-100",
+                    "border-[var(--ui-color-success-border)] bg-[var(--ui-color-success-soft)] text-[var(--ui-color-success-text)]",
                 destructive:
-                    "border-red-200 bg-red-50 text-red-900 dark:border-red-900 dark:bg-red-950 dark:text-red-100",
+                    "border-[var(--ui-color-danger-border)] bg-[var(--ui-color-danger-soft)] text-[var(--ui-color-danger-text)]",
                 warning:
-                    "border-yellow-200 bg-yellow-50 text-yellow-900 dark:border-yellow-900 dark:bg-yellow-950 dark:text-yellow-100",
+                    "border-[var(--ui-color-warning-border)] bg-[var(--ui-color-warning-soft)] text-[var(--ui-color-warning-text)]",
             },
         },
         defaultVariants: {

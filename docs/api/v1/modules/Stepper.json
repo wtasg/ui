@@ -40,7 +40,10 @@
     "--color-primary-600",
     "--color-primary-700",
     "--color-primary-950",
-    "--color-surface"
+    "--color-surface",
+    "--ui-color-danger",
+    "--ui-color-danger-soft",
+    "--ui-color-danger-text"
   ],
   "a11y": null,
   "keywords": [

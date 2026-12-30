@@ -115,10 +115,10 @@ describe("primitives", () => {
         const textarea = screen.getByPlaceholderText("Message");
 
         expect(input.tagName).toBe("INPUT");
-        expect(input.className).toContain("border-red-500");
+        expect(input.className).toContain("border-[var(--ui-color-danger)]");
         expect(input.className).toContain("h-11");
         expect(textarea.tagName).toBe("TEXTAREA");
-        expect(textarea.className).toContain("border-red-500");
+        expect(textarea.className).toContain("border-[var(--ui-color-danger)]");
     });
 
     it("renders badges and avatars", () => {
@@ -132,7 +132,7 @@ describe("primitives", () => {
             </>,
         );
 
-        expect(screen.getByText("Active").className).toContain("bg-green-700");
+        expect(screen.getByText("Active").className).toContain("bg-[var(--ui-color-success-fill)]");
         expect(screen.getByRole("img", { name: "Ada Lovelace" }).getAttribute("src")).toBe(
             "/avatar.png",
         );

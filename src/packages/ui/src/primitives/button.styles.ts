@@ -27,10 +27,11 @@ const priorityClasses: Record<ButtonPriority, string> = {
     tertiary:
         "border border-neutral-300 bg-transparent text-neutral-900 visited:text-neutral-900 hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-100 dark:visited:text-neutral-100 dark:hover:bg-neutral-800",
     ghost: "bg-transparent text-neutral-900 visited:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-100 dark:visited:text-neutral-100 dark:hover:bg-neutral-800",
-    danger: "bg-red-600 text-white visited:bg-red-700 visited:text-white hover:shadow-md",
-    success: "bg-green-600 text-white visited:bg-green-700 visited:text-white hover:shadow-md",
+    danger: "bg-[var(--ui-color-danger-fill)] text-white visited:bg-[var(--ui-color-danger-fill)] visited:text-white hover:shadow-md",
+    success:
+        "bg-[var(--ui-color-success-fill)] text-white visited:bg-[var(--ui-color-success-fill)] visited:text-white hover:shadow-md",
     warning:
-        "bg-yellow-500 text-neutral-900 visited:bg-yellow-600 visited:text-neutral-900 hover:shadow-md",
+        "bg-[var(--ui-color-warning)] text-neutral-900 visited:bg-[var(--ui-color-warning)] visited:text-neutral-900 hover:shadow-md",
     link: "bg-transparent text-primary-600 visited:text-primary-700 hover:underline dark:text-primary-400 dark:visited:text-primary-300",
 };
 

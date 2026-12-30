@@ -119,7 +119,19 @@
       "tokens": [
         "--color-border",
         "--color-foreground",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-danger-border",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text",
+        "--ui-color-info-border",
+        "--ui-color-info-soft",
+        "--ui-color-info-text",
+        "--ui-color-success-border",
+        "--ui-color-success-soft",
+        "--ui-color-success-text",
+        "--ui-color-warning-border",
+        "--ui-color-warning-soft",
+        "--ui-color-warning-text"
       ],
       "a11y": null,
       "keywords": [
@@ -306,7 +318,10 @@
       "subcomponents": [],
       "tokens": [
         "--color-primary-500",
-        "--color-primary-600"
+        "--color-primary-600",
+        "--ui-color-danger-fill",
+        "--ui-color-success-fill",
+        "--ui-color-warning-fill"
       ],
       "a11y": "Success (bg-green-700/white, 4.95:1) and warning (bg-amber-700/white, 5.05:1) variants meet WCAG AA contrast; mark decorative count badges aria-hidden when paired with sr-only labels.",
       "keywords": [
@@ -2029,7 +2044,10 @@
         "--color-primary-600",
         "--color-primary-950",
         "--color-surface",
-        "--color-surface-muted"
+        "--color-surface-muted",
+        "--ui-color-danger-border",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text"
       ],
       "a11y": null,
       "keywords": [
@@ -2458,7 +2476,8 @@
       ],
       "subcomponents": [],
       "tokens": [
-        "--color-primary-500"
+        "--color-primary-500",
+        "--ui-color-danger"
       ],
       "a11y": null,
       "keywords": [
@@ -2536,7 +2555,8 @@
       ],
       "subcomponents": [],
       "tokens": [
-        "--color-foreground"
+        "--color-foreground",
+        "--ui-color-danger-text"
       ],
       "a11y": null,
       "keywords": [
@@ -4194,7 +4214,9 @@
         "--color-muted-foreground",
         "--color-surface",
         "--color-surface-muted",
-        "--shadow-subtle"
+        "--shadow-subtle",
+        "--ui-color-danger-text",
+        "--ui-color-success-text"
       ],
       "a11y": null,
       "keywords": [
@@ -4323,7 +4345,10 @@
         "--color-primary-600",
         "--color-primary-700",
         "--color-primary-950",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-danger",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text"
       ],
       "a11y": null,
       "keywords": [
@@ -4899,7 +4924,8 @@
       ],
       "subcomponents": [],
       "tokens": [
-        "--color-primary-500"
+        "--color-primary-500",
+        "--ui-color-danger"
       ],
       "a11y": null,
       "keywords": [
@@ -4978,7 +5004,19 @@
         "--color-border",
         "--color-foreground",
         "--color-muted-foreground",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-danger-border",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text",
+        "--ui-color-info-border",
+        "--ui-color-info-soft",
+        "--ui-color-info-text",
+        "--ui-color-success-border",
+        "--ui-color-success-soft",
+        "--ui-color-success-text",
+        "--ui-color-warning-border",
+        "--ui-color-warning-soft",
+        "--ui-color-warning-text"
       ],
       "a11y": null,
       "keywords": [
@@ -5910,7 +5948,10 @@
       "subcomponents": [],
       "tokens": [
         "--color-muted-foreground",
-        "--color-surface-muted"
+        "--color-surface-muted",
+        "--ui-color-danger-border",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text"
       ],
       "a11y": "Alert-style modal dialog with focus trap, Escape dismissal, and explicit confirm/cancel actions.",
       "keywords": [
@@ -9763,7 +9804,16 @@
         "--color-muted-foreground",
         "--color-primary-500",
         "--color-surface",
-        "--shadow-medium"
+        "--shadow-medium",
+        "--ui-color-danger-border",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text",
+        "--ui-color-success-border",
+        "--ui-color-success-soft",
+        "--ui-color-success-text",
+        "--ui-color-warning-border",
+        "--ui-color-warning-soft",
+        "--ui-color-warning-text"
       ],
       "a11y": "Live-region notification announcements with accessible close and action controls.",
       "keywords": [

@@ -161,7 +161,7 @@ function ConfirmDialog({
                             className={cn(
                                 "mb-1 inline-flex h-10 w-10 items-center justify-center rounded-full",
                                 variant === "destructive"
-                                    ? "bg-red-50 text-red-600 dark:bg-red-950 dark:text-red-300"
+                                    ? "bg-[var(--ui-color-danger-soft)] text-[var(--ui-color-danger-text)]"
                                     : "bg-surface-muted text-muted-foreground",
                             )}
                         >
@@ -177,7 +177,7 @@ function ConfirmDialog({
                 {error ? (
                     <p
                         role="alert"
-                        className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-200"
+                        className="rounded-md border border-[var(--ui-color-danger-border)] bg-[var(--ui-color-danger-soft)] px-3 py-2 text-sm text-[var(--ui-color-danger-text)]"
                     >
                         {error}
                     </p>

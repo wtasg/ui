@@ -39,7 +39,7 @@ const markerClasses: Record<StepperStepStatus, string> = {
     current: "border-primary-600 bg-primary-600 text-white",
     complete:
         "border-primary-600 bg-primary-50 text-primary-700 dark:bg-primary-950 dark:text-primary-300",
-    error: "border-red-600 bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300",
+    error: "border-[var(--ui-color-danger)] bg-[var(--ui-color-danger-soft)] text-[var(--ui-color-danger-text)]",
 };
 
 const statusLabels: Record<StepperStepStatus, string> = {

@@ -10,7 +10,7 @@ const textareaVariants = cva(
         variants: {
             variant: {
                 default: "border-neutral-300 dark:border-neutral-700",
-                error: "border-red-500 focus-visible:ring-red-500",
+                error: "border-[var(--ui-color-danger)] focus-visible:ring-[var(--ui-color-danger)]",
             },
         },
         defaultVariants: {
