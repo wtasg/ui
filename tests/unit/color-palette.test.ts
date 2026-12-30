@@ -129,10 +129,15 @@ function matrixProblems(
                 if (tok.L !== anchor.L || tok.C !== anchor.C || tok.H !== anchor.H) {
                     problems.push(`${label}: does not equal the palette anchor`);
                 }
-            } else if (dark && /(700|900)$/.test(tokenName)) {
-                // Dark bright steps: large-text / UI-component tier (>= 3:1).
+            } else if (dark && /-700$/.test(tokenName)) {
+                // Dark 700: large-text / UI-component tier (>= 3:1).
                 if (contrastVsLuminance(y, refY) < 3) {
-                    problems.push(`${label}: < 3:1 vs ${dark ? DARK_SURFACE_HEX : "white"}`);
+                    problems.push(`${label}: < 3:1 vs ${DARK_SURFACE_HEX}`);
+                }
+            } else if (dark && /-900$/.test(tokenName)) {
+                // Dark 900: body-text tier (>= 4.5:1, same floor as text).
+                if (contrastVsLuminance(y, refY) < 4.5) {
+                    problems.push(`${label}: < 4.5:1 vs ${DARK_SURFACE_HEX}`);
                 }
             } else if (tokenName.endsWith("-border")) {
                 if (contrastVsLuminance(y, refY) < targets.border) {
@@ -301,6 +306,16 @@ describe("matrix self-tests: corrupted tokens are caught", () => {
         );
     });
 
+    it("catches a dark 900 step below the 4.5:1 body-text tier", () => {
+        const blocks = cloneBlocks();
+        // In-gamut but ~2.4:1 vs #171717 — below the 900 body-text tier.
+        blocks[1].tokens.set("blue-900", { L: 0.45, C: 0.05, H: 262 });
+        const problems = matrixProblems(blocks, palette);
+        expect(problems.some((p) => p.startsWith("dark/blue-900") && p.includes("4.5:1"))).toBe(
+            true,
+        );
+    });
+
     it("catches an anchor drift at step 500", () => {
         const blocks = cloneBlocks();
         blocks[0].tokens.set("green-500", { L: 0.61, C: 0.155, H: 152 });
@@ -371,6 +386,25 @@ describe("palette validation & override merge", () => {
         expect(() => normalizePalette(dup)).toThrow(/duplicate color name/);
     });
 
+    it("rejects non-finite oklch/tint values with clear errors (not gamut errors)", () => {
+        const raw = JSON.parse(readFileSync(PALETTE_PATH, "utf8"));
+        expect(() =>
+            normalizePalette({
+                ...raw,
+                colors: [{ name: "nan", oklch: [Number.NaN, 0.1, 20] }],
+            }),
+        ).toThrow(/missing an OKLCH lightness value/);
+        expect(() =>
+            normalizePalette({
+                ...raw,
+                colors: [{ name: "inf", oklch: [0.6, Number.POSITIVE_INFINITY, 20] }],
+            }),
+        ).toThrow(/needs full finite oklch/);
+        expect(() => normalizePalette({ ...raw, tint: { hue: 255, chroma: Number.NaN } })).toThrow(
+            /must be finite/,
+        );
+    });
+
     it("buildPalette rejects out-of-gamut anchors", () => {
         const bad = {
             ...base,
@@ -438,12 +472,10 @@ describe("role derivation guarantees", () => {
         for (const c of light.colors) {
             const yB = relativeLuminance(c.roles.border.L, c.roles.border.C, c.roles.border.H);
             const yO = relativeLuminance(c.roles.outline.L, c.roles.outline.C, c.roles.outline.H);
-            expect(contrastVsLuminance(yB, 1)).toBeGreaterThanOrEqual(
-                LINE_TARGETS.light.border - 0.05,
-            );
-            expect(contrastVsLuminance(yO, 1)).toBeGreaterThanOrEqual(
-                LINE_TARGETS.light.outline - 0.05,
-            );
+            // Exact targets — no slack: validate() and the committed-CSS
+            // matrix enforce the same floors with no tolerance.
+            expect(contrastVsLuminance(yB, 1)).toBeGreaterThanOrEqual(LINE_TARGETS.light.border);
+            expect(contrastVsLuminance(yO, 1)).toBeGreaterThanOrEqual(LINE_TARGETS.light.outline);
         }
     });
 

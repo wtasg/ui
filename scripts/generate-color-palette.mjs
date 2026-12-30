@@ -7,8 +7,8 @@
  *
  *   - 16 base colors defined as OKLCH anchors (500 = anchor)
  *   - 5 lightness steps per color: 100 / 300 / 500 / 700 / 900
- *   - 5 semantic roles per color: soft, border, outline, text
- *     (solid = the step ramp itself)
+ *   - 4 explicit role tokens per color: soft, border, outline, text
+ *     (the solid role IS the step ramp itself — see palette.json)
  *
  * Why build-time instead of runtime oklch() lightness tweaks: browsers do
  * not implement gamut mapping for `oklch(from ...)` / `oklab(from ...)`
@@ -113,13 +113,16 @@ export function inGamut(rgb) {
  */
 // Memoized: the same (L, H) pairs are queried repeatedly across steps,
 // roles, and modes (and by the #105 test suite); the binary search is the
-// hot path. Key space is bounded by the derivation targets.
+// hot path. Bounded size — safe even if maxChroma becomes a long-lived
+// public API fed arbitrary values.
 const maxChromaCache = new Map();
+const MAX_CHROMA_CACHE_SIZE = 10_000;
 
 export function maxChroma(L, H) {
     const key = `${L}|${H}`;
     const cached = maxChromaCache.get(key);
     if (cached !== undefined) return cached;
+    if (maxChromaCache.size >= MAX_CHROMA_CACHE_SIZE) maxChromaCache.clear();
     let lo = 0;
     let hi = 0.4;
     // 28 iterations resolve chroma to ~1.5e-9 — far past the 4-decimal
@@ -234,6 +237,9 @@ export function mergePalette(base, local) {
 /** Resolve each color entry to a concrete { name, L, C, H, neutral } base. */
 export function normalizePalette(palette) {
     const tint = palette.tint ?? { hue: 255, chroma: 0.008 };
+    if (!Number.isFinite(tint.hue) || !Number.isFinite(tint.chroma) || tint.chroma < 0) {
+        throw new Error("palette: tint.hue/chroma must be finite and chroma >= 0");
+    }
     // palette.json's "steps" field is the declared scale; only the default
     // scale is supported (derivation targets are tuned for it), so anything
     // else fails fast instead of being silently ignored.
@@ -250,23 +256,33 @@ export function normalizePalette(palette) {
     }
     const colors = (palette.colors ?? []).map((entry) => {
         const [l, c, h] = entry.oklch ?? [];
-        if (typeof l !== "number") {
+        // Number.isFinite, not typeof: NaN/Infinity must fail here with a
+        // clear message instead of surfacing later as "outside the gamut".
+        if (!Number.isFinite(l)) {
             throw new Error(`palette: color "${entry.name}" is missing an OKLCH lightness value`);
         }
         if (entry.neutral) {
             // Neutrals inherit the global tint hue/chroma (scaled by tintScale)
-            // unless they specify their own.
+            // unless they specify their own; any explicit value must be finite.
+            if (
+                (c !== undefined && !Number.isFinite(c)) ||
+                (h !== undefined && !Number.isFinite(h))
+            ) {
+                throw new Error(
+                    `palette: neutral color "${entry.name}" has non-finite oklch values`,
+                );
+            }
             return {
                 name: entry.name,
                 neutral: true,
                 L: l,
-                C: typeof c === "number" ? c : tint.chroma * (entry.tintScale ?? 1),
-                H: typeof h === "number" ? h : tint.hue,
+                C: Number.isFinite(c) ? c : tint.chroma * (entry.tintScale ?? 1),
+                H: Number.isFinite(h) ? h : tint.hue,
             };
         }
-        if (typeof c !== "number" || typeof h !== "number") {
+        if (!Number.isFinite(c) || !Number.isFinite(h)) {
             throw new Error(
-                `palette: non-neutral color "${entry.name}" needs full oklch [L, C, H]`,
+                `palette: non-neutral color "${entry.name}" needs full finite oklch [L, C, H]`,
             );
         }
         return { name: entry.name, neutral: false, L: l, C: c, H: h };
@@ -615,22 +631,29 @@ export function validate(built) {
                     problems.push(
                         `${mode.id}/${color.name}-${step}: rounded value out of sRGB gamut`,
                     );
-                if (dark ? L <= prevL : L >= prevL)
+                // Monotonicity on the ROUNDED values, so emitted tokens are
+                // guaranteed strictly ordered even for overrides with closely
+                // spaced steps.
+                if (dark ? r.L <= prevL : r.L >= prevL)
                     problems.push(
-                        `${mode.id}/${color.name}-${step}: lightness not ${dark ? "increasing" : "decreasing"} (${L} vs ${prevL})`,
+                        `${mode.id}/${color.name}-${step}: rounded lightness not ${dark ? "increasing" : "decreasing"} (${r.L} vs ${prevL})`,
                     );
-                // Dark mode: bright steps are the text-capable range. 900 +
-                // the text role carry 4.5:1 body text; 700 is guaranteed
-                // >= 3:1 (large text / UI components) vs the dark surface.
-                if (dark && step >= 700 && contrastVsLuminance(yOf(r), refY) < 3)
-                    problems.push(`${mode.id}/${color.name}-${step}: < 3:1 vs ${refName}`);
-                prevL = L;
+                // Dark ramp tiers (documented contract): 700 is the
+                // large-text/UI-component tier (>= 3:1); 900 is the body-text
+                // tier (>= 4.5:1, same floor as the text role) vs the dark
+                // surface.
+                if (dark && step === 700 && contrastVsLuminance(yOf(r), refY) < 3)
+                    problems.push(`${mode.id}/${color.name}-700: < 3:1 vs ${refName}`);
+                if (dark && step === 900 && contrastVsLuminance(yOf(r), refY) < 4.5)
+                    problems.push(`${mode.id}/${color.name}-900: < 4.5:1 vs ${refName}`);
+                prevL = r.L;
             }
             // 500 must equal the palette.json anchor in every mode.
             const s500 = rounded(color.steps[500]);
             if (
                 Math.abs(s500.L - fmt(color.base.L)) > 1e-9 ||
-                Math.abs(s500.C - fmt(color.base.C)) > 1e-9
+                Math.abs(s500.C - fmt(color.base.C)) > 1e-9 ||
+                Math.abs(s500.H - fmt(color.base.H)) > 1e-9
             )
                 problems.push(`${mode.id}/${color.name}-500: does not equal the base anchor`);
             for (const role of ["soft", "border", "outline", "text"]) {
