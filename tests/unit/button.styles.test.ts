@@ -103,4 +103,11 @@ describe("button styles", () => {
         expect(cached).not.toContain("custom-class");
         expect(cached).toContain("h-10");
     });
+
+    it("deduplicates conflicting background classes for link shape with primary priority", () => {
+        const classes = getButtonClasses({ shape: "link", priority: "primary" });
+
+        expect(classes).toContain("bg-primary-600");
+        expect(classes).not.toContain("bg-transparent");
+    });
 });
