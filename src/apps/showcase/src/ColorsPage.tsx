@@ -1,5 +1,6 @@
 import * as React from "react";
 import { ThemeProvider, type Contrast, type ResolvedTheme } from "@wtasnorg/ui";
+import "@wtasnorg/ui/colors.css";
 import palette from "../../../packages/ui/src/styles/palette.json";
 
 const ROLES = ["soft", "border", "outline", "text"] as const;
@@ -154,43 +155,81 @@ export default function ColorsPage() {
                     </h2>
                     <p className="text-xs text-muted-foreground">
                         Semantic state is always paired with text labels (WCAG 1.4.1) — never color
-                        alone. Examples below use live Tailwind utilities wired via{" "}
-                        <code className="font-mono">@theme inline</code>.
+                        alone. This page opts in to{" "}
+                        <code className="font-mono">@wtasnorg/ui/colors.css</code> so default
+                        Tailwind colors stay untouched across the library.
                     </p>
                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                        <div className="rounded-lg border border-red-border bg-red-soft p-3 text-sm">
-                            <span className="font-semibold text-red-text">Error</span>
+                        <div
+                            className="rounded-lg border p-3 text-sm"
+                            style={{
+                                borderColor: "var(--color-red-border)",
+                                backgroundColor: "var(--color-red-soft)",
+                            }}
+                        >
+                            <span
+                                className="font-semibold"
+                                style={{ color: "var(--color-red-text)" }}
+                            >
+                                Error
+                            </span>
                             <p className="mt-1 text-xs text-foreground">
                                 <code className="font-mono">
-                                    bg-red-soft border-red-border text-red-text
+                                    --color-red-soft / -border / -text
                                 </code>
                             </p>
                         </div>
-                        <div className="rounded-lg border border-teal-700 bg-teal-soft p-3 text-sm">
-                            <span className="font-semibold text-green-700">Success</span>
+                        <div
+                            className="rounded-lg border p-3 text-sm"
+                            style={{
+                                borderColor: "var(--color-teal-700)",
+                                backgroundColor: "var(--color-teal-soft)",
+                            }}
+                        >
+                            <span
+                                className="font-semibold"
+                                style={{ color: "var(--color-green-text)" }}
+                            >
+                                Success
+                            </span>
                             <p className="mt-1 text-xs text-foreground">
                                 <code className="font-mono">
-                                    bg-teal-soft border-teal-700 text-green-700
+                                    --color-teal-soft / -teal-700 / -green-text
                                 </code>
                             </p>
                         </div>
-                        <div className="rounded-lg border border-gold-border bg-gold-soft p-3 text-sm">
-                            <span className="font-semibold text-gold-text">Warning</span>
+                        <div
+                            className="rounded-lg border p-3 text-sm"
+                            style={{
+                                borderColor: "var(--color-gold-border)",
+                                backgroundColor: "var(--color-gold-soft)",
+                            }}
+                        >
+                            <span
+                                className="font-semibold"
+                                style={{ color: "var(--color-gold-text)" }}
+                            >
+                                Warning
+                            </span>
                             <p className="mt-1 text-xs text-foreground">
                                 <code className="font-mono">
-                                    bg-gold-soft border-gold-border text-gold-text
+                                    --color-gold-soft / -border / -text
                                 </code>
                             </p>
                         </div>
                         <div className="flex flex-col justify-between gap-2 rounded-lg border border-border bg-surface p-3 text-sm">
                             <button
                                 type="button"
-                                className="inline-flex w-fit items-center rounded-md bg-red-500 px-3 py-1.5 text-xs font-semibold text-white outline-2 outline-offset-2 outline-indigo-500"
+                                className="inline-flex w-fit items-center rounded-md px-3 py-1.5 text-xs font-semibold text-white outline-2 outline-offset-2"
+                                style={{
+                                    backgroundColor: "var(--color-red-500)",
+                                    outlineColor: "var(--color-indigo-500)",
+                                }}
                             >
                                 Solid + outline ring
                             </button>
                             <code className="font-mono text-xs text-muted-foreground">
-                                bg-red-500 outline-indigo-500
+                                --color-red-500 / --color-indigo-500
                             </code>
                         </div>
                     </div>

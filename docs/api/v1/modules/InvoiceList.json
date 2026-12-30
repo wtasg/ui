@@ -29,7 +29,6 @@
   "tokens": [
     "--color-border",
     "--color-foreground",
-    "--color-green-700",
     "--color-muted-foreground",
     "--color-surface"
   ],

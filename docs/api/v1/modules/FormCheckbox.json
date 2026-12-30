@@ -28,8 +28,7 @@
   "subcomponents": [],
   "tokens": [
     "--color-primary-500",
-    "--color-primary-600",
-    "--color-red-500"
+    "--color-primary-600"
   ],
   "a11y": null,
   "keywords": [

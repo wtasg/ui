@@ -26,10 +26,7 @@
     }
   ],
   "subcomponents": [],
-  "tokens": [
-    "--color-green-700",
-    "--color-green-900"
-  ],
+  "tokens": [],
   "a11y": null,
   "keywords": [
     "form",

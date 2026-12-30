@@ -32,9 +32,6 @@
   "subcomponents": [],
   "tokens": [
     "--color-muted-foreground",
-    "--color-red-300",
-    "--color-red-700",
-    "--color-red-900",
     "--color-surface-muted"
   ],
   "a11y": "Alert-style modal dialog with focus trap, Escape dismissal, and explicit confirm/cancel actions.",

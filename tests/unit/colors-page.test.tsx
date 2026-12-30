@@ -43,22 +43,18 @@ describe("ColorsPage", () => {
     });
 });
 
-describe("globals.css palette @theme integration", () => {
-    it("imports colors.generated.css and registers all 16 × 9 tokens in @theme inline", () => {
+describe("opt-in palette CSS hygiene", () => {
+    it("keeps globals.css free of colors.generated.css and unprefixed palette overrides", () => {
         const globalsCss = fs.readFileSync(path.join(STYLES_DIR, "globals.css"), "utf8");
-        expect(globalsCss).toContain('@import "./colors.generated.css";');
-        expect(globalsCss).toContain("@theme inline {");
+        expect(globalsCss).not.toContain("colors.generated.css");
+        expect(globalsCss).not.toContain("--color-red-500:");
+        expect(globalsCss).not.toContain("--color-green-700:");
+        expect(globalsCss).not.toContain("--color-gold-500:");
 
-        const roles = ["soft", "border", "outline", "text"];
-        for (const color of palette.colors) {
-            for (const step of palette.steps) {
-                const token = `--color-${color.name}-${step}`;
-                expect(globalsCss).toContain(`${token}: var(${token});`);
-            }
-            for (const role of roles) {
-                const token = `--color-${color.name}-${role}`;
-                expect(globalsCss).toContain(`${token}: var(${token});`);
-            }
-        }
+        const colorsPageSrc = fs.readFileSync(
+            path.resolve(HERE, "../../src/apps/showcase/src/ColorsPage.tsx"),
+            "utf8",
+        );
+        expect(colorsPageSrc).toContain('import "@wtasnorg/ui/colors.css";');
     });
 });

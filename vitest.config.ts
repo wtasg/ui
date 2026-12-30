@@ -8,6 +8,10 @@ const rootDirectory = fileURLToPath(new URL(".", import.meta.url));
 const sharedResolve = {
     alias: {
         "@repo/ui": resolve(rootDirectory, "src/packages/ui/src"),
+        "@wtasnorg/ui/colors.css": resolve(
+            rootDirectory,
+            "src/packages/ui/src/styles/colors.generated.css",
+        ),
         "@wtasnorg/ui": resolve(rootDirectory, "src/packages/ui/src/index.ts"),
     },
     dedupe: ["react", "react-dom"],

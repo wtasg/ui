@@ -29,9 +29,7 @@
   "tokens": [
     "--color-border",
     "--color-foreground",
-    "--color-green-700",
     "--color-muted-foreground",
-    "--color-red-700",
     "--color-surface"
   ],
   "a11y": "Progress bar semantics with label, value text, and threshold status.",

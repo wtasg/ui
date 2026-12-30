@@ -30,17 +30,9 @@
     "AlertTitle"
   ],
   "tokens": [
-    "--color-blue-100",
-    "--color-blue-900",
     "--color-border",
     "--color-foreground",
-    "--color-green-100",
-    "--color-green-900",
-    "--color-red-100",
-    "--color-red-900",
-    "--color-surface",
-    "--color-yellow-100",
-    "--color-yellow-900"
+    "--color-surface"
   ],
   "a11y": null,
   "keywords": [

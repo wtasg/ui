@@ -41,8 +41,6 @@
     "--color-primary-500",
     "--color-primary-600",
     "--color-primary-950",
-    "--color-red-700",
-    "--color-red-900",
     "--color-surface",
     "--color-surface-muted"
   ],
