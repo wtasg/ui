@@ -8,10 +8,6 @@ the versioning policy and release checklist.
 
 ## [Unreleased]
 
-### Fixed
-
-- **Storybook guide tables:** Enabled `remark-gfm` for Storybook MDX so Markdown tables in the guides render as real tables instead of raw pipe-delimited text.
-
 ## [0.11.0] - 2026-12-30
 
 ### Added
@@ -51,6 +47,9 @@ the versioning policy and release checklist.
   guides (`USAGE.md`, `COMPONENTS.md`, `STORYBOOK.md`, `DOCS_API.md`), expanded `CONTRIBUTING.md`
   with project structure, development scripts, performance, and browser-test documentation, and
   aligned `RELEASING.md` with the npm-only local release policy.
+- **Dependency updates:** Upgraded Storybook and `@storybook/*` addons to `^11.1.2`, `lucide-react`
+  to `^1.97.0`, and `typescript-eslint` to `^8.79.0`, and added `remark-gfm` (`^4.0.1`) as a
+  development dependency.
 
 ### Fixed
 
@@ -59,6 +58,11 @@ the versioning policy and release checklist.
   color-contrast passes ≥ 4.5:1 across payment status banners.
 - **PanelFrame loader handling:** Cleared rejected loader promises and surfaced load failures with
   retry support in `wrapWithPanelFrame`.
+- **Storybook guide tables:** Enabled `remark-gfm` for Storybook MDX so Markdown tables in the
+  guides render as real tables instead of raw pipe-delimited text.
+- **React peer compatibility:** Preserved the documented `react` / `react-dom` peer dependency range
+  (`^18.2.0 || ^19.0.0`) and synced `package-lock.json` metadata so React 18.2+ consumers remain
+  supported.
 
 ## [0.10.1] - 2026-12-28
 
