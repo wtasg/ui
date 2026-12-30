@@ -8,6 +8,10 @@ the versioning policy and release checklist.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Storybook guide tables:** Enabled `remark-gfm` for Storybook MDX so Markdown tables in the guides render as real tables instead of raw pipe-delimited text.
+
 ## [0.11.0] - 2026-12-30
 
 ### Added

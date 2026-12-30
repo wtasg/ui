@@ -122,7 +122,7 @@ This uses `vitest.storybook.config.ts` with `@storybook/addon-vitest`, `@vitest/
 
 ## Update Storybook configuration
 
-- `.storybook/main.ts` controls story discovery, addons, static assets, and the Vite/Tailwind setup.
+- `.storybook/main.ts` controls story discovery, addons, static assets, and the Vite/Tailwind setup. It configures `remark-gfm` for the MDX guides so GitHub-style Markdown tables render in Storybook.
 - `.storybook/preview.ts` controls global parameters and decorators; `.storybook/preview.css` imports the shared library stylesheet and story source scanning.
 - Add an addon by installing it and adding its package name to the `addons` array in `.storybook/main.ts`:
 

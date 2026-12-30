@@ -2,6 +2,7 @@ import type { StorybookConfig } from "@storybook/react-vite";
 import tailwindcss from "@tailwindcss/vite";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import remarkGfm from "remark-gfm";
 import { mergeConfig } from "vite";
 
 const rootDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -11,7 +12,20 @@ const config: StorybookConfig = {
         "../src/packages/ui/src/**/*.mdx",
         "../src/packages/ui/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
     ],
-    addons: ["@storybook/addon-docs", "@storybook/addon-a11y", "@storybook/addon-vitest"],
+    addons: [
+        {
+            name: "@storybook/addon-docs",
+            options: {
+                mdxPluginOptions: {
+                    mdxCompileOptions: {
+                        remarkPlugins: [remarkGfm],
+                    },
+                },
+            },
+        },
+        "@storybook/addon-a11y",
+        "@storybook/addon-vitest",
+    ],
     staticDirs: ["../imgs"],
     framework: {
         name: "@storybook/react-vite",

@@ -20,7 +20,7 @@ Use a different preview port with `PORT=7007 npm run storybook:preview`.
 
 ## Configuration
 
-- `main.ts` discovers stories, guides (`*.mdx`), registers `@storybook/addon-docs`, `@storybook/addon-a11y`, and `@storybook/addon-vitest`, serves `imgs/` at the root, and adds the Tailwind Vite plugin plus the `@repo/ui` alias.
+- `main.ts` discovers stories, guides (`*.mdx`), registers `@storybook/addon-docs` with `remark-gfm` for MDX tables plus `@storybook/addon-a11y` and `@storybook/addon-vitest`, serves `imgs/` at the root, and adds the Tailwind Vite plugin plus the `@repo/ui` alias.
 - `preview.ts` imports `preview.css` (which loads the shared `globals.css` tokens and Storybook-only `@source` scanning) and enables autodocs globally.
 - `../vitest.storybook.config.ts` runs story `play` functions in Chromium through `@vitest/browser-playwright` and `npm run test:storybook`.
 - `tsconfig.storybook.json` type-checks this directory, the Vitest Storybook config, and the co-located `*.stories.tsx` files.
