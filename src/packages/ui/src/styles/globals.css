@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 @source "../**/*.{ts,tsx}";
-@source "../../../../apps/showcase/src/**/*.{ts,tsx}";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 

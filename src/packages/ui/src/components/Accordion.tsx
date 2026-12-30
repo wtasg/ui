@@ -3,7 +3,8 @@
 import * as React from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { cn } from "../utils/cn";
-import { wrapWithPanelFrame, type PanelFrameConfig } from "./PanelFrame";
+import { wrapWithPanelFrame } from "./panelFrame.wrap";
+import type { PanelFrameConfig } from "./PanelFrame";
 
 export type AccordionProps = React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Root> & {
     /** Opt-in panel chrome flags (floatable, left/right fixed, maximizable, minimizable, closeable). */

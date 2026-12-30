@@ -1,4 +1,5 @@
 import * as React from "react";
+import { renderToString } from "react-dom/server";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -208,7 +209,7 @@ describe("PanelFrame", () => {
         expect(container.innerHTML).toBe("");
     });
 
-    it("supports panel={true} shorthand and panel={false} fast path on primitives", () => {
+    it("supports panel={true} shorthand and panel={false} fast path on primitives", async () => {
         const { container, rerender } = render(
             <Card data-testid="plain-card" panel={false}>
                 Plain
@@ -222,7 +223,7 @@ describe("PanelFrame", () => {
                 Enabled
             </Card>,
         );
-        expect(screen.getByRole("button", { name: "Float panel" })).toBeTruthy();
+        expect(await screen.findByRole("button", { name: "Float panel" })).toBeTruthy();
         expect(screen.getByRole("button", { name: "Maximize panel" })).toBeTruthy();
         expect(screen.getByRole("button", { name: "Minimize panel" })).toBeTruthy();
         expect(screen.getByRole("button", { name: "Close panel" })).toBeTruthy();
@@ -696,6 +697,42 @@ describe("Tier 2 & Tier 3 components with panel prop", () => {
             </Card>,
         );
         expect(document.querySelectorAll("[data-panel-resize-handle]").length).toBe(0);
+    });
+
+    it("wraps Card when only fixed or resizable panel flags are set", async () => {
+        const { unmount } = render(
+            <Card panel={{ fixed: "left" }}>
+                <div>Fixed body</div>
+            </Card>,
+        );
+        expect(await screen.findByText("Fixed body")).toBeTruthy();
+        await waitFor(() => {
+            expect(document.querySelector('[data-panel-mode="left"]')).toBeTruthy();
+        });
+        unmount();
+
+        render(
+            <Card panel={{ resizable: true }}>
+                <div>Resizable body</div>
+            </Card>,
+        );
+        await waitFor(() => {
+            expect(document.querySelectorAll("[data-panel-resize-handle]").length).toBeGreaterThan(
+                0,
+            );
+        });
+    });
+
+    it("renders panel-enabled primitives via renderToString without Suspense abort errors", () => {
+        const html = renderToString(
+            <Card panel={{ closeable: true }}>
+                <div>SSR body</div>
+            </Card>,
+        );
+
+        expect(html).toContain("SSR body");
+        expect(html).not.toContain("Switched to client rendering");
+        expect(html).not.toContain("<!--$!-->");
     });
 
     it("renders one keyboard-focusable separator per adjustable axis by mode", () => {

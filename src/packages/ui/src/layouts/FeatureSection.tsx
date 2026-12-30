@@ -4,7 +4,8 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
 import { Container } from "../primitives/Container";
-import { wrapWithPanelFrame, type PanelFrameConfig } from "../components/PanelFrame";
+import { wrapWithPanelFrame } from "../components/panelFrame.wrap";
+import type { PanelFrameConfig } from "../components/PanelFrame";
 
 const featureSectionVariants = cva("w-full", {
     variants: {

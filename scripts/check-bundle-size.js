@@ -54,6 +54,25 @@ function budgetFor(relativePath) {
         : DEFAULT_GZIP_BUDGETS["category.js"];
 }
 
+function sumChunks(extension) {
+    const chunkFiles = fs
+        .readdirSync(DIST_DIR)
+        .filter((name) => name.startsWith("chunk-") && name.endsWith(extension));
+    let raw = 0;
+    let gzip = 0;
+    for (const name of chunkFiles) {
+        const content = fs.readFileSync(path.join(DIST_DIR, name));
+        raw += content.byteLength;
+        gzip += zlib.gzipSync(content, { level: 9 }).byteLength;
+    }
+    return {
+        file: `dist/chunk-*${extension} (${chunkFiles.length})`,
+        raw,
+        gzip,
+        budget: extension === ".cjs" ? 240 * 1024 : 200 * 1024,
+    };
+}
+
 function main() {
     if (!fs.existsSync(DIST_DIR)) {
         console.error("Missing dist/. Run `npm run build:lib` first.");
@@ -81,6 +100,17 @@ function main() {
         if (over) {
             failures.push(
                 `${stats.file}: gzip ${formatKB(stats.gzip)} exceeds budget ${formatKB(budget)}`,
+            );
+        }
+    }
+
+    for (const ext of [".js", ".cjs"]) {
+        const chunkStats = sumChunks(ext);
+        const over = chunkStats.gzip > chunkStats.budget;
+        rows.push({ ...chunkStats, ok: !over });
+        if (over) {
+            failures.push(
+                `${chunkStats.file}: gzip ${formatKB(chunkStats.gzip)} exceeds budget ${formatKB(chunkStats.budget)}`,
             );
         }
     }

@@ -191,20 +191,8 @@ function getCallbackErrorMessage(error: unknown, event: PanelEventName): string 
     return `Unable to complete "${event}" action.`;
 }
 
-export function resolvePanelConfig(
-    panel?: PanelFrameConfig | boolean,
-): PanelFrameConfig | undefined {
-    if (!panel) return undefined;
-    if (panel === true) {
-        return {
-            floatable: true,
-            maximizable: true,
-            minimizable: true,
-            closeable: true,
-        };
-    }
-    return panel;
-}
+export { resolvePanelConfig } from "./panelFrame.wrap";
+import { wrapWithPanelFrame as wrapWithPanelFrameImpl } from "./panelFrame.wrap";
 
 /**
  * Composable panel chrome wrapper adding opt-in floatable, left/right fixed,
@@ -1324,11 +1312,7 @@ function wrapWithPanelFrame(
     panel: PanelFrameConfig | boolean | undefined,
     element: React.ReactElement,
 ): React.ReactElement {
-    const config = resolvePanelConfig(panel);
-    if (!config || !hasAnyPanelFlag(config)) {
-        return element;
-    }
-    return <PanelFrame {...config}>{element}</PanelFrame>;
+    return wrapWithPanelFrameImpl(panel, element);
 }
 
 export { PanelFrame, panelFrameVariants, wrapWithPanelFrame };
