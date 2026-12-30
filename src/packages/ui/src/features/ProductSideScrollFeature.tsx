@@ -81,7 +81,7 @@ const ProductSideScrollFeature = React.forwardRef<HTMLElement, ProductSideScroll
                                     >
                                         <Card variant="default" className="h-full" padding="none">
                                             <CardHeader className="p-4 pb-0">
-                                                <div className="aspect-square overflow-hidden rounded-md bg-[var(--ui-color-neutral-100)] dark:bg-[var(--ui-color-neutral-800)]">
+                                                <div className="aspect-square overflow-hidden rounded-md bg-ui-neutral-100 dark:bg-ui-neutral-800">
                                                     {safeImageSrc ? (
                                                         <img
                                                             src={safeImageSrc}
@@ -89,7 +89,7 @@ const ProductSideScrollFeature = React.forwardRef<HTMLElement, ProductSideScroll
                                                             className="h-full w-full object-cover"
                                                         />
                                                     ) : (
-                                                        <div className="flex h-full w-full items-center justify-center text-[var(--ui-color-neutral-400)] dark:text-[var(--ui-color-neutral-500)]">
+                                                        <div className="flex h-full w-full items-center justify-center text-ui-neutral-400 dark:text-ui-neutral-500">
                                                             <Text as="span" color="muted" size="sm">
                                                                 No image
                                                             </Text>

@@ -8,6 +8,7 @@ import {
     LEGACY_BUTTON_SIZES,
     LEGACY_BUTTON_VARIANTS,
 } from "../../src/packages/ui/src/primitives/button.constants";
+import { mergeButtonClasses } from "../../src/packages/ui/src/primitives/button.classes";
 import {
     getButtonClasses,
     resolveButtonPriority,
@@ -109,5 +110,78 @@ describe("button styles", () => {
 
         expect(classes).toContain("bg-primary-600");
         expect(classes).not.toContain("bg-transparent");
+    });
+
+    it("lets custom classes override conflicting button utility groups", () => {
+        const classes = getButtonClasses({
+            shape: "rectangle",
+            priority: "primary",
+            className: "bg-red-500 h-20 custom-class",
+        });
+
+        expect(classes).toContain("bg-red-500");
+        expect(classes).not.toContain("bg-primary-600");
+        expect(classes).toContain("h-20");
+        expect(classes).not.toContain("h-10");
+        expect(classes).toContain("custom-class");
+    });
+
+    it("merges Button classes without tailwind-merge", () => {
+        expect(
+            mergeButtonClasses(false, null, undefined, "", "  h-10 px-4  ", "h-20 custom-class"),
+        ).toBe("px-4 h-20 custom-class");
+
+        expect(
+            mergeButtonClasses(
+                "bg-primary-600 hover:bg-primary-700 dark:hover:bg-primary-800 border border-ui-neutral-300 border-2 border-red-500",
+                "hover:bg-red-500",
+            ),
+        ).toBe("bg-primary-600 dark:hover:bg-primary-800 border-2 border-red-500 hover:bg-red-500");
+
+        expect(
+            mergeButtonClasses(
+                "text-sm text-white text-ui-danger-text text-[14px] text-[#fff] font-medium font-sans",
+                "font-bold font-mono",
+            ),
+        ).toBe("text-[14px] text-[#fff] font-bold font-mono");
+
+        expect(
+            mergeButtonClasses(
+                "rounded-md shadow-sm ring-2 ring-primary-500 ring-offset-background ring-inset",
+                "rounded-full shadow-md ring-red-500 ring-offset-2",
+            ),
+        ).toBe(
+            "ring-2 ring-offset-background ring-inset rounded-full shadow-md ring-red-500 ring-offset-2",
+        );
+
+        expect(
+            mergeButtonClasses(
+                "focus:outline-none underline underline-offset-4 -ms-px [&>*:first-child]:rounded-s-md",
+                "outline-offset-2 underline-offset-2 !underline [mask-type:luminance]",
+            ),
+        ).toBe(
+            "focus:outline-none -ms-px [&>*:first-child]:rounded-s-md outline-offset-2 underline-offset-2 !underline [mask-type:luminance]",
+        );
+
+        expect(mergeButtonClasses("border-t-2 border-2 border-[3px] border-[#fff]")).toBe(
+            "border-t-2 border-[3px] border-[#fff]",
+        );
+        expect(mergeButtonClasses("border-l-4 border-y-2 border-t")).toBe(
+            "border-l-4 border-y-2 border-t",
+        );
+        expect(
+            mergeButtonClasses(
+                "ring-offset-[2px] ring-offset-[#fff] border-red-500 border-r border-r-2",
+            ),
+        ).toBe("ring-offset-[2px] ring-offset-[#fff] border-red-500 border-r-2");
+
+        expect(
+            mergeButtonClasses(
+                "inline-flex bg-primary-600 border border-solid custom-class custom-size",
+                "flex-1 bg-cover border-solid",
+            ),
+        ).toBe(
+            "inline-flex bg-primary-600 border custom-class custom-size flex-1 bg-cover border-solid",
+        );
     });
 });

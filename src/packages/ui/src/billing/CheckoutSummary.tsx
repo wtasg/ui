@@ -163,7 +163,7 @@ const CheckoutSummary = React.forwardRef<HTMLDivElement, CheckoutSummaryProps>(
                         {appliedDiscount > 0 ? (
                             <div className="flex items-center justify-between gap-4">
                                 <dt className="text-muted-foreground">Discount</dt>
-                                <dd className="font-medium text-[var(--ui-color-success-text)]">
+                                <dd className="font-medium text-ui-success-text">
                                     −{format(appliedDiscount)}
                                 </dd>
                             </div>

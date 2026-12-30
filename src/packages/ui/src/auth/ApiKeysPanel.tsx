@@ -146,7 +146,7 @@ function ApiKeysPanel({
                             >
                                 <Trash2
                                     aria-hidden="true"
-                                    className="me-1 h-3 w-3 text-[var(--ui-color-danger-text)]"
+                                    className="me-1 h-3 w-3 text-ui-danger-text"
                                 />
                                 Revoke
                             </Button>

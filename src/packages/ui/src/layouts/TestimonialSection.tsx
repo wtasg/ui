@@ -33,12 +33,12 @@ const TestimonialSection = React.forwardRef<HTMLElement, TestimonialSectionProps
                     {(heading || subtitle) && (
                         <div className="mb-12 text-center">
                             {heading && (
-                                <h2 className="text-3xl font-bold tracking-tight text-[var(--ui-color-neutral-900)] dark:text-[var(--ui-color-neutral-100)] sm:text-4xl">
+                                <h2 className="text-3xl font-bold tracking-tight text-ui-neutral-900 dark:text-ui-neutral-100 sm:text-4xl">
                                     {heading}
                                 </h2>
                             )}
                             {subtitle && (
-                                <p className="mt-4 text-lg text-[var(--ui-color-neutral-600)] dark:text-[var(--ui-color-neutral-300)]">
+                                <p className="mt-4 text-lg text-ui-neutral-600 dark:text-ui-neutral-300">
                                     {subtitle}
                                 </p>
                             )}
@@ -49,19 +49,19 @@ const TestimonialSection = React.forwardRef<HTMLElement, TestimonialSectionProps
                             {testimonials.map((testimonial, index) => (
                                 <div
                                     key={index}
-                                    className="flex flex-col rounded-lg border border-[var(--ui-color-neutral-200)] dark:border-[var(--ui-color-neutral-800)] bg-white dark:bg-[var(--ui-color-neutral-900)] p-6 shadow-soft"
+                                    className="flex flex-col rounded-lg border border-ui-neutral-200 dark:border-ui-neutral-800 bg-white dark:bg-ui-neutral-900 p-6 shadow-soft"
                                 >
-                                    <blockquote className="flex-1 text-[var(--ui-color-neutral-700)] dark:text-[var(--ui-color-neutral-300)]">
+                                    <blockquote className="flex-1 text-ui-neutral-700 dark:text-ui-neutral-300">
                                         &ldquo;{testimonial.quote}&rdquo;
                                     </blockquote>
                                     <div className="mt-4 flex items-center gap-3">
                                         {testimonial.avatar}
                                         <div>
-                                            <div className="font-semibold text-[var(--ui-color-neutral-900)] dark:text-[var(--ui-color-neutral-100)]">
+                                            <div className="font-semibold text-ui-neutral-900 dark:text-ui-neutral-100">
                                                 {testimonial.author}
                                             </div>
                                             {testimonial.role && (
-                                                <div className="text-sm text-[var(--ui-color-neutral-500)] dark:text-[var(--ui-color-neutral-400)]">
+                                                <div className="text-sm text-ui-neutral-500 dark:text-ui-neutral-400">
                                                     {testimonial.role}
                                                 </div>
                                             )}

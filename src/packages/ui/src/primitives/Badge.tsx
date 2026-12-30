@@ -11,12 +11,12 @@ const badgeVariants = cva(
             variant: {
                 default: "border-transparent bg-primary-600 text-white",
                 secondary:
-                    "border-transparent bg-[var(--ui-color-neutral-200)] text-[var(--ui-color-neutral-900)] dark:bg-[var(--ui-color-neutral-700)] dark:text-[var(--ui-color-neutral-100)]",
+                    "border-transparent bg-ui-neutral-200 text-ui-neutral-900 dark:bg-ui-neutral-700 dark:text-ui-neutral-100",
                 outline:
-                    "border-[var(--ui-color-neutral-300)] text-[var(--ui-color-neutral-700)] dark:border-[var(--ui-color-neutral-700)] dark:text-[var(--ui-color-neutral-300)]",
-                destructive: "border-transparent bg-[var(--ui-color-danger-fill)] text-white",
-                success: "border-transparent bg-[var(--ui-color-success-fill)] text-white",
-                warning: "border-transparent bg-[var(--ui-color-warning-fill)] text-white",
+                    "border-ui-neutral-300 text-ui-neutral-700 dark:border-ui-neutral-700 dark:text-ui-neutral-300",
+                destructive: "border-transparent bg-ui-danger-fill text-white",
+                success: "border-transparent bg-ui-success-fill text-white",
+                warning: "border-transparent bg-ui-warning-fill text-white",
             },
             size: {
                 sm: "px-2 py-0.5 text-2xs",

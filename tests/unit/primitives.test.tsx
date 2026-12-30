@@ -69,9 +69,7 @@ describe("primitives", () => {
 
         expect(screen.getByTestId("container").className).toContain("max-w-screen-lg");
         expect(screen.getByTestId("section").tagName).toBe("ARTICLE");
-        expect(screen.getByTestId("section").className).toContain(
-            "bg-[var(--ui-color-neutral-50)]",
-        );
+        expect(screen.getByTestId("section").className).toContain("bg-ui-neutral-50");
         expect(screen.getByTestId("section").className).toContain("py-16");
         expect(screen.getByTestId("grid").className).toContain("sm:grid-cols-2");
         expect(screen.getByTestId("grid").className).toContain("gap-8");
@@ -101,7 +99,7 @@ describe("primitives", () => {
         expect(text.tagName).toBe("SPAN");
         expect(text.className).toContain("text-sm");
         expect(text.className).toContain("font-semibold");
-        expect(text.className).toContain("text-[var(--ui-color-neutral-500)]");
+        expect(text.className).toContain("text-ui-neutral-500");
         expect(text.className).toContain("leading-relaxed");
     });
 
@@ -117,10 +115,10 @@ describe("primitives", () => {
         const textarea = screen.getByPlaceholderText("Message");
 
         expect(input.tagName).toBe("INPUT");
-        expect(input.className).toContain("border-[var(--ui-color-danger)]");
+        expect(input.className).toContain("border-ui-danger");
         expect(input.className).toContain("h-11");
         expect(textarea.tagName).toBe("TEXTAREA");
-        expect(textarea.className).toContain("border-[var(--ui-color-danger)]");
+        expect(textarea.className).toContain("border-ui-danger");
     });
 
     it("renders badges and avatars", () => {
@@ -134,7 +132,7 @@ describe("primitives", () => {
             </>,
         );
 
-        expect(screen.getByText("Active").className).toContain("bg-[var(--ui-color-success-fill)]");
+        expect(screen.getByText("Active").className).toContain("bg-ui-success-fill");
         expect(screen.getByRole("img", { name: "Ada Lovelace" }).getAttribute("src")).toBe(
             "/avatar.png",
         );

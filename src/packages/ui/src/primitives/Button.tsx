@@ -5,7 +5,7 @@ import * as React from "react";
 // target expression cannot be validated statically by this rule.
 /* eslint-disable react/jsx-no-target-blank */
 import { Slot } from "@radix-ui/react-slot";
-import { cn } from "../utils/cn";
+import { mergeButtonClasses } from "./button.classes";
 import { getSafeLinkRel, sanitizeLinkHref } from "../utils/url";
 import { getButtonClasses, resolveButtonPriority, resolveButtonShape } from "./button.styles";
 import type {
@@ -93,7 +93,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                 {leftIcon}
                 {children ? (
                     <span
-                        className={cn(
+                        className={mergeButtonClasses(
                             "inline-flex items-center justify-center gap-1.5 whitespace-nowrap [&>svg]:shrink-0",
                             loading && "opacity-70",
                         )}
@@ -242,7 +242,7 @@ const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(
         return (
             <div
                 ref={ref}
-                className={cn(
+                className={mergeButtonClasses(
                     "inline-flex items-stretch *:rounded-none [&>*:first-child]:rounded-s-md [&>*:last-child]:rounded-e-md [&>*:not(:first-child)]:-ms-px",
                     className,
                 )}

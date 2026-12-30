@@ -11,7 +11,7 @@ const FormSuccessMessage = React.forwardRef<HTMLDivElement, FormSuccessMessagePr
             <div
                 ref={ref}
                 className={cn(
-                    "rounded-md border border-[var(--ui-color-success-border)] bg-[var(--ui-color-success-soft)] p-4 text-sm text-[var(--ui-color-success-text)]",
+                    "rounded-md border border-ui-success-border bg-ui-success-soft p-4 text-sm text-ui-success-text",
                     className,
                 )}
                 role="status"

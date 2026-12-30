@@ -109,7 +109,7 @@ function DockGroupDrawer({
                 className="z-[70] w-60 p-2"
                 data-panel-dock-drawer={status}
             >
-                <div className="mb-1.5 px-2 text-xs font-semibold text-[var(--ui-color-neutral-500)] dark:text-[var(--ui-color-neutral-400)]">
+                <div className="mb-1.5 px-2 text-xs font-semibold text-ui-neutral-500 dark:text-ui-neutral-400">
                     {groupLabel} panels
                 </div>
                 <div className="flex flex-col gap-1">
@@ -158,12 +158,12 @@ function PanelDockTray({
             data-panel-dock-tray=""
             style={{ zIndex, ...style }}
             className={cn(
-                "fixed bottom-4 start-1/2 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-1.5 overflow-x-auto rounded-full border border-[var(--ui-color-neutral-200)] bg-white/95 px-2.5 py-1.5 shadow-medium backdrop-blur-md dark:border-[var(--ui-color-neutral-700)] dark:bg-[var(--ui-color-neutral-900)]/95 rtl:translate-x-1/2",
+                "fixed bottom-4 start-1/2 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-1.5 overflow-x-auto rounded-full border border-ui-neutral-200 bg-white/95 px-2.5 py-1.5 shadow-medium backdrop-blur-md dark:border-ui-neutral-700 dark:bg-ui-neutral-900/95 rtl:translate-x-1/2",
                 className,
             )}
             {...props}
         >
-            <span className="flex shrink-0 items-center gap-1 px-1.5 text-xs font-medium text-[var(--ui-color-neutral-500)] dark:text-[var(--ui-color-neutral-400)]">
+            <span className="flex shrink-0 items-center gap-1 px-1.5 text-xs font-medium text-ui-neutral-500 dark:text-ui-neutral-400">
                 <ArchiveRestore className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="sr-only sm:not-sr-only">Dock</span>
             </span>

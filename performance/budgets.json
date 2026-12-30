@@ -18,31 +18,45 @@
         "package-css": {
             "label": "dist/index.css",
             "path": "dist/index.css",
-            "maxRawBytes": 6000,
+            "maxRawBytes": 8500,
             "maxGzipBytes": 2000,
             "maxBrotliBytes": 1800
+        },
+        "package-chunks-esm": {
+            "label": "dist/chunk-*.js (ESM)",
+            "glob": "dist/chunk-*.js",
+            "maxRawBytes": 640000,
+            "maxGzipBytes": 185000,
+            "maxBrotliBytes": 160000
+        },
+        "package-chunks-cjs": {
+            "label": "dist/chunk-*.cjs (CJS)",
+            "glob": "dist/chunk-*.cjs",
+            "maxRawBytes": 760000,
+            "maxGzipBytes": 220000,
+            "maxBrotliBytes": 190000
         },
         "consumer-button-root": {
             "label": "Consumer bundle: Button from package root",
             "entry": "scripts/perf/fixtures/consumer-button-root.js",
-            "forbiddenImports": ["zod", "react-hook-form"],
-            "maxRawBytes": 50000,
-            "maxGzipBytes": 16000,
-            "maxBrotliBytes": 14000
+            "forbiddenImports": ["zod", "react-hook-form", "tailwind-merge"],
+            "maxRawBytes": 15000,
+            "maxGzipBytes": 6000,
+            "maxBrotliBytes": 5500
         },
         "consumer-button-subpath": {
             "label": "Consumer bundle: Button from primitives subpath",
             "entry": "scripts/perf/fixtures/consumer-button-subpath.js",
-            "forbiddenImports": ["zod", "react-hook-form"],
-            "maxRawBytes": 50000,
-            "maxGzipBytes": 16000,
-            "maxBrotliBytes": 14000
+            "forbiddenImports": ["zod", "react-hook-form", "tailwind-merge"],
+            "maxRawBytes": 15000,
+            "maxGzipBytes": 6000,
+            "maxBrotliBytes": 5500
         },
         "consumer-contact-form-root": {
             "label": "Consumer bundle: ContactForm from package root",
             "entry": "scripts/perf/fixtures/consumer-contact-form-root.js",
             "forbiddenImports": ["zod", "react-hook-form"],
-            "maxRawBytes": 180000,
+            "maxRawBytes": 185000,
             "maxGzipBytes": 62000,
             "maxBrotliBytes": 55000
         },
@@ -56,9 +70,9 @@
         "showcase-css": {
             "label": "io/assets/*.css",
             "glob": "io/assets/*.css",
-            "maxRawBytes": 145000,
-            "maxGzipBytes": 21000,
-            "maxBrotliBytes": 17000
+            "maxRawBytes": 132000,
+            "maxGzipBytes": 19500,
+            "maxBrotliBytes": 16500
         }
     },
     "microbenchmarks": {

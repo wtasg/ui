@@ -28,12 +28,9 @@ const toastVariants = cva(
         variants: {
             variant: {
                 default: "border-border bg-surface text-foreground",
-                success:
-                    "border-[var(--ui-color-success-border)] bg-[var(--ui-color-success-soft)] text-[var(--ui-color-success-text)]",
-                destructive:
-                    "border-[var(--ui-color-danger-border)] bg-[var(--ui-color-danger-soft)] text-[var(--ui-color-danger-text)]",
-                warning:
-                    "border-[var(--ui-color-warning-border)] bg-[var(--ui-color-warning-soft)] text-[var(--ui-color-warning-text)]",
+                success: "border-ui-success-border bg-ui-success-soft text-ui-success-text",
+                destructive: "border-ui-danger-border bg-ui-danger-soft text-ui-danger-text",
+                warning: "border-ui-warning-border bg-ui-warning-soft text-ui-warning-text",
             },
         },
         defaultVariants: {
@@ -61,7 +58,7 @@ const ToastAction = React.forwardRef<
     <ToastPrimitive.Action
         ref={ref}
         className={cn(
-            "inline-flex h-8 shrink-0 items-center justify-center rounded-md border border-border bg-transparent px-3 text-sm font-medium ring-offset-background transition-colors hover:bg-[var(--ui-color-neutral-100)] focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-[var(--ui-color-neutral-800)]",
+            "inline-flex h-8 shrink-0 items-center justify-center rounded-md border border-border bg-transparent px-3 text-sm font-medium ring-offset-background transition-colors hover:bg-ui-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-ui-neutral-800",
             className,
         )}
         {...props}

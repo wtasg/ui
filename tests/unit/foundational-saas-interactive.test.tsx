@@ -527,7 +527,7 @@ describe("ConfirmDialog", () => {
         const dialog = await screen.findByRole("dialog");
         expect(screen.getByTestId("custom-icon")).toBeTruthy();
         expect(within(dialog).getByRole("button", { name: "Confirm" }).className).toContain(
-            "bg-[var(--ui-color-danger-fill)]",
+            "bg-ui-danger-fill",
         );
         fireEvent.click(within(dialog).getByRole("button", { name: "Confirm" }));
         expect(onConfirm).toHaveBeenCalledTimes(1);

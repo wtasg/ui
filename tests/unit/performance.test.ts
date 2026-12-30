@@ -126,8 +126,8 @@ describe("performance tooling", () => {
     it("rejects consumer bundles that leak forbidden packages", async () => {
         await expect(
             measureBundles({
-                "button-with-leak": {
-                    entry: "scripts/perf/fixtures/consumer-button-root.js",
+                "contact-form-with-leak": {
+                    entry: "scripts/perf/fixtures/consumer-contact-form-root.js",
                     forbiddenImports: ["clsx"],
                 },
             }),
@@ -138,9 +138,17 @@ describe("performance tooling", () => {
         const budgets = loadBudgets();
         expect(budgets.bundles["package-esm"].glob).toBe("dist/**/*.js");
         expect(budgets.bundles["package-esm"].maxGzipBytes).toBeGreaterThan(0);
+        expect(budgets.bundles["package-chunks-esm"]).toMatchObject({
+            glob: "dist/chunk-*.js",
+        });
+        expect(budgets.bundles["package-chunks-esm"].maxRawBytes).toBeGreaterThan(0);
+        expect(budgets.bundles["package-chunks-esm"].maxBrotliBytes).toBeGreaterThan(0);
+        expect(budgets.bundles["package-chunks-cjs"]).toMatchObject({
+            glob: "dist/chunk-*.cjs",
+        });
         expect(budgets.bundles["consumer-button-root"]).toMatchObject({
             entry: "scripts/perf/fixtures/consumer-button-root.js",
-            forbiddenImports: ["zod", "react-hook-form"],
+            forbiddenImports: ["zod", "react-hook-form", "tailwind-merge"],
         });
         expect(budgets.microbenchmarks["cn-merge"].maxMedianMs).toBeGreaterThan(0);
 

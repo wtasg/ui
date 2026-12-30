@@ -11,7 +11,7 @@ const FormLabel = React.forwardRef<HTMLLabelElement, FormLabelProps>(
             <label
                 ref={ref}
                 className={cn(
-                    "text-sm font-medium text-[var(--ui-color-neutral-900)] dark:text-[var(--ui-color-neutral-100)]",
+                    "text-sm font-medium text-ui-neutral-900 dark:text-ui-neutral-100",
                     className,
                 )}
                 {...props}

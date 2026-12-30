@@ -55,12 +55,12 @@ const CardGridSection = React.forwardRef<HTMLElement, CardGridSectionProps>(
                     {(heading || subtitle) && (
                         <div className="mb-12 text-center">
                             {heading && (
-                                <h2 className="text-3xl font-bold tracking-tight text-[var(--ui-color-neutral-900)] dark:text-[var(--ui-color-neutral-100)] sm:text-4xl">
+                                <h2 className="text-3xl font-bold tracking-tight text-ui-neutral-900 dark:text-ui-neutral-100 sm:text-4xl">
                                     {heading}
                                 </h2>
                             )}
                             {subtitle && (
-                                <p className="mt-4 text-lg text-[var(--ui-color-neutral-600)] dark:text-[var(--ui-color-neutral-300)]">
+                                <p className="mt-4 text-lg text-ui-neutral-600 dark:text-ui-neutral-300">
                                     {subtitle}
                                 </p>
                             )}

@@ -1,0 +1,2 @@
+@import "../src/packages/ui/src/styles/globals.css";
+@source "../src/packages/ui/src/**/*.stories.{ts,tsx}";

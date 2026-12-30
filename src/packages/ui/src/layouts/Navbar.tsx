@@ -134,7 +134,7 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                             <button
                                 ref={toggleRef}
                                 type="button"
-                                className="inline-flex items-center justify-center rounded-md p-2 text-muted-foreground hover:bg-[var(--ui-color-neutral-100)] dark:hover:bg-[var(--ui-color-neutral-800)] hover:text-foreground md:hidden dark:hover:bg-[var(--ui-color-neutral-800)]"
+                                className="inline-flex items-center justify-center rounded-md p-2 text-muted-foreground hover:bg-ui-neutral-100 dark:hover:bg-ui-neutral-800 hover:text-foreground md:hidden dark:hover:bg-ui-neutral-800"
                                 onClick={() => setMobileMenuOpen((open) => !open)}
                                 aria-expanded={mobileMenuOpen}
                                 aria-controls={hasItems ? menuId : undefined}
@@ -197,7 +197,7 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                                             }
                                             setMobileMenuOpen(false);
                                         }}
-                                        className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-[var(--ui-color-neutral-100)] dark:hover:bg-[var(--ui-color-neutral-800)] hover:text-foreground dark:hover:bg-[var(--ui-color-neutral-800)]"
+                                        className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-ui-neutral-100 dark:hover:bg-ui-neutral-800 hover:text-foreground dark:hover:bg-ui-neutral-800"
                                     >
                                         {item.label}
                                     </a>

@@ -7,14 +7,12 @@ import { wrapWithPanelFrame } from "../components/panelFrame.wrap";
 import type { PanelFrameConfig } from "../components/PanelFrame";
 
 const cardVariants = cva(
-    "rounded-lg border bg-white text-[var(--ui-color-neutral-900)] dark:bg-[var(--ui-color-neutral-900)] dark:text-[var(--ui-color-neutral-100)]",
+    "rounded-lg border bg-white text-ui-neutral-900 dark:bg-ui-neutral-900 dark:text-ui-neutral-100",
     {
         variants: {
             variant: {
-                default:
-                    "border-[var(--ui-color-neutral-200)] shadow-soft dark:border-[var(--ui-color-neutral-800)]",
-                outlined:
-                    "border-[var(--ui-color-neutral-300)] dark:border-[var(--ui-color-neutral-700)]",
+                default: "border-ui-neutral-200 shadow-soft dark:border-ui-neutral-800",
+                outlined: "border-ui-neutral-300 dark:border-ui-neutral-700",
                 elevated: "border-transparent shadow-medium",
                 ghost: "border-transparent shadow-none",
             },
@@ -75,10 +73,7 @@ const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
     <p
         ref={ref}
-        className={cn(
-            "text-sm text-[var(--ui-color-neutral-500)] dark:text-[var(--ui-color-neutral-400)]",
-            className,
-        )}
+        className={cn("text-sm text-ui-neutral-500 dark:text-ui-neutral-400", className)}
         {...props}
     />
 ));

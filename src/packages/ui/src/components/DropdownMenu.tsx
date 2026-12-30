@@ -24,7 +24,7 @@ const DropdownMenuSubTrigger = React.forwardRef<
     <DropdownMenuPrimitive.SubTrigger
         ref={ref}
         className={cn(
-            "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm text-foreground outline-none focus:bg-[var(--ui-color-neutral-100)] data-[state=open]:bg-[var(--ui-color-neutral-100)] dark:focus:bg-[var(--ui-color-neutral-800)] dark:data-[state=open]:bg-[var(--ui-color-neutral-800)]",
+            "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm text-foreground outline-none focus:bg-ui-neutral-100 data-[state=open]:bg-ui-neutral-100 dark:focus:bg-ui-neutral-800 dark:data-[state=open]:bg-ui-neutral-800",
             inset && "ps-8",
             className,
         )}
@@ -91,7 +91,7 @@ const DropdownMenuItem = React.forwardRef<
     <DropdownMenuPrimitive.Item
         ref={ref}
         className={cn(
-            "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-[var(--ui-color-neutral-100)] focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-[var(--ui-color-neutral-800)]",
+            "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-ui-neutral-100 focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-ui-neutral-800",
             inset && "ps-8",
             className,
         )}
@@ -107,7 +107,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
     <DropdownMenuPrimitive.CheckboxItem
         ref={ref}
         className={cn(
-            "relative flex cursor-default select-none items-center rounded-sm py-1.5 pe-2 ps-8 text-sm outline-none transition-colors focus:bg-[var(--ui-color-neutral-100)] focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-[var(--ui-color-neutral-800)]",
+            "relative flex cursor-default select-none items-center rounded-sm py-1.5 pe-2 ps-8 text-sm outline-none transition-colors focus:bg-ui-neutral-100 focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-ui-neutral-800",
             className,
         )}
         checked={checked}
@@ -142,7 +142,7 @@ const DropdownMenuRadioItem = React.forwardRef<
     <DropdownMenuPrimitive.RadioItem
         ref={ref}
         className={cn(
-            "relative flex cursor-default select-none items-center rounded-sm py-1.5 pe-2 ps-8 text-sm outline-none transition-colors focus:bg-[var(--ui-color-neutral-100)] focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-[var(--ui-color-neutral-800)]",
+            "relative flex cursor-default select-none items-center rounded-sm py-1.5 pe-2 ps-8 text-sm outline-none transition-colors focus:bg-ui-neutral-100 focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-ui-neutral-800",
             className,
         )}
         {...props}

@@ -299,7 +299,7 @@ const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
                     <ul
                         id={errorsId}
                         role="alert"
-                        className="space-y-1 rounded-md border border-[var(--ui-color-danger-border)] bg-[var(--ui-color-danger-soft)] px-3 py-2 text-xs text-[var(--ui-color-danger-text)]"
+                        className="space-y-1 rounded-md border border-ui-danger-border bg-ui-danger-soft px-3 py-2 text-xs text-ui-danger-text"
                     >
                         {errors.map((error) => (
                             <li key={error}>{error}</li>

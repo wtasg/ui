@@ -35,7 +35,7 @@ const Footer = React.forwardRef<HTMLElement, FooterProps>(
         <footer
             ref={ref}
             className={cn(
-                "w-full border-t border-[var(--ui-color-neutral-200)] dark:border-[var(--ui-color-neutral-800)] bg-white dark:bg-[var(--ui-color-neutral-900)]",
+                "w-full border-t border-ui-neutral-200 dark:border-ui-neutral-800 bg-white dark:bg-ui-neutral-900",
                 className,
             )}
             {...props}
@@ -47,7 +47,7 @@ const Footer = React.forwardRef<HTMLElement, FooterProps>(
                         <div className="lg:col-span-4">
                             {logo && <div className="mb-4">{logo}</div>}
                             {description && (
-                                <p className="text-sm text-[var(--ui-color-neutral-600)] dark:text-[var(--ui-color-neutral-300)]">
+                                <p className="text-sm text-ui-neutral-600 dark:text-ui-neutral-300">
                                     {description}
                                 </p>
                             )}
@@ -59,7 +59,7 @@ const Footer = React.forwardRef<HTMLElement, FooterProps>(
                             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
                                 {columns.map((column, index) => (
                                     <div key={index}>
-                                        <h3 className="mb-3 text-sm font-semibold text-[var(--ui-color-neutral-900)] dark:text-[var(--ui-color-neutral-100)]">
+                                        <h3 className="mb-3 text-sm font-semibold text-ui-neutral-900 dark:text-ui-neutral-100">
                                             {column.title}
                                         </h3>
                                         <ul className="space-y-2">
@@ -70,7 +70,7 @@ const Footer = React.forwardRef<HTMLElement, FooterProps>(
                                                         {safeHref ? (
                                                             <a
                                                                 href={safeHref}
-                                                                className="text-sm text-[var(--ui-color-neutral-600)] dark:text-[var(--ui-color-neutral-300)] transition-colors hover:text-[var(--ui-color-neutral-900)] dark:hover:text-[var(--ui-color-neutral-100)]"
+                                                                className="text-sm text-ui-neutral-600 dark:text-ui-neutral-300 transition-colors hover:text-ui-neutral-900 dark:hover:text-ui-neutral-100"
                                                             >
                                                                 {link.label}
                                                             </a>
@@ -78,12 +78,12 @@ const Footer = React.forwardRef<HTMLElement, FooterProps>(
                                                             <button
                                                                 type="button"
                                                                 onClick={link.onClick}
-                                                                className="text-sm text-[var(--ui-color-neutral-600)] dark:text-[var(--ui-color-neutral-300)] transition-colors hover:text-[var(--ui-color-neutral-900)] dark:hover:text-[var(--ui-color-neutral-100)]"
+                                                                className="text-sm text-ui-neutral-600 dark:text-ui-neutral-300 transition-colors hover:text-ui-neutral-900 dark:hover:text-ui-neutral-100"
                                                             >
                                                                 {link.label}
                                                             </button>
                                                         ) : (
-                                                            <span className="text-sm text-[var(--ui-color-neutral-600)] dark:text-[var(--ui-color-neutral-300)]">
+                                                            <span className="text-sm text-ui-neutral-600 dark:text-ui-neutral-300">
                                                                 {link.label}
                                                             </span>
                                                         )}
@@ -100,8 +100,8 @@ const Footer = React.forwardRef<HTMLElement, FooterProps>(
 
                 {/* Bottom bar */}
                 {bottomContent && (
-                    <div className="border-t border-[var(--ui-color-neutral-200)] dark:border-[var(--ui-color-neutral-800)] py-6">
-                        <div className="text-center text-sm text-[var(--ui-color-neutral-500)] dark:text-[var(--ui-color-neutral-400)]">
+                    <div className="border-t border-ui-neutral-200 dark:border-ui-neutral-800 py-6">
+                        <div className="text-center text-sm text-ui-neutral-500 dark:text-ui-neutral-400">
                             {bottomContent}
                         </div>
                     </div>

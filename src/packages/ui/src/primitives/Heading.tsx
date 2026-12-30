@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn";
 
 const headingVariants = cva(
-    "font-bold tracking-tight text-[var(--ui-color-neutral-900)] dark:text-[var(--ui-color-neutral-100)]",
+    "font-bold tracking-tight text-ui-neutral-900 dark:text-ui-neutral-100",
     {
         variants: {
             size: {
