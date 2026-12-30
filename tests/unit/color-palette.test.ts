@@ -266,6 +266,30 @@ describe("committed CSS: full contrast + gamut matrix", () => {
         const fresh = renderCss(buildPalette(loadPalette(PALETTE_PATH, null)));
         expect(fresh).toBe(committedCss);
     });
+
+    it("overrides every semantic and neutral --ui-color-* token from globals.css in all 4 modes", () => {
+        const globalsCss = readFileSync(join(STYLES_DIR, "globals.css"), "utf8");
+        const globalsTokens = new Set(
+            [...globalsCss.matchAll(/^\s*(--ui-color-[a-z0-9-]+)\s*:/gm)].map((m) => m[1]),
+        );
+        expect(globalsTokens.size).toBeGreaterThan(0);
+
+        const stripped = committedCss.replace(/\/\*[\s\S]*?\*\//g, "");
+        const blockBodies = [...stripped.matchAll(/\{([^{}]*)\}/g)].map((m) => m[1]);
+        expect(blockBodies).toHaveLength(MODES.length);
+        for (let i = 0; i < blockBodies.length; i += 1) {
+            const aliased = new Set(
+                [
+                    ...blockBodies[i].matchAll(
+                        /^\s*(--ui-color-[a-z0-9-]+)\s*:\s*var\(--ui-color-/gm,
+                    ),
+                ].map((m) => m[1]),
+            );
+            for (const token of globalsTokens) {
+                expect(aliased.has(token), `${MODES[i].id} missing ${token}`).toBe(true);
+            }
+        }
+    });
 });
 
 describe("matrix self-tests: corrupted tokens are caught", () => {

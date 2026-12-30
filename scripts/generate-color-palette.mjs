@@ -571,6 +571,43 @@ export function buildPalette(palette) {
     return { tint: palette.tint, steps, modes };
 }
 
+const SEMANTIC_ALIASES = [
+    ["--ui-color-primary", "--ui-color-blue-500"],
+    ["--ui-color-primary-hover", "--ui-color-blue-700"],
+    ["--ui-color-accent", "--ui-color-purple-500"],
+    ["--ui-color-ring", "--ui-color-blue-outline"],
+    ["--ui-color-danger", "--ui-color-red-500"],
+    ["--ui-color-danger-fill", "--ui-color-red-700"],
+    ["--ui-color-danger-soft", "--ui-color-red-soft"],
+    ["--ui-color-danger-border", "--ui-color-red-border"],
+    ["--ui-color-danger-text", "--ui-color-red-text"],
+    ["--ui-color-success", "--ui-color-green-500"],
+    ["--ui-color-success-fill", "--ui-color-green-700"],
+    ["--ui-color-success-soft", "--ui-color-green-soft"],
+    ["--ui-color-success-border", "--ui-color-green-border"],
+    ["--ui-color-success-text", "--ui-color-green-text"],
+    ["--ui-color-warning", "--ui-color-gold-500"],
+    ["--ui-color-warning-fill", "--ui-color-brown-500"],
+    ["--ui-color-warning-soft", "--ui-color-gold-soft"],
+    ["--ui-color-warning-border", "--ui-color-gold-border"],
+    ["--ui-color-warning-text", "--ui-color-gold-text"],
+    ["--ui-color-info", "--ui-color-blue-500"],
+    ["--ui-color-info-soft", "--ui-color-blue-soft"],
+    ["--ui-color-info-border", "--ui-color-blue-border"],
+    ["--ui-color-info-text", "--ui-color-blue-text"],
+    ["--ui-color-neutral-50", "--ui-color-white-500"],
+    ["--ui-color-neutral-100", "--ui-color-silver-100"],
+    ["--ui-color-neutral-200", "--ui-color-silver-300"],
+    ["--ui-color-neutral-300", "--ui-color-silver-500"],
+    ["--ui-color-neutral-400", "--ui-color-grey-300"],
+    ["--ui-color-neutral-500", "--ui-color-grey-500"],
+    ["--ui-color-neutral-600", "--ui-color-slate-500"],
+    ["--ui-color-neutral-700", "--ui-color-slate-700"],
+    ["--ui-color-neutral-800", "--ui-color-slate-900"],
+    ["--ui-color-neutral-900", "--ui-color-black-500"],
+    ["--ui-color-neutral-950", "--ui-color-black-900"],
+];
+
 /** Render the generated CSS document (deterministic — no timestamps). */
 export function renderCss(built) {
     const lines = [
@@ -606,6 +643,13 @@ export function renderCss(built) {
                 lines.push(`    --ui-color-${color.name}-${role}: ${oklch(L, C, H)};`);
             }
         });
+        lines.push(
+            "",
+            "    /* Semantic & neutral aliases — upgrades globals.css defaults when colors.css is imported */",
+        );
+        for (const [alias, target] of SEMANTIC_ALIASES) {
+            lines.push(`    ${alias}: var(${target});`);
+        }
         lines.push("}");
     });
     lines.push("");

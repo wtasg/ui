@@ -188,6 +188,42 @@
     --ui-color-brown-border: oklch(0.279 0.071 52);
     --ui-color-brown-outline: oklch(0.279 0.071 52);
     --ui-color-brown-text: oklch(0.5703 0.085 52);
+
+    /* Semantic & neutral aliases — upgrades globals.css defaults when colors.css is imported */
+    --ui-color-primary: var(--ui-color-blue-500);
+    --ui-color-primary-hover: var(--ui-color-blue-700);
+    --ui-color-accent: var(--ui-color-purple-500);
+    --ui-color-ring: var(--ui-color-blue-outline);
+    --ui-color-danger: var(--ui-color-red-500);
+    --ui-color-danger-fill: var(--ui-color-red-700);
+    --ui-color-danger-soft: var(--ui-color-red-soft);
+    --ui-color-danger-border: var(--ui-color-red-border);
+    --ui-color-danger-text: var(--ui-color-red-text);
+    --ui-color-success: var(--ui-color-green-500);
+    --ui-color-success-fill: var(--ui-color-green-700);
+    --ui-color-success-soft: var(--ui-color-green-soft);
+    --ui-color-success-border: var(--ui-color-green-border);
+    --ui-color-success-text: var(--ui-color-green-text);
+    --ui-color-warning: var(--ui-color-gold-500);
+    --ui-color-warning-fill: var(--ui-color-brown-500);
+    --ui-color-warning-soft: var(--ui-color-gold-soft);
+    --ui-color-warning-border: var(--ui-color-gold-border);
+    --ui-color-warning-text: var(--ui-color-gold-text);
+    --ui-color-info: var(--ui-color-blue-500);
+    --ui-color-info-soft: var(--ui-color-blue-soft);
+    --ui-color-info-border: var(--ui-color-blue-border);
+    --ui-color-info-text: var(--ui-color-blue-text);
+    --ui-color-neutral-50: var(--ui-color-white-500);
+    --ui-color-neutral-100: var(--ui-color-silver-100);
+    --ui-color-neutral-200: var(--ui-color-silver-300);
+    --ui-color-neutral-300: var(--ui-color-silver-500);
+    --ui-color-neutral-400: var(--ui-color-grey-300);
+    --ui-color-neutral-500: var(--ui-color-grey-500);
+    --ui-color-neutral-600: var(--ui-color-slate-500);
+    --ui-color-neutral-700: var(--ui-color-slate-700);
+    --ui-color-neutral-800: var(--ui-color-slate-900);
+    --ui-color-neutral-900: var(--ui-color-black-500);
+    --ui-color-neutral-950: var(--ui-color-black-900);
 }
 
 /* Dark mode — full ramp re-anchored for dark surfaces (100 = deep surface tint, 900 = bright text step; 500 stays the anchor); roles clamped against the stricter dark surface #171717. */
@@ -372,6 +408,42 @@
     --ui-color-brown-border: oklch(0.5229 0.0782 52);
     --ui-color-brown-outline: oklch(0.5439 0.0782 52);
     --ui-color-brown-text: oklch(0.6152 0.085 52);
+
+    /* Semantic & neutral aliases — upgrades globals.css defaults when colors.css is imported */
+    --ui-color-primary: var(--ui-color-blue-500);
+    --ui-color-primary-hover: var(--ui-color-blue-700);
+    --ui-color-accent: var(--ui-color-purple-500);
+    --ui-color-ring: var(--ui-color-blue-outline);
+    --ui-color-danger: var(--ui-color-red-500);
+    --ui-color-danger-fill: var(--ui-color-red-700);
+    --ui-color-danger-soft: var(--ui-color-red-soft);
+    --ui-color-danger-border: var(--ui-color-red-border);
+    --ui-color-danger-text: var(--ui-color-red-text);
+    --ui-color-success: var(--ui-color-green-500);
+    --ui-color-success-fill: var(--ui-color-green-700);
+    --ui-color-success-soft: var(--ui-color-green-soft);
+    --ui-color-success-border: var(--ui-color-green-border);
+    --ui-color-success-text: var(--ui-color-green-text);
+    --ui-color-warning: var(--ui-color-gold-500);
+    --ui-color-warning-fill: var(--ui-color-brown-500);
+    --ui-color-warning-soft: var(--ui-color-gold-soft);
+    --ui-color-warning-border: var(--ui-color-gold-border);
+    --ui-color-warning-text: var(--ui-color-gold-text);
+    --ui-color-info: var(--ui-color-blue-500);
+    --ui-color-info-soft: var(--ui-color-blue-soft);
+    --ui-color-info-border: var(--ui-color-blue-border);
+    --ui-color-info-text: var(--ui-color-blue-text);
+    --ui-color-neutral-50: var(--ui-color-white-500);
+    --ui-color-neutral-100: var(--ui-color-silver-100);
+    --ui-color-neutral-200: var(--ui-color-silver-300);
+    --ui-color-neutral-300: var(--ui-color-silver-500);
+    --ui-color-neutral-400: var(--ui-color-grey-300);
+    --ui-color-neutral-500: var(--ui-color-grey-500);
+    --ui-color-neutral-600: var(--ui-color-slate-500);
+    --ui-color-neutral-700: var(--ui-color-slate-700);
+    --ui-color-neutral-800: var(--ui-color-slate-900);
+    --ui-color-neutral-900: var(--ui-color-black-500);
+    --ui-color-neutral-950: var(--ui-color-black-900);
 }
 
 /* High contrast (light) — ramp unchanged; border/outline strengthened (4.5:1 / 5.5:1 vs white, full chroma), soft becomes a near-surface wash. */
@@ -556,6 +628,42 @@
     --ui-color-brown-border: oklch(0.279 0.071 52);
     --ui-color-brown-outline: oklch(0.279 0.071 52);
     --ui-color-brown-text: oklch(0.5703 0.085 52);
+
+    /* Semantic & neutral aliases — upgrades globals.css defaults when colors.css is imported */
+    --ui-color-primary: var(--ui-color-blue-500);
+    --ui-color-primary-hover: var(--ui-color-blue-700);
+    --ui-color-accent: var(--ui-color-purple-500);
+    --ui-color-ring: var(--ui-color-blue-outline);
+    --ui-color-danger: var(--ui-color-red-500);
+    --ui-color-danger-fill: var(--ui-color-red-700);
+    --ui-color-danger-soft: var(--ui-color-red-soft);
+    --ui-color-danger-border: var(--ui-color-red-border);
+    --ui-color-danger-text: var(--ui-color-red-text);
+    --ui-color-success: var(--ui-color-green-500);
+    --ui-color-success-fill: var(--ui-color-green-700);
+    --ui-color-success-soft: var(--ui-color-green-soft);
+    --ui-color-success-border: var(--ui-color-green-border);
+    --ui-color-success-text: var(--ui-color-green-text);
+    --ui-color-warning: var(--ui-color-gold-500);
+    --ui-color-warning-fill: var(--ui-color-brown-500);
+    --ui-color-warning-soft: var(--ui-color-gold-soft);
+    --ui-color-warning-border: var(--ui-color-gold-border);
+    --ui-color-warning-text: var(--ui-color-gold-text);
+    --ui-color-info: var(--ui-color-blue-500);
+    --ui-color-info-soft: var(--ui-color-blue-soft);
+    --ui-color-info-border: var(--ui-color-blue-border);
+    --ui-color-info-text: var(--ui-color-blue-text);
+    --ui-color-neutral-50: var(--ui-color-white-500);
+    --ui-color-neutral-100: var(--ui-color-silver-100);
+    --ui-color-neutral-200: var(--ui-color-silver-300);
+    --ui-color-neutral-300: var(--ui-color-silver-500);
+    --ui-color-neutral-400: var(--ui-color-grey-300);
+    --ui-color-neutral-500: var(--ui-color-grey-500);
+    --ui-color-neutral-600: var(--ui-color-slate-500);
+    --ui-color-neutral-700: var(--ui-color-slate-700);
+    --ui-color-neutral-800: var(--ui-color-slate-900);
+    --ui-color-neutral-900: var(--ui-color-black-500);
+    --ui-color-neutral-950: var(--ui-color-black-900);
 }
 
 /* Dark + high contrast — dark ramp with strengthened role clamps against #171717. */
@@ -740,4 +848,40 @@
     --ui-color-brown-border: oklch(0.6049 0.085 52);
     --ui-color-brown-outline: oklch(0.6551 0.085 52);
     --ui-color-brown-text: oklch(0.6152 0.085 52);
+
+    /* Semantic & neutral aliases — upgrades globals.css defaults when colors.css is imported */
+    --ui-color-primary: var(--ui-color-blue-500);
+    --ui-color-primary-hover: var(--ui-color-blue-700);
+    --ui-color-accent: var(--ui-color-purple-500);
+    --ui-color-ring: var(--ui-color-blue-outline);
+    --ui-color-danger: var(--ui-color-red-500);
+    --ui-color-danger-fill: var(--ui-color-red-700);
+    --ui-color-danger-soft: var(--ui-color-red-soft);
+    --ui-color-danger-border: var(--ui-color-red-border);
+    --ui-color-danger-text: var(--ui-color-red-text);
+    --ui-color-success: var(--ui-color-green-500);
+    --ui-color-success-fill: var(--ui-color-green-700);
+    --ui-color-success-soft: var(--ui-color-green-soft);
+    --ui-color-success-border: var(--ui-color-green-border);
+    --ui-color-success-text: var(--ui-color-green-text);
+    --ui-color-warning: var(--ui-color-gold-500);
+    --ui-color-warning-fill: var(--ui-color-brown-500);
+    --ui-color-warning-soft: var(--ui-color-gold-soft);
+    --ui-color-warning-border: var(--ui-color-gold-border);
+    --ui-color-warning-text: var(--ui-color-gold-text);
+    --ui-color-info: var(--ui-color-blue-500);
+    --ui-color-info-soft: var(--ui-color-blue-soft);
+    --ui-color-info-border: var(--ui-color-blue-border);
+    --ui-color-info-text: var(--ui-color-blue-text);
+    --ui-color-neutral-50: var(--ui-color-white-500);
+    --ui-color-neutral-100: var(--ui-color-silver-100);
+    --ui-color-neutral-200: var(--ui-color-silver-300);
+    --ui-color-neutral-300: var(--ui-color-silver-500);
+    --ui-color-neutral-400: var(--ui-color-grey-300);
+    --ui-color-neutral-500: var(--ui-color-grey-500);
+    --ui-color-neutral-600: var(--ui-color-slate-500);
+    --ui-color-neutral-700: var(--ui-color-slate-700);
+    --ui-color-neutral-800: var(--ui-color-slate-900);
+    --ui-color-neutral-900: var(--ui-color-black-500);
+    --ui-color-neutral-950: var(--ui-color-black-900);
 }

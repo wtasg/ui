@@ -150,7 +150,7 @@ node node_modules/@wtasnorg/ui/dist/tools/generate-color-palette.mjs \
   --out ./src/styles/colors.css
 ```
 
-See [`src/packages/ui/src/guides/colors.mdx`](./src/packages/ui/src/guides/colors.mdx) for the full token contract, accessibility guarantees, and drift-check workflow.
+See [`colors.mdx`](https://github.com/wtasg/ui/blob/main/src/packages/ui/src/guides/colors.mdx) for the full token contract, accessibility guarantees, and drift-check workflow.
 
 ## Component Catalog
 

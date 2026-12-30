@@ -102,7 +102,7 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
                                 type="button"
                                 onClick={() => void handleCopy()}
                                 aria-label={buttonLabel}
-                                className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--ui-color-neutral-700)] bg-[var(--ui-color-neutral-800)] px-2.5 py-1 text-xs font-medium text-[var(--ui-color-neutral-100)] transition-colors hover:bg-[var(--ui-color-neutral-700)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950"
+                                className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--ui-color-neutral-700)] bg-[var(--ui-color-neutral-800)] px-2.5 py-1 text-xs font-medium text-[var(--ui-color-neutral-100)] transition-colors hover:bg-[var(--ui-color-neutral-700)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ui-color-neutral-950)]"
                             >
                                 {status === "copied" ? (
                                     <Check aria-hidden="true" className="h-3.5 w-3.5" />
