@@ -1,1 +1,2 @@
 @import "@wtasnorg/ui/styles.css";
+@source "./**/*.{ts,tsx}";

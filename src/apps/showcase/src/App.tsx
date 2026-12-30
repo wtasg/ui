@@ -1,10 +1,13 @@
 import * as React from "react";
 import { getStorybookUrl, parseRoute, useCatalog, useHashRoute } from "./catalog";
-import { GlobalCommandPalette } from "./components/GlobalCommandPalette";
 import { CodeBlock, DemoDxToolbar } from "./components/ShowcaseUI";
 import type { CategoryInfo } from "./types";
 
 export { parseRoute };
+
+const GlobalCommandPalette = React.lazy(() =>
+    import("./components/GlobalCommandPalette").then((m) => ({ default: m.GlobalCommandPalette })),
+);
 
 const HomePage = React.lazy(() => import("./pages/HomePage"));
 const CatalogPage = React.lazy(() => import("./pages/CatalogPage"));
@@ -81,7 +84,14 @@ export const DEMO_DX_META: Record<
 export default function App() {
     const [route, navigate] = useHashRoute();
     const [paletteOpen, setPaletteOpen] = React.useState(false);
+    const [paletteLoaded, setPaletteLoaded] = React.useState(false);
     const query = "query" in route ? route.query : "";
+
+    React.useEffect(() => {
+        if (paletteOpen) {
+            setPaletteLoaded(true);
+        }
+    }, [paletteOpen]);
 
     React.useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
@@ -210,11 +220,15 @@ export default function App() {
                 </div>
             </header>
 
-            <GlobalCommandPalette
-                open={paletteOpen}
-                onOpenChange={setPaletteOpen}
-                onNavigate={navigate}
-            />
+            {paletteLoaded ? (
+                <React.Suspense fallback={null}>
+                    <GlobalCommandPalette
+                        open={paletteOpen}
+                        onOpenChange={setPaletteOpen}
+                        onNavigate={navigate}
+                    />
+                </React.Suspense>
+            ) : null}
 
             <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-10 sm:px-6">
                 {demoDx ? (
