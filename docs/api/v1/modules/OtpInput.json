@@ -30,6 +30,7 @@
     "--color-border",
     "--color-foreground",
     "--color-primary-500",
+    "--color-red-500",
     "--color-surface"
   ],
   "a11y": "Individual labeled digit inputs with paste handling, arrow-key navigation, and invalid state semantics.",

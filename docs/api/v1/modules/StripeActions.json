@@ -28,7 +28,10 @@
   "subcomponents": [
     "StripePortalButton"
   ],
-  "tokens": [],
+  "tokens": [
+    "--color-red-700",
+    "--color-red-900"
+  ],
   "a11y": null,
   "keywords": [
     "actions",

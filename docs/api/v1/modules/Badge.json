@@ -27,6 +27,7 @@
   ],
   "subcomponents": [],
   "tokens": [
+    "--color-green-700",
     "--color-primary-500",
     "--color-primary-600"
   ],

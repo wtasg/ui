@@ -624,7 +624,6 @@ export function validate(built) {
         for (const color of mode.colors) {
             let prevL = dark ? -Infinity : Infinity;
             for (const step of built.steps) {
-                const { L } = color.steps[step];
                 // Check the ROUNDED value actually emitted, strictly in gamut.
                 const r = rounded(color.steps[step]);
                 if (!inGamut(oklchToLinearRgb(r.L, r.C, r.H)))

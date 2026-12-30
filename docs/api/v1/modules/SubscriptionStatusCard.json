@@ -28,6 +28,7 @@
   "subcomponents": [],
   "tokens": [
     "--color-foreground",
+    "--color-green-700",
     "--color-muted-foreground"
   ],
   "a11y": null,

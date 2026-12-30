@@ -31,10 +31,19 @@
   ],
   "subcomponents": [],
   "tokens": [
+    "--color-blue-300",
+    "--color-blue-900",
     "--color-border",
     "--color-foreground",
+    "--color-green-300",
+    "--color-green-900",
     "--color-muted-foreground",
-    "--color-surface"
+    "--color-red-300",
+    "--color-red-900",
+    "--color-surface",
+    "--color-yellow-300",
+    "--color-yellow-700",
+    "--color-yellow-900"
   ],
   "a11y": null,
   "keywords": [

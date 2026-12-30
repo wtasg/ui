@@ -40,6 +40,8 @@
     "--color-primary-600",
     "--color-primary-700",
     "--color-primary-950",
+    "--color-red-300",
+    "--color-red-700",
     "--color-surface"
   ],
   "a11y": null,
