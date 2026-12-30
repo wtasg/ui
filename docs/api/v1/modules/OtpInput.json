@@ -30,7 +30,8 @@
     "--color-border",
     "--color-foreground",
     "--color-primary-500",
-    "--color-surface"
+    "--color-surface",
+    "--ui-color-danger"
   ],
   "a11y": "Individual labeled digit inputs with paste handling, arrow-key navigation, and invalid state semantics.",
   "keywords": [

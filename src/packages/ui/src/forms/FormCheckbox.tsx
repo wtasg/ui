@@ -25,7 +25,7 @@ const FormCheckbox = React.forwardRef<HTMLInputElement, FormCheckboxProps>(
                     className={cn(
                         "mt-0.5 h-4 w-4 rounded border text-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-60",
                         hasError
-                            ? "border-red-500 ring-red-500"
+                            ? "border-[var(--ui-color-danger)] ring-[var(--ui-color-danger)]"
                             : "border-neutral-300 dark:border-neutral-700",
                         className,
                     )}

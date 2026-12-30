@@ -251,7 +251,10 @@ function TeamMembersTable({
                         aria-label={`Remove ${row.name}`}
                         onClick={() => setPendingRemove(row)}
                     >
-                        <Trash2 aria-hidden="true" className="me-1 h-3.5 w-3.5 text-red-600" />
+                        <Trash2
+                            aria-hidden="true"
+                            className="me-1 h-3.5 w-3.5 text-[var(--ui-color-danger-text)]"
+                        />
                         Remove
                     </Button>
                 ) : null,

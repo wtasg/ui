@@ -18,7 +18,7 @@ const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
                 className={cn(
                     baseInputClasses,
                     hasError
-                        ? "border-red-500 focus:ring-red-500"
+                        ? "border-[var(--ui-color-danger)] focus:ring-[var(--ui-color-danger)]"
                         : "border-neutral-300 dark:border-neutral-700",
                     className,
                 )}

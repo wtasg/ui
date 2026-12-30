@@ -26,7 +26,11 @@
     }
   ],
   "subcomponents": [],
-  "tokens": [],
+  "tokens": [
+    "--ui-color-danger-border",
+    "--ui-color-danger-soft",
+    "--ui-color-danger-text"
+  ],
   "a11y": null,
   "keywords": [
     "contact",

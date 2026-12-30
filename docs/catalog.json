@@ -14234,7 +14234,8 @@
         "--color-border",
         "--color-foreground",
         "--color-muted-foreground",
-        "--color-surface-muted"
+        "--color-surface-muted",
+        "--ui-color-danger-text"
       ],
       "a11y": null,
       "keywords": [
@@ -14840,7 +14841,10 @@
         "--color-muted-foreground",
         "--color-primary-500",
         "--color-surface",
-        "--shadow-subtle"
+        "--shadow-subtle",
+        "--ui-color-success",
+        "--ui-color-success-soft",
+        "--ui-color-success-text"
       ],
       "a11y": null,
       "keywords": [
@@ -14951,7 +14955,8 @@
         "--color-border",
         "--color-foreground",
         "--color-primary-500",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-danger"
       ],
       "a11y": "Individual labeled digit inputs with paste handling, arrow-key navigation, and invalid state semantics.",
       "keywords": [
@@ -15081,7 +15086,8 @@
       "tokens": [
         "--color-border",
         "--color-foreground",
-        "--color-muted-foreground"
+        "--color-muted-foreground",
+        "--ui-color-danger-text"
       ],
       "a11y": null,
       "keywords": [
@@ -15226,7 +15232,11 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-danger-border",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text"
+      ],
       "a11y": null,
       "keywords": [
         "contact",
@@ -15614,7 +15624,8 @@
       "subcomponents": [],
       "tokens": [
         "--color-primary-500",
-        "--color-primary-600"
+        "--color-primary-600",
+        "--ui-color-danger"
       ],
       "a11y": null,
       "keywords": [
@@ -15746,7 +15757,9 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-danger-text"
+      ],
       "a11y": null,
       "keywords": [
         "error",
@@ -15924,7 +15937,8 @@
       ],
       "subcomponents": [],
       "tokens": [
-        "--color-primary-500"
+        "--color-primary-500",
+        "--ui-color-danger"
       ],
       "a11y": null,
       "keywords": [
@@ -16050,7 +16064,9 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-danger"
+      ],
       "a11y": null,
       "keywords": [
         "form",
@@ -16181,7 +16197,11 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-success-border",
+        "--ui-color-success-soft",
+        "--ui-color-success-text"
+      ],
       "a11y": null,
       "keywords": [
         "form",
@@ -16241,7 +16261,9 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-danger"
+      ],
       "a11y": null,
       "keywords": [
         "form",
