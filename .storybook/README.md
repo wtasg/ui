@@ -20,8 +20,8 @@ Use a different preview port with `PORT=7007 npm run storybook:preview`.
 
 ## Configuration
 
-- `main.ts` discovers stories, guides (`*.mdx`), registers `@storybook/addon-docs`, `@storybook/addon-a11y`, and `@storybook/addon-vitest`, serves `imgs/` at the root, and adds the Tailwind Vite plugin plus the `@repo/ui` alias.
-- `preview.ts` imports `src/packages/ui/src/styles/globals.css` and enables autodocs globally.
+- `main.ts` discovers stories, guides (`*.mdx`), registers `@storybook/addon-docs` with `remark-gfm` for MDX tables plus `@storybook/addon-a11y` and `@storybook/addon-vitest`, serves `imgs/` at the root, and adds the Tailwind Vite plugin plus the `@repo/ui` alias.
+- `preview.ts` imports `preview.css` (which loads the shared `globals.css` tokens and Storybook-only `@source` scanning) and enables autodocs globally.
 - `../vitest.storybook.config.ts` runs story `play` functions in Chromium through `@vitest/browser-playwright` and `npm run test:storybook`.
 - `tsconfig.storybook.json` type-checks this directory, the Vitest Storybook config, and the co-located `*.stories.tsx` files.
 - `src/packages/ui/src/component-meta.json` is the metadata source for module status (`stable`, `experimental`, `deprecated`), descriptions, and usage examples. Story metas expose the status as `parameters.status`.
@@ -84,8 +84,8 @@ npm test
 
 Review changes to this directory, `package.json`, and story files before committing.
 
-See the main [README](../README.md#storybook) for the full guide.
+See [STORYBOOK.md](../STORYBOOK.md) for the full guide.
 
 ## Deployed docs
 
-`npm run deploy` builds the package, generated docs, showcase, and Storybook, copies the static Storybook output to `io/storybook/`, and publishes `io/` to GitHub Pages. README component catalog links and the Vite showcase point to the deployed Storybook docs pages under `/ui/storybook/`; during local development use `http://localhost:6006/` with the same `?path=/docs/<id>` paths.
+`npm run deploy` builds the package, generated docs, showcase, and Storybook, copies the static Storybook output to `io/storybook/`, and publishes `io/` to GitHub Pages. [COMPONENTS.md](../COMPONENTS.md) links and the Vite showcase point to the deployed Storybook docs pages under `/ui/storybook/`; during local development use `http://localhost:6006/` with the same `?path=/docs/<id>` paths.
