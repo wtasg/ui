@@ -11,13 +11,13 @@ const alertVariants = cva(
         variants: {
             variant: {
                 default: "border-border bg-surface text-foreground",
-                info: "border-blue-200 bg-blue-50 text-blue-900 dark:border-blue-900 dark:bg-blue-950 dark:text-blue-100",
+                info: "border-[var(--ui-color-info-border)] bg-[var(--ui-color-info-soft)] text-[var(--ui-color-info-text)]",
                 success:
-                    "border-green-200 bg-green-50 text-green-900 dark:border-green-900 dark:bg-green-950 dark:text-green-100",
+                    "border-[var(--ui-color-success-border)] bg-[var(--ui-color-success-soft)] text-[var(--ui-color-success-text)]",
                 warning:
-                    "border-yellow-200 bg-yellow-50 text-yellow-900 dark:border-yellow-900 dark:bg-yellow-950 dark:text-yellow-100",
+                    "border-[var(--ui-color-warning-border)] bg-[var(--ui-color-warning-soft)] text-[var(--ui-color-warning-text)]",
                 destructive:
-                    "border-red-200 bg-red-50 text-red-900 dark:border-red-900 dark:bg-red-950 dark:text-red-100",
+                    "border-[var(--ui-color-danger-border)] bg-[var(--ui-color-danger-soft)] text-[var(--ui-color-danger-text)]",
             },
         },
         defaultVariants: {

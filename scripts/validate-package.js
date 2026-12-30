@@ -17,6 +17,9 @@ const REQUIRED_PACKED_FILES = [
     "dist/index.d.ts",
     "dist/index.d.cts",
     "dist/index.css",
+    "dist/colors.css",
+    "dist/tools/generate-color-palette.mjs",
+    "dist/tools/palette.json",
     "dist/forms/form.integrations.js",
     "dist/forms/form.integrations.cjs",
     "dist/primitives/Button.js",
@@ -189,6 +192,7 @@ async function main() {
     for (const [specifier, expectedPath] of [
         ["@wtasnorg/ui/package.json", packageJsonPath],
         ["@wtasnorg/ui/styles.css", path.join(ROOT_DIR, "dist/index.css")],
+        ["@wtasnorg/ui/colors.css", path.join(ROOT_DIR, "dist/colors.css")],
     ]) {
         const resolvedPath = loadCommonJs.resolve(specifier);
         if (resolvedPath !== expectedPath) {

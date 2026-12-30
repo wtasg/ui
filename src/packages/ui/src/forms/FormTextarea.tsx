@@ -17,8 +17,8 @@ const FormTextarea = React.forwardRef<HTMLTextAreaElement, FormTextareaProps>(
                     baseInputClasses,
                     "min-h-30 resize-y py-3",
                     hasError
-                        ? "border-red-500 focus:ring-red-500"
-                        : "border-neutral-300 dark:border-neutral-700",
+                        ? "border-[var(--ui-color-danger)] focus:ring-[var(--ui-color-danger)]"
+                        : "border-[var(--ui-color-neutral-300)] dark:border-[var(--ui-color-neutral-700)]",
                     className,
                 )}
                 {...props}

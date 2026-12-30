@@ -76,12 +76,12 @@ const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
                         )}
                     >
                         {heading && (
-                            <h1 className="text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-5xl md:text-6xl">
+                            <h1 className="text-4xl font-bold tracking-tight text-[var(--ui-color-neutral-900)] dark:text-[var(--ui-color-neutral-100)] sm:text-5xl md:text-6xl">
                                 {heading}
                             </h1>
                         )}
                         {subtitle && (
-                            <p className="max-w-2xl text-lg text-neutral-600 dark:text-neutral-300 sm:text-xl">
+                            <p className="max-w-2xl text-lg text-[var(--ui-color-neutral-600)] dark:text-[var(--ui-color-neutral-300)] sm:text-xl">
                                 {subtitle}
                             </p>
                         )}

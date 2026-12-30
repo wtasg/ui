@@ -140,3 +140,6 @@ examples/*
 !examples/agent-rules/
 assumptions/
 io/
+
+# Consumer color palette overrides (see scripts/generate-color-palette.mjs)
+src/packages/ui/src/styles/palette.local.json

@@ -228,7 +228,8 @@ const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(
                                         onClick={() => selectOption(option)}
                                         className={cn(
                                             "cursor-pointer rounded-sm px-2 py-1.5 text-sm",
-                                            isActive && "bg-neutral-100 dark:bg-neutral-800",
+                                            isActive &&
+                                                "bg-[var(--ui-color-neutral-100)] dark:bg-[var(--ui-color-neutral-800)]",
                                             option.disabled && "cursor-not-allowed opacity-50",
                                         )}
                                     >

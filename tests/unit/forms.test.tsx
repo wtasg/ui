@@ -29,7 +29,7 @@ describe("form primitives", () => {
 
         expect(screen.getByText("Email")).toBeTruthy();
         expect(screen.getByPlaceholderText("you@example.com").className).toContain(
-            "border-red-500",
+            "border-[var(--ui-color-danger)]",
         );
         expect(screen.getByText("We never share your email.")).toBeTruthy();
         expect(screen.getByText("Email is required.")).toBeTruthy();
@@ -52,7 +52,9 @@ describe("form primitives", () => {
 
         expect(screen.getByRole("combobox", { name: "Role" })).toBeTruthy();
         expect(screen.getByRole("checkbox", { name: "I agree" })).toBeTruthy();
-        expect(screen.getByPlaceholderText("Message").className).toContain("border-red-500");
+        expect(screen.getByPlaceholderText("Message").className).toContain(
+            "border-[var(--ui-color-danger)]",
+        );
         expect(screen.getByRole("combobox", { name: "Unlabelled select" })).toBeTruthy();
     });
 
@@ -106,7 +108,7 @@ describe("form primitives", () => {
 
         expect(screen.getByRole("checkbox", { name: "Child label" })).toBeTruthy();
         expect(screen.getByRole("checkbox", { name: "Checkbox" }).className).toContain(
-            "border-red-500",
+            "border-[var(--ui-color-danger)]",
         );
         expect(screen.getByRole("checkbox", { name: "Custom checkbox" })).toBeTruthy();
     });
@@ -126,7 +128,7 @@ describe("form primitives", () => {
         const custom = screen.getByRole("combobox", { name: "Custom select" });
         const fallback = screen.getByRole("combobox", { name: "Select option" });
 
-        expect(custom.className).toContain("border-red-500");
-        expect(fallback.className).toContain("border-neutral-300");
+        expect(custom.className).toContain("border-[var(--ui-color-danger)]");
+        expect(fallback.className).toContain("border-[var(--ui-color-neutral-300)]");
     });
 });

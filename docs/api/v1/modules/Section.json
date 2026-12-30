@@ -30,7 +30,10 @@
     "--color-accent-50",
     "--color-accent-950",
     "--color-primary-50",
-    "--color-primary-950"
+    "--color-primary-950",
+    "--ui-color-neutral-50",
+    "--ui-color-neutral-900",
+    "--ui-color-neutral-950"
   ],
   "a11y": null,
   "keywords": [

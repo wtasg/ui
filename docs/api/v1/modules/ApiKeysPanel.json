@@ -34,7 +34,8 @@
     "--color-border",
     "--color-foreground",
     "--color-muted-foreground",
-    "--color-surface-muted"
+    "--color-surface-muted",
+    "--ui-color-danger-text"
   ],
   "a11y": null,
   "keywords": [

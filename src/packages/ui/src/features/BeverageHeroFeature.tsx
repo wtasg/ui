@@ -14,8 +14,8 @@ import type { PanelFrameConfig } from "../components/PanelFrame";
 const beverageHeroFeatureVariants = cva("relative", {
     variants: {
         background: {
-            default: "bg-white dark:bg-neutral-900",
-            muted: "bg-neutral-50 dark:bg-neutral-900",
+            default: "bg-white dark:bg-[var(--ui-color-neutral-900)]",
+            muted: "bg-[var(--ui-color-neutral-50)] dark:bg-[var(--ui-color-neutral-900)]",
             primary: "bg-primary-50 dark:bg-primary-950",
         },
     },

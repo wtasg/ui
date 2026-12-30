@@ -1,0 +1,94 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Color palette and tokens" />
+
+# Color Palette & `--ui-color-*` Tokens
+
+`@wtasnorg/ui` separates its component color interface from Tailwind CSS defaults using the
+`--ui-color-*` CSS variable namespace:
+
+- **Default semantic tokens** live in `@wtasnorg/ui/styles.css` (`src/packages/ui/src/styles/globals.css`),
+  keeping the main stylesheet lean (~5.4 KB raw / ~1.4 KB gzip) and leaving Tailwind's built-in
+  color scales untouched.
+- **Opt-in OKLCH palette** lives in `@wtasnorg/ui/colors.css` (`src/packages/ui/src/styles/colors.generated.css`),
+  providing **16 base colors × 5 lightness steps × 4 explicit roles × 4 theme modes** (576 tokens)
+  under `--ui-color-<name>-<step|role>` with neutral tint controls `--ui-palette-tint-hue` and
+  `--ui-palette-tint-chroma`.
+
+## Semantic Tokens (Always Available)
+
+Defined in `@wtasnorg/ui/styles.css` with automatic `[data-theme="dark"]` overrides:
+
+| Group   | Tokens                                                                                                                             |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Brand   | `--ui-color-primary`, `--ui-color-primary-hover`, `--ui-color-accent`, `--ui-color-ring`                                           |
+| Danger  | `--ui-color-danger`, `--ui-color-danger-fill`, `--ui-color-danger-soft`, `--ui-color-danger-border`, `--ui-color-danger-text`      |
+| Success | `--ui-color-success`, `--ui-color-success-fill`, `--ui-color-success-soft`, `--ui-color-success-border`, `--ui-color-success-text` |
+| Warning | `--ui-color-warning`, `--ui-color-warning-fill`, `--ui-color-warning-soft`, `--ui-color-warning-border`, `--ui-color-warning-text` |
+| Info    | `--ui-color-info`, `--ui-color-info-soft`, `--ui-color-info-border`, `--ui-color-info-text`                                        |
+
+`-fill` tokens are reserved for solid backgrounds paired with white text so WCAG AA contrast holds
+in both light and dark modes.
+
+## Opt-in OKLCH Palette
+
+Import the generated stylesheet only where you need the full 16-family palette:
+
+```css
+@import "@wtasnorg/ui/colors.css";
+```
+
+- **16 base colors:** `black`, `white`, `grey`, `silver`, `slate` (tinted neutrals), `gold`,
+  `yellow`, `orange`, `red`, `pink`, `purple`, `indigo`, `blue`, `teal`, `green`, `brown`.
+- **5 lightness steps:** `100`, `300`, `500` (anchor), `700`, `900`.
+- **4 explicit roles:** `soft` (tinted background), `border` (1px hairline), `outline` (focus ring),
+  and `text` (contrast-clamped foreground). The step ramp itself serves as the solid fill.
+- **4 theme modes:** `:root`, `[data-theme="dark"]`, `[data-contrast="high"]`, and
+  `[data-theme="dark"][data-contrast="high"]`.
+
+Preview all swatches and modes interactively on the showcase **Colors** page (`#/colors`).
+
+## Accessibility Contract
+
+- **WCAG 1.4.1 (Use of Color):** Never convey status (`error`, `success`, `warning`, `info`) with
+  color alone; pair palette colors with text, icons, or shape.
+- **Contrast floors (enforced in `tests/unit/color-palette.test.ts`):**
+    - Light `text` roles achieve >= 4.5:1 against both `#ffffff` and `#000000` (near the ~4.58:1
+      theoretical dual-surface ceiling; 7:1 against both simultaneously is mathematically impossible).
+    - Dark `text` roles target ~4.7:1 against `#171717` (the stricter dark surface).
+    - `border` / `outline` roles enforce >= 3.2:1 / 3.5:1 in light and dark modes, strengthened to
+      4.5:1 / 5.5:1 in high-contrast modes.
+    - All 576 emitted (rounded) tokens stay strictly inside the sRGB gamut.
+
+## Consumer Override Workflow
+
+The palette generator and base `palette.json` are shipped inside the npm package under
+`dist/tools/`.
+
+1. Create a `palette.local.json` file in your project (do not edit library files):
+
+    ```json
+    {
+        "tint": { "hue": 255, "chroma": 0.01 },
+        "colors": [{ "name": "red", "oklch": [0.58, 0.19, 25] }]
+    }
+    ```
+
+2. Run the generator with `--out` pointing to your own stylesheet (defaults to dry-run on stdout):
+
+    ```bash
+    node node_modules/@wtasnorg/ui/dist/tools/generate-color-palette.mjs \
+      --execute \
+      --local ./palette.local.json \
+      --out ./src/styles/colors.css
+    ```
+
+3. Drift check (no mutation):
+
+    ```bash
+    node node_modules/@wtasnorg/ui/dist/tools/generate-color-palette.mjs \
+      --local ./palette.local.json | diff -u ./src/styles/colors.css -
+    ```
+
+Inside this repository, run `npm run generate:colors` (dry-run) or
+`npm run generate:colors -- --execute` to regenerate `src/packages/ui/src/styles/colors.generated.css`.

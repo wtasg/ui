@@ -33,7 +33,12 @@
     "PanelDockTray"
   ],
   "tokens": [
-    "--shadow-medium"
+    "--shadow-medium",
+    "--ui-color-neutral-200",
+    "--ui-color-neutral-400",
+    "--ui-color-neutral-500",
+    "--ui-color-neutral-700",
+    "--ui-color-neutral-900"
   ],
   "a11y": null,
   "keywords": [

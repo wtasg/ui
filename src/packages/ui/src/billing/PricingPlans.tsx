@@ -375,7 +375,7 @@ const PricingPlans = React.forwardRef<HTMLDivElement, PricingPlansProps>(
                             })}
                         </div>
                         {maxSavings > 0 ? (
-                            <Badge variant="success" className="bg-green-700">
+                            <Badge variant="success" className="bg-[var(--ui-color-success-fill)]">
                                 Save up to {maxSavings}%
                             </Badge>
                         ) : null}

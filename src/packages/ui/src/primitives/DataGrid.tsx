@@ -925,7 +925,7 @@ function DataGrid<Row>({
                                             pagination: { ...activeState.pagination, page: 1 },
                                         });
                                     }}
-                                    className="rounded-full p-0.5 hover:bg-neutral-300/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-500"
+                                    className="rounded-full p-0.5 hover:bg-[var(--ui-color-neutral-300)]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-500"
                                 >
                                     <X aria-hidden="true" className="h-3 w-3" />
                                 </button>

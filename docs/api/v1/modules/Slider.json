@@ -31,7 +31,9 @@
     "--color-primary-500",
     "--color-primary-600",
     "--color-surface",
-    "--shadow-soft"
+    "--shadow-soft",
+    "--ui-color-neutral-200",
+    "--ui-color-neutral-700"
   ],
   "a11y": null,
   "keywords": [

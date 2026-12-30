@@ -30,7 +30,12 @@
     "--color-border",
     "--color-foreground",
     "--color-muted-foreground",
-    "--color-surface"
+    "--color-surface",
+    "--ui-color-danger",
+    "--ui-color-danger-text",
+    "--ui-color-success-text",
+    "--ui-color-warning",
+    "--ui-color-warning-text"
   ],
   "a11y": "Progress bar semantics with label, value text, and threshold status.",
   "keywords": [

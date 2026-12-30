@@ -26,7 +26,12 @@
     }
   ],
   "subcomponents": [],
-  "tokens": [],
+  "tokens": [
+    "--ui-color-neutral-100",
+    "--ui-color-neutral-300",
+    "--ui-color-neutral-600",
+    "--ui-color-neutral-900"
+  ],
   "a11y": null,
   "keywords": [
     "card",

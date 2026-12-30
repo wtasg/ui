@@ -85,6 +85,10 @@ export default defineConfig({
                 __dirname,
                 "../../packages/ui/src/styles/globals.css",
             ),
+            "@wtasnorg/ui/colors.css": path.resolve(
+                __dirname,
+                "../../packages/ui/src/styles/colors.generated.css",
+            ),
             "@wtasnorg/ui": path.resolve(__dirname, "../../packages/ui/src/index.ts"),
             "@repo/ui": path.resolve(__dirname, "../../packages/ui/src"),
         },

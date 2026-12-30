@@ -41,6 +41,7 @@ describe("showcase hash routing", () => {
         expect(parseRoute("#/panels")).toEqual({ page: "panels" });
         expect(parseRoute("#/saas")).toEqual({ page: "saas" });
         expect(parseRoute("#/billing")).toEqual({ page: "billing" });
+        expect(parseRoute("#/colors")).toEqual({ page: "colors" });
     });
 
     it("parses Theme Studio preset deep links", () => {

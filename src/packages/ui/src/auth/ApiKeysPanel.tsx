@@ -144,7 +144,10 @@ function ApiKeysPanel({
                                 onClick={() => setPendingRevoke(row)}
                                 aria-label={`Revoke ${row.name}`}
                             >
-                                <Trash2 aria-hidden="true" className="me-1 h-3 w-3 text-red-600" />
+                                <Trash2
+                                    aria-hidden="true"
+                                    className="me-1 h-3 w-3 text-[var(--ui-color-danger-text)]"
+                                />
                                 Revoke
                             </Button>
                         )}

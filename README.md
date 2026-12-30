@@ -133,6 +133,25 @@ The stylesheet defines CSS-first `@theme` tokens for primary and accent palettes
 
 > **Note on `catalog.json` packaging:** The npm tarball intentionally excludes `docs/catalog.json` (~540 KB) to keep consumer installs lean. Consume catalog metadata via the static [Docs API](#docs-api--agent-artifacts) (`/api/v1/index.json`) or the local MCP server (`npm run mcp`).
 
+### Color Palette & `--ui-color-*` Tokens
+
+Library components use decoupled `--ui-color-*` CSS variables defined in `@wtasnorg/ui/styles.css` (defaulting to existing Tailwind colors so built-in scales are never overridden). An opt-in 16-family OKLCH palette (5 steps × 4 roles × 4 modes) is exported separately:
+
+```css
+@import "@wtasnorg/ui/colors.css";
+```
+
+To customize bases without editing library files, create `palette.local.json` and run the packaged generator:
+
+```bash
+node node_modules/@wtasnorg/ui/dist/tools/generate-color-palette.mjs \
+  --execute \
+  --local ./palette.local.json \
+  --out ./src/styles/colors.css
+```
+
+See [`colors.mdx`](https://github.com/wtasg/ui/blob/main/src/packages/ui/src/guides/colors.mdx) for the full token contract, accessibility guarantees, and drift-check workflow.
+
 ## Component Catalog
 
 All components are exported from the package root, along with their corresponding TypeScript prop types (for example `ButtonProps`, `CardProps`, `ContactFormProps`, and `NavbarProps`).

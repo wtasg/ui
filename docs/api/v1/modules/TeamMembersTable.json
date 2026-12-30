@@ -35,7 +35,8 @@
   "tokens": [
     "--color-border",
     "--color-foreground",
-    "--color-muted-foreground"
+    "--color-muted-foreground",
+    "--ui-color-danger-text"
   ],
   "a11y": null,
   "keywords": [

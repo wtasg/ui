@@ -129,7 +129,11 @@ describe("tsup library build and package exports", () => {
         const exportEntries = Object.entries(packageJson.exports);
 
         for (const [exportKey, target] of exportEntries) {
-            if (exportKey === "./styles.css" || exportKey === "./package.json") {
+            if (
+                exportKey === "./styles.css" ||
+                exportKey === "./colors.css" ||
+                exportKey === "./package.json"
+            ) {
                 expect(typeof target).toBe("string");
                 expect(fs.existsSync(resolveTargetPath(target as string)), exportKey).toBe(true);
                 continue;

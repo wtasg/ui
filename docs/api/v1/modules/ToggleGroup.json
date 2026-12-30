@@ -31,7 +31,9 @@
   "tokens": [
     "--color-border",
     "--color-primary-500",
-    "--color-primary-600"
+    "--color-primary-600",
+    "--ui-color-neutral-100",
+    "--ui-color-neutral-800"
   ],
   "a11y": null,
   "keywords": [

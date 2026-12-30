@@ -41,7 +41,18 @@
     "--color-muted-foreground",
     "--color-primary-500",
     "--color-surface",
-    "--shadow-medium"
+    "--shadow-medium",
+    "--ui-color-danger-border",
+    "--ui-color-danger-soft",
+    "--ui-color-danger-text",
+    "--ui-color-neutral-100",
+    "--ui-color-neutral-800",
+    "--ui-color-success-border",
+    "--ui-color-success-soft",
+    "--ui-color-success-text",
+    "--ui-color-warning-border",
+    "--ui-color-warning-soft",
+    "--ui-color-warning-text"
   ],
   "a11y": "Live-region notification announcements with accessible close and action controls.",
   "keywords": [

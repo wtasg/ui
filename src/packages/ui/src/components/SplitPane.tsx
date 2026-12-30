@@ -555,7 +555,7 @@ const SplitPane = React.forwardRef<HTMLDivElement, SplitPaneProps>(
                                     <span
                                         aria-hidden="true"
                                         className={cn(
-                                            "rounded-full bg-neutral-300 transition-colors group-hover:bg-primary-500 group-focus-visible:bg-primary-500 dark:bg-neutral-700",
+                                            "rounded-full bg-[var(--ui-color-neutral-300)] transition-colors group-hover:bg-primary-500 group-focus-visible:bg-primary-500 dark:bg-[var(--ui-color-neutral-700)]",
                                             activeHandle === index && "bg-primary-500",
                                             isHorizontal ? "h-8 w-0.5" : "h-0.5 w-8",
                                         )}

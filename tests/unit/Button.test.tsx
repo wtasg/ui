@@ -364,9 +364,9 @@ describe("Button system", () => {
         const remove = screen.getByRole("button", { name: "Delete" });
         const outline = screen.getByRole("button", { name: "Outline" });
 
-        expect(remove.className).toContain("bg-red-600");
+        expect(remove.className).toContain("bg-[var(--ui-color-danger-fill)]");
         expect(remove.className).toContain("rounded-full");
-        expect(outline.className).toContain("border-neutral-300");
+        expect(outline.className).toContain("border-[var(--ui-color-neutral-300)]");
         expect(outline.className).toContain("rounded-[20%]");
     });
 

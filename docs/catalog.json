@@ -119,7 +119,19 @@
       "tokens": [
         "--color-border",
         "--color-foreground",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-danger-border",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text",
+        "--ui-color-info-border",
+        "--ui-color-info-soft",
+        "--ui-color-info-text",
+        "--ui-color-success-border",
+        "--ui-color-success-soft",
+        "--ui-color-success-text",
+        "--ui-color-warning-border",
+        "--ui-color-warning-soft",
+        "--ui-color-warning-text"
       ],
       "a11y": null,
       "keywords": [
@@ -216,7 +228,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-700",
+        "--ui-color-neutral-800"
+      ],
       "a11y": null,
       "keywords": [
         "avatar",
@@ -306,9 +323,17 @@
       "subcomponents": [],
       "tokens": [
         "--color-primary-500",
-        "--color-primary-600"
+        "--color-primary-600",
+        "--ui-color-danger-fill",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-700",
+        "--ui-color-neutral-900",
+        "--ui-color-success-fill",
+        "--ui-color-warning-fill"
       ],
-      "a11y": "Success (bg-green-700/white, 4.95:1) and warning (bg-amber-700/white, 5.05:1) variants meet WCAG AA contrast; mark decorative count badges aria-hidden when paired with sr-only labels.",
+      "a11y": "Success (--ui-color-success-fill/white, 5.1:1) and warning (--ui-color-warning-fill/white, 5.0:1) variants meet WCAG AA contrast; mark decorative count badges aria-hidden when paired with sr-only labels.",
       "keywords": [
         "badge",
         "primitives"
@@ -947,7 +972,15 @@
       ],
       "tokens": [
         "--shadow-medium",
-        "--shadow-soft"
+        "--shadow-soft",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-400",
+        "--ui-color-neutral-500",
+        "--ui-color-neutral-700",
+        "--ui-color-neutral-800",
+        "--ui-color-neutral-900"
       ],
       "a11y": null,
       "keywords": [
@@ -1206,7 +1239,14 @@
       "tokens": [
         "--color-primary-400",
         "--color-primary-500",
-        "--shadow-subtle"
+        "--shadow-subtle",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-400",
+        "--ui-color-neutral-500",
+        "--ui-color-neutral-700",
+        "--ui-color-neutral-800",
+        "--ui-color-neutral-950"
       ],
       "a11y": null,
       "keywords": [
@@ -1568,7 +1608,8 @@
         "--color-primary-800",
         "--color-primary-900",
         "--color-primary-950",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-neutral-300"
       ],
       "a11y": "Semantic table markup, sortable column headers, keyboard-accessible toolbar controls, and axe-verified WCAG AA contrast.",
       "keywords": [
@@ -1831,7 +1872,10 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-800"
+      ],
       "a11y": null,
       "keywords": [
         "divider",
@@ -2029,7 +2073,10 @@
         "--color-primary-600",
         "--color-primary-950",
         "--color-surface",
-        "--color-surface-muted"
+        "--color-surface-muted",
+        "--ui-color-danger-border",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text"
       ],
       "a11y": null,
       "keywords": [
@@ -2375,7 +2422,10 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-900"
+      ],
       "a11y": null,
       "keywords": [
         "heading",
@@ -2458,7 +2508,14 @@
       ],
       "subcomponents": [],
       "tokens": [
-        "--color-primary-500"
+        "--color-primary-500",
+        "--ui-color-danger",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-400",
+        "--ui-color-neutral-500",
+        "--ui-color-neutral-700",
+        "--ui-color-neutral-900"
       ],
       "a11y": null,
       "keywords": [
@@ -2536,7 +2593,8 @@
       ],
       "subcomponents": [],
       "tokens": [
-        "--color-foreground"
+        "--color-foreground",
+        "--ui-color-danger-text"
       ],
       "a11y": null,
       "keywords": [
@@ -2978,7 +3036,9 @@
       "subcomponents": [],
       "tokens": [
         "--animate-progress-indeterminate",
-        "--color-primary-600"
+        "--color-primary-600",
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-700"
       ],
       "a11y": null,
       "keywords": [
@@ -3264,7 +3324,10 @@
         "--color-accent-50",
         "--color-accent-950",
         "--color-primary-50",
-        "--color-primary-950"
+        "--color-primary-950",
+        "--ui-color-neutral-50",
+        "--ui-color-neutral-900",
+        "--ui-color-neutral-950"
       ],
       "a11y": null,
       "keywords": [
@@ -3371,7 +3434,9 @@
         "--color-muted-foreground",
         "--color-primary-500",
         "--color-surface",
-        "--shadow-medium"
+        "--shadow-medium",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-800"
       ],
       "a11y": null,
       "keywords": [
@@ -3749,7 +3814,10 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-800"
+      ],
       "a11y": null,
       "keywords": [
         "primitives",
@@ -3824,7 +3892,9 @@
         "--color-primary-500",
         "--color-primary-600",
         "--color-surface",
-        "--shadow-soft"
+        "--shadow-soft",
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-700"
       ],
       "a11y": null,
       "keywords": [
@@ -4194,7 +4264,9 @@
         "--color-muted-foreground",
         "--color-surface",
         "--color-surface-muted",
-        "--shadow-subtle"
+        "--shadow-subtle",
+        "--ui-color-danger-text",
+        "--ui-color-success-text"
       ],
       "a11y": null,
       "keywords": [
@@ -4323,7 +4395,10 @@
         "--color-primary-600",
         "--color-primary-700",
         "--color-primary-950",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-danger",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text"
       ],
       "a11y": null,
       "keywords": [
@@ -4426,7 +4501,9 @@
         "--color-muted-foreground",
         "--color-primary-500",
         "--color-primary-600",
-        "--shadow-soft"
+        "--shadow-soft",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-700"
       ],
       "a11y": null,
       "keywords": [
@@ -4797,7 +4874,11 @@
         "--color-accent-400",
         "--color-accent-600",
         "--color-primary-400",
-        "--color-primary-600"
+        "--color-primary-600",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-400",
+        "--ui-color-neutral-500",
+        "--ui-color-neutral-900"
       ],
       "a11y": null,
       "keywords": [
@@ -4899,7 +4980,14 @@
       ],
       "subcomponents": [],
       "tokens": [
-        "--color-primary-500"
+        "--color-primary-500",
+        "--ui-color-danger",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-400",
+        "--ui-color-neutral-500",
+        "--ui-color-neutral-700",
+        "--ui-color-neutral-900"
       ],
       "a11y": null,
       "keywords": [
@@ -4978,7 +5066,19 @@
         "--color-border",
         "--color-foreground",
         "--color-muted-foreground",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-danger-border",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text",
+        "--ui-color-info-border",
+        "--ui-color-info-soft",
+        "--ui-color-info-text",
+        "--ui-color-success-border",
+        "--ui-color-success-soft",
+        "--ui-color-success-text",
+        "--ui-color-warning-border",
+        "--ui-color-warning-soft",
+        "--ui-color-warning-text"
       ],
       "a11y": null,
       "keywords": [
@@ -5337,7 +5437,9 @@
         "--color-muted-foreground",
         "--color-primary-500",
         "--color-primary-600",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-800"
       ],
       "a11y": null,
       "keywords": [
@@ -5603,7 +5705,9 @@
         "--color-muted-foreground",
         "--color-primary-500",
         "--color-surface",
-        "--shadow-medium"
+        "--shadow-medium",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-800"
       ],
       "a11y": null,
       "keywords": [
@@ -5761,7 +5865,9 @@
         "--color-foreground",
         "--color-muted-foreground",
         "--color-surface",
-        "--shadow-heavy"
+        "--shadow-heavy",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-800"
       ],
       "a11y": "Modal command dialog with focus management, keyboard filtering, and Escape dismissal.",
       "keywords": [
@@ -5910,7 +6016,10 @@
       "subcomponents": [],
       "tokens": [
         "--color-muted-foreground",
-        "--color-surface-muted"
+        "--color-surface-muted",
+        "--ui-color-danger-border",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text"
       ],
       "a11y": "Alert-style modal dialog with focus trap, Escape dismissal, and explicit confirm/cancel actions.",
       "keywords": [
@@ -6092,7 +6201,9 @@
         "--color-foreground",
         "--color-muted-foreground",
         "--color-primary-500",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-neutral-50",
+        "--ui-color-neutral-800"
       ],
       "a11y": null,
       "keywords": [
@@ -6548,7 +6659,9 @@
         "--color-border",
         "--color-foreground",
         "--color-surface",
-        "--shadow-medium"
+        "--shadow-medium",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-800"
       ],
       "a11y": "Radix roving tabindex, arrow-key navigation, Escape to close, and typeahead selection.",
       "keywords": [
@@ -7476,7 +7589,14 @@
       ],
       "tokens": [
         "--shadow-medium",
-        "--shadow-soft"
+        "--shadow-soft",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-600",
+        "--ui-color-neutral-700",
+        "--ui-color-neutral-800",
+        "--ui-color-neutral-900"
       ],
       "a11y": null,
       "keywords": [
@@ -7729,7 +7849,9 @@
         "--color-border",
         "--color-foreground",
         "--color-surface",
-        "--shadow-medium"
+        "--shadow-medium",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-800"
       ],
       "a11y": null,
       "keywords": [
@@ -8036,7 +8158,12 @@
         "PanelDockTray"
       ],
       "tokens": [
-        "--shadow-medium"
+        "--shadow-medium",
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-400",
+        "--ui-color-neutral-500",
+        "--ui-color-neutral-700",
+        "--ui-color-neutral-900"
       ],
       "a11y": null,
       "keywords": [
@@ -8162,7 +8289,13 @@
       "tokens": [
         "--color-primary-500",
         "--shadow-medium",
-        "--shadow-soft"
+        "--shadow-soft",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-600",
+        "--ui-color-neutral-800",
+        "--ui-color-neutral-900"
       ],
       "a11y": null,
       "keywords": [
@@ -8449,7 +8582,18 @@
         "--color-primary-400",
         "--color-primary-500",
         "--color-primary-700",
-        "--shadow-subtle"
+        "--shadow-subtle",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-400",
+        "--ui-color-neutral-50",
+        "--ui-color-neutral-500",
+        "--ui-color-neutral-600",
+        "--ui-color-neutral-700",
+        "--ui-color-neutral-800",
+        "--ui-color-neutral-900",
+        "--ui-color-neutral-950"
       ],
       "a11y": "Toolbar controls, keyboard-accessible command palette, and labeled regions.",
       "keywords": [
@@ -9369,7 +9513,9 @@
         "SplitPanePanel"
       ],
       "tokens": [
-        "--color-primary-500"
+        "--color-primary-500",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-700"
       ],
       "a11y": "Keyboard-resizable separator role with arrow-key adjustment and ARIA value attributes.",
       "keywords": [
@@ -9763,7 +9909,18 @@
         "--color-muted-foreground",
         "--color-primary-500",
         "--color-surface",
-        "--shadow-medium"
+        "--shadow-medium",
+        "--ui-color-danger-border",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-800",
+        "--ui-color-success-border",
+        "--ui-color-success-soft",
+        "--ui-color-success-text",
+        "--ui-color-warning-border",
+        "--ui-color-warning-soft",
+        "--ui-color-warning-text"
       ],
       "a11y": "Live-region notification announcements with accessible close and action controls.",
       "keywords": [
@@ -10073,7 +10230,9 @@
       "tokens": [
         "--color-border",
         "--color-primary-500",
-        "--color-primary-600"
+        "--color-primary-600",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-800"
       ],
       "a11y": null,
       "keywords": [
@@ -10676,7 +10835,15 @@
         "--color-primary-400",
         "--color-primary-600",
         "--shadow-medium",
-        "--shadow-soft"
+        "--shadow-soft",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-400",
+        "--ui-color-neutral-500",
+        "--ui-color-neutral-600",
+        "--ui-color-neutral-800",
+        "--ui-color-neutral-900"
       ],
       "a11y": null,
       "keywords": [
@@ -10772,7 +10939,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-600",
+        "--ui-color-neutral-900"
+      ],
       "a11y": null,
       "keywords": [
         "card",
@@ -10870,7 +11042,11 @@
       "subcomponents": [],
       "tokens": [
         "--color-accent-600",
-        "--color-primary-600"
+        "--color-primary-600",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-800",
+        "--ui-color-neutral-900"
       ],
       "a11y": null,
       "keywords": [
@@ -10975,7 +11151,11 @@
         "--color-primary-100",
         "--color-primary-400",
         "--color-primary-600",
-        "--color-primary-900"
+        "--color-primary-900",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-600",
+        "--ui-color-neutral-900"
       ],
       "a11y": null,
       "keywords": [
@@ -11081,7 +11261,16 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-400",
+        "--ui-color-neutral-500",
+        "--ui-color-neutral-600",
+        "--ui-color-neutral-800",
+        "--ui-color-neutral-900"
+      ],
       "a11y": null,
       "keywords": [
         "footer",
@@ -11174,7 +11363,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-600",
+        "--ui-color-neutral-900"
+      ],
       "a11y": null,
       "keywords": [
         "hero",
@@ -11285,7 +11479,9 @@
         "--color-border",
         "--color-foreground",
         "--color-muted-foreground",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-800"
       ],
       "a11y": null,
       "keywords": [
@@ -11492,7 +11688,12 @@
       "subcomponents": [],
       "tokens": [
         "--color-primary-500",
-        "--color-primary-600"
+        "--color-primary-600",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-400",
+        "--ui-color-neutral-500",
+        "--ui-color-neutral-700",
+        "--ui-color-neutral-900"
       ],
       "a11y": null,
       "keywords": [
@@ -11771,7 +11972,9 @@
         "--color-muted-foreground",
         "--color-surface",
         "--shadow-soft",
-        "--shadow-subtle"
+        "--shadow-subtle",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-700"
       ],
       "a11y": null,
       "keywords": [
@@ -11893,7 +12096,16 @@
       ],
       "subcomponents": [],
       "tokens": [
-        "--shadow-soft"
+        "--shadow-soft",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-400",
+        "--ui-color-neutral-500",
+        "--ui-color-neutral-600",
+        "--ui-color-neutral-700",
+        "--ui-color-neutral-800",
+        "--ui-color-neutral-900"
       ],
       "a11y": null,
       "keywords": [
@@ -12112,7 +12324,9 @@
       "subcomponents": [],
       "tokens": [
         "--color-primary-50",
-        "--color-primary-950"
+        "--color-primary-950",
+        "--ui-color-neutral-50",
+        "--ui-color-neutral-900"
       ],
       "a11y": null,
       "keywords": [
@@ -12331,7 +12545,12 @@
       ],
       "subcomponents": [],
       "tokens": [
-        "--color-primary-600"
+        "--color-primary-600",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-700",
+        "--ui-color-neutral-800",
+        "--ui-color-neutral-900"
       ],
       "a11y": null,
       "keywords": [
@@ -12803,7 +13022,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-400",
+        "--ui-color-neutral-500",
+        "--ui-color-neutral-800"
+      ],
       "a11y": null,
       "keywords": [
         "feature",
@@ -13000,7 +13224,8 @@
       "tokens": [
         "--color-border",
         "--color-foreground",
-        "--color-muted-foreground"
+        "--color-muted-foreground",
+        "--ui-color-success-text"
       ],
       "a11y": null,
       "keywords": [
@@ -13171,7 +13396,9 @@
         "--color-border",
         "--color-foreground",
         "--color-muted-foreground",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-success-fill",
+        "--ui-color-warning-fill"
       ],
       "a11y": "Semantic table caption and WCAG AA status badges.",
       "keywords": [
@@ -13302,7 +13529,8 @@
         "--color-border",
         "--color-foreground",
         "--color-muted-foreground",
-        "--color-surface-muted"
+        "--color-surface-muted",
+        "--ui-color-success-fill"
       ],
       "a11y": null,
       "keywords": [
@@ -13527,7 +13755,8 @@
         "--color-primary-600",
         "--color-surface",
         "--color-surface-muted",
-        "--shadow-medium"
+        "--shadow-medium",
+        "--ui-color-success-fill"
       ],
       "a11y": "Accessible billing interval toggle and labeled plan comparison cards.",
       "keywords": [
@@ -13750,7 +13979,11 @@
       "subcomponents": [
         "StripePortalButton"
       ],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-danger-border",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text"
+      ],
       "a11y": null,
       "keywords": [
         "actions",
@@ -13971,7 +14204,9 @@
       "subcomponents": [],
       "tokens": [
         "--color-foreground",
-        "--color-muted-foreground"
+        "--color-muted-foreground",
+        "--ui-color-success-fill",
+        "--ui-color-warning-fill"
       ],
       "a11y": null,
       "keywords": [
@@ -14105,7 +14340,12 @@
         "--color-border",
         "--color-foreground",
         "--color-muted-foreground",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-danger",
+        "--ui-color-danger-text",
+        "--ui-color-success-text",
+        "--ui-color-warning",
+        "--ui-color-warning-text"
       ],
       "a11y": "Progress bar semantics with label, value text, and threshold status.",
       "keywords": [
@@ -14234,7 +14474,8 @@
         "--color-border",
         "--color-foreground",
         "--color-muted-foreground",
-        "--color-surface-muted"
+        "--color-surface-muted",
+        "--ui-color-danger-text"
       ],
       "a11y": null,
       "keywords": [
@@ -14840,7 +15081,10 @@
         "--color-muted-foreground",
         "--color-primary-500",
         "--color-surface",
-        "--shadow-subtle"
+        "--shadow-subtle",
+        "--ui-color-success",
+        "--ui-color-success-soft",
+        "--ui-color-success-text"
       ],
       "a11y": null,
       "keywords": [
@@ -14951,7 +15195,8 @@
         "--color-border",
         "--color-foreground",
         "--color-primary-500",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-danger"
       ],
       "a11y": "Individual labeled digit inputs with paste handling, arrow-key navigation, and invalid state semantics.",
       "keywords": [
@@ -15081,7 +15326,8 @@
       "tokens": [
         "--color-border",
         "--color-foreground",
-        "--color-muted-foreground"
+        "--color-muted-foreground",
+        "--ui-color-danger-text"
       ],
       "a11y": null,
       "keywords": [
@@ -15226,7 +15472,11 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-danger-border",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text"
+      ],
       "a11y": null,
       "keywords": [
         "contact",
@@ -15614,7 +15864,10 @@
       "subcomponents": [],
       "tokens": [
         "--color-primary-500",
-        "--color-primary-600"
+        "--color-primary-600",
+        "--ui-color-danger",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-700"
       ],
       "a11y": null,
       "keywords": [
@@ -15687,7 +15940,12 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-neutral-200",
+        "--ui-color-neutral-400",
+        "--ui-color-neutral-500",
+        "--ui-color-neutral-800"
+      ],
       "a11y": null,
       "keywords": [
         "divider",
@@ -15746,7 +16004,9 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-danger-text"
+      ],
       "a11y": null,
       "keywords": [
         "error",
@@ -15864,7 +16124,10 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-neutral-400",
+        "--ui-color-neutral-500"
+      ],
       "a11y": null,
       "keywords": [
         "form",
@@ -15924,7 +16187,15 @@
       ],
       "subcomponents": [],
       "tokens": [
-        "--color-primary-500"
+        "--color-primary-500",
+        "--ui-color-danger",
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-400",
+        "--ui-color-neutral-500",
+        "--ui-color-neutral-700",
+        "--ui-color-neutral-800",
+        "--ui-color-neutral-900"
       ],
       "a11y": null,
       "keywords": [
@@ -15991,7 +16262,10 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-neutral-100",
+        "--ui-color-neutral-900"
+      ],
       "a11y": null,
       "keywords": [
         "form",
@@ -16050,7 +16324,11 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-danger",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-700"
+      ],
       "a11y": null,
       "keywords": [
         "form",
@@ -16181,7 +16459,11 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-success-border",
+        "--ui-color-success-soft",
+        "--ui-color-success-text"
+      ],
       "a11y": null,
       "keywords": [
         "form",
@@ -16241,7 +16523,11 @@
         }
       ],
       "subcomponents": [],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-danger",
+        "--ui-color-neutral-300",
+        "--ui-color-neutral-700"
+      ],
       "a11y": null,
       "keywords": [
         "form",
@@ -16610,7 +16896,7 @@
       "category": "icons",
       "status": "stable",
       "description": "Accessible Lucide icon wrapper that is decorative by default and becomes a labelled image when a label is supplied.",
-      "example": "import { Icon } from \"@wtasnorg/ui\";\nimport { Check } from \"lucide-react\";\n\nfunction Example() {\n  return <Icon icon={Check} label=\"Saved\" className=\"text-green-600\" />;\n}",
+      "example": "import { Icon } from \"@wtasnorg/ui\";\nimport { Check } from \"lucide-react\";\n\nfunction Example() {\n  return <Icon icon={Check} label=\"Saved\" className=\"text-[var(--ui-color-success-text)]\" />;\n}",
       "importPath": "@wtasnorg/ui/icons/Icon",
       "categoryImportPath": "@wtasnorg/ui/icons",
       "clientBoundary": true,
@@ -17099,7 +17385,41 @@
         "--ui-surface": "#ffffff",
         "--ui-surface-muted": "#f5f5f5",
         "--ui-border": "#e5e5e5",
-        "--ui-muted-foreground": "#6b6b6b"
+        "--ui-muted-foreground": "#6b6b6b",
+        "--ui-color-primary": "var(--color-primary-600)",
+        "--ui-color-primary-hover": "var(--color-primary-700)",
+        "--ui-color-accent": "var(--color-accent-600)",
+        "--ui-color-ring": "var(--color-primary-500)",
+        "--ui-color-danger": "#dc2626",
+        "--ui-color-danger-fill": "#dc2626",
+        "--ui-color-danger-soft": "#fef2f2",
+        "--ui-color-danger-border": "#fecaca",
+        "--ui-color-danger-text": "#991b1b",
+        "--ui-color-success": "#16a34a",
+        "--ui-color-success-fill": "#15803d",
+        "--ui-color-success-soft": "#f0fdf4",
+        "--ui-color-success-border": "#bbf7d0",
+        "--ui-color-success-text": "#166534",
+        "--ui-color-warning": "#eab308",
+        "--ui-color-warning-fill": "#b45309",
+        "--ui-color-warning-soft": "#fefce8",
+        "--ui-color-warning-border": "#fde68a",
+        "--ui-color-warning-text": "#854d0e",
+        "--ui-color-info": "#2563eb",
+        "--ui-color-info-soft": "#eff6ff",
+        "--ui-color-info-border": "#bfdbfe",
+        "--ui-color-info-text": "#1e40af",
+        "--ui-color-neutral-50": "#fafafa",
+        "--ui-color-neutral-100": "#f5f5f5",
+        "--ui-color-neutral-200": "#e5e5e5",
+        "--ui-color-neutral-300": "#d4d4d4",
+        "--ui-color-neutral-400": "#a3a3a3",
+        "--ui-color-neutral-500": "#737373",
+        "--ui-color-neutral-600": "#525252",
+        "--ui-color-neutral-700": "#404040",
+        "--ui-color-neutral-800": "#262626",
+        "--ui-color-neutral-900": "#171717",
+        "--ui-color-neutral-950": "#0a0a0a"
       },
       "dark": {
         "--ui-background": "#0a0a0a",
@@ -17107,7 +17427,19 @@
         "--ui-surface": "#171717",
         "--ui-surface-muted": "#262626",
         "--ui-border": "#404040",
-        "--ui-muted-foreground": "#a3a3a3"
+        "--ui-muted-foreground": "#a3a3a3",
+        "--ui-color-danger-soft": "#450a0a",
+        "--ui-color-danger-border": "#991b1b",
+        "--ui-color-danger-text": "#fca5a5",
+        "--ui-color-success-soft": "#052e16",
+        "--ui-color-success-border": "#166534",
+        "--ui-color-success-text": "#86efac",
+        "--ui-color-warning-soft": "#422006",
+        "--ui-color-warning-border": "#854d0e",
+        "--ui-color-warning-text": "#fde047",
+        "--ui-color-info-soft": "#172554",
+        "--ui-color-info-border": "#1e40af",
+        "--ui-color-info-text": "#93c5fd"
       },
       "highContrast": {
         "--ui-background": "#ffffff",

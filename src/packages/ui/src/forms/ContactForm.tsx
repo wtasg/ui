@@ -322,7 +322,7 @@ const ContactForm = React.forwardRef<HTMLFormElement, ContactFormProps>(
 
                 {submitError ? (
                     <div
-                        className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+                        className="rounded-md border border-[var(--ui-color-danger-border)] bg-[var(--ui-color-danger-soft)] p-3 text-sm text-[var(--ui-color-danger-text)]"
                         role="alert"
                     >
                         <p>{submitError}</p>

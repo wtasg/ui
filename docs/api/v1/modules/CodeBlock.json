@@ -33,7 +33,14 @@
   "tokens": [
     "--color-primary-400",
     "--color-primary-500",
-    "--shadow-subtle"
+    "--shadow-subtle",
+    "--ui-color-neutral-100",
+    "--ui-color-neutral-200",
+    "--ui-color-neutral-400",
+    "--ui-color-neutral-500",
+    "--ui-color-neutral-700",
+    "--ui-color-neutral-800",
+    "--ui-color-neutral-950"
   ],
   "a11y": null,
   "keywords": [

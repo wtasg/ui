@@ -36,7 +36,10 @@
     "--color-muted-foreground",
     "--color-primary-500",
     "--color-surface",
-    "--shadow-subtle"
+    "--shadow-subtle",
+    "--ui-color-success",
+    "--ui-color-success-soft",
+    "--ui-color-success-text"
   ],
   "a11y": null,
   "keywords": [

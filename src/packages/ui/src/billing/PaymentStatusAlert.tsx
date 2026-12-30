@@ -114,7 +114,7 @@ const PaymentStatusAlert = React.forwardRef<HTMLDivElement, PaymentStatusAlertPr
                     <AlertDescription>
                         {resolvedDescription ? <p>{resolvedDescription}</p> : null}
                         {paymentId ? (
-                            <p className="mt-1 text-xs opacity-80">
+                            <p className="mt-1 text-xs">
                                 Reference: <span className="font-mono">{paymentId}</span>
                             </p>
                         ) : null}

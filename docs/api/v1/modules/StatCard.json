@@ -36,7 +36,9 @@
     "--color-muted-foreground",
     "--color-surface",
     "--color-surface-muted",
-    "--shadow-subtle"
+    "--shadow-subtle",
+    "--ui-color-danger-text",
+    "--ui-color-success-text"
   ],
   "a11y": null,
   "keywords": [

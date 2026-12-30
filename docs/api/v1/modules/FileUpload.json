@@ -42,7 +42,10 @@
     "--color-primary-600",
     "--color-primary-950",
     "--color-surface",
-    "--color-surface-muted"
+    "--color-surface-muted",
+    "--ui-color-danger-border",
+    "--ui-color-danger-soft",
+    "--ui-color-danger-text"
   ],
   "a11y": null,
   "keywords": [

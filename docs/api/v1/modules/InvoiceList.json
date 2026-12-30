@@ -30,7 +30,9 @@
     "--color-border",
     "--color-foreground",
     "--color-muted-foreground",
-    "--color-surface"
+    "--color-surface",
+    "--ui-color-success-fill",
+    "--ui-color-warning-fill"
   ],
   "a11y": "Semantic table caption and WCAG AA status badges.",
   "keywords": [

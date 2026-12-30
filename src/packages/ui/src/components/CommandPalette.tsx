@@ -210,7 +210,7 @@ const CommandPalette = React.forwardRef<HTMLDivElement, CommandPaletteProps>(
                                                 className={cn(
                                                     "flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm",
                                                     isActive &&
-                                                        "bg-neutral-100 dark:bg-neutral-800",
+                                                        "bg-[var(--ui-color-neutral-100)] dark:bg-[var(--ui-color-neutral-800)]",
                                                     item.disabled &&
                                                         "cursor-not-allowed opacity-50",
                                                 )}
@@ -229,7 +229,7 @@ const CommandPalette = React.forwardRef<HTMLDivElement, CommandPaletteProps>(
                                                     ) : null}
                                                 </span>
                                                 {item.shortcut ? (
-                                                    <kbd className="rounded border border-border bg-neutral-100 px-1.5 py-0.5 text-xs text-muted-foreground dark:bg-neutral-800">
+                                                    <kbd className="rounded border border-border bg-[var(--ui-color-neutral-100)] px-1.5 py-0.5 text-xs text-muted-foreground dark:bg-[var(--ui-color-neutral-800)]">
                                                         {item.shortcut}
                                                     </kbd>
                                                 ) : null}
