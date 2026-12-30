@@ -10,6 +10,15 @@
       "title": "Guides/Accessibility",
       "summary": "# Accessibility Accessible behavior is part of the public contract for `@wtasnorg/ui`. Int..."
     },
+    "guides-color-palette-and-tokens--docs": {
+      "id": "guides-color-palette-and-tokens--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-color-palette-and-tokens--docs.json#/components/guides-color-palette-and-tokens--docs/docs/guides-color-palette-and-tokens--docs"
+      },
+      "title": "Guides/Color palette and tokens",
+      "summary": "# Color Palette & `--ui-color-*` Tokens `@wtasnorg/ui` separates its component color inter..."
+    },
     "guides-getting-started--docs": {
       "id": "guides-getting-started--docs",
       "name": "Docs",

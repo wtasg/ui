@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as e,t}from"./createLucideIcon-D9ztmpdm.js";var r,i;function a(){return(a=n((()=>{e(),(r={name:`panel-right`,size:24,node:[[`rect`,{width:`18`,height:`18`,x:`3`,y:`3`,rx:`2`,key:`afitv7`}],[`path`,{d:`M15 3v18`,key:`14nvp0`}]]}).node,i=t(r)})))()}export{a as n,i as t};

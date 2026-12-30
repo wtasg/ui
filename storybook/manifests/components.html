@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">69/69 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">31/69 infos</a><span class="filter-pill ok" aria-disabled="true">225 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/225 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">8 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">69/69 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">31/69 infos</a><span class="filter-pill ok" aria-disabled="true">225 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/225 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">9 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -35649,10 +35649,138 @@ Accessibility regressions should be covered by a unit test, a `play` function, a
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Guides/Color palette and tokens</h2>
+      <div class="badges">
+        
+        <label for="doc-1-guides-color-palette-and-tokens-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/packages/ui/src/guides/colors.mdx">guides-color-palette-and-tokens--docs · ./src/packages/ui/src/guides/colors.mdx</div>
+    <div># Color Palette &amp; `--ui-color-*` Tokens `@wtasnorg/ui` separates its component color inter...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-1-guides-color-palette-and-tokens-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+
+&lt;Meta title=&quot;Guides/Color palette and tokens&quot; /&gt;
+
+# Color Palette &amp; `--ui-color-*` Tokens
+
+`@wtasnorg/ui` separates its component color interface from Tailwind CSS defaults using the
+`--ui-color-*` CSS variable namespace:
+
+- **Default semantic tokens** live in `@wtasnorg/ui/styles.css` (`src/packages/ui/src/styles/globals.css`),
+  keeping the main stylesheet lean (~5.4 KB raw / ~1.4 KB gzip) and leaving Tailwind&#39;s built-in
+  color scales untouched.
+- **Opt-in OKLCH palette** lives in `@wtasnorg/ui/colors.css` (`src/packages/ui/src/styles/colors.generated.css`),
+  providing **16 base colors × 5 lightness steps × 4 explicit roles × 4 theme modes** (576 tokens)
+  under `--ui-color-&lt;name&gt;-&lt;step|role&gt;` with neutral tint controls `--ui-palette-tint-hue` and
+  `--ui-palette-tint-chroma`.
+
+## Semantic Tokens (Always Available)
+
+Defined in `@wtasnorg/ui/styles.css` with automatic `[data-theme=&quot;dark&quot;]` overrides:
+
+| Group   | Tokens                                                                                                                             |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Brand   | `--ui-color-primary`, `--ui-color-primary-hover`, `--ui-color-accent`, `--ui-color-ring`                                           |
+| Danger  | `--ui-color-danger`, `--ui-color-danger-fill`, `--ui-color-danger-soft`, `--ui-color-danger-border`, `--ui-color-danger-text`      |
+| Success | `--ui-color-success`, `--ui-color-success-fill`, `--ui-color-success-soft`, `--ui-color-success-border`, `--ui-color-success-text` |
+| Warning | `--ui-color-warning`, `--ui-color-warning-fill`, `--ui-color-warning-soft`, `--ui-color-warning-border`, `--ui-color-warning-text` |
+| Info    | `--ui-color-info`, `--ui-color-info-soft`, `--ui-color-info-border`, `--ui-color-info-text`                                        |
+
+`-fill` tokens are reserved for solid backgrounds paired with white text so WCAG AA contrast holds
+in both light and dark modes.
+
+These tokens are registered in `@theme inline` as `--color-ui-*`, so they are available as Tailwind
+utilities such as `bg-ui-danger-soft`, `text-ui-danger-text`, `border-ui-success-border`, and
+`bg-ui-neutral-900/95` without arbitrary `[var(--ui-color-*)]` class names.
+
+## Opt-in OKLCH Palette
+
+Import the generated stylesheet only where you need the full 16-family palette:
+
+```css
+@import &quot;@wtasnorg/ui/colors.css&quot;;
+```
+
+- **16 base colors:** `black`, `white`, `grey`, `silver`, `slate` (tinted neutrals), `gold`,
+  `yellow`, `orange`, `red`, `pink`, `purple`, `indigo`, `blue`, `teal`, `green`, `brown`.
+- **5 lightness steps:** `100`, `300`, `500` (anchor), `700`, `900`.
+- **4 explicit roles:** `soft` (tinted background), `border` (1px hairline), `outline` (focus ring),
+  and `text` (contrast-clamped foreground). The step ramp itself serves as the solid fill.
+- **4 theme modes:** `:root`, `[data-theme=&quot;dark&quot;]`, `[data-contrast=&quot;high&quot;]`, and
+  `[data-theme=&quot;dark&quot;][data-contrast=&quot;high&quot;]`.
+
+Preview all swatches and modes interactively on the showcase **Colors** page (`#/colors`).
+
+## Accessibility Contract
+
+- **WCAG 1.4.1 (Use of Color):** Never convey status (`error`, `success`, `warning`, `info`) with
+  color alone; pair palette colors with text, icons, or shape.
+- **Contrast floors (enforced in `tests/unit/color-palette.test.ts`):**
+    - Light `text` roles achieve &gt;= 4.5:1 against both `#ffffff` and `#000000` (near the ~4.58:1
+      theoretical dual-surface ceiling; 7:1 against both simultaneously is mathematically impossible).
+    - Dark `text` roles target ~4.7:1 against `#171717` (the stricter dark surface).
+    - `border` / `outline` roles enforce &gt;= 3.2:1 / 3.5:1 in light and dark modes, strengthened to
+      4.5:1 / 5.5:1 in high-contrast modes.
+    - All 576 emitted (rounded) tokens stay strictly inside the sRGB gamut.
+
+## Consumer Override Workflow
+
+The palette generator and base `palette.json` are shipped inside the npm package under
+`dist/tools/`.
+
+1. Create a `palette.local.json` file in your project (do not edit library files):
+
+    ```json
+    {
+        &quot;tint&quot;: { &quot;hue&quot;: 255, &quot;chroma&quot;: 0.01 },
+        &quot;colors&quot;: [{ &quot;name&quot;: &quot;red&quot;, &quot;oklch&quot;: [0.58, 0.19, 25] }]
+    }
+    ```
+
+2. Run the generator with `--out` pointing to your own stylesheet (defaults to dry-run on stdout):
+
+    ```bash
+    node node_modules/@wtasnorg/ui/dist/tools/generate-color-palette.mjs \
+      --execute \
+      --local ./palette.local.json \
+      --out ./src/styles/colors.css
+    ```
+
+3. Drift check (no mutation):
+
+    ```bash
+    node node_modules/@wtasnorg/ui/dist/tools/generate-color-palette.mjs \
+      --local ./palette.local.json | diff -u ./src/styles/colors.css -
+    ```
+
+Inside this repository, run `npm run generate:colors` (dry-run) or
+`npm run generate:colors -- --execute` to regenerate `src/packages/ui/src/styles/colors.generated.css`.
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> Guides/Getting started</h2>
       <div class="badges">
         
-        <label for="doc-1-guides-getting-started-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-2-guides-getting-started-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/packages/ui/src/guides/getting-started.mdx">guides-getting-started--docs · ./src/packages/ui/src/guides/getting-started.mdx</div>
@@ -35661,7 +35789,7 @@ Accessibility regressions should be covered by a unit test, a `play` function, a
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-1-guides-getting-started-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-2-guides-getting-started-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -35792,7 +35920,7 @@ Storybook is the source of truth for component examples and guides. Component st
       <h2><span class="status-dot dot-ok"></span> Guides/Migration</h2>
       <div class="badges">
         
-        <label for="doc-2-guides-migration-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-3-guides-migration-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/packages/ui/src/guides/migration.mdx">guides-migration--docs · ./src/packages/ui/src/guides/migration.mdx</div>
@@ -35801,7 +35929,7 @@ Storybook is the source of truth for component examples and guides. Component st
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-2-guides-migration-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-3-guides-migration-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -35951,7 +36079,7 @@ Dark-mode, high-contrast, and RTL stories are part of the theming story coverage
       <h2><span class="status-dot dot-ok"></span> Guides/Offering Comparison</h2>
       <div class="badges">
         
-        <label for="doc-3-guides-offering-comparison-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-4-guides-offering-comparison-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/packages/ui/src/guides/offering-comparison.mdx">guides-offering-comparison--docs · ./src/packages/ui/src/guides/offering-comparison.mdx</div>
@@ -35960,7 +36088,7 @@ Dark-mode, high-contrast, and RTL stories are part of the theming story coverage
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-3-guides-offering-comparison-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-4-guides-offering-comparison-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -36166,7 +36294,7 @@ export function InteractivePlans() {
       <h2><span class="status-dot dot-ok"></span> Guides/Panels &amp; Docking</h2>
       <div class="badges">
         
-        <label for="doc-4-guides-panels-docking-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-5-guides-panels-docking-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/packages/ui/src/guides/panels.mdx">guides-panels-docking--docs · ./src/packages/ui/src/guides/panels.mdx</div>
@@ -36175,7 +36303,7 @@ export function InteractivePlans() {
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-4-guides-panels-docking-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-5-guides-panels-docking-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -36294,7 +36422,7 @@ Pass a `callbacks` object inside `panel` (or on `PanelFrame`) to hook into user 
       <h2><span class="status-dot dot-ok"></span> Guides/SSR and RSC</h2>
       <div class="badges">
         
-        <label for="doc-5-guides-ssr-and-rsc-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-6-guides-ssr-and-rsc-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/packages/ui/src/guides/ssr-rsc.mdx">guides-ssr-and-rsc--docs · ./src/packages/ui/src/guides/ssr-rsc.mdx</div>
@@ -36303,7 +36431,7 @@ Pass a `callbacks` object inside `panel` (or on `PanelFrame`) to hook into user 
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-5-guides-ssr-and-rsc-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-6-guides-ssr-and-rsc-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -36429,7 +36557,7 @@ export function ViewportLabel() {
       <h2><span class="status-dot dot-ok"></span> Guides/Tailwind setup</h2>
       <div class="badges">
         
-        <label for="doc-6-guides-tailwind-setup-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-7-guides-tailwind-setup-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/packages/ui/src/guides/tailwind.mdx">guides-tailwind-setup--docs · ./src/packages/ui/src/guides/tailwind.mdx</div>
@@ -36438,7 +36566,7 @@ export function ViewportLabel() {
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-6-guides-tailwind-setup-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-7-guides-tailwind-setup-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -36542,7 +36670,7 @@ Prefer `className` overrides over duplicating long utility strings. The styling 
       <h2><span class="status-dot dot-ok"></span> Guides/Theming and tokens</h2>
       <div class="badges">
         
-        <label for="doc-7-guides-theming-and-tokens-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-8-guides-theming-and-tokens-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/packages/ui/src/guides/theming.mdx">guides-theming-and-tokens--docs · ./src/packages/ui/src/guides/theming.mdx</div>
@@ -36551,7 +36679,7 @@ Prefer `className` overrides over duplicating long utility strings. The styling 
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-7-guides-theming-and-tokens-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-8-guides-theming-and-tokens-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     

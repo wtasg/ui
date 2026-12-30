@@ -1,0 +1,1 @@
+import{g as e,l as t,m as n}from"./index-rZHvqYhy.js";var r=e(n(),1),i=t(),a=r.createContext(void 0);function o(){return r.useContext(a)}function s({portal:e,container:t,...n}){let r=o(),a=t??r;return a===null?null:i.jsx(e,{container:a,...n})}s.displayName=`ThemedPortal`;export{s as n,o as r,a as t};

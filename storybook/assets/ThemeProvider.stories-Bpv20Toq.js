@@ -1,0 +1,25 @@
+import{a,n}from"./rolldown-runtime-Dxh6kD9_.js";import{M}from"./iframe-CZsiiij6.js";import{t}from"./jsx-runtime-CKGfaFLx.js";import{n as f,t as e}from"./component-meta-4TWt4MV7.js";import{o,t as s}from"./Button-CH8r3Glx.js";import{n as d,t as l}from"./cn-7byXUgN7.js";import{a as u,c,i,n as p,o as m,r,t as g}from"./Card-Choc2Db8.js";import{n as _,t as v}from"./Input-CGKX8vqu.js";import{r as y,t as b}from"./Badge-DbMXRxYv.js";import{n as x,t as S}from"./dist-DHHaN4ao.js";import{r as C,t as w}from"./PortalContainer-KLNdHwjq.js";import{a as T,n as E,r as D,t as O}from"./Alert-CS9mA3o-.js";import{n as k,t as A}from"./useMediaQuery-IILsVjOa.js";function j(a){let{value:n,defaultValue:M,onChange:t}=a,[f,e]=h.useState(M);return[n??f,h.useCallback(a=>{n===void 0&&e(a),t?.(a)},[t,n])]}var h,N,P,F;function I(){return(I=n((()=>{h=a(M(),1),x(),d(),A(),C(),N=t(),P=h.createContext(null),F=h.forwardRef(({children:a,className:n,theme:M,defaultTheme:t=`system`,onThemeChange:f,contrast:e,defaultContrast:o=`normal`,onContrastChange:s,direction:d,defaultDirection:u=`ltr`,onDirectionChange:c,...i},p)=>{let m=k(`(prefers-color-scheme: dark)`),[r,g]=h.useState(null),[_,v]=j({value:M,defaultValue:t,onChange:f}),[y,b]=j({value:e,defaultValue:o,onChange:s}),[x,C]=j({value:d,defaultValue:u,onChange:c}),T=_===`system`?m?`dark`:`light`:_,E=h.useCallback(()=>{v(T===`dark`?`light`:`dark`)},[T,v]),D=h.useMemo(()=>({theme:_,resolvedTheme:T,contrast:y,direction:x,setTheme:v,toggleTheme:E,setContrast:b,setDirection:C}),[y,x,_,T,b,C,v,E]);return N.jsx(P.Provider,{value:D,children:N.jsx(S,{dir:x,children:N.jsx(`div`,{ref:p,className:l(`bg-background text-foreground`,n),"data-theme":T,"data-contrast":y,dir:x,...i,children:N.jsxs(w.Provider,{value:r,children:[a,N.jsx(`div`,{ref:g,className:`contents`,"data-ui-portal-container":``})]})})})})}),F.displayName=`ThemeProvider`})))()}function L(){let{theme:a,resolvedTheme:n,contrast:M,direction:t,setTheme:f,toggleTheme:e,setContrast:o,setDirection:d}=function(){let a=h.useContext(P);if(!a)throw Error(`useTheme must be used within a ThemeProvider`);return a}();return z.jsxs(`div`,{className:`flex flex-wrap items-center gap-3`,children:[z.jsxs(s,{type:`button`,size:`sm`,onClick:e,children:[`Toggle theme (`,a,` / `,n,`)`]}),z.jsx(s,{type:`button`,size:`sm`,priority:`tertiary`,onClick:()=>f(`system`),children:`Use system`}),z.jsxs(s,{type:`button`,size:`sm`,priority:`tertiary`,onClick:()=>o(M===`high`?`normal`:`high`),children:[`Contrast: `,M]}),z.jsxs(s,{type:`button`,size:`sm`,priority:`tertiary`,onClick:()=>d(t===`rtl`?`ltr`:`rtl`),children:[`Direction: `,t]})]})}function R(){return z.jsxs(`div`,{className:`grid max-w-xl gap-4`,children:[z.jsxs(g,{children:[z.jsxs(u,{children:[z.jsx(m,{children:`Semantic tokens`}),z.jsx(r,{children:`Components follow the active theme and contrast.`})]}),z.jsxs(p,{className:`grid gap-3`,children:[z.jsx(v,{"aria-label":`Example field`,placeholder:`Type something...`}),z.jsxs(`div`,{className:`flex flex-wrap gap-2`,children:[z.jsx(b,{children:`Primary`}),z.jsx(b,{variant:`secondary`,children:`Secondary`}),z.jsx(b,{variant:`outline`,children:`Outline`})]}),z.jsxs(O,{variant:`info`,children:[z.jsx(D,{children:`Theme aware`}),z.jsx(E,{children:`Semantic colors update automatically for dark and high-contrast modes.`})]})]}),z.jsx(i,{children:z.jsx(s,{children:`Save changes`})})]}),z.jsx(L,{})]})}var z,B,V,H,U,W,G;function K(){return(K=n((()=>{f(),T(),y(),o(),c(),_(),I(),z=t(),B={title:`Theming/ThemeProvider`,component:F,parameters:{status:e.status.ThemeProvider,layout:`padded`}},V={render:()=>z.jsx(F,{theme:`light`,children:z.jsx(R,{})})},H={render:()=>z.jsx(F,{theme:`dark`,children:z.jsx(R,{})})},U={render:()=>z.jsx(F,{theme:`dark`,contrast:`high`,children:z.jsx(R,{})})},W={render:()=>z.jsx(F,{theme:`light`,direction:`rtl`,children:z.jsx(R,{})})},G=[`Light`,`DarkMode`,`HighContrast`,`RTL`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+    render: () => (
+        <ThemeProvider theme="light">
+            <ThemePreview />
+        </ThemeProvider>
+    ),
+}`,...V.parameters?.docs?.source}}},H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
+    render: () => (
+        <ThemeProvider theme="dark">
+            <ThemePreview />
+        </ThemeProvider>
+    ),
+}`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+    render: () => (
+        <ThemeProvider theme="dark" contrast="high">
+            <ThemePreview />
+        </ThemeProvider>
+    ),
+}`,...U.parameters?.docs?.source}}},W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
+    render: () => (
+        <ThemeProvider theme="light" direction="rtl">
+            <ThemePreview />
+        </ThemeProvider>
+    ),
+}`,...W.parameters?.docs?.source}}}})))()}K();export{H as DarkMode,U as HighContrast,V as Light,W as RTL,G as __namedExportsOrder,B as default};

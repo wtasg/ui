@@ -1,0 +1,93 @@
+{
+  "apiVersion": "v1",
+  "id": "features",
+  "label": "Features",
+  "description": "Composed offering comparison, product, beverage hero, contact, chip, and horizontal scroller patterns built from the core primitives.",
+  "moduleCount": 7,
+  "modules": [
+    {
+      "key": "BeverageHeroFeature",
+      "docName": "BeverageHeroFeature",
+      "category": "features",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/features/BeverageHeroFeature",
+      "clientBoundary": true,
+      "description": "Beverage hero composition with eyebrow, heading, description, actions, and background variants.",
+      "apiUrl": "api/v1/modules/BeverageHeroFeature.json",
+      "docsUrl": "docs/BeverageHeroFeature.md",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs"
+    },
+    {
+      "key": "ContactUsFeature",
+      "docName": "ContactUsFeature",
+      "category": "features",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/features/ContactUsFeature",
+      "clientBoundary": true,
+      "description": "Contact section composition combining a section heading, card, and ContactForm.",
+      "apiUrl": "api/v1/modules/ContactUsFeature.json",
+      "docsUrl": "docs/ContactUsFeature.md",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs"
+    },
+    {
+      "key": "FeatureChip",
+      "docName": "FeatureChip",
+      "category": "features",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/features/FeatureChip",
+      "clientBoundary": true,
+      "description": "Button-style filter chip with default and active variants.",
+      "apiUrl": "api/v1/modules/FeatureChip.json",
+      "docsUrl": "docs/FeatureChip.md",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs"
+    },
+    {
+      "key": "FeatureSectionHeader",
+      "docName": "FeatureSectionHeader",
+      "category": "features",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/features/FeatureSectionHeader",
+      "clientBoundary": true,
+      "description": "Reusable section heading block with subtitle, actions, and alignment options.",
+      "apiUrl": "api/v1/modules/FeatureSectionHeader.json",
+      "docsUrl": "docs/FeatureSectionHeader.md",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs"
+    },
+    {
+      "key": "HorizontalScroller",
+      "docName": "HorizontalScroller",
+      "category": "features",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/features/HorizontalScroller",
+      "clientBoundary": true,
+      "description": "Horizontal scroll container with track and item primitives and configurable snap behavior.",
+      "apiUrl": "api/v1/modules/HorizontalScroller.json",
+      "docsUrl": "docs/HorizontalScroller.md",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs"
+    },
+    {
+      "key": "OfferingComparison",
+      "docName": "OfferingComparison",
+      "category": "features",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/features/OfferingComparison",
+      "clientBoundary": true,
+      "description": "Composable product offering and pricing comparison cards with a shared display title, group-owned minimum heights, equal-height growing cards without internal scrolling, a recommended outline, and typed link, popup, and state action rows.",
+      "apiUrl": "api/v1/modules/OfferingComparison.json",
+      "docsUrl": "docs/OfferingComparison.md",
+      "storybookUrl": "storybook/?path=/docs/features-offering-comparison--docs"
+    },
+    {
+      "key": "ProductSideScrollFeature",
+      "docName": "ProductSideScrollFeature",
+      "category": "features",
+      "status": "stable",
+      "importPath": "@wtasnorg/ui/features/ProductSideScrollFeature",
+      "clientBoundary": true,
+      "description": "Product carousel feature with optional category filters, product cards, and view-details callbacks.",
+      "apiUrl": "api/v1/modules/ProductSideScrollFeature.json",
+      "docsUrl": "docs/ProductSideScrollFeature.md",
+      "storybookUrl": "storybook/?path=/docs/features-compositions--docs"
+    }
+  ]
+}
