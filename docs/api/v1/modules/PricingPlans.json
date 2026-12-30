@@ -40,7 +40,8 @@
     "--color-primary-600",
     "--color-surface",
     "--color-surface-muted",
-    "--shadow-medium"
+    "--shadow-medium",
+    "--ui-color-success-fill"
   ],
   "a11y": "Accessible billing interval toggle and labeled plan comparison cards.",
   "keywords": [

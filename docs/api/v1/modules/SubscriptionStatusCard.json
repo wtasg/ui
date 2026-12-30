@@ -28,7 +28,9 @@
   "subcomponents": [],
   "tokens": [
     "--color-foreground",
-    "--color-muted-foreground"
+    "--color-muted-foreground",
+    "--ui-color-success-fill",
+    "--ui-color-warning-fill"
   ],
   "a11y": null,
   "keywords": [

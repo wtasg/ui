@@ -37,9 +37,9 @@ const statusLabels: Record<UsageStatus, string> = {
 };
 
 const statusClasses: Record<UsageStatus, string> = {
-    normal: "text-green-700 dark:text-green-400",
-    warning: "text-amber-700 dark:text-amber-400",
-    exceeded: "text-red-700 dark:text-red-400",
+    normal: "text-[var(--ui-color-success-text)]",
+    warning: "text-[var(--ui-color-warning-text)]",
+    exceeded: "text-[var(--ui-color-danger-text)]",
     unlimited: "text-muted-foreground",
 };
 
@@ -130,8 +130,8 @@ const UsageMeter = React.forwardRef<HTMLDivElement, UsageMeterProps>(
                         value={progressValue}
                         aria-label={ariaLabel}
                         indicatorClassName={cn(
-                            status === "warning" && "bg-amber-500",
-                            status === "exceeded" && "bg-red-600",
+                            status === "warning" && "bg-[var(--ui-color-warning)]",
+                            status === "exceeded" && "bg-[var(--ui-color-danger)]",
                         )}
                     />
                 ) : null}
@@ -142,7 +142,7 @@ const UsageMeter = React.forwardRef<HTMLDivElement, UsageMeterProps>(
                             : `${format(safeUsed)}${unitSuffix} used`}
                     </span>
                     {status === "exceeded" && effectiveLimit !== null ? (
-                        <span className="font-medium text-red-700 dark:text-red-400">
+                        <span className="font-medium text-[var(--ui-color-danger-text)]">
                             {format(safeUsed - effectiveLimit)}
                             {unitSuffix} over limit
                         </span>

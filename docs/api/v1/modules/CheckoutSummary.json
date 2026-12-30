@@ -33,7 +33,8 @@
   "tokens": [
     "--color-border",
     "--color-foreground",
-    "--color-muted-foreground"
+    "--color-muted-foreground",
+    "--ui-color-success-text"
   ],
   "a11y": null,
   "keywords": [

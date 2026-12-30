@@ -13000,7 +13000,8 @@
       "tokens": [
         "--color-border",
         "--color-foreground",
-        "--color-muted-foreground"
+        "--color-muted-foreground",
+        "--ui-color-success-text"
       ],
       "a11y": null,
       "keywords": [
@@ -13171,7 +13172,9 @@
         "--color-border",
         "--color-foreground",
         "--color-muted-foreground",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-success-fill",
+        "--ui-color-warning-fill"
       ],
       "a11y": "Semantic table caption and WCAG AA status badges.",
       "keywords": [
@@ -13302,7 +13305,8 @@
         "--color-border",
         "--color-foreground",
         "--color-muted-foreground",
-        "--color-surface-muted"
+        "--color-surface-muted",
+        "--ui-color-success-fill"
       ],
       "a11y": null,
       "keywords": [
@@ -13527,7 +13531,8 @@
         "--color-primary-600",
         "--color-surface",
         "--color-surface-muted",
-        "--shadow-medium"
+        "--shadow-medium",
+        "--ui-color-success-fill"
       ],
       "a11y": "Accessible billing interval toggle and labeled plan comparison cards.",
       "keywords": [
@@ -13750,7 +13755,11 @@
       "subcomponents": [
         "StripePortalButton"
       ],
-      "tokens": [],
+      "tokens": [
+        "--ui-color-danger-border",
+        "--ui-color-danger-soft",
+        "--ui-color-danger-text"
+      ],
       "a11y": null,
       "keywords": [
         "actions",
@@ -13971,7 +13980,9 @@
       "subcomponents": [],
       "tokens": [
         "--color-foreground",
-        "--color-muted-foreground"
+        "--color-muted-foreground",
+        "--ui-color-success-fill",
+        "--ui-color-warning-fill"
       ],
       "a11y": null,
       "keywords": [
@@ -14105,7 +14116,12 @@
         "--color-border",
         "--color-foreground",
         "--color-muted-foreground",
-        "--color-surface"
+        "--color-surface",
+        "--ui-color-danger",
+        "--ui-color-danger-text",
+        "--ui-color-success-text",
+        "--ui-color-warning",
+        "--ui-color-warning-text"
       ],
       "a11y": "Progress bar semantics with label, value text, and threshold status.",
       "keywords": [
@@ -17127,14 +17143,17 @@
         "--ui-color-accent": "var(--color-accent-600)",
         "--ui-color-ring": "var(--color-primary-500)",
         "--ui-color-danger": "#dc2626",
+        "--ui-color-danger-fill": "#dc2626",
         "--ui-color-danger-soft": "#fef2f2",
         "--ui-color-danger-border": "#fecaca",
         "--ui-color-danger-text": "#b91c1c",
         "--ui-color-success": "#16a34a",
+        "--ui-color-success-fill": "#15803d",
         "--ui-color-success-soft": "#f0fdf4",
         "--ui-color-success-border": "#bbf7d0",
         "--ui-color-success-text": "#15803d",
         "--ui-color-warning": "#eab308",
+        "--ui-color-warning-fill": "#b45309",
         "--ui-color-warning-soft": "#fefce8",
         "--ui-color-warning-border": "#fde68a",
         "--ui-color-warning-text": "#a16207",

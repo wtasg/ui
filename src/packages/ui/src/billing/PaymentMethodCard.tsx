@@ -107,7 +107,7 @@ const PaymentMethodCard = React.forwardRef<HTMLDivElement, PaymentMethodCardProp
                             </div>
                         </div>
                         {paymentMethod.isDefault ? (
-                            <Badge variant="success" className="bg-green-700">
+                            <Badge variant="success" className="bg-[var(--ui-color-success-fill)]">
                                 Default
                             </Badge>
                         ) : null}

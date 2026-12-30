@@ -26,14 +26,17 @@
     --ui-color-accent: var(--color-accent-600);
     --ui-color-ring: var(--color-primary-500);
     --ui-color-danger: #dc2626;
+    --ui-color-danger-fill: #dc2626;
     --ui-color-danger-soft: #fef2f2;
     --ui-color-danger-border: #fecaca;
     --ui-color-danger-text: #b91c1c;
     --ui-color-success: #16a34a;
+    --ui-color-success-fill: #15803d;
     --ui-color-success-soft: #f0fdf4;
     --ui-color-success-border: #bbf7d0;
     --ui-color-success-text: #15803d;
     --ui-color-warning: #eab308;
+    --ui-color-warning-fill: #b45309;
     --ui-color-warning-soft: #fefce8;
     --ui-color-warning-border: #fde68a;
     --ui-color-warning-text: #a16207;
