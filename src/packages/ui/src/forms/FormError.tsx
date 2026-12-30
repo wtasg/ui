@@ -12,7 +12,7 @@ const FormError = React.forwardRef<HTMLParagraphElement, FormErrorProps>(
                 ref={ref}
                 role="alert"
                 aria-live="polite"
-                className={cn("mt-1 text-sm text-[var(--ui-color-danger-text)]", className)}
+                className={cn("mt-1 text-sm text-ui-danger-text", className)}
                 {...props}
             />
         );

@@ -168,9 +168,9 @@ const InvoiceList = React.forwardRef<HTMLDivElement, InvoiceListProps>(
                                                   variant={status.variant}
                                                   className={
                                                       status.variant === "success"
-                                                          ? "bg-[var(--ui-color-success-fill)]"
+                                                          ? "bg-ui-success-fill"
                                                           : status.variant === "warning"
-                                                            ? "bg-[var(--ui-color-warning-fill)]"
+                                                            ? "bg-ui-warning-fill"
                                                             : undefined
                                                   }
                                               >

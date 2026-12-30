@@ -24,7 +24,7 @@ const Label = React.forwardRef<React.ComponentRef<typeof LabelPrimitive.Root>, L
         >
             {children}
             {required ? (
-                <span aria-hidden="true" className="ms-0.5 text-[var(--ui-color-danger-text)]">
+                <span aria-hidden="true" className="ms-0.5 text-ui-danger-text">
                     *
                 </span>
             ) : null}

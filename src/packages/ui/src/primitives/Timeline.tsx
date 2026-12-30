@@ -34,12 +34,10 @@ export interface TimelineProps extends Omit<React.HTMLAttributes<HTMLOListElemen
 
 const markerClasses: Record<TimelineItemStatus, string> = {
     default: "border-border bg-surface text-muted-foreground",
-    info: "border-[var(--ui-color-info-border)] bg-[var(--ui-color-info-soft)] text-[var(--ui-color-info-text)]",
-    success:
-        "border-[var(--ui-color-success-border)] bg-[var(--ui-color-success-soft)] text-[var(--ui-color-success-text)]",
-    warning:
-        "border-[var(--ui-color-warning-border)] bg-[var(--ui-color-warning-soft)] text-[var(--ui-color-warning-text)]",
-    error: "border-[var(--ui-color-danger-border)] bg-[var(--ui-color-danger-soft)] text-[var(--ui-color-danger-text)]",
+    info: "border-ui-info-border bg-ui-info-soft text-ui-info-text",
+    success: "border-ui-success-border bg-ui-success-soft text-ui-success-text",
+    warning: "border-ui-warning-border bg-ui-warning-soft text-ui-warning-text",
+    error: "border-ui-danger-border bg-ui-danger-soft text-ui-danger-text",
 };
 
 function DefaultMarkerIcon({ status }: { status: TimelineItemStatus }) {

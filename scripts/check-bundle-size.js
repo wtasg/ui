@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
+import { evaluateBundleBudget, loadBudgets } from "./perf/lib/budgets.js";
+import { measureBundle } from "./perf/lib/metrics.js";
 import { ROOT_DIR } from "./lib/public-api.js";
 
 const DIST_DIR = path.join(ROOT_DIR, "dist");
@@ -54,23 +56,33 @@ function budgetFor(relativePath) {
         : DEFAULT_GZIP_BUDGETS["category.js"];
 }
 
-function sumChunks(extension) {
-    const chunkFiles = fs
-        .readdirSync(DIST_DIR)
-        .filter((name) => name.startsWith("chunk-") && name.endsWith(extension));
-    let raw = 0;
-    let gzip = 0;
-    for (const name of chunkFiles) {
-        const content = fs.readFileSync(path.join(DIST_DIR, name));
-        raw += content.byteLength;
-        gzip += zlib.gzipSync(content, { level: 9 }).byteLength;
+function checkChunks(extension, budgets, rows, failures) {
+    const budgetId = extension === ".cjs" ? "package-chunks-cjs" : "package-chunks-esm";
+    const spec = budgets.bundles?.[budgetId];
+    if (!spec) {
+        failures.push(`performance/budgets.json: missing bundles.${budgetId}`);
+        return;
     }
-    return {
-        file: `dist/chunk-*${extension} (${chunkFiles.length})`,
-        raw,
-        gzip,
-        budget: extension === ".cjs" ? 240 * 1024 : 200 * 1024,
-    };
+
+    const measured = measureBundle(budgetId, spec);
+    const evaluation = evaluateBundleBudget(measured, spec);
+    const label = spec.label ?? measured.label;
+    rows.push({
+        file: `${label} (${measured.files.length})`,
+        raw: measured.rawBytes,
+        gzip: measured.gzipBytes,
+        brotli: measured.brotliBytes,
+        checks: evaluation.checks,
+        ok: evaluation.passed,
+    });
+
+    for (const check of evaluation.checks) {
+        if (!check.passed) {
+            failures.push(
+                `${label} (${measured.files.length}): ${check.metric} ${formatKB(check.actual)} exceeds budget ${formatKB(check.budget)}`,
+            );
+        }
+    }
 }
 
 function main() {
@@ -84,6 +96,7 @@ function main() {
         targets.push(`${category}/index.js`, `${category}/index.cjs`);
     }
 
+    const budgets = loadBudgets();
     const json = process.argv.includes("--json");
     const rows = [];
     const failures = [];
@@ -105,14 +118,7 @@ function main() {
     }
 
     for (const ext of [".js", ".cjs"]) {
-        const chunkStats = sumChunks(ext);
-        const over = chunkStats.gzip > chunkStats.budget;
-        rows.push({ ...chunkStats, ok: !over });
-        if (over) {
-            failures.push(
-                `${chunkStats.file}: gzip ${formatKB(chunkStats.gzip)} exceeds budget ${formatKB(chunkStats.budget)}`,
-            );
-        }
+        checkChunks(ext, budgets, rows, failures);
     }
 
     if (json) {
@@ -121,9 +127,21 @@ function main() {
         console.log("Entrypoint bundle sizes (raw / gzip / budget):");
         for (const row of rows) {
             const status = row.ok ? "OK" : "OVER";
-            console.log(
-                `  [${status.padEnd(4)}] ${row.file.padEnd(28)} ${formatKB(row.raw).padStart(9)} / ${formatKB(row.gzip).padStart(8)} (budget ${formatKB(row.budget)})`,
-            );
+            if (row.checks) {
+                const budgetsSummary = row.checks
+                    .map(
+                        (check) =>
+                            `${check.metric.replace("Bytes", "")} ≤ ${formatKB(check.budget)}`,
+                    )
+                    .join("; ");
+                console.log(
+                    `  [${status.padEnd(4)}] ${row.file.padEnd(28)} ${formatKB(row.raw).padStart(9)} / ${formatKB(row.gzip).padStart(8)} / ${formatKB(row.brotli).padStart(8)} (${budgetsSummary})`,
+                );
+            } else {
+                console.log(
+                    `  [${status.padEnd(4)}] ${row.file.padEnd(28)} ${formatKB(row.raw).padStart(9)} / ${formatKB(row.gzip).padStart(8)} (budget ${formatKB(row.budget)})`,
+                );
+            }
         }
     }
 

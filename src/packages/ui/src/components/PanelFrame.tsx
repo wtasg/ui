@@ -98,7 +98,7 @@ export interface PanelFrameProps extends PanelFrameConfig {
 }
 
 const panelFrameVariants = cva(
-    "flex flex-col rounded-lg border border-[var(--ui-color-neutral-200)] bg-white text-[var(--ui-color-neutral-900)] shadow-soft transition-shadow duration-200 motion-reduce:transition-none dark:border-[var(--ui-color-neutral-800)] dark:bg-[var(--ui-color-neutral-900)] dark:text-[var(--ui-color-neutral-100)]",
+    "flex flex-col rounded-lg border border-ui-neutral-200 bg-white text-ui-neutral-900 shadow-soft transition-shadow duration-200 motion-reduce:transition-none dark:border-ui-neutral-800 dark:bg-ui-neutral-900 dark:text-ui-neutral-100",
     {
         variants: {
             mode: {
@@ -1149,14 +1149,14 @@ function PanelFrame({
                     onPointerCancel={handlePointerUp}
                     className={cn(
                         headerCenter
-                            ? "grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-[var(--ui-color-neutral-200)] px-3 py-1.5 dark:border-[var(--ui-color-neutral-800)]"
-                            : "flex items-center justify-between gap-2 border-b border-[var(--ui-color-neutral-200)] px-3 py-1.5 dark:border-[var(--ui-color-neutral-800)]",
+                            ? "grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-ui-neutral-200 px-3 py-1.5 dark:border-ui-neutral-800"
+                            : "flex items-center justify-between gap-2 border-b border-ui-neutral-200 px-3 py-1.5 dark:border-ui-neutral-800",
                         canDrag && "cursor-move select-none touch-none",
                         state.minimized && "border-b-0",
                         headerClassName,
                     )}
                 >
-                    <div className="min-w-0 truncate text-xs font-medium text-[var(--ui-color-neutral-600)] dark:text-[var(--ui-color-neutral-300)]">
+                    <div className="min-w-0 truncate text-xs font-medium text-ui-neutral-600 dark:text-ui-neutral-300">
                         {title}
                     </div>
                     {headerCenter ? (

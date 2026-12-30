@@ -12,8 +12,8 @@ const ctaSectionVariants = cva("w-full", {
         variant: {
             default: "bg-primary-600 text-white",
             outline:
-                "border-y border-[var(--ui-color-neutral-200)] dark:border-[var(--ui-color-neutral-800)] bg-white dark:bg-[var(--ui-color-neutral-900)] text-[var(--ui-color-neutral-900)] dark:text-[var(--ui-color-neutral-100)]",
-            dark: "bg-[var(--ui-color-neutral-900)] text-white",
+                "border-y border-ui-neutral-200 dark:border-ui-neutral-800 bg-white dark:bg-ui-neutral-900 text-ui-neutral-900 dark:text-ui-neutral-100",
+            dark: "bg-ui-neutral-900 text-white",
             gradient: "bg-gradient-to-r from-primary-600 to-accent-600 text-white",
         },
         spacing: {

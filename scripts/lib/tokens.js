@@ -124,9 +124,17 @@ export function extractUsedTokens(sourceText, themeTokens) {
         /(?:bg|text|border|ring|outline|fill|stroke|from|via|to|divide|placeholder)-([a-z][a-z0-9-]*)/g,
     )) {
         const cssVar = `--color-${match[1]}`;
-        if (colorNames.has(cssVar)) {
-            tokens.add(cssVar);
+        if (!colorNames.has(cssVar)) {
+            continue;
         }
+        if (cssVar.startsWith("--color-ui-")) {
+            const uiToken = `--ui-color-${cssVar.slice("--color-ui-".length)}`;
+            if (themeTokens.semanticColors?.[cssVar] === `var(${uiToken})`) {
+                tokens.add(uiToken);
+                continue;
+            }
+        }
+        tokens.add(cssVar);
     }
 
     const shadowNames = new Set(Object.keys(themeTokens.shadows ?? {}));

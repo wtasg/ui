@@ -16,7 +16,7 @@ const FormCheckbox = React.forwardRef<HTMLInputElement, FormCheckboxProps>(
         return (
             <label
                 htmlFor={id}
-                className="flex items-start gap-3 text-sm text-[var(--ui-color-neutral-700)] dark:text-[var(--ui-color-neutral-300)]"
+                className="flex items-start gap-3 text-sm text-ui-neutral-700 dark:text-ui-neutral-300"
             >
                 <input
                     ref={ref}
@@ -25,8 +25,8 @@ const FormCheckbox = React.forwardRef<HTMLInputElement, FormCheckboxProps>(
                     className={cn(
                         "mt-0.5 h-4 w-4 rounded border text-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-60",
                         hasError
-                            ? "border-[var(--ui-color-danger)] ring-[var(--ui-color-danger)]"
-                            : "border-[var(--ui-color-neutral-300)] dark:border-[var(--ui-color-neutral-700)]",
+                            ? "border-ui-danger ring-ui-danger"
+                            : "border-ui-neutral-300 dark:border-ui-neutral-700",
                         className,
                     )}
                     aria-label={

@@ -149,7 +149,7 @@ const StickyHeader = React.forwardRef<HTMLElement, StickyHeaderProps>(
                                                 {Array.from({ length: 4 }).map((_, index) => (
                                                     <span
                                                         key={index}
-                                                        className="h-px rounded-full bg-[var(--ui-color-neutral-300)] dark:bg-[var(--ui-color-neutral-700)] dark:bg-[var(--ui-color-neutral-700)]"
+                                                        className="h-px rounded-full bg-ui-neutral-300 dark:bg-ui-neutral-700 dark:bg-ui-neutral-700"
                                                     />
                                                 ))}
                                             </div>

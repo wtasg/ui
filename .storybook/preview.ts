@@ -1,5 +1,5 @@
 import type { Preview } from "@storybook/react-vite";
-import "../src/packages/ui/src/styles/globals.css";
+import "./preview.css";
 
 const preview: Preview = {
     tags: ["autodocs"],

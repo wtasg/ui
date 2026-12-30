@@ -85,7 +85,7 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
                                 id={inputId}
                                 type="button"
                                 disabled={disabled}
-                                className="inline-flex h-10 min-w-52 items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-start text-sm text-foreground transition-colors hover:bg-[var(--ui-color-neutral-50)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-[var(--ui-color-neutral-800)]"
+                                className="inline-flex h-10 min-w-52 items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-start text-sm text-foreground transition-colors hover:bg-ui-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-ui-neutral-800"
                             >
                                 <CalendarIcon
                                     aria-hidden="true"

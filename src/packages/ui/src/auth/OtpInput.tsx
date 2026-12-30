@@ -166,7 +166,7 @@ function OtpInput({
                     onPaste={(event) => handlePaste(index, event)}
                     className={cn(
                         "h-11 w-10 rounded-md border bg-surface text-center font-mono text-base font-semibold text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50",
-                        invalid ? "border-[var(--ui-color-danger)]" : "border-border",
+                        invalid ? "border-ui-danger" : "border-border",
                     )}
                 />
             ))}

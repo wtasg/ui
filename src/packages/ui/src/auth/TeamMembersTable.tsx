@@ -253,7 +253,7 @@ function TeamMembersTable({
                     >
                         <Trash2
                             aria-hidden="true"
-                            className="me-1 h-3.5 w-3.5 text-[var(--ui-color-danger-text)]"
+                            className="me-1 h-3.5 w-3.5 text-ui-danger-text"
                         />
                         Remove
                     </Button>

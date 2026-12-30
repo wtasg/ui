@@ -11,7 +11,7 @@ import { Icon } from "@wtasnorg/ui";
 import { Check } from "lucide-react";
 
 function Example() {
-  return <Icon icon={Check} label="Saved" className="text-[var(--ui-color-success-text)]" />;
+  return <Icon icon={Check} label="Saved" className="text-ui-success-text" />;
 }
 ```
 

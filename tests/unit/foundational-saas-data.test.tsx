@@ -583,12 +583,10 @@ describe("StatCard", () => {
         expect(screen.getByText("Active subscriptions")).toBeTruthy();
         expect(screen.getByText("Updated today")).toBeTruthy();
         expect(screen.getByText("vs last month")).toBeTruthy();
-        expect(screen.getByText("+12.5%").className).toContain(
-            "text-[var(--ui-color-success-text)]",
-        );
-        expect(screen.getByText("-2%").className).toContain("text-[var(--ui-color-danger-text)]");
+        expect(screen.getByText("+12.5%").className).toContain("text-ui-success-text");
+        expect(screen.getByText("-2%").className).toContain("text-ui-danger-text");
         expect(screen.getByText("0%").className).toContain("text-muted-foreground");
-        expect(screen.getByText("-1").className).toContain("text-[var(--ui-color-success-text)]");
+        expect(screen.getByText("-1").className).toContain("text-ui-success-text");
         expect(screen.getByText("42").closest(".shadow-subtle")).toBeTruthy();
         expect(screen.queryByText("4%")).toBeNull();
     });

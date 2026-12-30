@@ -30,6 +30,10 @@ Defined in `@wtasnorg/ui/styles.css` with automatic `[data-theme="dark"]` overri
 `-fill` tokens are reserved for solid backgrounds paired with white text so WCAG AA contrast holds
 in both light and dark modes.
 
+These tokens are registered in `@theme inline` as `--color-ui-*`, so they are available as Tailwind
+utilities such as `bg-ui-danger-soft`, `text-ui-danger-text`, `border-ui-success-border`, and
+`bg-ui-neutral-900/95` without arbitrary `[var(--ui-color-*)]` class names.
+
 ## Opt-in OKLCH Palette
 
 Import the generated stylesheet only where you need the full 16-family palette:

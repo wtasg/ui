@@ -145,7 +145,7 @@ function StripeAsyncActionButton({
             {error ? (
                 <p
                     role="alert"
-                    className="rounded-md border border-[var(--ui-color-danger-border)] bg-[var(--ui-color-danger-soft)] px-3 py-2 text-sm text-[var(--ui-color-danger-text)]"
+                    className="rounded-md border border-ui-danger-border bg-ui-danger-soft px-3 py-2 text-sm text-ui-danger-text"
                 >
                     {error}
                 </p>

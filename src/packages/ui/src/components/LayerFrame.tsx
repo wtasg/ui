@@ -351,7 +351,7 @@ function LayerFrame({
                 data-layer-frame=""
                 onKeyDown={handleKeyDown}
                 className={cn(
-                    "flex flex-col rounded-lg border border-[var(--ui-color-neutral-200)] bg-white text-[var(--ui-color-neutral-900)] shadow-soft dark:border-[var(--ui-color-neutral-800)] dark:bg-[var(--ui-color-neutral-900)] dark:text-[var(--ui-color-neutral-100)]",
+                    "flex flex-col rounded-lg border border-ui-neutral-200 bg-white text-ui-neutral-900 shadow-soft dark:border-ui-neutral-800 dark:bg-ui-neutral-900 dark:text-ui-neutral-100",
                     className,
                 )}
             >
@@ -359,11 +359,11 @@ function LayerFrame({
                     <div
                         data-layer-header=""
                         className={cn(
-                            "grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-[var(--ui-color-neutral-200)] px-3 py-1.5 dark:border-[var(--ui-color-neutral-800)]",
+                            "grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-ui-neutral-200 px-3 py-1.5 dark:border-ui-neutral-800",
                             headerClassName,
                         )}
                     >
-                        <div className="min-w-0 truncate text-xs font-medium text-[var(--ui-color-neutral-600)] dark:text-[var(--ui-color-neutral-300)]">
+                        <div className="min-w-0 truncate text-xs font-medium text-ui-neutral-600 dark:text-ui-neutral-300">
                             {title}
                         </div>
                         {controlsElement}
@@ -406,7 +406,7 @@ function LayerStack({ children, className, style, ...props }: LayerStackProps) {
                     tabIndex={-1}
                     data-layer-drawer=""
                     style={{ zIndex: drawerZIndex }}
-                    className="absolute inset-x-0 top-0 max-h-full overflow-y-auto border-b border-[var(--ui-color-neutral-200)] bg-white/95 p-2 shadow-medium outline-none backdrop-blur-sm dark:border-[var(--ui-color-neutral-800)] dark:bg-[var(--ui-color-neutral-900)]/95"
+                    className="absolute inset-x-0 top-0 max-h-full overflow-y-auto border-b border-ui-neutral-200 bg-white/95 p-2 shadow-medium outline-none backdrop-blur-sm dark:border-ui-neutral-800 dark:bg-ui-neutral-900/95"
                 >
                     <ul className="flex flex-col gap-1">
                         {ctx.layers.map((layer, index) => {
@@ -430,8 +430,8 @@ function LayerStack({ children, className, style, ...props }: LayerStackProps) {
                                         className={cn(
                                             "flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs transition-colors",
                                             isActive
-                                                ? "bg-[var(--ui-color-neutral-900)] text-white dark:bg-[var(--ui-color-neutral-100)] dark:text-[var(--ui-color-neutral-900)]"
-                                                : "text-[var(--ui-color-neutral-700)] hover:bg-[var(--ui-color-neutral-100)] dark:text-[var(--ui-color-neutral-300)] dark:hover:bg-[var(--ui-color-neutral-800)]",
+                                                ? "bg-ui-neutral-900 text-white dark:bg-ui-neutral-100 dark:text-ui-neutral-900"
+                                                : "text-ui-neutral-700 hover:bg-ui-neutral-100 dark:text-ui-neutral-300 dark:hover:bg-ui-neutral-800",
                                         )}
                                     >
                                         <span className="truncate">{layer.label}</span>

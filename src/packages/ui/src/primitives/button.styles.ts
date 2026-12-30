@@ -1,4 +1,4 @@
-import { cn } from "../utils/cn";
+import { mergeButtonClasses } from "./button.classes";
 import type {
     ButtonPriority,
     ButtonShape,
@@ -23,15 +23,15 @@ const shapeClasses: Record<ButtonShape, string> = {
 const priorityClasses: Record<ButtonPriority, string> = {
     primary: "bg-primary-600 text-white visited:bg-primary-700 visited:text-white hover:shadow-md",
     secondary:
-        "bg-[var(--ui-color-neutral-200)] text-[var(--ui-color-neutral-900)] visited:bg-[var(--ui-color-neutral-300)] hover:shadow-md dark:bg-[var(--ui-color-neutral-700)] dark:text-[var(--ui-color-neutral-100)] dark:visited:bg-[var(--ui-color-neutral-600)]",
+        "bg-ui-neutral-200 text-ui-neutral-900 visited:bg-ui-neutral-300 hover:shadow-md dark:bg-ui-neutral-700 dark:text-ui-neutral-100 dark:visited:bg-ui-neutral-600",
     tertiary:
-        "border border-[var(--ui-color-neutral-300)] bg-transparent text-[var(--ui-color-neutral-900)] visited:text-[var(--ui-color-neutral-900)] hover:bg-[var(--ui-color-neutral-100)] dark:border-[var(--ui-color-neutral-700)] dark:text-[var(--ui-color-neutral-100)] dark:visited:text-[var(--ui-color-neutral-100)] dark:hover:bg-[var(--ui-color-neutral-800)]",
-    ghost: "bg-transparent text-[var(--ui-color-neutral-900)] visited:text-[var(--ui-color-neutral-900)] hover:bg-[var(--ui-color-neutral-100)] dark:text-[var(--ui-color-neutral-100)] dark:visited:text-[var(--ui-color-neutral-100)] dark:hover:bg-[var(--ui-color-neutral-800)]",
-    danger: "bg-[var(--ui-color-danger-fill)] text-white visited:bg-[var(--ui-color-danger-fill)] visited:text-white hover:shadow-md",
+        "border border-ui-neutral-300 bg-transparent text-ui-neutral-900 visited:text-ui-neutral-900 hover:bg-ui-neutral-100 dark:border-ui-neutral-700 dark:text-ui-neutral-100 dark:visited:text-ui-neutral-100 dark:hover:bg-ui-neutral-800",
+    ghost: "bg-transparent text-ui-neutral-900 visited:text-ui-neutral-900 hover:bg-ui-neutral-100 dark:text-ui-neutral-100 dark:visited:text-ui-neutral-100 dark:hover:bg-ui-neutral-800",
+    danger: "bg-ui-danger-fill text-white visited:bg-ui-danger-fill visited:text-white hover:shadow-md",
     success:
-        "bg-[var(--ui-color-success-fill)] text-white visited:bg-[var(--ui-color-success-fill)] visited:text-white hover:shadow-md",
+        "bg-ui-success-fill text-white visited:bg-ui-success-fill visited:text-white hover:shadow-md",
     warning:
-        "bg-[var(--ui-color-warning)] text-[var(--ui-color-neutral-900)] visited:bg-[var(--ui-color-warning)] visited:text-[var(--ui-color-neutral-900)] hover:shadow-md",
+        "bg-ui-warning text-ui-neutral-900 visited:bg-ui-warning visited:text-ui-neutral-900 hover:shadow-md",
     link: "bg-transparent text-primary-600 visited:text-primary-700 hover:underline dark:text-primary-400 dark:visited:text-primary-300",
 };
 
@@ -139,7 +139,7 @@ function getButtonBaseClasses(options: {
     const sizeClass = isIconOnly
         ? iconSizeClasses[options.size ?? resolvedSize]
         : sizeClasses[resolvedSize];
-    const classes = cn(
+    const classes = mergeButtonClasses(
         baseButtonClasses,
         shapeClasses[options.shape],
         priorityClasses[options.priority],
@@ -160,5 +160,5 @@ export function getButtonClasses(options: {
 }): string {
     const baseClasses = getButtonBaseClasses(options);
 
-    return options.className ? cn(baseClasses, options.className) : baseClasses;
+    return options.className ? mergeButtonClasses(baseClasses, options.className) : baseClasses;
 }

@@ -205,7 +205,7 @@ describe("offering comparison", () => {
 
         const accept = screen.getByRole("button", { name: "Accept plan" });
         expect(accept.getAttribute("type")).toBe("button");
-        expect(accept.className).toContain("bg-[var(--ui-color-neutral-200)]");
+        expect(accept.className).toContain("bg-ui-neutral-200");
         expect(accept.querySelector("svg")).toBeNull();
 
         fireEvent.click(accept);
@@ -213,7 +213,7 @@ describe("offering comparison", () => {
 
         const link = screen.getByRole("link", { name: "Read the guide" });
         expect(link.getAttribute("href")).toBe("/guide");
-        expect(link.className).toContain("bg-[var(--ui-color-neutral-200)]");
+        expect(link.className).toContain("bg-ui-neutral-200");
         expect(link.hasAttribute("target")).toBe(false);
         expect(link.querySelector("svg")).toBeNull();
 

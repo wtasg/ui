@@ -6,7 +6,7 @@ import { cn } from "../utils/cn";
 import { sanitizeImageSrc } from "../utils/url";
 
 const avatarVariants = cva(
-    "relative inline-flex shrink-0 overflow-hidden rounded-full bg-[var(--ui-color-neutral-200)] dark:bg-[var(--ui-color-neutral-800)]",
+    "relative inline-flex shrink-0 overflow-hidden rounded-full bg-ui-neutral-200 dark:bg-ui-neutral-800",
     {
         variants: {
             size: {
@@ -43,7 +43,7 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
                         className="aspect-square h-full w-full object-cover"
                     />
                 ) : (
-                    <span className="flex h-full w-full items-center justify-center bg-[var(--ui-color-neutral-300)] text-sm font-medium text-[var(--ui-color-neutral-700)] dark:bg-[var(--ui-color-neutral-700)] dark:text-[var(--ui-color-neutral-200)]">
+                    <span className="flex h-full w-full items-center justify-center bg-ui-neutral-300 text-sm font-medium text-ui-neutral-700 dark:bg-ui-neutral-700 dark:text-ui-neutral-200">
                         {fallback || alt?.charAt(0)?.toUpperCase() || "?"}
                     </span>
                 )}

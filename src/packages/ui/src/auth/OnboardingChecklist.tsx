@@ -85,7 +85,7 @@ function OnboardingChecklist({
             {allDone ? (
                 <div
                     role="status"
-                    className="flex items-center gap-2 rounded-lg bg-[var(--ui-color-success-soft)] px-3 py-2.5 text-sm font-medium text-[var(--ui-color-success-text)]"
+                    className="flex items-center gap-2 rounded-lg bg-ui-success-soft px-3 py-2.5 text-sm font-medium text-ui-success-text"
                 >
                     <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0" />
                     <span>{completedMessage}</span>
@@ -106,7 +106,7 @@ function OnboardingChecklist({
                                 {task.completed ? (
                                     <CheckCircle2
                                         aria-hidden="true"
-                                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ui-color-success)]"
+                                        className="mt-0.5 h-4 w-4 shrink-0 text-ui-success"
                                     />
                                 ) : (
                                     <Circle

@@ -115,7 +115,7 @@ const ResponsiveWrapper = React.forwardRef<HTMLElement, ResponsiveWrapperProps>(
                                         "rounded-md border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
                                         isSelected
                                             ? "border-primary-600 bg-primary-600 text-white"
-                                            : "border-[var(--ui-color-neutral-300)] dark:border-[var(--ui-color-neutral-700)] bg-white dark:bg-[var(--ui-color-neutral-900)] text-[var(--ui-color-neutral-700)] dark:text-[var(--ui-color-neutral-300)] hover:border-[var(--ui-color-neutral-400)] dark:hover:border-[var(--ui-color-neutral-500)]",
+                                            : "border-ui-neutral-300 dark:border-ui-neutral-700 bg-white dark:bg-ui-neutral-900 text-ui-neutral-700 dark:text-ui-neutral-300 hover:border-ui-neutral-400 dark:hover:border-ui-neutral-500",
                                     )}
                                 >
                                     {modeLabelByLayout[mode]}
