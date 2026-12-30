@@ -584,8 +584,8 @@ export function renderCss(built) {
         lines.push(
             "    /* Neutral tint config — change in palette.json (or palette.local.json) and",
             "     re-run the generator; repeated per block so each is self-contained. */",
-            `    --palette-tint-hue: ${fmt(built.tint.hue)};`,
-            `    --palette-tint-chroma: ${fmt(built.tint.chroma)};`,
+            `    --ui-palette-tint-hue: ${fmt(built.tint.hue)};`,
+            `    --ui-palette-tint-chroma: ${fmt(built.tint.chroma)};`,
             "",
         );
         mode.colors.forEach((color, i) => {
@@ -593,11 +593,11 @@ export function renderCss(built) {
             lines.push(`    /* ${color.name}${color.neutral ? " (neutral, tinted)" : ""} */`);
             for (const step of built.steps) {
                 const { L, C, H } = color.steps[step];
-                lines.push(`    --color-${color.name}-${step}: ${oklch(L, C, H)};`);
+                lines.push(`    --ui-color-${color.name}-${step}: ${oklch(L, C, H)};`);
             }
             for (const role of ["soft", "border", "outline", "text"]) {
                 const { L, C, H } = color.roles[role];
-                lines.push(`    --color-${color.name}-${role}: ${oklch(L, C, H)};`);
+                lines.push(`    --ui-color-${color.name}-${role}: ${oklch(L, C, H)};`);
             }
         });
         lines.push("}");

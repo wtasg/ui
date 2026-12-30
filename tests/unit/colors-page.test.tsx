@@ -38,18 +38,33 @@ describe("ColorsPage", () => {
 
     it("announces selected token when a swatch is clicked", () => {
         render(<ColorsPage />);
-        fireEvent.click(screen.getByRole("button", { name: "Copy --color-red-500" }));
-        expect(screen.getByText("--color-red-500", { selector: "code" })).toBeTruthy();
+        fireEvent.click(screen.getByRole("button", { name: "Copy --ui-color-red-500" }));
+        expect(screen.getByText("--ui-color-red-500", { selector: "code" })).toBeTruthy();
     });
 });
 
 describe("opt-in palette CSS hygiene", () => {
-    it("keeps globals.css free of colors.generated.css and unprefixed palette overrides", () => {
+    it("keeps globals.css free of colors.generated.css and declares decoupled --ui-color-* defaults", () => {
         const globalsCss = fs.readFileSync(path.join(STYLES_DIR, "globals.css"), "utf8");
         expect(globalsCss).not.toContain("colors.generated.css");
         expect(globalsCss).not.toContain("--color-red-500:");
         expect(globalsCss).not.toContain("--color-green-700:");
         expect(globalsCss).not.toContain("--color-gold-500:");
+
+        for (const token of [
+            "--ui-color-primary:",
+            "--ui-color-danger:",
+            "--ui-color-danger-soft:",
+            "--ui-color-success:",
+            "--ui-color-warning:",
+            "--ui-color-info:",
+        ]) {
+            expect(globalsCss).toContain(token);
+        }
+
+        const generatedCss = fs.readFileSync(path.join(STYLES_DIR, "colors.generated.css"), "utf8");
+        expect(generatedCss).not.toMatch(/^\s*--color-/m);
+        expect(generatedCss).toContain("--ui-color-red-500:");
 
         const colorsPageSrc = fs.readFileSync(
             path.resolve(HERE, "../../src/apps/showcase/src/ColorsPage.tsx"),

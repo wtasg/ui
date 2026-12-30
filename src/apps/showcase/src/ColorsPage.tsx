@@ -163,57 +163,57 @@ export default function ColorsPage() {
                         <div
                             className="rounded-lg border p-3 text-sm"
                             style={{
-                                borderColor: "var(--color-red-border)",
-                                backgroundColor: "var(--color-red-soft)",
+                                borderColor: "var(--ui-color-red-border)",
+                                backgroundColor: "var(--ui-color-red-soft)",
                             }}
                         >
                             <span
                                 className="font-semibold"
-                                style={{ color: "var(--color-red-text)" }}
+                                style={{ color: "var(--ui-color-red-text)" }}
                             >
                                 Error
                             </span>
                             <p className="mt-1 text-xs text-foreground">
                                 <code className="font-mono">
-                                    --color-red-soft / -border / -text
+                                    --ui-color-red-soft / -border / -text
                                 </code>
                             </p>
                         </div>
                         <div
                             className="rounded-lg border p-3 text-sm"
                             style={{
-                                borderColor: "var(--color-teal-700)",
-                                backgroundColor: "var(--color-teal-soft)",
+                                borderColor: "var(--ui-color-teal-700)",
+                                backgroundColor: "var(--ui-color-teal-soft)",
                             }}
                         >
                             <span
                                 className="font-semibold"
-                                style={{ color: "var(--color-green-text)" }}
+                                style={{ color: "var(--ui-color-green-text)" }}
                             >
                                 Success
                             </span>
                             <p className="mt-1 text-xs text-foreground">
                                 <code className="font-mono">
-                                    --color-teal-soft / -teal-700 / -green-text
+                                    --ui-color-teal-soft / -teal-700 / -green-text
                                 </code>
                             </p>
                         </div>
                         <div
                             className="rounded-lg border p-3 text-sm"
                             style={{
-                                borderColor: "var(--color-gold-border)",
-                                backgroundColor: "var(--color-gold-soft)",
+                                borderColor: "var(--ui-color-gold-border)",
+                                backgroundColor: "var(--ui-color-gold-soft)",
                             }}
                         >
                             <span
                                 className="font-semibold"
-                                style={{ color: "var(--color-gold-text)" }}
+                                style={{ color: "var(--ui-color-gold-text)" }}
                             >
                                 Warning
                             </span>
                             <p className="mt-1 text-xs text-foreground">
                                 <code className="font-mono">
-                                    --color-gold-soft / -border / -text
+                                    --ui-color-gold-soft / -border / -text
                                 </code>
                             </p>
                         </div>
@@ -222,14 +222,14 @@ export default function ColorsPage() {
                                 type="button"
                                 className="inline-flex w-fit items-center rounded-md px-3 py-1.5 text-xs font-semibold text-white outline-2 outline-offset-2"
                                 style={{
-                                    backgroundColor: "var(--color-red-500)",
-                                    outlineColor: "var(--color-indigo-500)",
+                                    backgroundColor: "var(--ui-color-red-500)",
+                                    outlineColor: "var(--ui-color-indigo-500)",
                                 }}
                             >
                                 Solid + outline ring
                             </button>
                             <code className="font-mono text-xs text-muted-foreground">
-                                --color-red-500 / --color-indigo-500
+                                --ui-color-red-500 / --ui-color-indigo-500
                             </code>
                         </div>
                     </div>
@@ -274,7 +274,7 @@ export default function ColorsPage() {
                                     </div>
 
                                     {STEPS.map((step) => {
-                                        const cssVar = `--color-${color.name}-${step}`;
+                                        const cssVar = `--ui-color-${color.name}-${step}`;
                                         return (
                                             <button
                                                 key={cssVar}
@@ -290,7 +290,7 @@ export default function ColorsPage() {
                                     })}
 
                                     {ROLES.map((role: PaletteRole) => {
-                                        const cssVar = `--color-${color.name}-${role}`;
+                                        const cssVar = `--ui-color-${color.name}-${role}`;
                                         if (role === "border") {
                                             return (
                                                 <button

@@ -49,13 +49,13 @@ function parseCss(css: string): ParsedBlock[] {
     let m: RegExpExecArray | null;
     while ((m = blockRe.exec(stripped)) !== null) {
         const tokens = new Map<string, Oklch>();
-        const tokenRe = /--color-([\w-]+?):\s*oklch\(([\d.]+)\s+([\d.]+)\s+([\d.]+)\)\s*;/g;
+        const tokenRe = /--ui-color-([\w-]+?):\s*oklch\(([\d.]+)\s+([\d.]+)\s+([\d.]+)\)\s*;/g;
         let t: RegExpExecArray | null;
         while ((t = tokenRe.exec(m[2])) !== null) {
             tokens.set(t[1], { L: +t[2], C: +t[3], H: +t[4] });
         }
-        const hue = /--palette-tint-hue:\s*([\d.]+)\s*;/.exec(m[2]);
-        const chroma = /--palette-tint-chroma:\s*([\d.]+)\s*;/.exec(m[2]);
+        const hue = /--ui-palette-tint-hue:\s*([\d.]+)\s*;/.exec(m[2]);
+        const chroma = /--ui-palette-tint-chroma:\s*([\d.]+)\s*;/.exec(m[2]);
         blocks.push({
             selector: m[1].trim(),
             tokens,
