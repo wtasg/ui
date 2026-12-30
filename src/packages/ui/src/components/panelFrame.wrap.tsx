@@ -11,10 +11,15 @@ let loadingPanelFrame: Promise<PanelFrameComponent> | null = null;
 
 function loadPanelFrame(): Promise<PanelFrameComponent> {
     if (!loadingPanelFrame) {
-        loadingPanelFrame = import("./PanelFrame").then((mod) => {
-            cachedPanelFrame = mod.PanelFrame;
-            return mod.PanelFrame;
-        });
+        loadingPanelFrame = import("./PanelFrame")
+            .then((mod) => {
+                cachedPanelFrame = mod.PanelFrame;
+                return mod.PanelFrame;
+            })
+            .catch((error: unknown) => {
+                loadingPanelFrame = null;
+                throw error;
+            });
     }
     return loadingPanelFrame;
 }
@@ -50,11 +55,16 @@ function PanelFrameBoundary({
             return;
         }
         let active = true;
-        void loadPanelFrame().then((component) => {
-            if (active) {
-                setPanelFrameImpl(() => component);
-            }
-        });
+        void loadPanelFrame()
+            .then((component) => {
+                if (active) {
+                    setPanelFrameImpl(() => component);
+                }
+            })
+            .catch(() => {
+                // Keep the unwrapped element rendered on transient chunk load failure;
+                // loadingPanelFrame is cleared in loadPanelFrame() so a retry can succeed.
+            });
         return () => {
             active = false;
         };
